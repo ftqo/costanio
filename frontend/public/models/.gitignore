@@ -1,0 +1,14 @@
+# Prototype art, untracked. `vite build` copies public/ wholesale, so anything
+# tracked here ships. The robber candidates are only for the dev shot harness
+# at frontend/dev/robber-shots.html.
+#
+# Regenerate with:
+#
+#     blender --background --factory-startup \
+#         --python tools/blender/export_robbers_glb.py
+#
+# Export the tracked skins from art/robbers.blend with make robber-skins.
+robbers.glb
+
+# Written by tools/watch_art.mjs so the live page knows when to reload.
+.artversion
