@@ -194,9 +194,9 @@ VP development card 1.
 ## Five to ten players
 
 costan scales the components for 5-10 players (see "Engine conformance"),
-and at five or more seats every round is played as **paired turns**, the
-official rule for big tables that replaced the older special building phase
-(`GameConfig.TurnMode = "paired"`, `engine/turn.go` `nextTurn`):
+and at five or more seats every round is played as **paired turns**
+(`GameConfig.TurnMode = "paired"`, `engine/turn.go` `nextTurn`), so a big table
+does not wait through a long round between a seat's chances to build:
 
 - **The lead** takes an ordinary turn: rolls for everyone's production, trades
   with the bank, harbours and other players, builds, plays a card.
@@ -205,12 +205,11 @@ official rule for big tables that replaced the older special building phase
   harbours (not with other players: `ErrPairedNoTrade`), build, buy and play a
   development card, and do whatever a module allows on a turn (move ships,
   knights, the wagon, an Explorers movement phase, and so on).
-- Both markers then pass left: the seat to the lead's left leads next.
+- Then the lead passes left: the seat to the lead's left leads next.
 
-`PairOffset` is the published "third player to the left" at five and six seats.
-The published rule stops at six; beyond it costan uses half the table rounded
-up (4 at 7-8, 5 at 9-10), which is the same number at five and six and keeps
-each seat's paired turn as far as possible from its own lead turn.
+`PairOffset` is half the table rounded up: 3 at five and six seats, 4 at
+seven and eight, 5 at nine and ten. That keeps each seat's paired turn as far
+as possible from its own lead turn.
 
 A paired turn is a turn in every engine sense. It opens with its own
 `turn_started` (carrying `paired` and `lead`), so cards bought earlier unlock,

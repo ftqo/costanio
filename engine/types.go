@@ -305,10 +305,9 @@ func (c GameConfig) PairedTurns() bool {
 	return c.TurnMode == TurnModePaired && c.Players >= PairedMinPlayers
 }
 
-// PairOffset is how many seats to the lead's left the paired seat sits: the
-// published rule's "third player to the left" at five and six seats, and half
-// the table, rounded up, beyond that, which is the same number at five and six
-// and keeps a seat's paired turn as far from its own lead turn as it can be.
+// PairOffset is how many seats to the lead's left the paired seat sits: half
+// the table, rounded up (3 at five and six seats), which keeps a seat's paired
+// turn as far from its own lead turn as it can be.
 func PairOffset(players int) int { return (players + 1) / 2 }
 
 // Hand is a resource multiset, indexed by board.Resource (index 0 unused).
