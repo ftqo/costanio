@@ -49,6 +49,9 @@ var (
 	// ErrBuildingOver refuses a build or a trade in a turn stage a module has
 	// closed to both (Explorers' Movement phase). See Hooks.BlocksBuildTrade.
 	ErrBuildingOver = errors.New("building and trading are over for this turn")
+	// ErrPairedNoTrade refuses a trade offer on a paired turn, which may trade
+	// with the bank and harbours but not with other players.
+	ErrPairedNoTrade = errors.New("no trading with other players on a paired turn")
 )
 
 // decodeCmd parses untrusted client payloads; unlike event decoding, failures

@@ -130,6 +130,7 @@ func RunGame(st *store.Store, opts Options) (Result, error) {
 	cfg := engine.GameConfig{
 		Players:        opts.Players,
 		Ruleset:        opts.Ruleset,
+		TurnMode:       engine.TurnModePaired, // as the lobby writes it into every new game
 		TargetVP:       opts.TargetVP,
 		DiceMode:       opts.DiceMode,
 		BoardMode:      opts.BoardMode,

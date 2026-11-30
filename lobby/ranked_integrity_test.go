@@ -197,3 +197,39 @@ func TestResetToLobbyKeepsGameWhenRebuildFails(t *testing.T) {
 		t.Errorf("game status after a failed reset = %q, want active", after.Status)
 	}
 }
+
+// Every game started from the lobby plays the paired-player rule at five or
+// more seats, and the choice is written into the stored config, which is what
+// the engine reads and every replay folds: a config without it replays in
+// plain seat order. A client may not name another mode.
+func TestStartWritesPairedTurnMode(t *testing.T) {
+	l, st := newLobby(t)
+	host := discordUser(t, st, "pt-h", "host")
+	alice := discordUser(t, st, "pt-a", "alice")
+
+	if _, err := l.Create(host, engine.GameConfig{Players: 2, TurnMode: "sequential"}, false); !errors.Is(err, ErrBadConfig) {
+		t.Fatalf("create with turn_mode sequential: %v, want ErrBadConfig", err)
+	}
+	sum, err := l.Create(host, engine.GameConfig{Players: 2}, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gid := sum.Game.ID
+	if _, err := l.Join(alice, gid, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := l.Start(host, gid); err != nil {
+		t.Fatal(err)
+	}
+	g, err := st.GameByID(gid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var stored engine.GameConfig
+	if err := json.Unmarshal(g.Config, &stored); err != nil {
+		t.Fatal(err)
+	}
+	if stored.TurnMode != engine.TurnModePaired {
+		t.Errorf("stored turn_mode = %q, want %q", stored.TurnMode, engine.TurnModePaired)
+	}
+}

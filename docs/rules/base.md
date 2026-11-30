@@ -193,13 +193,37 @@ VP development card 1.
 
 ## Five to ten players
 
-costan scales the components for 5-10 players (see "Engine conformance").
-There is no special building phase between turns and no paired second seat
-acting alongside each turn: every seat gets an ordinary turn in ordinary turn
-order, and a big table only gets more pieces and a bigger board. The discard threshold, the
-robber, the victory target and the one-development-card-per-turn cap are all
-unchanged, and the development deck grows as described in
-"Development cards".
+costan scales the components for 5-10 players (see "Engine conformance"),
+and at five or more seats every round is played as **paired turns**, the
+official rule for big tables that replaced the older special building phase
+(`GameConfig.TurnMode = "paired"`, `engine/turn.go` `nextTurn`):
+
+- **The lead** takes an ordinary turn: rolls for everyone's production, trades
+  with the bank, harbours and other players, builds, plays a card.
+- **The paired seat**, `PairOffset` seats to the lead's left, then takes a turn
+  of its own straight after it, with no roll: it may trade with the bank and
+  harbours (not with other players: `ErrPairedNoTrade`), build, buy and play a
+  development card, and do whatever a module allows on a turn (move ships,
+  knights, the wagon, an Explorers movement phase, and so on).
+- Both markers then pass left: the seat to the lead's left leads next.
+
+`PairOffset` is the published "third player to the left" at five and six seats.
+The published rule stops at six; beyond it costan uses half the table rounded
+up (4 at 7-8, 5 at 9-10), which is the same number at five and six and keeps
+each seat's paired turn as far as possible from its own lead turn.
+
+A paired turn is a turn in every engine sense. It opens with its own
+`turn_started` (carrying `paired` and `lead`), so cards bought earlier unlock,
+the one-card allowance is fresh, module per-turn state resets, and the seat
+wins if it is at the target on it ("only on your own turn" holds for both
+seats). A lead who wins ends the game before the paired turn. Every
+`turn_ended` counts toward `TurnsCompleted`.
+
+The lobby writes `turn_mode: "paired"` into every new game. A game logged
+before the rule has no `turn_mode` and replays in plain seat order. Below five
+seats the field changes nothing. The discard threshold, the robber, the victory
+target and the one-development-card-per-turn cap are unchanged, and the
+development deck grows as described in "Development cards".
 
 ## Ending a game nobody can win
 

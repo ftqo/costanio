@@ -4392,7 +4392,12 @@ export function Game() {
   const currencies = scenarioCurrencies(view, actorSeat);
   const currencyGiveSum = currencyCount(currencyGive),
     currencyWantSum = currencyCount(currencyWant);
+  // A paired turn trades with the bank and harbours only (engine
+  // ErrPairedNoTrade). No offer stands on one to counter: offers die when a
+  // turn starts, and the paired seat is the only seat that could make one.
+  const pairedNoOffer = !!view.paired_turn && view.cur === view.viewer;
   const offerReady =
+    !pairedNoOffer &&
     tradeSum + comGiveSum + currencyGiveSum > 0 &&
     wantSum + comWantSum + currencyWantSum > 0 &&
     currencies.every((c) => (currencyGive[c.key] ?? 0) <= c.held);
@@ -4962,7 +4967,12 @@ export function Game() {
   const turnLabel = finished
     ? t`Game over`
     : !myTurn
-      ? t`${curName}'s turn`
+      ? view.paired_turn
+        ? t({
+            message: `${curName}'s paired turn`,
+            context: "the short turn a seat takes after another's roll",
+          })
+        : t`${curName}'s turn`
       : needDiscard
         ? t({ message: `Discard ${discardNeed}`, context: "how many cards you owe" })
         : explorersPirate
@@ -4996,7 +5006,12 @@ export function Game() {
                 : explorersExt(view)?.movement
                   ? // Explorers' third phase: building and trading are closed.
                     t`Move your ships`
-                  : t`Build / Trade`;
+                  : view.paired_turn
+                    ? t({
+                        message: "Paired turn: build or trade with the bank",
+                        context: "the short turn a seat takes after another's roll",
+                      })
+                    : t`Build / Trade`;
 
   // The trade/discard interface opens above the dock when active; the
   // buildable tiles and playable cards live inline in the dock, each enabled
@@ -6515,6 +6530,10 @@ export function Game() {
                         <span className="text-[8.5px] font-semibold text-center leading-tight opacity-80">
                           {canCounter ? (
                             <Trans context="who a counter-offer is sent to">to that player</Trans>
+                          ) : pairedNoOffer ? (
+                            <Trans context="why a trade offer is closed on the short turn after another seat's roll">
+                              not on a paired turn
+                            </Trans>
                           ) : (
                             <Trans context="who a new offer is put to">to the table</Trans>
                           )}

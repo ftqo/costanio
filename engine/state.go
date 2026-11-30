@@ -62,7 +62,11 @@ type State struct {
 	NeedRoad       bool
 	LastSettlement board.Vertex
 	// Play sub-state.
-	Rolled          bool
+	Rolled bool
+	// PairedTurn is set while Cur is taking the paired seat's turn (see
+	// GameConfig.TurnMode): the dice were rolled on the lead's turn, so Rolled
+	// stays true, and trading with other players is closed.
+	PairedTurn      bool
 	PendingDiscards map[PlayerID]int
 	RobberPending   bool
 
@@ -600,7 +604,10 @@ func Apply(s *State, e Event) error {
 	case EvTurnStarted:
 		d := decode[TurnStartedData](e)
 		s.Cur = d.Player
-		s.Rolled = false
+		// A paired turn follows the lead's roll in the same round: there is no
+		// roll of its own, so it starts as if rolled.
+		s.Rolled = d.Paired
+		s.PairedTurn = d.Paired
 		s.PlayedDevThisTurn = false
 		s.FreeRoads = 0
 		s.ActiveOffer = nil

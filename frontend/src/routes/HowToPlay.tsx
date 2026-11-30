@@ -750,6 +750,22 @@ const baseChapters: Chapter[] = [
             ]}
           />
         </Panel>
+        <Panel
+          title={
+            <Trans context="chapter panel: big tables">Paired turns (five or more players)</Trans>
+          }
+        >
+          <P>
+            <Trans>
+              At five or more players each turn has a second player in it. After the player whose
+              turn it is finishes, the player <B>three seats to their left</B> (half the table,
+              rounded up, at seven or more) takes a <B>paired turn</B> with no roll of its own: they
+              may trade with the bank and their harbours, build, buy, and play a development card,
+              but <B>not trade with other players</B>. Then the turn passes to the next player on
+              the left as usual. You win on a paired turn too, since it is your turn.
+            </Trans>
+          </P>
+        </Panel>
         <Panel title={<Trans context="chapter panel: turn timers">Clocks</Trans>}>
           <P>
             <Trans>

@@ -252,6 +252,11 @@ func validateConfig(cfg *engine.GameConfig) error {
 	if cfg.TurnOrder != "" && cfg.TurnOrder != engine.TurnOrderLobby && cfg.TurnOrder != engine.TurnOrderRandom {
 		return fmt.Errorf("%w: turn_order must be %q or %q", ErrBadConfig, engine.TurnOrderLobby, engine.TurnOrderRandom)
 	}
+	// A client may not opt a table out of the paired-player rule: there is no
+	// other five-plus turn structure, and "" means "older than the rule".
+	if cfg.TurnMode != "" && cfg.TurnMode != engine.TurnModePaired {
+		return fmt.Errorf("%w: turn_mode must be %q", ErrBadConfig, engine.TurnModePaired)
+	}
 	if cfg.Board != nil {
 		// A custom inlined map wins over a named preset.
 		cfg.Preset = ""
@@ -1003,6 +1008,12 @@ func (l *Lobby) Start(u *store.User, gameID string) error {
 		return err
 	}
 	cfg.Players = len(seats)
+	// Every new game plays the paired-player rule at five or more seats. Written
+	// here rather than defaulted in the engine, so a game logged before the rule
+	// existed (no turn_mode) still replays in plain seat order.
+	if cfg.TurnMode == "" {
+		cfg.TurnMode = engine.TurnModePaired
+	}
 	// Canonicalise before writing the config back, so the stored ruleset (and
 	// so the stats bucket and leaderboard category) matches what
 	// Manager.Start plays, even for rows that bypassed validateConfig.

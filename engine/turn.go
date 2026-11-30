@@ -319,9 +319,26 @@ func decideEndTurn(s *State, cmd Command) ([]Event, error) {
 			return nil, ErrModulePending
 		}
 	}
-	next := PlayerID((int(s.Cur) + 1) % s.Config.Players)
 	return []Event{
 		mustEvent(EvTurnEnded, TurnEndedData{Player: cmd.Player}),
-		mustEvent(EvTurnStarted, TurnStartedData{Player: next}),
+		mustEvent(EvTurnStarted, nextTurn(s)),
 	}, nil
+}
+
+// nextTurn is who plays after the current turn ends. Sequentially that is the
+// seat to the left. Under the paired-player rule a lead turn is followed by the
+// paired seat's turn (PairOffset to the lead's left), and a paired turn by the
+// next lead, the seat to the left of the one whose roll it followed.
+func nextTurn(s *State) TurnStartedData {
+	n := s.Config.Players
+	if !s.Config.PairedTurns() {
+		return TurnStartedData{Player: PlayerID((int(s.Cur) + 1) % n)}
+	}
+	off := PairOffset(n)
+	if s.PairedTurn {
+		lead := (int(s.Cur) - off + n) % n
+		return TurnStartedData{Player: PlayerID((lead + 1) % n)}
+	}
+	lead := s.Cur
+	return TurnStartedData{Player: PlayerID((int(lead) + off) % n), Paired: true, Lead: &lead}
 }

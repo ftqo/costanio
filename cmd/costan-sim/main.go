@@ -265,6 +265,9 @@ func render(e engine.Event) string {
 		return fmt.Sprintf("P%d places a road", d.Player)
 	case engine.EvTurnStarted:
 		d := engine.DecodeEvent[engine.TurnStartedData](e)
+		if d.Paired {
+			return fmt.Sprintf("- P%d's paired turn -", d.Player)
+		}
 		return fmt.Sprintf("- P%d's turn -", d.Player)
 	case engine.EvDiceRolled:
 		d := engine.DecodeEvent[engine.DiceRolledData](e)

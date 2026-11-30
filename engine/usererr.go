@@ -94,4 +94,5 @@ func init() {
 	RegisterErrorMessage(ErrSurrenderTooEarly, "It's too early to surrender. The host can reset the game to the lobby instead")
 	RegisterErrorMessage(ErrDrawOfferUsed, "You've already offered a draw this turn")
 	RegisterErrorMessage(ErrBuildingOver, "You can't build or trade any more this turn")
+	RegisterErrorMessage(ErrPairedNoTrade, "On a paired turn you can trade with the bank and harbours, but not with other players")
 }
