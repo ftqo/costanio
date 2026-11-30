@@ -19,7 +19,6 @@ import {
   SiteHeader,
   ProfileMenu,
   HamburgerMenu,
-  avatarColor,
   type SessionAction,
 } from "@/components/SiteHeader";
 import { Screen } from "@/components/Screen";
@@ -303,6 +302,7 @@ import { describeEventLines, resourceHandIndex, type LogMessage } from "@/lib/ev
 import { useFadingLog, LOG_FADE_MS } from "@/lib/fadingLog";
 import { LogSentence } from "@/components/game/LogLine";
 import { ChatText } from "@/components/game/ChatText";
+import { chatSenderColor } from "@/lib/chatSenderColor";
 import { usePieceIcons, type PieceIcons } from "@/lib/usePieceIcons";
 import { useGameEntry } from "@/lib/useGameEntry";
 import { COST } from "@/lib/costs";
@@ -5361,7 +5361,11 @@ export function Game() {
             <span
               aria-hidden
               data-chat-dot
-              style={{ "--swatch": avatarColor(c.user_id) } as React.CSSProperties}
+              style={
+                {
+                  "--swatch": chatSenderColor(c.user_id, seatQ.data?.seats, colorOf),
+                } as React.CSSProperties
+              }
             />
             {c.from}
           </b>
