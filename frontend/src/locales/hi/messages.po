@@ -21,7 +21,7 @@ msgstr "-2 विजय अंक, क्योंकि आप सबसे क
 msgid "…or build a counter-offer from your hand below"
 msgstr "…या नीचे अपने हाथ से जवाबी प्रस्ताव बनाएँ"
 
-#: src/routes/Lobby.tsx:1911
+#: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· शुरू करने के लिए {MIN_PLAYERS} चाहिए"
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "\"पहले से मौजूद\" का अर्थ है आपकी <0>कोई भी</0> इमारत जो उस भूखंड को पहले से छू रही हो, और हर द्वीप आपको <1>एक ही बार</1> अंक देता है, चाहे आप वहाँ आगे कितनी भी बस्तियाँ बना लें।"
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6873
+#: src/routes/Game.tsx:6877
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {ढेर में # कार्ड बचा} other {ढेर में # कार्ड बचे}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, one {ढेर में # कार्ड बचा} other 
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8246
-#: src/routes/Game.tsx:8402
-#: src/routes/Game.tsx:9563
+#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8406
+#: src/routes/Game.tsx:9567
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# कार्ड} other {# कार्ड}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr "{0} ({1} पिप्स)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2127
+#: src/routes/Lobby.tsx:2140
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (अनलॉक करने के लिए सर्वर को बूस्ट करें)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2128
+#: src/routes/Lobby.tsx:2141
 msgid "{0} (support to unlock)"
 msgstr "{0} (अनलॉक करने के लिए समर्थन करें)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2073
+#: src/routes/Lobby.tsx:2086
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (समर्थक रंग)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2088
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (दूसरे खिलाड़ी के रंग के बहुत करीब)"
 
@@ -326,13 +326,13 @@ msgstr "{0} जीते"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9745
+#: src/routes/Game.tsx:9749
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} दोबारा खेलना चाहते हैं"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9740
+#: src/routes/Game.tsx:9744
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} दोबारा खेलना चाहते हैं, शुरू करने के लिए दोबारा खेलें दबाएँ"
 
@@ -392,7 +392,7 @@ msgstr "{defense} <0>बनाम</0> {cities}"
 msgid "{failures} failing"
 msgstr "{failures} विफल"
 
-#: src/routes/Game.tsx:9042
+#: src/routes/Game.tsx:9046
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# शूरवीर} other {# शूरवीर}}"
 
@@ -447,7 +447,7 @@ msgstr "{hurried, plural, one {दो मछली के बदले # और 
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · कतार में {pool}"
 
-#: src/routes/Game.tsx:7530
+#: src/routes/Game.tsx:7534
 msgid "{label}, {total}"
 msgstr ""
 
@@ -703,12 +703,12 @@ msgstr "{name}: अभी बोर्ड पर कोई वैध लक्�
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: 7 में से खाना {pos}, मोल {vp} वि.अं."
 
-#: src/routes/Game.tsx:7607
-#: src/routes/Game.tsx:7736
+#: src/routes/Game.tsx:7611
+#: src/routes/Game.tsx:7740
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, नहीं खेल सकते: {reason}"
 
-#: src/routes/Game.tsx:7609
+#: src/routes/Game.tsx:7613
 msgid "{named}, warning: {warn}"
 msgstr "{named}, चेतावनी: {warn}"
 
@@ -716,11 +716,11 @@ msgstr "{named}, चेतावनी: {warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr "{nextReward}। {nextCost}"
 
-#: src/routes/Game.tsx:9097
+#: src/routes/Game.tsx:9101
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {सड़क निर्माण: # और निःशुल्क सड़क या जहाज़ रखें} other {सड़क निर्माण: # और निःशुल्क सड़कें या जहाज़ रखें}}"
 
-#: src/routes/Game.tsx:9103
+#: src/routes/Game.tsx:9107
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {सड़क निर्माण: # और निःशुल्क सड़क रखें} other {सड़क निर्माण: # और निःशुल्क सड़कें रखें}}"
 
@@ -1880,7 +1880,7 @@ msgstr "{player} की बस्ती <0/> फिर से खड़ी ह�
 msgid "log.rivers.poorest"
 msgstr "{players} में से हर एक के पास एक सबसे निर्धन प्रवासी टाइल है"
 
-#: src/routes/Lobby.tsx:1924
+#: src/routes/Lobby.tsx:1937
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} मेज़बान बन जाएँगे और लॉबी के नियंत्रण संभाल लेंगे। आपकी सीट बनी रहेगी, पर मेज़बान के अधिकार चले जाएँगे।"
 
@@ -1905,7 +1905,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 कोई भी"
 
-#: src/routes/Game.tsx:7558
+#: src/routes/Game.tsx:7562
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# कार्ड अभी खेलने योग्य} other {# कार्ड अभी खेलने योग्य}}, {locked, plural, one {# इस बारी में खरीदा गया.} other {# इस बारी में खरीदे गए.}}"
 
@@ -1923,7 +1923,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# खिलाड़ी} other {# खिलाड़ी}}"
 
-#: src/routes/Lobby.tsx:1908
+#: src/routes/Lobby.tsx:1921
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} बैठे · {openSeats} खाली"
 
@@ -1981,27 +1981,27 @@ msgstr "{total} वि.अं."
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {# खेल खेला गया} other {# खेल खेले गए}}"
 
-#: src/routes/Game.tsx:7375
+#: src/routes/Game.tsx:7379
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: 5 में से स्तर {lvl}"
 
-#: src/routes/Game.tsx:7374
+#: src/routes/Game.tsx:7378
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: 5 में से स्तर {lvl}, महानगर"
 
-#: src/routes/Game.tsx:7370
+#: src/routes/Game.tsx:7374
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: 5 में से स्तर {lvl}, महानगर। क्रेन से उन्नत करें।"
 
-#: src/routes/Game.tsx:7377
+#: src/routes/Game.tsx:7381
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: 5 में से स्तर {lvl}, महानगर। उन्नत करें।"
 
-#: src/routes/Game.tsx:7371
+#: src/routes/Game.tsx:7375
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: 5 में से स्तर {lvl}। क्रेन से उन्नत करें।"
 
-#: src/routes/Game.tsx:7378
+#: src/routes/Game.tsx:7382
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: 5 में से स्तर {lvl}। उन्नत करें।"
 
@@ -2049,23 +2049,23 @@ msgstr "{victimName} के पास कोई गेहूँ नहीं ह
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} के पास कोई लकड़ी नहीं है"
 
-#: src/routes/Game.tsx:8290
+#: src/routes/Game.tsx:8294
 msgid "{vp} VP"
 msgstr "{vp} वि.अं."
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9824
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} वि.अं. · {cards, plural, one {# कार्ड} other {# कार्ड}}"
 
-#: src/routes/Game.tsx:9051
+#: src/routes/Game.tsx:9055
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} अपनी पसंद का एक शूरवीर छोड़ेंगे"
 
-#: src/routes/Game.tsx:9174
+#: src/routes/Game.tsx:9178
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} ने भगोड़ा खेला: अपना एक शूरवीर सौंपने के लिए उस पर टैप करें"
 
-#: src/routes/Game.tsx:9630
+#: src/routes/Game.tsx:9634
 msgid "{who} wins!"
 msgstr "{who} जीत गए!"
 
@@ -2801,7 +2801,7 @@ msgstr "13 अंक"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 सामान्य, 8 विशिष्ट)"
 
-#: src/routes/Game.tsx:7033
+#: src/routes/Game.tsx:7037
 msgid "2 gold buys a resource"
 msgstr "2 सोने में एक संसाधन"
 
@@ -2945,7 +2945,7 @@ msgstr "बर्बर वहाँ खड़ा नहीं हो सकत�
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "आपकी सीट पर एक बॉट खेल रहा है। चाल चलने से पहले उसमें वापस जुड़ें।"
 
-#: src/routes/Game.tsx:5904
+#: src/routes/Game.tsx:5908
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "एक बॉट आपकी सीट संभाल लेगा और आप टेबल देखते रहेंगे। अगर उसने कोई चाल चली, तो यह खेल आपकी रैंकिंग में नहीं गिना जाएगा।"
 
@@ -3027,7 +3027,7 @@ msgstr "कनेक्शन टूटने पर आपकी बारी �
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "बहुत ज़्यादा लंबा चलने वाला खेल <0>ज़बरदस्ती खत्म</0> कर दिया जाता है, और जीत सबसे आगे वाले खिलाड़ी को मिलती है: पहले सबसे ज़्यादा अंक, फिर सबसे ज़्यादा नगर, सबसे ज़्यादा बस्तियाँ, सबसे ज़्यादा खेले गए शूरवीर, और सबसे लंबी सड़क।"
 
-#: src/routes/Game.tsx:10247
+#: src/routes/Game.tsx:10251
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "आपकी सीमा से लगे एक स्वर्ण क्षेत्र ने उत्पादन किया। सोना आपके चुने हुए संसाधनों में मिलता है।"
 
@@ -3035,11 +3035,11 @@ msgstr "आपकी सीमा से लगे एक स्वर्ण क
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "सोने की टाइल अपने पड़ोसी बनाने वालों को <0>अपनी मर्ज़ी के संसाधन</0> देती है: हर पड़ोसी बस्ती के लिए एक, हर पड़ोसी नगर के लिए दो। <1>डाकू के नीचे</1> पड़ी सोने की टाइल किसी और टाइल की तरह ही कुछ नहीं देती।"
 
-#: src/routes/Lobby.tsx:922
+#: src/routes/Lobby.tsx:924
 msgid "A guest is seated; public is Discord-only"
 msgstr "एक मेहमान बैठा है; सार्वजनिक टेबल सिर्फ़ Discord वालों के लिए है"
 
-#: src/routes/Lobby.tsx:945
+#: src/routes/Lobby.tsx:947
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "एक मेहमान बैठा है। इस टेबल को सार्वजनिक बनाने के लिए उसे हटाएँ।"
 
@@ -3161,7 +3161,7 @@ msgid "log.raiders.landedAt"
 msgstr "एक हमलावर तट पर उतरा <0/> <1>{num} पर</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8468
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.landingNumber"
 msgstr "एक हमलावर {n} पर उतर रहा है। {count} तटीय टाइलों पर {n} है और उन सब पर हमलावर बराबर और सबसे कम हैं, इसलिए जिस पर वह उतरे उस पर टैप करें।"
 
@@ -3266,7 +3266,7 @@ msgstr "जो जहाज़ इसके किसी संधि-बिं�
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "जिस जहाज़ के दोनों सिरे व्यस्त हों वह आमतौर पर जाम रहता है, पर दो आकृतियाँ अपवाद हैं और उन्हें जानना फायदेमंद है। <0>जहाज़ों का ऐसा घेरा जिस पर आपकी कोई इमारत न हो</0> पूरा का पूरा हिलाया जा सकता है, उसका हर जहाज़। और ऐसा मार्ग जो आपकी किसी बस्ती से निकलकर उसी बस्ती पर लौट आता है और जिस पर कोई दूसरी इमारत नहीं है, वह <1>उस बस्ती को छूते दोनों जहाज़ों</1> को खुला छोड़ देता है। सचमुच बंद वही शृंखला होती है जिस पर आपकी <2>दो या उससे ज़्यादा</2> इमारतें हों।"
 
-#: src/routes/Lobby.tsx:2156
+#: src/routes/Lobby.tsx:2169
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "आप जिस-जिस तरह से समर्थन करते हैं, हर तरह के लिए एक चमक: बूस्ट के लिए गुलाबी, Discord के लिए नीली, Ko-fi के लिए पीली।"
 
@@ -3411,7 +3411,7 @@ msgstr "सक्रिय शूरवीर अपना स्तर बर�
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "सक्रिय: बर्बर रक्षा में {level} जोड़ता है"
 
-#: src/routes/Lobby.tsx:1173
+#: src/routes/Lobby.tsx:1175
 msgid "Add bot"
 msgstr "बॉट जोड़ें"
 
@@ -3481,7 +3481,7 @@ msgstr "यह सब <0>सार्वजनिक</0> है: शर्ते
 msgid "All optional. Pick whatever fits, or just keep playing."
 msgstr "सब वैकल्पिक है। जो जँचे वह चुनें, या बस खेलते रहें।"
 
-#: src/routes/Game.tsx:6994
+#: src/routes/Game.tsx:6998
 msgid "All six of your riders are on the board."
 msgstr "आपके छहों घुड़सवार बोर्ड पर हैं।"
 
@@ -3489,7 +3489,7 @@ msgstr "आपके छहों घुड़सवार बोर्ड प�
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "तीनों एक साथ चलते हैं, और हर एक का अपना <0>ट्रैक</0> है, एक शुरुआती खाना और सात और, जिनका मोल <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> अंक है। निशान सिर्फ़ आगे बढ़ते हैं, एक-दूसरे पर चढ़ सकते हैं, और आखिरी खाने के आगे की प्रगति छोड़ दी जाती है। जो ट्रैक पर <2>सबसे आगे</2> है उसके पास उसकी बोनस टाइल भी रहती है, जिसका मोल <3>1 अंक</3> है; बराबरी पर पहले पहुँचने वाला खिलाड़ी उसे रखता है।"
 
-#: src/routes/Game.tsx:7991
+#: src/routes/Game.tsx:7995
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "आपके सारे जहाज़ बोर्ड पर हैं। भंडार में लौटाने के लिए एक चुनें, फिर चुनें कि उसकी जगह नया कहाँ बनेगा। उसका माल भी भंडार में लौट जाता है। कीमत: 1 लकड़ी और 1 भेड़।"
 
@@ -3505,7 +3505,7 @@ msgstr "बाकियों के साथ"
 msgid "Already at the maximum level."
 msgstr "पहले से ही अधिकतम स्तर पर है।"
 
-#: src/routes/Game.tsx:7540
+#: src/routes/Game.tsx:7544
 msgid "Already scoring, nothing to play."
 msgstr "यह पहले से ही अंक दे रहा है, खेलने को कुछ नहीं।"
 
@@ -3548,12 +3548,12 @@ msgid "Another player's road"
 msgstr "किसी दूसरे खिलाड़ी की सड़क"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8434
+#: src/routes/Game.tsx:8438
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "जवाब दें"
 
-#: src/routes/Lobby.tsx:1706
+#: src/routes/Lobby.tsx:1708
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "कोई भी द्वीप"
@@ -3571,7 +3571,7 @@ msgstr "पाँचों संसाधनों में से कोई �
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "आपका डाउनलोड किया हुआ कोई भी रीप्ले, किसी भी खेल का, वह भी जो किसी ने आपको भेजा हो।"
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Anyone can find and join this table"
 msgstr "कोई भी इस टेबल को ढूँढ़कर इसमें शामिल हो सकता है"
 
@@ -3587,11 +3587,11 @@ msgstr "लॉबी में लागू करें"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "जलसेतु: जिस गैर-7 रोल से आपको कुछ नहीं मिलता, उस पर कोई भी 1 संसाधन लें, और 1–4 पर कार्ड खींचें"
 
-#: src/routes/Game.tsx:8882
+#: src/routes/Game.tsx:8886
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "जलसेतु: बैंक से कोई भी 1 संसाधन लें"
 
-#: src/routes/Game.tsx:8881
+#: src/routes/Game.tsx:8885
 msgid "Aqueduct: the bank is empty"
 msgstr "जलसेतु: बैंक खाली है"
 
@@ -3642,7 +3642,7 @@ msgstr "उस संसाधन के लिए आपकी अपनी द
 msgid "cosmetic.board.aurora"
 msgstr "ध्रुवीय ज्योति बोर्ड"
 
-#: src/routes/Game.tsx:10120
+#: src/routes/Game.tsx:10124
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "स्वतः"
@@ -3651,7 +3651,7 @@ msgstr "स्वतः"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "स्वतः-खेल भी <0>सिर्फ़ एक फैसला</0> निपटाकर रुक जाता है। यह कभी कड़ी नहीं बनाता: आपके लिए पासा फेंकने के बाद, आप आगे जो करेंगे उसके लिए घड़ी नए सिरे से चलती है। यह आपकी ओर से न कभी कुछ बनाएगा और न व्यापार करेगा।"
 
-#: src/routes/Lobby.tsx:1214
+#: src/routes/Lobby.tsx:1216
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "वापस"
@@ -3688,7 +3688,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "संतुलित"
 
-#: src/routes/Lobby.tsx:1600
+#: src/routes/Lobby.tsx:1602
 msgid "Balanced number spread"
 msgstr "संख्याओं का संतुलित फैलाव"
 
@@ -3697,13 +3697,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "बैंक"
 
-#: src/routes/Game.tsx:6496
+#: src/routes/Game.tsx:6500
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "बैंक"
 
-#: src/routes/Game.tsx:5526
-#: src/routes/Game.tsx:5821
+#: src/routes/Game.tsx:5530
+#: src/routes/Game.tsx:5825
 msgid "Bank & table status"
 msgstr "बैंक और टेबल की स्थिति"
 
@@ -3721,7 +3721,7 @@ msgstr "बर्बर"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "नाकाम किए गए बर्बर हमले: {0}"
 
-#: src/routes/Lobby.tsx:1754
+#: src/routes/Lobby.tsx:1756
 msgid "Barbarian distance"
 msgstr "बर्बर दूरी"
 
@@ -3760,7 +3760,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "बर्बर भीतर घुस आए: अपना नगर बचाने के लिए कीमत चुकाएँ?"
 
-#: src/routes/Game.tsx:9245
+#: src/routes/Game.tsx:9249
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "बर्बरों ने सेंध लगा दी। कोई नगर छोड़ने के लिए अपने किसी नगर पर टैप करें (वह बस्ती बन जाएगा)"
 
@@ -3819,7 +3819,7 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "{a} के पास"
 
-#: src/routes/Lobby.tsx:1299
+#: src/routes/Lobby.tsx:1301
 msgid "best with {range}"
 msgstr "{range} खिलाड़ियों के साथ सबसे अच्छा"
 
@@ -3835,7 +3835,7 @@ msgid "between {a} and {b}"
 msgstr "{a} और {b} के बीच"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8099
+#: src/routes/Game.tsx:8103
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "बोली"
@@ -3898,7 +3898,7 @@ msgstr "खाली ज़मीन जनरेट से भरी जात�
 msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
 msgstr "खाली टाइलें टेबल पर तय होती हैं। बोर्ड देखने और उसे रखने के लिए पहले जनरेट या पूर्वावलोकन करें।"
 
-#: src/routes/Lobby.tsx:111
+#: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "ब्लिट्ज़"
@@ -3938,7 +3938,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "बोर्ड"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1587
 msgid "Board numbers"
 msgstr "बोर्ड की संख्याएँ"
 
@@ -3980,7 +3980,7 @@ msgstr "बूस्टर"
 msgid "terrain.border"
 msgstr "सीमा"
 
-#: src/routes/Lobby.tsx:1106
+#: src/routes/Lobby.tsx:1108
 msgid "Bot"
 msgstr "बॉट"
 
@@ -4034,7 +4034,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "पुल"
 
-#: src/routes/Game.tsx:6834
+#: src/routes/Game.tsx:6838
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "पुल"
@@ -4051,7 +4051,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "पुल"
 
-#: src/routes/Game.tsx:6830
+#: src/routes/Game.tsx:6834
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "पुल ({bridgeTotal} में से {myBridgesLeft})"
@@ -4293,33 +4293,33 @@ msgstr "शक्ति {below} या उससे कम वाले दु�
 msgid "can't act this turn"
 msgstr "इस बारी में कुछ नहीं कर सकता"
 
-#: src/routes/Game.tsx:7545
-#: src/routes/Game.tsx:7725
+#: src/routes/Game.tsx:7549
+#: src/routes/Game.tsx:7729
 msgid "Can't play: {reason}"
 msgstr "नहीं खेल सकते: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5943
-#: src/routes/Game.tsx:6545
-#: src/routes/Game.tsx:6548
-#: src/routes/Game.tsx:7942
-#: src/routes/Game.tsx:8027
-#: src/routes/Game.tsx:8216
-#: src/routes/Game.tsx:8255
-#: src/routes/Game.tsx:8299
-#: src/routes/Game.tsx:8333
-#: src/routes/Game.tsx:9063
-#: src/routes/Game.tsx:9086
-#: src/routes/Game.tsx:9433
-#: src/routes/Game.tsx:9586
-#: src/routes/Game.tsx:9830
-#: src/routes/Game.tsx:10051
-#: src/routes/Game.tsx:10123
-#: src/routes/Game.tsx:10216
-#: src/routes/Game.tsx:10482
-#: src/routes/Game.tsx:10578
-#: src/routes/Lobby.tsx:1931
+#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:6549
+#: src/routes/Game.tsx:6552
+#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:8031
+#: src/routes/Game.tsx:8220
+#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8303
+#: src/routes/Game.tsx:8337
+#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9090
+#: src/routes/Game.tsx:9437
+#: src/routes/Game.tsx:9590
+#: src/routes/Game.tsx:9834
+#: src/routes/Game.tsx:10055
+#: src/routes/Game.tsx:10127
+#: src/routes/Game.tsx:10220
+#: src/routes/Game.tsx:10486
+#: src/routes/Game.tsx:10582
+#: src/routes/Lobby.tsx:1944
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -4423,7 +4423,7 @@ msgstr "हाथ के कार्ड"
 msgid "Cargo"
 msgstr "माल"
 
-#: src/routes/Game.tsx:7113
+#: src/routes/Game.tsx:7117
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "मालवाहक जहाज़"
@@ -4512,11 +4512,11 @@ msgstr "बर्बर को खदेड़ें"
 msgid "Chase the barbarian {place}"
 msgstr "{place} वाले बर्बर को खदेड़ें"
 
-#: src/routes/Game.tsx:9158
+#: src/routes/Game.tsx:9162
 msgid "Chase: tap a land hex to push the robber"
 msgstr "पीछा: डाकू को धकेलने के लिए किसी भूमि टाइल पर टैप करें"
 
-#: src/routes/Game.tsx:9164
+#: src/routes/Game.tsx:9168
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "खदेड़ें: समुद्री डाकू को धकेलने के लिए किसी समुद्री टाइल पर टैप करें"
 
@@ -4565,16 +4565,16 @@ msgstr "वह टाइल चुनें जिससे हमलावर �
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "एक जहाज़ चुनें, फिर रोशन की गई कोई मंज़िल। मछली और मसाले परिषद के किसी भी लंगर पर पहुँचाएँ।"
 
-#: src/routes/Game.tsx:6369
+#: src/routes/Game.tsx:6373
 msgid "Choose cards above to ask for."
 msgstr "माँगने के लिए ऊपर कार्ड चुनें।"
 
-#: src/routes/Game.tsx:6247
-#: src/routes/Game.tsx:6418
+#: src/routes/Game.tsx:6251
+#: src/routes/Game.tsx:6422
 msgid "Choose cards from your hand below."
 msgstr "नीचे अपने हाथ से कार्ड चुनें।"
 
-#: src/routes/Lobby.tsx:1393
+#: src/routes/Lobby.tsx:1395
 msgid "Choose map"
 msgstr "मानचित्र चुनें"
 
@@ -4588,7 +4588,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "खरीदी चीज़ कहाँ रखनी है, चुनें। प्रवासी दोनों खाने भरता है; दल एक। जहाज़ों को चाल के दौरान लादें और उतारें।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8602
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.barbarianChoose"
 msgstr "चुनें कि कौन-सा बर्बर खिसकाना है, फिर किसी रोशन खाली किनारे पर टैप करें।"
 
@@ -4618,7 +4618,7 @@ msgstr "नगर कम पड़ रहे हैं, पर पहला आ�
 msgid "Cities lost"
 msgstr "गँवाए गए नगर"
 
-#: src/routes/Game.tsx:6783
+#: src/routes/Game.tsx:6787
 #: src/routes/HowToPlay.tsx:858
 msgctxt "a city piece"
 msgid "City"
@@ -4690,7 +4690,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "साफ़ करें"
 
-#: src/routes/Game.tsx:9956
+#: src/routes/Game.tsx:9960
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "खाली करें"
@@ -4711,13 +4711,13 @@ msgstr "चुना गया संसाधन या संख्या भ�
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "टाइलों पर चुना गया संसाधन या संख्या <0>भरने</0> के लिए क्लिक करें या खींचें।"
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to discard"
 msgstr "त्यागने के लिए क्लिक करें"
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to give in a trade"
 msgstr "व्यापार में देने के लिए क्लिक करें"
 
@@ -4758,8 +4758,8 @@ msgstr "बंद करें"
 #: src/components/SiteHeader.tsx:307
 #: src/components/StoreShelves.tsx:967
 #: src/components/StoreShelves.tsx:967
-#: src/routes/Lobby.tsx:2022
-#: src/routes/Lobby.tsx:2022
+#: src/routes/Lobby.tsx:2035
+#: src/routes/Lobby.tsx:2035
 msgid "Close"
 msgstr "बंद करें"
 
@@ -4813,7 +4813,7 @@ msgstr "सिक्का"
 msgid "Coins"
 msgstr "सिक्के"
 
-#: src/routes/Game.tsx:7285
+#: src/routes/Game.tsx:7289
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "सिक्के"
@@ -4847,7 +4847,7 @@ msgstr "सिक्के, जो नदी के किनारे निर
 msgid "bot.character.B"
 msgstr "बंदरगाह जमा करता है, और ऐसी दरों पर व्यापार करता है जो किसी और को नहीं मिलतीं।"
 
-#: src/routes/Lobby.tsx:2054
+#: src/routes/Lobby.tsx:2067
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "रंग"
@@ -4861,7 +4861,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "वाणिज्यिक बंदरगाह"
 
-#: src/routes/Game.tsx:10033
+#: src/routes/Game.tsx:10037
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "वाणिज्यिक बंदरगाह: चुनें कि हर प्रतिद्वंद्वी पर क्या खर्च करना है"
 
@@ -4925,8 +4925,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "वस्तुएँ, नगर उन्नयन, और बर्बर हमलों को पीछे धकेलने वाले शूरवीर। 13 अंक तक की दौड़।"
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6288
-#: src/routes/Game.tsx:10117
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:10121
 msgid "Confirm"
 msgstr "पुष्टि करें"
 
@@ -4940,7 +4940,7 @@ msgstr "पुष्टि करें"
 msgid "Connected accounts"
 msgstr "जुड़े हुए खाते"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Connected to the table"
 msgstr "टेबल से जुड़ गए"
 
@@ -4952,12 +4952,12 @@ msgstr "खेल से जुड़ रहे हैं…"
 msgid "Connecting to the table…"
 msgstr "टेबल से जुड़ रहे हैं…"
 
-#: src/routes/Lobby.tsx:1142
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1144
+#: src/routes/Lobby.tsx:1912
 msgid "Connecting…"
 msgstr "जुड़ रहे हैं…"
 
-#: src/routes/Game.tsx:5672
+#: src/routes/Game.tsx:5676
 msgid "Connection lost"
 msgstr "कनेक्शन टूट गया"
 
@@ -5009,8 +5009,8 @@ msgstr "कॉपी हो गया"
 msgid "Copied!"
 msgstr "कॉपी हो गया!"
 
-#: src/routes/Lobby.tsx:980
-#: src/routes/Lobby.tsx:1008
+#: src/routes/Lobby.tsx:982
+#: src/routes/Lobby.tsx:1010
 msgid "Copy link"
 msgstr "लिंक कॉपी करें"
 
@@ -5044,7 +5044,7 @@ msgstr "Costanio षट्कोणीय टाइलों वाले एक
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio मुफ़्त है। हमेशा के लिए।<0/>और पैसे से जीत कभी नहीं।"
 
-#: src/routes/Lobby.tsx:785
+#: src/routes/Lobby.tsx:787
 msgid "Could not add bot"
 msgstr "बॉट नहीं जोड़ा जा सका"
 
@@ -5073,7 +5073,7 @@ msgstr "वह रीप्ले लोड नहीं हो सका।"
 msgid "Could not open that replay."
 msgstr "वह रीप्ले खुल नहीं सका।"
 
-#: src/routes/Lobby.tsx:792
+#: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
 msgstr "वह सीट हटाई नहीं जा सकी"
 
@@ -5081,10 +5081,10 @@ msgstr "वह सीट हटाई नहीं जा सकी"
 msgid "Could not save name"
 msgstr "नाम सहेजा नहीं जा सका"
 
-#: src/routes/Lobby.tsx:427
-#: src/routes/Lobby.tsx:438
-#: src/routes/Lobby.tsx:681
-#: src/routes/Lobby.tsx:753
+#: src/routes/Lobby.tsx:429
+#: src/routes/Lobby.tsx:440
+#: src/routes/Lobby.tsx:683
+#: src/routes/Lobby.tsx:755
 msgid "Could not save that change"
 msgstr "वह बदलाव सहेजा नहीं जा सका"
 
@@ -5092,16 +5092,16 @@ msgstr "वह बदलाव सहेजा नहीं जा सका"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "आपकी प्रतिक्रिया नहीं भेजी जा सकी। थोड़ी देर में फिर कोशिश करें।"
 
-#: src/routes/Lobby.tsx:807
+#: src/routes/Lobby.tsx:809
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "रंग सेट नहीं किया जा सका"
 
-#: src/routes/Lobby.tsx:822
+#: src/routes/Lobby.tsx:824
 msgid "Could not set decoration"
 msgstr "सजावट सेट नहीं की जा सकी"
 
-#: src/routes/Lobby.tsx:815
+#: src/routes/Lobby.tsx:817
 msgid "Could not set name"
 msgstr "नाम सेट नहीं किया जा सका"
 
@@ -5109,19 +5109,19 @@ msgstr "नाम सेट नहीं किया जा सका"
 msgid "Could not start a game"
 msgstr "कोई खेल शुरू नहीं किया जा सका"
 
-#: src/routes/Lobby.tsx:778
+#: src/routes/Lobby.tsx:780
 msgid "Could not start the game"
 msgstr "खेल शुरू नहीं किया जा सका"
 
-#: src/routes/Lobby.tsx:848
+#: src/routes/Lobby.tsx:850
 msgid "Could not switch to spectator"
 msgstr "दर्शक में नहीं बदला जा सका"
 
-#: src/routes/Lobby.tsx:862
+#: src/routes/Lobby.tsx:864
 msgid "Could not take a seat"
 msgstr "सीट नहीं ली जा सकी"
 
-#: src/routes/Lobby.tsx:800
+#: src/routes/Lobby.tsx:802
 msgid "Could not transfer host"
 msgstr "होस्ट नहीं बदला जा सका"
 
@@ -5187,7 +5187,7 @@ msgstr "दोबारा मैच शुरू नहीं हो सका�
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "भूमिकाएँ सिंक नहीं हो सकीं। थोड़ी देर बाद फिर कोशिश करें।"
 
-#: src/routes/Game.tsx:6523
+#: src/routes/Game.tsx:6527
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "जवाबी प्रस्ताव"
@@ -5205,7 +5205,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "क्रेन"
 
-#: src/routes/Game.tsx:9457
+#: src/routes/Game.tsx:9461
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "क्रेन: कोई नगर उन्नयन पथ चुनें, जिसे सामान्य से एक वस्तु कम में उन्नत किया जाएगा।"
 
@@ -5258,7 +5258,7 @@ msgstr "आप जो मुद्रा देते हैं"
 msgid "Currency you request"
 msgstr "आप जो मुद्रा माँगते हैं"
 
-#: src/routes/Lobby.tsx:1397
+#: src/routes/Lobby.tsx:1399
 msgid "Custom map"
 msgstr "कस्टम मैप"
 
@@ -5292,7 +5292,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "मना किया: {declinedNames}"
 
-#: src/routes/Lobby.tsx:268
+#: src/routes/Lobby.tsx:270
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "घटाएँ"
@@ -5376,11 +5376,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "भगोड़ा"
 
-#: src/routes/Game.tsx:9019
+#: src/routes/Game.tsx:9023
 msgid "Deserter: choose an opponent"
 msgstr "भगोड़ा: कोई प्रतिद्वंद्वी चुनें"
 
-#: src/routes/Game.tsx:9201
+#: src/routes/Game.tsx:9205
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "भगोड़ा: शक्ति {deserterLevel} वाला बदले का शूरवीर रखने के लिए अपनी सड़कों पर किसी संधि-बिंदु पर टैप करें"
 
@@ -5408,7 +5408,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "विकास कार्ड"
 
-#: src/routes/Game.tsx:6881
+#: src/routes/Game.tsx:6885
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "विकास कार्ड"
@@ -5417,7 +5417,7 @@ msgstr "विकास कार्ड"
 msgid "Dev cards held"
 msgstr "रखे गए विकास कार्ड"
 
-#: src/routes/Game.tsx:6858
+#: src/routes/Game.tsx:6862
 #: src/routes/HowToPlay.tsx:868
 msgid "Development Card"
 msgstr "विकास कार्ड"
@@ -5429,7 +5429,7 @@ msgstr "विकास कार्ड"
 msgid "Development cards"
 msgstr "विकास कार्ड"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1567
 msgid "Dice"
 msgstr "पासे"
 
@@ -5455,15 +5455,15 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr "राजदूत"
 
-#: src/routes/Game.tsx:9126
+#: src/routes/Game.tsx:9130
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "राजदूत: अपनी सड़क वहाँ ले जाने के लिए किसी रोशन जगह पर टैप करें"
 
-#: src/routes/Game.tsx:9071
+#: src/routes/Game.tsx:9075
 msgid "Diplomat: your open road"
 msgstr "राजदूत: आपकी खुली सड़क"
 
-#: src/routes/Game.tsx:9349
+#: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "त्यागें"
@@ -5483,7 +5483,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "{discardNeed} त्यागें"
 
-#: src/routes/Game.tsx:6235
+#: src/routes/Game.tsx:6239
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "{discardNeed} त्यागें ({discardSum}/{discardNeed})"
 
@@ -5493,7 +5493,7 @@ msgstr "{discardNeed} त्यागें ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "पहले अपनी हाथ सीमा तक कार्ड त्यागें।"
 
-#: src/routes/Lobby.tsx:1514
+#: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
 msgstr "त्याग सीमा"
 
@@ -5587,7 +5587,7 @@ msgid "fish.spend.progressCard"
 msgstr "एक प्रगति कार्ड खींचें"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8310
+#: src/routes/Game.tsx:8314
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "एक प्रगति कार्ड खींचें: ढेर चुनें"
@@ -5624,7 +5624,7 @@ msgstr "छकड़ा यहाँ चलाएँ"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "किसी रोशन संधि-बिंदु तक चलाएँ। 1 विजय अंक कमाने के लिए माल पहुँचाएँ।"
 
-#: src/routes/Game.tsx:7197
+#: src/routes/Game.tsx:7201
 msgid "Drive, upgrade, buy, sell"
 msgstr "चलाएँ, उन्नयन, खरीदें, बेचें"
 
@@ -5637,7 +5637,7 @@ msgstr "खदेड़ने का पासा"
 msgid "Driving a barbarian off"
 msgstr "बर्बर को खदेड़ना"
 
-#: src/routes/Lobby.tsx:882
+#: src/routes/Lobby.tsx:884
 msgid "Drop your seat and watch"
 msgstr "अपनी सीट छोड़ें और देखें"
 
@@ -5698,7 +5698,7 @@ msgstr "आपका हर महानगर एक <0>अलग नगर</0>
 msgid "raiders.riders.rule"
 msgstr "आपका हर घुड़सवार एक बार, तीन किनारों तक चल सकता है। एक गेहूँ एक घुड़सवार को पाँच तक ले जाता है। घुड़सवार ऐसे किनारे पर चाल खत्म नहीं कर सकता जिस पर पहले से एक है।"
 
-#: src/routes/Game.tsx:10064
+#: src/routes/Game.tsx:10068
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "हर प्रस्ताव पर आपका एक संसाधन लगता है, इसलिए {budget} कार्ड वाले हाथ से आप इन {all} प्रस्तावों में से अधिकतम {budget} कर सकते हैं।"
 
@@ -5790,7 +5790,7 @@ msgstr "खाली हाथ"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "खाली। माल उठाने के लिए किसी भी चौक तक चलाएँ।"
 
-#: src/routes/Game.tsx:5613
+#: src/routes/Game.tsx:5617
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "हार्डवेयर एक्सेलरेशन चालू करने से, या खेल को किसी दूसरे ब्राउज़र में खोलने से, यह आमतौर पर ठीक हो जाता है।"
 
@@ -5801,11 +5801,11 @@ msgid "End"
 msgstr "समाप्त"
 
 #: src/routes/Game.tsx:3649
-#: src/routes/Game.tsx:6019
+#: src/routes/Game.tsx:6023
 msgid "End the game"
 msgstr "खेल समाप्त करें"
 
-#: src/routes/Game.tsx:5998
+#: src/routes/Game.tsx:6002
 msgid "End the game?"
 msgstr "खेल समाप्त करें?"
 
@@ -5864,8 +5864,8 @@ msgid "event die: unrolled"
 msgstr "घटना पासा: बिना फेंका"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5560
-#: src/routes/Game.tsx:5842
+#: src/routes/Game.tsx:5564
+#: src/routes/Game.tsx:5846
 msgid "Event log"
 msgstr "घटना लॉग"
 
@@ -5921,7 +5921,7 @@ msgstr "जिस भी विरोधी के विजय अंक आप
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "बाकी हर जोड़ी साथ चलती है, द्वीप और शूरवीर समेत।"
 
-#: src/routes/Game.tsx:5935
+#: src/routes/Game.tsx:5939
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "हर दूसरे खिलाड़ी को स्वीकार करना होगा। एक इनकार प्रस्ताव को समाप्त कर देता है, और इस बारी का अंत भी। हर बारी में आपको एक प्रस्ताव मिलता है।"
 
@@ -5933,7 +5933,7 @@ msgstr "हर दूसरे खिलाड़ी को स्वीका�
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "हर दूसरा खिलाड़ी स्वीकार कर सकता है, अस्वीकार कर सकता है, या अपनी शर्तों के साथ <0>प्रतिप्रस्ताव</0> दे सकता है। जवाब <1>अंतिम नहीं</1> होता: जब तक प्रस्ताव खुला है, आप उसे बदल सकते हैं, प्रतिप्रस्ताव की जगह दूसरी शर्तें रख सकते हैं, या उसे पूरी तरह वापस ले सकते हैं, जितनी बार चाहें। केवल वही जवाब दोबारा भेजना अस्वीकार होता है।"
 
-#: src/routes/Game.tsx:6001
+#: src/routes/Game.tsx:6005
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "हर दूसरी सीट पर बॉट खेल रहा है, इसलिए यह टेबल उनकी सहमति के बिना समाप्त हो सकती है। आप तभी जीतते हैं जब उन अंकों में आगे हों जो सबको दिखते हैं। वरना यह बराबरी रहेगी।"
 
@@ -6031,7 +6031,7 @@ msgstr "नीचे की हर चीज़ जारी किए गए �
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "सब कुछ <0>मुख्य भूभाग</0> पर होता है। किला उसके बीच में है, हमलावर सिर्फ़ उसकी तटीय टाइलों पर उतरते हैं, और घुड़सवार कभी पानी पार नहीं करते या किसी बाहरी द्वीप पर खड़े नहीं होते, तेज़ घुड़सवार भी नहीं। अगर बँटवारे में उस भूभाग पर तट कम रह जाए, तो बोर्ड तब तक बढ़ाया जाता है जब तक उस पर कम से कम आठ संख्या वाली तटीय टाइलें न हों।"
 
-#: src/routes/Game.tsx:9684
+#: src/routes/Game.tsx:9688
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "बाहर निकलें"
@@ -6046,7 +6046,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "विस्तार के एक-टैप चुनाव"
 
-#: src/routes/Lobby.tsx:1801
+#: src/routes/Lobby.tsx:1803
 msgid "Expansion options"
 msgstr "विस्तार विकल्प"
 
@@ -6165,12 +6165,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "संतुलित"
 
-#: src/routes/Lobby.tsx:1595
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "संतुलित"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1577
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "निष्पक्ष"
@@ -6281,7 +6281,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "मछली"
 
-#: src/routes/Game.tsx:7233
+#: src/routes/Game.tsx:7237
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "मछली"
@@ -6356,7 +6356,7 @@ msgstr "खेलने के लिए नीचे दी गई गलति
 msgid "Fleet"
 msgstr "बेड़ा"
 
-#: src/routes/Game.tsx:7161
+#: src/routes/Game.tsx:7165
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "बेड़ा"
@@ -6395,8 +6395,8 @@ msgstr "कोई गड़बड़ी मिली या कोई सुझ�
 
 #: src/routes/Game.tsx:1357
 #: src/routes/Game.tsx:1464
-#: src/routes/Game.tsx:7432
-#: src/routes/Game.tsx:7463
+#: src/routes/Game.tsx:7436
+#: src/routes/Game.tsx:7467
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "मुफ़्त"
@@ -6406,7 +6406,7 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "मुफ़्त और पिप्स में"
 
-#: src/routes/Lobby.tsx:2096
+#: src/routes/Lobby.tsx:2109
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "मुफ़्त रंग और आपके समर्थक रंग। धुँधले नमूने बंद हैं, या किसी दूसरे खिलाड़ी के रंग के बहुत क़रीब हैं।"
 
@@ -6414,7 +6414,7 @@ msgstr "मुफ़्त रंग और आपके समर्थक र�
 msgid "Free forever. Supporting only buys cosmetics."
 msgstr "हमेशा के लिए मुफ़्त। सहयोग से सिर्फ़ सजावटी चीज़ें मिलती हैं।"
 
-#: src/routes/Lobby.tsx:1618
+#: src/routes/Lobby.tsx:1620
 msgid "Friendly robber"
 msgstr "मित्रवत डाकू"
 
@@ -6466,7 +6466,7 @@ msgstr "खेल समाप्त"
 msgid "log.gameOver"
 msgstr "खेल समाप्त!"
 
-#: src/routes/Lobby.tsx:1374
+#: src/routes/Lobby.tsx:1376
 msgid "Game settings"
 msgstr "खेल सेटिंग्स"
 
@@ -6512,7 +6512,7 @@ msgstr "बोर्ड जनरेट करें"
 msgid "Give"
 msgstr "दें"
 
-#: src/routes/Game.tsx:10413
+#: src/routes/Game.tsx:10417
 msgid "Give {total}/{target}"
 msgstr "दें {total}/{target}"
 
@@ -6526,7 +6526,7 @@ msgstr "2 कपड़े दें"
 msgid "card.giveTwo.coin"
 msgstr "2 सिक्के दें"
 
-#: src/routes/Game.tsx:10150
+#: src/routes/Game.tsx:10154
 msgid "Give 2 of one commodity"
 msgstr "किसी एक वस्तु के 2 दें"
 
@@ -6658,7 +6658,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "सोना"
 
-#: src/routes/Game.tsx:7020
+#: src/routes/Game.tsx:7024
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "सोना"
@@ -6732,7 +6732,7 @@ msgstr "सोना, ढेर, और लक्ष्य"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "सोना: संसाधन नहीं, कभी त्यागा नहीं जाता और कभी चुराया नहीं जाता। 2 सोने से बैंक से एक संसाधन खरीदा जाता है।"
 
-#: src/routes/Game.tsx:10239
+#: src/routes/Game.tsx:10243
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "सोना: {count, plural, one {# संसाधन} other {# संसाधन}} चुनें"
 
@@ -6871,7 +6871,7 @@ msgstr "बंदरगाह प्रमुख के लिए बंदर�
 msgid "Harbour settlement"
 msgstr "बंदरगाह बस्ती"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7087
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "बंदरगाह बस्ती"
@@ -6908,7 +6908,7 @@ msgstr "टाइलें"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "छिपी हुई चीज़ें (डाकू कौन सा कार्ड चुराता है, आप कौन सा कार्ड खींचते हैं) एक <0>दूसरे, अलग बीज</0> पर चलती हैं। यह जानबूझकर है: इसका मतलब है कि पहला बीज जाँच के लिए जारी किया जा सकता है, बिना किसी का हाथ दिखाए।"
 
-#: src/routes/Lobby.tsx:962
+#: src/routes/Lobby.tsx:964
 msgid "Hide code"
 msgstr "कोड छिपाएँ"
 
@@ -6950,7 +6950,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "होम"
 
-#: src/routes/Lobby.tsx:1100
+#: src/routes/Lobby.tsx:1102
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "मेज़बान"
@@ -6977,7 +6977,7 @@ msgstr "7 आने पर त्यागने से पहले आप क�
 msgid "How many cards you hold, and how many development cards"
 msgstr "आपके पास कितने कार्ड हैं, और कितने विकास कार्ड"
 
-#: src/routes/Lobby.tsx:1755
+#: src/routes/Lobby.tsx:1757
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "द्वीप तक पहुँचने के लिए बेड़े को घटना पासे के कितने जहाज़ वाले फलक चाहिए। छोटा होने का मतलब जल्दी और ज़्यादा बार हमले।"
 
@@ -7050,7 +7050,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "यदि <0>टेबल का एक पूरा चक्कर</0> होने तक भी आप वापस न आएँ, तो एक बॉट आपकी सीट लेकर खेलता रहता है। लौटकर <1>आप उसे कभी भी वापस ले सकते हैं</1>।"
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9640
+#: src/routes/Game.tsx:9644
 msgid "in {0} rolls"
 msgstr "{0} रोल में"
 
@@ -7100,7 +7100,7 @@ msgstr "बारी के क्रम में, हर खिलाड़ी
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "निष्क्रिय: रक्षा में कुछ नहीं जोड़ता और कोई काम नहीं कर सकता (1 गेहूँ में सक्रिय करें)"
 
-#: src/routes/Lobby.tsx:280
+#: src/routes/Lobby.tsx:282
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "बढ़ाएँ"
@@ -7120,7 +7120,7 @@ msgid "Intrigue"
 msgstr "षड्यंत्र"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8462
 msgid "raiders.prompt.intrigue"
 msgstr "षड्यंत्र: किसी टाइल पर टैप करके उससे एक हमलावर हटाएँ और उसे अपने बंदियों में जोड़ें।"
 
@@ -7129,11 +7129,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "आविष्कारक"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9193
 msgid "Inventor: tap the first number token to swap"
 msgstr "आविष्कारक: अदला-बदली के लिए पहले संख्या टोकन पर टैप करें"
 
-#: src/routes/Game.tsx:9191
+#: src/routes/Game.tsx:9195
 msgid "Inventor: tap the second number token to swap"
 msgstr "आविष्कारक: अदला-बदली के लिए दूसरे संख्या टोकन पर टैप करें"
 
@@ -7142,11 +7142,11 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "आमंत्रित करें"
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Invite only"
 msgstr "केवल निमंत्रण से"
 
-#: src/routes/Lobby.tsx:992
+#: src/routes/Lobby.tsx:994
 msgid "Invite options"
 msgstr "आमंत्रण विकल्प"
 
@@ -7170,7 +7170,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "द्वीप बोनस"
 
-#: src/routes/Lobby.tsx:1676
+#: src/routes/Lobby.tsx:1678
 msgid "Island bonus VP"
 msgstr "द्वीप बोनस वि.अं."
 
@@ -7212,7 +7212,7 @@ msgstr "द्वीप मानचित्रों में खुला �
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "द्वीप के लिए खुले समुद्र वाला नक्शा चाहिए। कोई द्वीप नक्शा चुनें, या द्वीप बंद करें।"
 
-#: src/routes/Lobby.tsx:1242
+#: src/routes/Lobby.tsx:1244
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "द्वीप के लिए खुला समुद्र चाहिए। द्वीप चालू करने के लिए इनमें से कोई मानचित्र चुनें, या द्वीप बंद रखने के लिए वापस जाएँ।"
 
@@ -7266,7 +7266,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "यह <0>स्थायी और सार्वजनिक</0> है। कोई इसे वापस नहीं लेता, और विरोधी इसे देख सकते हैं।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8103
+#: src/routes/Game.tsx:8107
 msgid "camel.prompt.bid"
 msgstr "अगले ऊँट के लिए बोली लगाने की आपकी बारी है।"
 
@@ -7276,7 +7276,7 @@ msgid "fish.hint.removeRobber"
 msgstr "वह बिना चोरी के खेल से पूरी तरह बाहर चला जाता है, और अगली बार किसी के 7 फेंकने या शूरवीर खेलने पर लौटता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8273
+#: src/routes/Game.tsx:8277
 msgid "fish.boot.rule"
 msgstr "यह केवल उसी खिलाड़ी को दिया जा सकता है जो आपसे कम नहीं चल रहा। इसे रखने वाले को जीतने के लिए एक अतिरिक्त अंक चाहिए।"
 
@@ -7288,7 +7288,7 @@ msgstr "यह <0>अंक बदलते ही</0> हाथ बदलता
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "इससे सड़क की चुंगी चुकाई जाती है, और <0>2 सोने से बैंक का कोई भी एक संसाधन</0> खरीदा जाता है, बारी में अधिकतम दो बार। यह किसी दूसरे खिलाड़ी के साथ व्यापार में किसी भी तरफ़ हो सकता है।"
 
-#: src/routes/Game.tsx:9632
+#: src/routes/Game.tsx:9636
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "बराबरी रही"
@@ -7352,8 +7352,8 @@ msgstr "अभी‑अभी सिंक हुआ है। थोड़ी �
 msgid "Just synced. Try again in a moment."
 msgstr "अभी‑अभी सिंक हुआ है। थोड़ी देर में फिर कोशिश करें।"
 
-#: src/routes/Game.tsx:5977
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:5981
+#: src/routes/Game.tsx:6013
 msgid "Keep playing"
 msgstr "खेलते रहें"
 
@@ -7368,7 +7368,7 @@ msgstr "आकृति बनाते रहें"
 msgid "cosmetic.robber.keg"
 msgstr "पीपा"
 
-#: src/routes/Game.tsx:6903
+#: src/routes/Game.tsx:6907
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "शूरवीर"
@@ -7389,7 +7389,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "शूरवीर"
 
-#: src/routes/Game.tsx:9236
+#: src/routes/Game.tsx:9240
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "शूरवीर हट गया। इसे दोबारा रखने के लिए अपने मार्गों पर किसी खाली संधि‑बिंदु पर टैप करें"
 
@@ -7609,7 +7609,7 @@ msgstr "लीडरबोर्ड | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "लीडरबोर्ड हर 24 घंटे में अपडेट होता है · <0>टेबल खोजें →</0>"
 
-#: src/routes/Lobby.tsx:874
+#: src/routes/Lobby.tsx:876
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "छोड़ें"
@@ -7619,11 +7619,11 @@ msgid "Leave & continue"
 msgstr "छोड़ें और जारी रखें"
 
 #: src/routes/Game.tsx:3656
-#: src/routes/Game.tsx:5920
+#: src/routes/Game.tsx:5924
 msgid "Leave & Spectate"
 msgstr "छोड़ें और देखें"
 
-#: src/routes/Game.tsx:5901
+#: src/routes/Game.tsx:5905
 msgid "Leave & Spectate?"
 msgstr "छोड़ें और देखें?"
 
@@ -7738,7 +7738,7 @@ msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "लोड करें"
 
-#: src/routes/Lobby.tsx:1359
+#: src/routes/Lobby.tsx:1361
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "लोड करें"
@@ -7931,11 +7931,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "सबसे लंबे व्यापार मार्ग की लंबाई"
 
-#: src/routes/Game.tsx:9824
+#: src/routes/Game.tsx:9828
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "{who} का हाथ देखें और 2 कार्ड लें"
 
-#: src/routes/Game.tsx:9567
+#: src/routes/Game.tsx:9571
 msgid "Look at {who}'s progress cards"
 msgstr "{who} के प्रगति कार्ड देखें"
 
@@ -7972,29 +7972,29 @@ msgstr "डाकू से गँवाए"
 msgid "Luck vs table"
 msgstr "टेबल की तुलना में भाग्य"
 
-#: src/routes/Lobby.tsx:1699
+#: src/routes/Lobby.tsx:1701
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "मुख्य द्वीप"
 
-#: src/routes/Lobby.tsx:1690
+#: src/routes/Lobby.tsx:1692
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "मुख्य द्वीप: हर शुरुआती बस्ती मुख्य द्वीप पर जाती है, और छोटे द्वीपों के लिए ही जहाज़ हैं। मिलते-जुलते आकार के द्वीपों वाले नक्शे में कोई मुख्य द्वीप नहीं होता, इसलिए वहाँ कोई भी द्वीप चलता है। कोई भी द्वीप: जहाँ चाहें शुरू करें।"
 
-#: src/routes/Game.tsx:10103
+#: src/routes/Game.tsx:10107
 msgid "Make {who} no offer"
 msgstr "{who} को कोई प्रस्ताव न दें"
 
-#: src/routes/Lobby.tsx:1076
-#: src/routes/Lobby.tsx:1943
+#: src/routes/Lobby.tsx:1078
+#: src/routes/Lobby.tsx:1956
 msgid "Make host"
 msgstr "मेज़बान बनाएँ"
 
-#: src/routes/Lobby.tsx:1921
+#: src/routes/Lobby.tsx:1934
 msgid "Make host?"
 msgstr "मेज़बान बनाएँ?"
 
-#: src/routes/Lobby.tsx:1390
+#: src/routes/Lobby.tsx:1392
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "मानचित्र"
@@ -8009,7 +8009,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "मानचित्र निर्माता"
 
-#: src/routes/Lobby.tsx:1234
+#: src/routes/Lobby.tsx:1236
 msgid "Map builder →"
 msgstr "मानचित्र निर्माता →"
 
@@ -8051,11 +8051,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "प्रधान व्यापारी"
 
-#: src/routes/Game.tsx:9793
+#: src/routes/Game.tsx:9797
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "प्रधान व्यापारी: चुनें कि किसका हाथ देखना है"
 
-#: src/routes/Game.tsx:9865
+#: src/routes/Game.tsx:9869
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "प्रधान व्यापारी: {victimName} से {need, plural, one {# कार्ड} other {# कार्ड}} लें"
 
@@ -8071,12 +8071,12 @@ msgstr "मेल खाता है"
 msgid "max 3 cities"
 msgstr "अधिकतम 3 नगर"
 
-#: src/routes/Game.tsx:7452
+#: src/routes/Game.tsx:7456
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "अधिकतम स्तर"
 
-#: src/routes/Lobby.tsx:213
+#: src/routes/Lobby.tsx:215
 msgid "Max players"
 msgstr "अधिकतम खिलाड़ी"
 
@@ -8098,11 +8098,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "मध्यम"
 
-#: src/routes/Lobby.tsx:1656
+#: src/routes/Lobby.tsx:1658
 msgid "Memory mode"
 msgstr "याददाश्त मोड"
 
-#: src/routes/Lobby.tsx:1643
+#: src/routes/Lobby.tsx:1645
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "याददाश्त मोड बैंक का भंडार छिपा देता है। इसे बदलने के लिए याददाश्त मोड बंद करें।"
 
@@ -8131,7 +8131,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "व्यापारी बेड़ा"
 
-#: src/routes/Game.tsx:6467
+#: src/routes/Game.tsx:6471
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "व्यापारी संघ → किसी वस्तु की 2 दें, कोई भी 1 लें"
 
@@ -8139,7 +8139,7 @@ msgstr "व्यापारी संघ → किसी वस्तु क�
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "व्यापारी संघ: किसी वस्तु के 2 दें, कोई भी 1 दूसरी वस्तु या एक संसाधन लें, और 1–4 पर कार्ड खींचें"
 
-#: src/routes/Game.tsx:10146
+#: src/routes/Game.tsx:10150
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "व्यापारी संघ: एक ही वस्तु की 2 दें, कोई भी 1 लें"
 
@@ -8159,7 +8159,7 @@ msgstr "मिलाना विफल रहा। कृपया फिर �
 msgid "Merging…"
 msgstr "मिलाया जा रहा है…"
 
-#: src/routes/Game.tsx:7448
+#: src/routes/Game.tsx:7452
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "महानगर"
@@ -8223,7 +8223,7 @@ msgstr "एकाधिकार"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "एकाधिकार, समृद्धि वर्ष और सड़क निर्माण पूरे विवरण के साथ, यह भी कि किसने क्या गँवाया"
 
-#: src/routes/Game.tsx:7922
+#: src/routes/Game.tsx:7926
 msgid "Monopoly: take all of one resource"
 msgstr "एकाधिकार: किसी एक संसाधन के सारे कार्ड लें"
 
@@ -8251,12 +8251,12 @@ msgid "Move"
 msgstr "हिलाएँ"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8699
+#: src/routes/Game.tsx:8703
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "चलाएँ"
 
-#: src/routes/Game.tsx:9141
+#: src/routes/Game.tsx:9145
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "शूरवीर खिसकाएँ: उसे वहाँ ले जाने के लिए रोशन की गई जगह पर टैप करें"
 
@@ -8270,7 +8270,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "जहाज़ ले जाएँ"
 
-#: src/routes/Game.tsx:9135
+#: src/routes/Game.tsx:9139
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "जहाज़ ले जाएँ: जिस रोशन समुद्री किनारे तक ले जाना है, उस पर टैप करें"
 
@@ -8280,7 +8280,7 @@ msgid "Move the barbarian here"
 msgstr "बर्बर को यहाँ ले जाएँ"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8622
+#: src/routes/Game.tsx:8626
 msgid "wagons.prompt.barbarian"
 msgstr "बर्बर को रोशन किए गए किसी खाली किनारे पर ले जाएँ।"
 
@@ -8363,7 +8363,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "अपने घुड़सवार चलाएँ"
 
-#: src/routes/Game.tsx:7062
+#: src/routes/Game.tsx:7066
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "अपने घुड़सवार चलाएँ: 3 किनारे, या एक गेहूँ देकर 5"
 
@@ -8371,16 +8371,16 @@ msgstr "अपने घुड़सवार चलाएँ: 3 किनार
 msgid "Move your ships"
 msgstr "अपने जहाज़ चलाएँ"
 
-#: src/routes/Game.tsx:5762
+#: src/routes/Game.tsx:5766
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "ले जाएँ:"
 
-#: src/routes/Game.tsx:7059
+#: src/routes/Game.tsx:7063
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "चाल: 3 किनारे, एक गेहूँ देकर 5"
 
-#: src/routes/Lobby.tsx:730
+#: src/routes/Lobby.tsx:732
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "नक्शा बदलकर {mapName} कर दिया गया: {fromName} पर सिर्फ़ {fromSeats} खिलाड़ी बैठ सकते हैं।"
 
@@ -8437,13 +8437,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "भर्ती"
 
-#: src/routes/Game.tsx:6972
+#: src/routes/Game.tsx:6976
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "भर्ती"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8655
+#: src/routes/Game.tsx:8659
 msgid "raiders.prompt.muster"
 msgstr "भर्ती: अपना एक घुड़सवार किले के किसी खाली किनारे पर रखें।"
 
@@ -8456,7 +8456,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "लागू नहीं"
 
-#: src/routes/Lobby.tsx:2029
+#: src/routes/Lobby.tsx:2042
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "नाम"
@@ -8473,7 +8473,7 @@ msgstr "कोई संसाधन बताएँ; बाकी हर खि
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "कोई संसाधन बताएँ; हर विरोधी से उसके 2 तक लें।"
 
-#: src/routes/Lobby.tsx:2103
+#: src/routes/Lobby.tsx:2116
 msgid "Name decoration"
 msgstr "नाम सजावट"
 
@@ -8540,7 +8540,7 @@ msgstr "खेलने के लिए किसी खाते की ज़
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "दीवार बनाने के लिए कोई नगर नहीं। दीवार आपके अपने नगर पर बनती है, और हर नगर पर सिर्फ़ एक।"
 
-#: src/routes/Game.tsx:7304
+#: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "अभी कोई सिक्का नहीं। नदी के किनारे निर्माण करें, या भंडार को बेचें।"
 
@@ -8564,7 +8564,7 @@ msgstr "अभी कोई खोजा गया झुंड मछली क
 msgid "No finished games yet. Play one and it will be here."
 msgstr "अभी कोई खत्म हुआ खेल नहीं। एक खेलें और वह यहाँ दिखेगा।"
 
-#: src/routes/Game.tsx:7267
+#: src/routes/Game.tsx:7271
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "अभी कोई मछली नहीं। वे झील और मछली-क्षेत्रों से आती हैं।"
 
@@ -8572,7 +8572,7 @@ msgstr "अभी कोई मछली नहीं। वे झील और
 msgid "No games played yet. Jump into a table!"
 msgstr "अभी कोई खेल नहीं खेला। किसी टेबल में शामिल हो जाएँ!"
 
-#: src/routes/Game.tsx:7039
+#: src/routes/Game.tsx:7043
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "अभी कोई सोना नहीं। यह लड़ाइयों से, राजद्रोह से, और संसाधन बेचने से आता है।"
 
@@ -8593,21 +8593,21 @@ msgid "No new road or settlement may touch it"
 msgstr "कोई नई सड़क या बस्ती इसे छू नहीं सकती"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9022
+#: src/routes/Game.tsx:9026
 msgid "No opponent has a knight to give up."
 msgstr "किसी भी विरोधी के पास देने लायक शूरवीर नहीं है।"
 
-#: src/routes/Game.tsx:10042
+#: src/routes/Game.tsx:10046
 msgid "No opponent holds a commodity to take."
 msgstr "किसी भी विरोधी के पास लेने लायक वस्तु नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8235
+#: src/routes/Game.tsx:8239
 msgid "fish.steal.none"
 msgstr "किसी विरोधी के पास चुराने लायक कार्ड नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8385
+#: src/routes/Game.tsx:8389
 msgid "raiders.steal.none"
 msgstr "किसी विरोधी के पास चुराने लायक कार्ड नहीं है।"
 
@@ -8620,7 +8620,7 @@ msgstr "किसी विरोधी के पास कोई वस्त�
 msgid "No opponent is holding a progress card to take."
 msgstr "किसी भी विरोधी के पास लेने लायक प्रगति कार्ड नहीं है।"
 
-#: src/routes/Game.tsx:9551
+#: src/routes/Game.tsx:9555
 msgid "No opponent is holding a progress card."
 msgstr "किसी विरोधी के पास प्रगति कार्ड नहीं है।"
 
@@ -8690,7 +8690,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "इन फ़िल्टरों से कोई टेबल मेल नहीं खाती। एक शुरू करें!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8636
+#: src/routes/Game.tsx:8640
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "नहीं, धन्यवाद"
@@ -8730,7 +8730,7 @@ msgid "camel.place.what.nobody"
 msgstr "किसी ने बोली नहीं लगाई, इसलिए बारी खत्म करने के कारण ऊँट आपको मिलता है। चुनें कि वह किस कारवाँ में शामिल हो: किन्हीं भी दो ऊँटों के बीच का संधि-बिंदु उस पर निर्माण करने वाले को एक अंक देता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8118
+#: src/routes/Game.tsx:8122
 msgid "camel.prompt.place.nobody"
 msgstr "किसी ने बोली नहीं लगाई, इसलिए बारी खत्म करने के लिए ऊँट अब आपको रखना है।"
 
@@ -8744,7 +8744,7 @@ msgstr "किसी ने बोली नहीं लगाई, इसलि
 msgid "log.rivers.wealthiestNobody"
 msgstr "सबसे धनी प्रवासी किसी के पास नहीं: सिक्कों की बढ़त बराबरी पर है"
 
-#: src/routes/Game.tsx:9805
+#: src/routes/Game.tsx:9809
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "सार्वजनिक विजय अंकों में कोई आपसे आगे नहीं है, इसलिए देखने के लिए कोई है ही नहीं।"
 
@@ -8754,7 +8754,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "सार्वजनिक विजय अंकों में आपसे आगे कोई नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8280
+#: src/routes/Game.tsx:8284
 msgid "fish.boot.none"
 msgstr "कोई भी आपके बराबर नहीं चल रहा। यह आपके ही पास रहता है।"
 
@@ -8775,7 +8775,7 @@ msgstr "किसी को कुछ नहीं मिला"
 msgid "Nobody rolled a die in this game."
 msgstr "इस खेल में किसी ने पासा नहीं फेंका।"
 
-#: src/routes/Lobby.tsx:1657
+#: src/routes/Lobby.tsx:1659
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "कोई आपके लिए गिनती नहीं कर रहा: न बैंक का भंडार, न खिलाड़ी कार्डों पर अंक या कार्डों की गिनती, और घटना लॉग चलते-चलते धुँधला पड़ता जाता है। बचता वही है जो बोर्ड आपको नहीं बता सकता।"
 
@@ -8790,7 +8790,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "कोई नहीं"
 
-#: src/routes/Lobby.tsx:2113
+#: src/routes/Lobby.tsx:2126
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "कोई नहीं"
@@ -8821,7 +8821,7 @@ msgstr "आपके किसी घुड़सवार के पास इ�
 msgid "error.NO_CHASE"
 msgstr "आपका कोई जहाज़ समुद्री डाकू को खदेड़ने के लिए तैयार नहीं है। जो जहाज़ इस बारी में चल चुका है वह लड़ नहीं सकता।"
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:112
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "सामान्य"
@@ -8850,7 +8850,7 @@ msgstr "पिप्स में नहीं"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "इस खिलाड़ी के पास नहीं: जो इसे लेगा उसके लिए +2।"
 
-#: src/routes/Game.tsx:6534
+#: src/routes/Game.tsx:6538
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8927,7 +8927,7 @@ msgstr "संख्या"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "संख्या चिप मानक 18-चिप थैली से आते हैं: एक 2, एक 12, 3–6 और 8–11 में से हर एक के दो, और कोई 7 नहीं। 19 टाइल वाला बोर्ड ठीक यही थैली है। बड़े बोर्ड थैली को दोहराने के बजाय वही <0>अनुपात</0> बनाए रखते हैं, इसलिए द्वीप कितना भी बड़ा हो जाए, <1>2 और 12 बाकी हर संख्या से आधे ही आम रहते हैं</1>। बँटवारे के बाद बची चिप उन संख्याओं को जाती हैं जो अपने हिस्से से सबसे ज़्यादा पीछे हैं।"
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1610
 msgid "Numbers may clump; some spots get hot"
 msgstr "संख्याएँ एक जगह जमा हो सकती हैं; कुछ जगहें ज़्यादा चलती हैं"
 
@@ -8953,22 +8953,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "बंद"
 
-#: src/routes/Lobby.tsx:1725
+#: src/routes/Lobby.tsx:1727
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "बंद: 7 पर हमेशा ज़मीन का डाकू खिसकता है, और समुद्र में कोई समुद्री डाकू नहीं होता।"
 
-#: src/routes/Game.tsx:6527
+#: src/routes/Game.tsx:6531
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "प्रस्ताव"
 
 #: src/routes/Game.tsx:3642
-#: src/routes/Game.tsx:5954
+#: src/routes/Game.tsx:5958
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "बराबरी का प्रस्ताव दें"
 
-#: src/routes/Game.tsx:5932
+#: src/routes/Game.tsx:5936
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "बराबरी का प्रस्ताव दें?"
@@ -9071,7 +9071,7 @@ msgid "fish.hint.steal"
 msgstr "आपके बताए खिलाड़ी से बिना देखे एक कार्ड।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8378
+#: src/routes/Game.tsx:8382
 msgid "raiders.steal.rule"
 msgstr "बिना देखे एक कार्ड। कुछ खिसकाया नहीं जाता और कोई टाइल रोकी नहीं जाती: इस परिदृश्य में डाकू नहीं है।"
 
@@ -9165,7 +9165,7 @@ msgstr "खतरे में सिर्फ़ तटीय किनार�
 msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
 msgstr "यहाँ सिर्फ़ वे विस्तार हैं जो नक्शा बदलते हैं; वे पूर्वावलोकन में दिखते हैं और आपकी खोली टेबल के लिए चालू हो जाते हैं। द्वीप चालू या बंद करने पर बोर्ड उस मोड के डिफ़ॉल्ट नक्शे से बदल जाता है। शूरवीर और बाकी लॉबी में चुने जाते हैं।"
 
-#: src/routes/Lobby.tsx:1380
+#: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
 msgstr "सेटिंग्स सिर्फ़ मेज़बान बदल सकते हैं।"
 
@@ -9194,7 +9194,7 @@ msgstr "Discord खोलें"
 msgid "Open Ko-fi"
 msgstr "Ko-fi खोलें"
 
-#: src/routes/Lobby.tsx:1162
+#: src/routes/Lobby.tsx:1164
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "खाली सीट"
@@ -9333,12 +9333,12 @@ msgid "fish.panel.passBoot"
 msgstr "पुराना जूता आगे बढ़ाएँ"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8265
+#: src/routes/Game.tsx:8269
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "पुराना जूता आगे बढ़ाएँ"
 
-#: src/routes/Lobby.tsx:1347
+#: src/routes/Lobby.tsx:1349
 #: src/routes/MapBuilder.tsx:812
 msgid "Paste a map code"
 msgstr "नक्शा कोड चिपकाएँ"
@@ -9368,12 +9368,12 @@ msgid "rivers.pillage.rule"
 msgstr "{PILLAGE_BUYOUT_COINS} सिक्के चुकाएँ और नगर खड़ा रहता है। या एक छोड़ दें: बोर्ड पर अपने किसी नगर पर टैप करें और वह फिर बस्ती बन जाता है (1 अंक)।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8685
+#: src/routes/Game.tsx:8689
 msgid "raiders.prompt.payFish"
 msgstr "इसके बजाय दो मछली से चुकाएँ"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8683
+#: src/routes/Game.tsx:8687
 msgid "raiders.prompt.payGrain"
 msgstr "इसके बजाय गेहूँ से चुकाएँ"
 
@@ -9435,7 +9435,7 @@ msgstr "हर पासे पर एक फलक चुनें।"
 msgid "error.NAME_REQUIRED"
 msgstr "एक नाम चुनें।"
 
-#: src/routes/Game.tsx:9797
+#: src/routes/Game.tsx:9801
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "सार्वजनिक विजय अंकों में अपने से आगे किसी खिलाड़ी को चुनें; आपको उनका हाथ दिखेगा और आप 2 कार्ड लेंगे।"
 
@@ -9444,11 +9444,11 @@ msgstr "सार्वजनिक विजय अंकों में अ�
 msgid "error.SLOT_REQUIRED"
 msgstr "पहले कोई स्लॉट चुनें।"
 
-#: src/routes/Lobby.tsx:1221
+#: src/routes/Lobby.tsx:1223
 msgid "Pick a standard map"
 msgstr "कोई मानक नक्शा चुनें"
 
-#: src/routes/Lobby.tsx:1219
+#: src/routes/Lobby.tsx:1221
 msgid "Pick an Islands map"
 msgstr "कोई द्वीप नक्शा चुनें"
 
@@ -9485,7 +9485,7 @@ msgstr "गोटी सेट"
 msgid "Pips"
 msgstr "पिप्स"
 
-#: src/routes/Lobby.tsx:1724
+#: src/routes/Lobby.tsx:1726
 msgid "Pirate"
 msgstr "समुद्री डाकू"
 
@@ -9506,7 +9506,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "समुद्री डाकू"
 
-#: src/routes/Game.tsx:5773
+#: src/routes/Game.tsx:5777
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "समुद्री डाकू"
@@ -9521,7 +9521,7 @@ msgid "Pirate lairs"
 msgstr "समुद्री डाकुओं के अड्डे"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8109
+#: src/routes/Game.tsx:8113
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "रखें"
@@ -9608,7 +9608,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "व्यापारी को अपनी किसी इमारत के पास वाली संसाधन देने वाली टाइल पर रखें: जब तक यह आपके पास है, 1 वि.अं. का है, और आप उस टाइल का संसाधन बैंक से 2:1 पर बदल सकते हैं। सोना, रेगिस्तान और झील की टाइलें कोई संसाधन नहीं देतीं, इसलिए उन पर यह नहीं रखा जा सकता।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8647
+#: src/routes/Game.tsx:8651
 msgid "raiders.prompt.path"
 msgstr "हमलावर को उसकी टाइल के किसी रोशन किनारे पर रखें।"
 
@@ -9626,7 +9626,7 @@ msgstr "सड़क और जहाज़ रखें"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "अपना जहाज़, उसके प्रवासी के साथ, अपनी बंदरगाह बस्ती के बगल में रखें"
 
-#: src/routes/Game.tsx:5787
+#: src/routes/Game.tsx:5791
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "रखें:"
@@ -9661,8 +9661,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "खेलें"
 
-#: src/routes/Game.tsx:7630
-#: src/routes/Game.tsx:7748
+#: src/routes/Game.tsx:7634
+#: src/routes/Game.tsx:7752
 msgctxt "play this card now"
 msgid "Play"
 msgstr "खेलें"
@@ -9683,7 +9683,7 @@ msgstr "{0} यहाँ खेलें"
 msgid "Play | Costanio"
 msgstr "खेलें | Costanio"
 
-#: src/routes/Game.tsx:9334
+#: src/routes/Game.tsx:9338
 msgid "Play a card instead"
 msgstr "इसके बजाय कोई कार्ड खेलें"
 
@@ -9691,7 +9691,7 @@ msgstr "इसके बजाय कोई कार्ड खेलें"
 msgid "Play a Swift Journey"
 msgstr "तेज़ यात्रा खेलें"
 
-#: src/routes/Lobby.tsx:1560
+#: src/routes/Lobby.tsx:1562
 msgid "Play in seating order"
 msgstr "बैठने के क्रम में खेलें"
 
@@ -9750,7 +9750,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "खिलाड़ी"
 
-#: src/routes/Lobby.tsx:1619
+#: src/routes/Lobby.tsx:1621
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "जो खिलाड़ी अब भी अपने शुरुआती स्कोर पर हैं (2 अंक, या जहाँ आप नगर से शुरू करते हैं वहाँ 3) उन्हें लूटा नहीं जा सकता"
 
@@ -9782,7 +9782,7 @@ msgstr "कृपया दोबारा साइन इन करें।"
 msgid "error.UNAUTHENTICATED"
 msgstr "कृपया साइन इन करें।"
 
-#: src/routes/Lobby.tsx:1677
+#: src/routes/Lobby.tsx:1679
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "प्रारंभिक व्यवस्था के बाद पहुँचे हर द्वीप पर खिलाड़ी की पहली बस्ती के अंक। 0 खोज के अंक बंद कर देता है।"
 
@@ -9881,7 +9881,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "बंदी"
 
-#: src/routes/Game.tsx:7065
+#: src/routes/Game.tsx:7069
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "पास के बंदी: {myPrisoners}। दो का एक अंक है; एक का कुछ नहीं।"
 
@@ -9903,8 +9903,8 @@ msgstr "गोपनीयता नीति"
 msgid "Privacy Policy | Costanio"
 msgstr "गोपनीयता नीति | Costanio"
 
-#: src/routes/Lobby.tsx:916
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:918
+#: src/routes/Lobby.tsx:935
 msgctxt "table privacy"
 msgid "Private"
 msgstr "निजी"
@@ -10005,8 +10005,8 @@ msgstr "प्रोटानोपिया / प्रोटानोमैल
 msgid "Provisional rating"
 msgstr "अस्थायी रेटिंग"
 
-#: src/routes/Lobby.tsx:918
-#: src/routes/Lobby.tsx:935
+#: src/routes/Lobby.tsx:920
+#: src/routes/Lobby.tsx:937
 msgctxt "table privacy"
 msgid "Public"
 msgstr "सार्वजनिक"
@@ -10122,7 +10122,7 @@ msgid "Quarry"
 msgstr "खदान"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1323
+#: src/routes/Lobby.tsx:1325
 #: src/routes/MapBuilder.tsx:845
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
@@ -10190,7 +10190,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "यादृच्छिक"
 
-#: src/routes/Lobby.tsx:1603
+#: src/routes/Lobby.tsx:1605
 msgctxt "board number placement"
 msgid "Random"
 msgstr "यादृच्छिक"
@@ -10200,12 +10200,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "यादृच्छिक"
 
-#: src/routes/Lobby.tsx:1579
+#: src/routes/Lobby.tsx:1581
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "यादृच्छिक"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1552
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "यादृच्छिक"
@@ -10271,29 +10271,29 @@ msgstr "पानी के पार पहुँचने का इनाम 
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "मूल खेल टैब पर <0>लक्ष्य</0> और <1>आपकी बारी</1> पढ़ लें, खेलने के लिए इतना काफ़ी है। बाकी सब कुछ यहाँ इसलिए है कि जब खेल में कुछ ऐसा हो जिसकी व्याख्या आप चाहें।"
 
-#: src/routes/Lobby.tsx:1140
+#: src/routes/Lobby.tsx:1142
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "तैयार"
 
-#: src/routes/Lobby.tsx:1147
+#: src/routes/Lobby.tsx:1149
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "तैयार"
 
-#: src/routes/Lobby.tsx:1767
+#: src/routes/Lobby.tsx:1769
 msgid "recommended: {recBarbDist}"
 msgstr "अनुशंसित: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1527
+#: src/routes/Lobby.tsx:1529
 msgid "recommended: {recDiscard}"
 msgstr "अनुशंसित: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1410
+#: src/routes/Lobby.tsx:1412
 msgid "recommended: {recMapName}"
 msgstr "अनुशंसित: {recMapName}"
 
-#: src/routes/Lobby.tsx:1502
+#: src/routes/Lobby.tsx:1504
 msgid "recommended: {recVP}"
 msgstr "अनुशंसित: {recVP}"
 
@@ -10332,13 +10332,13 @@ msgstr "अस्वीकार करें"
 msgid "Rejoin"
 msgstr "फिर से जुड़ें"
 
-#: src/routes/Game.tsx:5745
-#: src/routes/Game.tsx:6172
+#: src/routes/Game.tsx:5749
+#: src/routes/Game.tsx:6176
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "फिर से जुड़ें"
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "आरामदेह"
@@ -10347,7 +10347,7 @@ msgstr "आरामदेह"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "आरामदेह 120s, सामान्य 60s, या ब्लिट्ज़ 30s. हर दूसरी घड़ी इसी के भीतर समाने के लिए मापी जाती है."
 
-#: src/routes/Game.tsx:9083
+#: src/routes/Game.tsx:9087
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "स्थानांतरित करें"
@@ -10356,11 +10356,11 @@ msgstr "स्थानांतरित करें"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "जहाज़ को स्थानांतरित करने से हालत बिगड़ <0>सकती</0> है, क्योंकि यह खिताब हर बार जहाज़ बनने और हर बार जहाज़ हटने‑लगने पर फिर से गिना जाता है।"
 
-#: src/routes/Game.tsx:9672
+#: src/routes/Game.tsx:9676
 msgid "Rematch"
 msgstr "फिर से खेलें"
 
-#: src/routes/Game.tsx:9080
+#: src/routes/Game.tsx:9084
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "हटाएँ"
@@ -10384,7 +10384,7 @@ msgstr "एक भेड़ हटाएँ"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "किसी भी खुले सिरे वाली सड़क हटाएँ; अगर वह आपकी अपनी है, तो आप उसे कहीं और फिर से बना सकते हैं।"
 
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove bot"
 msgstr "बॉट हटाएँ"
 
@@ -10409,7 +10409,7 @@ msgstr "अयस्क हटाएँ"
 msgid "card.remove.paper"
 msgstr "कागज़ हटाएँ"
 
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove player"
 msgstr "खिलाड़ी हटाएँ"
 
@@ -10433,16 +10433,16 @@ msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "बदलें"
 
-#: src/routes/Game.tsx:7987
+#: src/routes/Game.tsx:7991
 msgid "Replace a cargo ship"
 msgstr "एक मालवाहक जहाज़ बदलें"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8019
+#: src/routes/Game.tsx:8023
 msgid "Replace ship {0}"
 msgstr "जहाज़ {0} बदलें"
 
-#: src/routes/Game.tsx:9210
+#: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "बदले में आने वाले शूरवीर की शक्ति"
 
@@ -10472,13 +10472,13 @@ msgstr "रिपोर्ट"
 msgid "Report a translation problem on Discord"
 msgstr "Discord पर अनुवाद की समस्या बताएँ"
 
-#: src/routes/Game.tsx:5391
-#: src/routes/Lobby.tsx:1863
+#: src/routes/Game.tsx:5395
+#: src/routes/Lobby.tsx:1876
 msgid "Report message"
 msgstr "संदेश की शिकायत करें"
 
-#: src/routes/Game.tsx:5395
-#: src/routes/Lobby.tsx:1867
+#: src/routes/Game.tsx:5399
+#: src/routes/Lobby.tsx:1880
 msgid "Report submitted"
 msgstr "शिकायत भेज दी गई"
 
@@ -10486,7 +10486,7 @@ msgstr "शिकायत भेज दी गई"
 msgid "Request"
 msgstr "माँगें"
 
-#: src/routes/Game.tsx:6318
+#: src/routes/Game.tsx:6322
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "माँगें"
@@ -10531,7 +10531,7 @@ msgstr "गेहूँ माँगें"
 msgid "card.request.wood"
 msgstr "लकड़ी माँगें"
 
-#: src/routes/Game.tsx:9430
+#: src/routes/Game.tsx:9434
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "रीसेट करें"
@@ -10545,18 +10545,18 @@ msgstr "खाली नक्शे पर रीसेट करें"
 msgid "Reset to lobby"
 msgstr "लॉबी में रीसेट करें"
 
-#: src/routes/Game.tsx:9417
+#: src/routes/Game.tsx:9421
 msgid "Reset to lobby?"
 msgstr "लॉबी में रीसेट करें?"
 
-#: src/components/board/Board3D.tsx:539
 #: src/components/board/Board3D.tsx:540
+#: src/components/board/Board3D.tsx:541
 #: src/components/board/ZoomControls.tsx:36
 msgid "Reset view"
 msgstr "दृश्य रीसेट करें"
 
-#: src/routes/Game.tsx:5877
-#: src/routes/Game.tsx:5878
+#: src/routes/Game.tsx:5881
+#: src/routes/Game.tsx:5882
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "दृश्य रीसेट करें"
@@ -10600,7 +10600,7 @@ msgstr "संसाधन और वस्तुएँ मिलाकर, ज�
 msgid "Result"
 msgstr "नतीजा"
 
-#: src/routes/Game.tsx:5734
+#: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "नतीजे"
 
@@ -10647,7 +10647,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "घुड़सवार"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7052
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "घुड़सवार"
@@ -10684,8 +10684,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "सड़क"
 
-#: src/routes/Game.tsx:5793
-#: src/routes/Game.tsx:6740
+#: src/routes/Game.tsx:5797
+#: src/routes/Game.tsx:6744
 #: src/routes/HowToPlay.tsx:838
 #: src/routes/HowToPlay.tsx:3739
 msgctxt "a road piece"
@@ -10744,7 +10744,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "डाकू"
 
-#: src/routes/Game.tsx:5768
+#: src/routes/Game.tsx:5772
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "डाकू"
@@ -10872,7 +10872,7 @@ msgstr "यहाँ जहाज़ ले जाएँ"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "पहुँचाने के लिए परिषद टाइल के किसी भी लंगर तक जहाज़ ले जाएँ।"
 
-#: src/routes/Game.tsx:7175
+#: src/routes/Game.tsx:7179
 msgid "Sail, explore, deliver"
 msgstr "जहाज़ चलाएँ, खोजें, पहुँचाएँ"
 
@@ -10898,7 +10898,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "रेत"
 
-#: src/routes/Lobby.tsx:2049
+#: src/routes/Lobby.tsx:2062
 msgid "Save"
 msgstr "सहेजें"
 
@@ -10916,7 +10916,7 @@ msgstr "सहेजें"
 msgid "Save failed"
 msgstr "सहेजना विफल"
 
-#: src/routes/Lobby.tsx:1309
+#: src/routes/Lobby.tsx:1311
 msgid "Saved maps"
 msgstr "सहेजे गए नक्शे"
 
@@ -10929,7 +10929,7 @@ msgstr "आपकी लाइब्रेरी में सहेज दि�
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "बहुत सारे नक्शे सहेजे जा रहे हैं। थोड़ा रुकें।"
 
-#: src/routes/Lobby.tsx:1843
+#: src/routes/Lobby.tsx:1845
 msgid "Say hi to your table…"
 msgstr "अपनी टेबल को नमस्ते कहें…"
 
@@ -10937,8 +10937,8 @@ msgstr "अपनी टेबल को नमस्ते कहें…"
 msgid "Say something to the table…"
 msgstr "टेबल से कुछ कहें…"
 
-#: src/routes/Game.tsx:10652
-#: src/routes/Lobby.tsx:2198
+#: src/routes/Game.tsx:10656
+#: src/routes/Lobby.tsx:2211
 msgid "Say something…"
 msgstr "कुछ कहें…"
 
@@ -11056,11 +11056,11 @@ msgstr "सीट का रंग"
 msgid "Seat colors"
 msgstr "सीट के रंग"
 
-#: src/routes/Lobby.tsx:2010
+#: src/routes/Lobby.tsx:2023
 msgid "Seat cosmetics"
 msgstr "सीट सज्जा"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1557
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "बैठक क्रम"
@@ -11105,7 +11105,7 @@ msgstr "3 बेचें, 1 सोने में"
 msgid "rivers.coins.goods.title"
 msgstr "एक सिक्के के बदले एक वस्तु बेचें"
 
-#: src/routes/Game.tsx:7298
+#: src/routes/Game.tsx:7302
 msgid "Sell for coins, or buy with them"
 msgstr "सिक्कों के बदले बेचें, या उनसे खरीदें"
 
@@ -11114,7 +11114,7 @@ msgstr "सिक्कों के बदले बेचें, या उन
 msgid "raiders.gold.sellFor"
 msgstr "एक जैसे संसाधन 1 सोने के बदले बेचें"
 
-#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7305
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "सिक्कों के बदले संसाधन बेचें, या सिक्कों से एक संसाधन खरीदें"
 
@@ -11139,8 +11139,8 @@ msgstr "बैंक को बेचने पर आपके बंदरग�
 msgid "Send"
 msgstr "भेजें"
 
-#: src/routes/Game.tsx:10657
-#: src/routes/Lobby.tsx:2203
+#: src/routes/Game.tsx:10661
+#: src/routes/Lobby.tsx:2216
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "भेजें"
@@ -11197,7 +11197,7 @@ msgstr "बोर्ड लगाना"
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: src/routes/Lobby.tsx:1378
+#: src/routes/Lobby.tsx:1380
 msgid "Settings update live."
 msgstr "सेटिंग्स तुरंत लागू होती हैं।"
 
@@ -11207,7 +11207,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "बस्ती"
 
-#: src/routes/Game.tsx:6764
+#: src/routes/Game.tsx:6768
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "बस्ती"
@@ -11347,9 +11347,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "जहाज़"
 
-#: src/routes/Game.tsx:5798
-#: src/routes/Game.tsx:6804
-#: src/routes/Game.tsx:6806
+#: src/routes/Game.tsx:5802
+#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6810
 #: src/routes/HowToPlay.tsx:1280
 #: src/routes/HowToPlay.tsx:3766
 msgctxt "a ship piece"
@@ -11363,7 +11363,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "जहाज़"
 
-#: src/routes/Game.tsx:6803
+#: src/routes/Game.tsx:6807
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "जहाज़ ({left})"
@@ -11442,25 +11442,25 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "बैंक दिखाएँ"
 
-#: src/routes/Lobby.tsx:1640
+#: src/routes/Lobby.tsx:1642
 msgid "Show bank supply"
 msgstr "बैंक का भंडार दिखाएँ"
 
-#: src/routes/Lobby.tsx:1781
+#: src/routes/Lobby.tsx:1783
 msgid "Show city improvements"
 msgstr "नगर उन्नयन दिखाएँ"
 
-#: src/routes/Lobby.tsx:962
-#: src/routes/Lobby.tsx:967
-#: src/routes/Lobby.tsx:999
+#: src/routes/Lobby.tsx:964
+#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:1001
 msgid "Show code"
 msgstr "कोड दिखाएँ"
 
-#: src/routes/Lobby.tsx:1782
+#: src/routes/Lobby.tsx:1784
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "खिलाड़ी पट्टी में हर खिलाड़ी के कार्ड पर उनके व्यापार / राजनीति / विज्ञान स्तर दिखाएँ। बंद कर दें तो हर महानगर की दौड़ आपस में ही छिपी रहेगी।"
 
-#: src/routes/Lobby.tsx:1644
+#: src/routes/Lobby.tsx:1646
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "दिखाएँ कि बैंक के पास हर संसाधन के कितने कार्ड बचे हैं। कठिन खेल के लिए इसे बंद कर दें, जहाँ खिलाड़ी खुद बैंक का हिसाब रखते हैं।"
 
@@ -11478,7 +11478,7 @@ msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "हर खिलाड़ी के बारे में ज़्यादा दिखाएँ"
 
-#: src/routes/Lobby.tsx:1552
+#: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
 msgstr "शुरुआत में बारी का क्रम फेंटें"
 
@@ -11523,13 +11523,13 @@ msgstr "चूँकि कारवाँ केवल बढ़ते ही �
 msgid "Six figures, and how they march"
 msgstr "छह मोहरे, और वे कैसे कूच करते हैं"
 
-#: src/routes/Game.tsx:10106
+#: src/routes/Game.tsx:10110
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "छोड़ें"
 
 #: src/routes/HowToPlay.tsx:4235
-#: src/routes/Lobby.tsx:1741
+#: src/routes/Lobby.tsx:1743
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "पहला हमला छोड़ें"
@@ -11635,7 +11635,7 @@ msgstr "ध्वनि प्रभाव"
 msgid "Special cards"
 msgstr "विशेष कार्ड"
 
-#: src/routes/Lobby.tsx:884
+#: src/routes/Lobby.tsx:886
 msgid "Spectate"
 msgstr "दर्शक बनें"
 
@@ -11675,15 +11675,15 @@ msgid "Spend fish on a road here"
 msgstr "यहाँ सड़क पर मछली खर्च करें"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7252
-#: src/routes/Game.tsx:7262
+#: src/routes/Game.tsx:7256
+#: src/routes/Game.tsx:7266
 msgid "Spend fish: {0}"
 msgstr "मछली खर्च: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7254
-#: src/routes/Game.tsx:7263
+#: src/routes/Game.tsx:7258
+#: src/routes/Game.tsx:7267
 msgid "Spend fish: {0} to {1}"
 msgstr "मछली खर्च: {0} से {1}"
 
@@ -11692,7 +11692,7 @@ msgstr "मछली खर्च: {0} से {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "सोना खर्च करें"
 
-#: src/routes/Game.tsx:7036
+#: src/routes/Game.tsx:7040
 msgid "Spend gold: 2 for a resource"
 msgstr "सोना खर्च करें: एक संसाधन के लिए 2"
 
@@ -11746,7 +11746,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "जासूस"
 
-#: src/routes/Game.tsx:8936
+#: src/routes/Game.tsx:8940
 msgid "Spy: take a card from {who}"
 msgstr "जासूस: {who} से एक कार्ड लें"
 
@@ -11760,7 +11760,7 @@ msgstr "स्टाफ़"
 msgid "Stands on a {rate} harbour"
 msgstr "{rate} बंदरगाह पर खड़ा है"
 
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1912
 msgid "Start game"
 msgstr "खेल शुरू करें"
 
@@ -11806,11 +11806,11 @@ msgstr "केवल बॉट के विरुद्ध खेल शुर�
 msgid "Starting game…"
 msgstr "खेल शुरू हो रहा है…"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1691
 msgid "Starting island"
 msgstr "शुरुआती द्वीप"
 
-#: src/routes/Game.tsx:9658
+#: src/routes/Game.tsx:9662
 msgid "Starting rematch…"
 msgstr "दोबारा मुकाबला शुरू हो रहा है…"
 
@@ -11819,7 +11819,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "आँकड़ा"
 
-#: src/routes/Game.tsx:5912
+#: src/routes/Game.tsx:5916
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "रुकें"
@@ -11845,13 +11845,13 @@ msgid "Steal a card from {who}"
 msgstr "{who} से एक कार्ड चुराएँ"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8226
+#: src/routes/Game.tsx:8230
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "एक कार्ड चुराएँ: कोई विरोधी चुनें"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8370
+#: src/routes/Game.tsx:8374
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "एक कार्ड चुराएँ: एक विरोधी चुनें"
@@ -11868,7 +11868,7 @@ msgstr "एक चाल पीछे जाएँ"
 msgid "Step forward one move"
 msgstr "एक चाल आगे जाएँ"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Still connecting to the table"
 msgstr "टेबल से अब भी जुड़ा जा रहा है"
 
@@ -11905,7 +11905,7 @@ msgstr "सीधे ढेर के ऊपर से।"
 msgid "Strength {level} of 3"
 msgstr "शक्ति {level}, 3 में से"
 
-#: src/routes/Game.tsx:9225
+#: src/routes/Game.tsx:9229
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "शक्ति {n}"
@@ -11945,7 +11945,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "सहयोग"
 
-#: src/routes/Lobby.tsx:2163
+#: src/routes/Lobby.tsx:2176
 msgid "Support →"
 msgstr "सहयोग →"
 
@@ -11987,11 +11987,11 @@ msgid "Supporting is set up on the website."
 msgstr "सहयोग वेबसाइट पर सेट किया जाता है।"
 
 #: src/routes/Game.tsx:3664
-#: src/routes/Game.tsx:5987
+#: src/routes/Game.tsx:5991
 msgid "Surrender"
 msgstr "हार मानें"
 
-#: src/routes/Game.tsx:5966
+#: src/routes/Game.tsx:5970
 msgid "Surrender?"
 msgstr "हार मानें?"
 
@@ -12048,7 +12048,7 @@ msgid "Swift Rider"
 msgstr "तेज़ घुड़सवार"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8651
+#: src/routes/Game.tsx:8655
 msgid "raiders.prompt.swift"
 msgstr "तेज़ घुड़सवार: आप बोर्ड के किसी भी खाली किनारे पर अपना एक घुड़सवार रख सकते हैं।"
 
@@ -12083,9 +12083,9 @@ msgid "System"
 msgstr "सिस्टम"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5566
-#: src/routes/Game.tsx:5845
-#: src/routes/Lobby.tsx:1838
+#: src/routes/Game.tsx:5570
+#: src/routes/Game.tsx:5849
+#: src/routes/Lobby.tsx:1840
 msgid "Table chat"
 msgstr "टेबल चैट"
 
@@ -12098,19 +12098,19 @@ msgstr "टेबल सीमा:"
 msgid "Table settings"
 msgstr "टेबल सेटिंग्स"
 
-#: src/routes/Game.tsx:10300
+#: src/routes/Game.tsx:10304
 msgid "Take {total}/{count}"
 msgstr "लें {total}/{count}"
 
-#: src/routes/Game.tsx:9959
+#: src/routes/Game.tsx:9963
 msgid "Take {total}/{need}"
 msgstr "लें {total}/{need}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10579
 msgid "Take {total}/2"
 msgstr "लें {total}/2"
 
-#: src/routes/Game.tsx:10184
+#: src/routes/Game.tsx:10188
 msgid "Take 1"
 msgstr "1 लें"
 
@@ -12182,12 +12182,12 @@ msgid "fish.spend.takeResource"
 msgstr "बैंक से एक संसाधन लें"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8186
+#: src/routes/Game.tsx:8190
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "बैंक से एक संसाधन लें"
 
-#: src/routes/Lobby.tsx:889
+#: src/routes/Lobby.tsx:891
 msgid "Take a seat"
 msgstr "सीट लें"
 
@@ -12230,12 +12230,12 @@ msgstr "खेल में मौजूद हर ईंट लें"
 msgid "card.takeEvery.sheep"
 msgstr "खेल में मौजूद हर भेड़ लें"
 
-#: src/routes/Game.tsx:8924
+#: src/routes/Game.tsx:8928
 msgid "Take nothing"
 msgstr "कुछ न लें"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8422
+#: src/routes/Game.tsx:8426
 msgid "raiders.steal.skip"
 msgstr "कुछ न लें"
 
@@ -12332,7 +12332,7 @@ msgid "Takes tools"
 msgstr "औज़ार लेती है"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8757
+#: src/routes/Game.tsx:8761
 msgid "fish.prompt.bridge"
 msgstr "6 मछली में पुल बनाने के लिए किसी पुल-जगह पर टैप करें। पुल के सिक्के फिर भी आपको मिलते हैं।"
 
@@ -12340,22 +12340,22 @@ msgstr "6 मछली में पुल बनाने के लिए क�
 msgid "tap a hex to move the robber to"
 msgstr "डाकू को जहाँ ले जाना है उस टाइल पर टैप करें"
 
-#: src/routes/Game.tsx:9119
+#: src/routes/Game.tsx:9123
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "डाकू को हटाने के लिए भूमि टाइल पर टैप करें, फिर चुनें कि किससे चोरी करनी है"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8523
+#: src/routes/Game.tsx:8527
 msgid "explorers.prompt.sail"
 msgstr "एक कदम जहाज़ चलाने के लिए किसी रोशन किनारे पर टैप करें। जहाज़ तब तक चुना रहता है जब तक उसकी चाल खत्म न हो या वह कोई टाइल न खोज ले।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8568
+#: src/routes/Game.tsx:8572
 msgid "wagons.prompt.drive"
 msgstr "छकड़ा वहाँ ले जाने के लिए किसी रोशन संधि-बिंदु पर टैप करें। बची चाल: {wagonMpLeft}।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8537
+#: src/routes/Game.tsx:8541
 msgid "explorers.prompt.found"
 msgstr "प्रवासी को उतारने के लिए किसी रोशन संधि-बिंदु पर टैप करें।"
 
@@ -12367,7 +12367,7 @@ msgstr "सौदा पक्का करने के लिए किसी 
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "अपनी किसी इमारत के पास संसाधन देने वाली टाइल पर टैप करें"
 
-#: src/routes/Game.tsx:9117
+#: src/routes/Game.tsx:9121
 msgid "Tap a sea hex to move the pirate"
 msgstr "समुद्री डाकू को हटाने के लिए समुद्री टाइल पर टैप करें"
 
@@ -12397,46 +12397,46 @@ msgstr "किसी भी चीज़ पर टैप करके जान
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "2 अयस्क और 1 गेहूँ देकर नगर में उन्नत करने के लिए अपनी किसी बस्ती पर टैप करें"
 
-#: src/routes/Game.tsx:9150
+#: src/routes/Game.tsx:9154
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "जिस नगर पर दीवार बनानी है उस पर टैप करें। दीवार दो अतिरिक्त कार्ड रखने देती है और बर्बरों का पहला हमला झेलती है"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8541
+#: src/routes/Game.tsx:8545
 msgid "explorers.prompt.landCrew"
 msgstr "एक दल को तट पर उतारने के लिए रोशन संधि-बिंदु पर टैप करें।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8545
+#: src/routes/Game.tsx:8549
 msgid "explorers.prompt.takeCrew"
 msgstr "एक दल को वापस जहाज़ पर लेने के लिए रोशन संधि-बिंदु पर टैप करें।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8549
+#: src/routes/Game.tsx:8553
 msgid "explorers.prompt.loadHaul"
 msgstr "मछली की खेप जहाज़ पर लादने के लिए रोशन संधि-बिंदु पर टैप करें।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8670
+#: src/routes/Game.tsx:8674
 msgid "raiders.prompt.riderMove"
 msgstr "टैप करें कि वह घुड़सवार कहाँ पहुँचे। तीन के आगे के किनारों पर एक गेहूँ लगता है, और गेहूँ उसी एक घुड़सवार के लिए चुकाया जाता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8665
+#: src/routes/Game.tsx:8669
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "टैप करें कि वह घुड़सवार कहाँ पहुँचे। तीन के आगे के किनारों पर दो मछली लगती हैं, जो उसी एक घुड़सवार के लिए पूरी टाइलों में चुकाई जाती हैं: 3-मछली वाली टाइल पूरी खर्च होती है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8769
+#: src/routes/Game.tsx:8773
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "टैप करें कि सड़क या जहाज़ कहाँ जाए। वह 5 मछली में वहीं बन जाता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8773
+#: src/routes/Game.tsx:8777
 msgid "fish.prompt.freeRoad.placed"
 msgstr "टैप करें कि सड़क कहाँ जाए। वह 5 मछली में वहीं बन जाती है।"
 
-#: src/routes/Lobby.tsx:1489
+#: src/routes/Lobby.tsx:1491
 msgid "Target VP"
 msgstr "लक्ष्य वि.अं."
 
@@ -12621,7 +12621,7 @@ msgstr "उनके पास बस इतना ही गेहूँ था
 msgid "card.allTheirs.wood"
 msgstr "उनके पास बस इतनी ही लकड़ी थी"
 
-#: src/routes/Lobby.tsx:1365
+#: src/routes/Lobby.tsx:1367
 #: src/routes/MapBuilder.tsx:529
 msgid "That isn't a valid map code."
 msgstr "यह वैध नक्शा कोड नहीं है।"
@@ -12749,7 +12749,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "वह पेज हमारी ही साइट पर है, इसलिए वह दिखने से कम साबित करता है। वही जाँच एक ऐसी फ़ाइल में है जिसकी कोई निर्भरता नहीं, जो उसी पेज से डाउनलोड हो जाती है, और आप उसे अपने सहेजे हुए खेल लॉग पर खुद चला सकते हैं।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8577
+#: src/routes/Game.tsx:8581
 msgid "wagons.prompt.hex"
 msgstr "वह किनारा दो टाइलों से लगता है। चुनें कि बर्बर किस टाइल से जुड़ेगा।"
 
@@ -12803,7 +12803,7 @@ msgstr "वह घुड़सवार इस बारी में पहल�
 msgid "error.NO_OPEN_ROAD"
 msgstr "वह सड़क खुले सिरे वाली नहीं है।"
 
-#: src/routes/Game.tsx:8888
+#: src/routes/Game.tsx:8892
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "उस बार पासे फेंकने से आपको कुछ नहीं मिला, इसलिए आपका जलसेतु बदले में एक कार्ड देता है।"
 
@@ -12973,7 +12973,7 @@ msgstr "बर्बर सिर्फ़ आपका ही कोई नग�
 msgid "The barbarians, and rolling a 7"
 msgstr "बर्बर, और 7 फेंकना"
 
-#: src/routes/Lobby.tsx:1742
+#: src/routes/Lobby.tsx:1744
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "बर्बरों का पहला आगमन कोई नुकसान नहीं करता: कोई नगर नहीं गिरता और किसी रक्षक को इनाम नहीं मिलता।"
 
@@ -13003,7 +13003,7 @@ msgstr "बोर्ड खिलाड़ियों की संख्या
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "बोर्ड टाइलों से बना एक षट्भुज है, और यह <0>टेबल के साथ बढ़ता है</0>। Costanio में 2 से 10 खिलाड़ी बैठते हैं, इसलिए क्लासिक 19-टाइल वाला द्वीप सिर्फ़ सबसे छोटा आकार है।"
 
-#: src/routes/Game.tsx:5607
+#: src/routes/Game.tsx:5611
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "बोर्ड के लिए WebGL चाहिए, जो इस ब्राउज़र में बंद है या समर्थित नहीं है। बाकी टेबल फिर भी चलती रहती है, पर आप नक्शा देख या उस पर क्लिक नहीं कर पाएँगे।"
 
@@ -13034,7 +13034,7 @@ msgstr "ऊँट कारवाँ {n} में शामिल हुआ"
 msgid "The Caravans"
 msgstr "कारवाँ"
 
-#: src/routes/Game.tsx:7004
+#: src/routes/Game.tsx:7008
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "कार्ड तुरंत खोलकर लागू किया जाता है। कुछ रखा नहीं जाता।"
 
@@ -13132,7 +13132,7 @@ msgstr "पूरा 64-रंग पैलेट"
 msgid "log.gameDrawn"
 msgstr "खेल बराबरी पर खत्म हुआ"
 
-#: src/routes/Game.tsx:5969
+#: src/routes/Game.tsx:5973
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "खेल अभी खत्म हो जाएगा और आपका प्रतिद्वंद्वी जीत जाएगा। जिस खेल को आप खत्म मान चुके हैं, उसे हार मान लेने पर कोई दंड नहीं है।"
 
@@ -13487,7 +13487,7 @@ msgstr "बारी की घड़ी निष्क्रियता न�
 msgid "the turn timer"
 msgstr "बारी का टाइमर"
 
-#: src/routes/Game.tsx:9338
+#: src/routes/Game.tsx:9342
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "अगर आप दोनों में से कुछ भी न करें, तो बारी का टाइमर यह आपके लिए तय कर देगा।"
 
@@ -13509,7 +13509,7 @@ msgid "camel.place.what.tie"
 msgstr "वोट बराबरी पर रहा, इसलिए बारी खत्म करने के कारण ऊँट आपको मिलता है। चुनें कि वह किस कारवाँ में शामिल हो: किन्हीं भी दो ऊँटों के बीच का संधि-बिंदु उस पर निर्माण करने वाले को एक अंक देता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8122
+#: src/routes/Game.tsx:8126
 msgid "camel.prompt.place.tie"
 msgstr "वोट बराबरी पर रहा, इसलिए बारी खत्म करने के लिए ऊँट अब आपको रखना है।"
 
@@ -13527,7 +13527,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "छकड़ा इस बारी में अपनी चाल पूरी कर चुका है।"
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7226
 msgid "The wagon is at the top level."
 msgstr "छकड़ा सबसे ऊँचे स्तर पर है।"
 
@@ -13638,11 +13638,11 @@ msgstr "ये कार्रवाइयों के बीच लगभग �
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "ये मूल खेल और शूरवीर को ठीक से खेलते हैं, और द्वीप के जहाज़ों तथा परिदृश्य की गोटियों के लिए सरल खेल पर लौट आते हैं।"
 
-#: src/routes/Game.tsx:5604
+#: src/routes/Game.tsx:5608
 msgid "This browser can't draw the board"
 msgstr "यह ब्राउज़र बोर्ड नहीं बना सकता"
 
-#: src/routes/Game.tsx:7624
+#: src/routes/Game.tsx:7628
 msgid "This card is never played. It already counts toward your score."
 msgstr "यह कार्ड कभी खेला नहीं जाता। यह पहले से ही आपके अंकों में गिना जाता है।"
 
@@ -13671,7 +13671,7 @@ msgstr "यह कस्टम नक्शा बिना समुद्र �
 msgid "This document is in English, the version that applies."
 msgstr "यह दस्तावेज़ अंग्रेज़ी में है, और यही संस्करण लागू होता है।"
 
-#: src/routes/Game.tsx:9420
+#: src/routes/Game.tsx:9424
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "इससे सबके लिए खेल समाप्त हो जाता है और टेबल लॉबी में लौट जाती है।"
 
@@ -13782,7 +13782,7 @@ msgstr "इस नक्शे पर इतने खिलाड़ी नह�
 msgid "mapIssue.fallback"
 msgstr "इस नक्शे में एक समस्या है जिसे निर्माता अभी बता नहीं सकता।"
 
-#: src/routes/Lobby.tsx:1717
+#: src/routes/Lobby.tsx:1719
 msgid "This map has no main island, so any island is allowed"
 msgstr "इस नक्शे में कोई मुख्य द्वीप नहीं है, इसलिए कोई भी द्वीप चलता है"
 
@@ -13795,7 +13795,7 @@ msgstr "इस नक्शे में सिर्फ़ एक बंदर�
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "हमलावर परिदृश्य के लिए इस नक्शे पर उत्पादक भीतरी भूभाग वाली बड़ी मुख्य भूमि चाहिए।"
 
-#: src/routes/Lobby.tsx:735
+#: src/routes/Lobby.tsx:737
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "इस नक्शे पर अधिकतम {seatsN} खिलाड़ी बैठ सकते हैं। ज़्यादा खिलाड़ियों के लिए बड़ा नक्शा चुनें।"
 
@@ -13909,7 +13909,7 @@ msgstr "तीन चेतावनियाँ, और अगली बार 
 msgid "log.barb.tied"
 msgstr "सबसे मज़बूत रक्षक के लिए बराबरी, हर एक को एक प्रगति कार्ड: {players}"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9274
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "सबसे मज़बूत रक्षक के लिए बराबरी: अपनी पसंद के ढेर से एक प्रगति कार्ड लें"
 
@@ -14009,11 +14009,11 @@ msgid "Timing"
 msgstr "कब खेलें"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5720
+#: src/routes/Game.tsx:5724
 msgid "hud.targetWithBoot"
 msgstr "{bootTargetVp} तक (पुराना जूता)"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5726
 msgid "to {targetVp}"
 msgstr "{targetVp} तक"
 
@@ -14021,12 +14021,12 @@ msgstr "{targetVp} तक"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "किसी जहाज़ को ले जाने के लिए बोर्ड पर <0>जहाज़ पर टैप करें</0> और जहाज़ ले जाएँ चुनें, फिर रोशन किए गए किसी समुद्री किनारे पर टैप करें। रद्द करने से वह वापस अपनी जगह आ जाता है।"
 
-#: src/routes/Game.tsx:6532
+#: src/routes/Game.tsx:6536
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "उस खिलाड़ी को"
 
-#: src/routes/Game.tsx:6538
+#: src/routes/Game.tsx:6542
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "पूरी टेबल को"
@@ -14270,7 +14270,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "राजद्रोह हमलावरों को इस तरह नहीं खिसका सकता। वह अलग-अलग टाइलों से दो लेकर उन्हें दो दूसरी बिना जीती तटीय टाइलों पर रखता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8443
+#: src/routes/Game.tsx:8447
 msgid "raiders.prompt.treason"
 msgstr "राजद्रोह की योजना आपको बनानी है।"
 
@@ -14291,7 +14291,7 @@ msgstr "फिर कोशिश की जा रही है…"
 msgid "Turn {0}"
 msgstr "बारी {0}"
 
-#: src/routes/Lobby.tsx:1538
+#: src/routes/Lobby.tsx:1540
 msgid "Turn order"
 msgstr "बारी का क्रम"
 
@@ -14304,7 +14304,7 @@ msgstr "बारी का क्रम"
 msgid "Turn the sound on"
 msgstr "आवाज़ चालू करें"
 
-#: src/routes/Lobby.tsx:1471
+#: src/routes/Lobby.tsx:1473
 msgid "Turn timer"
 msgstr "बारी का टाइमर"
 
@@ -14355,7 +14355,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "दो बंदरगाह अपने घाट एक ही जल टाइल पर रख देंगे।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8473
+#: src/routes/Game.tsx:8477
 msgid "raiders.prompt.landing"
 msgstr "दो टाइलों पर वह संख्या है और दोनों पर बराबर कम हमलावर हैं, इसलिए आप चुनते हैं कि हमलावर किस पर उतरे।"
 
@@ -14384,7 +14384,7 @@ msgid "camel.bid.coalition"
 msgstr "एक ही जगह बताने वाले दो या ज़्यादा बोलीदाता अपने वोट जोड़ते हैं, और उनके बीच का बहुमत सबसे बड़े अकेले बोलीदाता को हराता है। जगह बताने का यही मकसद है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8487
+#: src/routes/Game.tsx:8491
 msgid "explorers.prompt.pirateVictim"
 msgstr "दो खिलाड़ियों के जहाज़ उस टाइल के बगल में हैं। समुद्री डाकू किसे लूटे?"
 
@@ -14472,7 +14472,7 @@ msgid "Unplayed development cards."
 msgstr "बिना खेले विकास कार्ड।"
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1120
+#: src/routes/Lobby.tsx:1122
 msgid "Unrated"
 msgstr "बिना रेटिंग"
 
@@ -14484,7 +14484,7 @@ msgstr "जब तक बर्बर <0>एक बार</0> हमला न �
 msgid "Upgrade"
 msgstr "उन्नत करें"
 
-#: src/routes/Game.tsx:7207
+#: src/routes/Game.tsx:7211
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "उन्नत करें"
@@ -14497,7 +14497,7 @@ msgstr "सामान्य 3 और 2 के बजाय 2 अयस्क �
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "चलाने से पहले उन्नयन करें: {woodCost} लकड़ी, 1 भेड़ और 1 अयस्क।"
 
-#: src/routes/Game.tsx:7224
+#: src/routes/Game.tsx:7228
 msgid "Upgrade before the wagon starts moving."
 msgstr "छकड़े के चलना शुरू करने से पहले उन्नत करें।"
 
@@ -14520,7 +14520,7 @@ msgstr "चलाने से पहले स्तर {0} पर उन्न
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "उन्नयन <0>निर्माण के दौरान</0> खरीदे जाते हैं, चलाने के दौरान नहीं। एक बार में एक स्तर, कोई छलाँग नहीं, और नीचे लौटने का कोई रास्ता नहीं।"
 
-#: src/routes/Lobby.tsx:296
+#: src/routes/Lobby.tsx:298
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "लगाएँ"
@@ -14546,7 +14546,7 @@ msgstr "कोई खेल जाँचें"
 msgid "Verify a Game | Costanio"
 msgstr "कोई खेल जाँचें | Costanio"
 
-#: src/routes/Game.tsx:9730
+#: src/routes/Game.tsx:9734
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "पासों की जाँच करें"
@@ -14590,7 +14590,7 @@ msgstr "दो ऊँटों के बीच इस सीट की इम�
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "इस खिलाड़ी की बंदरगाहों पर खड़ी इमारतों के विजय अंक: बस्ती का 1, नगर के 2। बंदरगाह प्रमुख उसे मिलता है जो अकेले आगे हो, और सिर्फ़ तीन या उससे ज़्यादा होने पर।"
 
-#: src/routes/Game.tsx:9689
+#: src/routes/Game.tsx:9693
 msgid "View board"
 msgstr "बोर्ड देखें"
 
@@ -14602,11 +14602,11 @@ msgstr "प्रोफ़ाइल देखें"
 msgid "Volume"
 msgstr "आवाज़"
 
-#: src/routes/Game.tsx:9676
+#: src/routes/Game.tsx:9680
 msgid "Vote rematch"
 msgstr "दोबारा खेलने का वोट दें"
 
-#: src/routes/Game.tsx:9674
+#: src/routes/Game.tsx:9678
 msgid "Voted ✓"
 msgstr "वोट दिया ✓"
 
@@ -14646,7 +14646,7 @@ msgstr "आपके तीन मिशन निशानों और बो�
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "आपकी सीट के रंग के लिए, 10 मुफ़्त प्रीसेट के मुकाबले।"
 
-#: src/routes/Game.tsx:7184
+#: src/routes/Game.tsx:7188
 msgid "Wagon"
 msgstr "छकड़ा"
 
@@ -14655,7 +14655,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "छकड़ा"
 
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8565
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "छकड़ा"
@@ -14740,7 +14740,7 @@ msgstr "प्रतीक्षा में"
 msgid "Waiting for {waitingNames}…"
 msgstr "{waitingNames} की प्रतीक्षा…"
 
-#: src/routes/Lobby.tsx:1903
+#: src/routes/Lobby.tsx:1916
 msgid "Waiting for host…"
 msgstr "मेज़बान की प्रतीक्षा…"
 
@@ -14755,11 +14755,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "खिलाड़ियों के त्यागने की प्रतीक्षा।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8390
+#: src/routes/Game.tsx:8394
 msgid "raiders.steal.waiting"
 msgstr "दूसरे खिलाड़ियों के त्यागने की प्रतीक्षा। फिर चुनें।"
 
-#: src/routes/Game.tsx:6922
+#: src/routes/Game.tsx:6926
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "दीवार"
@@ -14817,7 +14817,7 @@ msgid "Watch replay"
 msgstr "रीप्ले देखें"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9715
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "रीप्ले देखें"
@@ -14831,7 +14831,7 @@ msgstr "यह खेल चाल-दर-चाल देखें"
 msgid "bot.character.Moriarty"
 msgstr "जो आगे है उस पर नज़र रखता है, और डाकू को वहाँ रखता है जहाँ चोट लगे।"
 
-#: src/routes/Lobby.tsx:1187
+#: src/routes/Lobby.tsx:1189
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "देख रहे हैं:"
@@ -14849,7 +14849,7 @@ msgstr "समर्थन के तरीके"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "यह पेज हम ही परोसते हैं, इसलिए यह दिखने से कम साबित करता है। वही जाँच एक ऐसी फ़ाइल में है जिसकी कोई निर्भरता नहीं और जिसे इंस्टॉल भी नहीं करना पड़ता। उसे सहेजें, अपना खेल लॉग सहेजें, और खुद चलाएँ।"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9048
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "सबसे कमज़ोर: {weakest}"
@@ -14868,7 +14868,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "विवाह"
 
-#: src/routes/Game.tsx:10337
+#: src/routes/Game.tsx:10341
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "विवाह: {recipient} को {target, plural, one {# कार्ड} other {# कार्ड}} दें"
 
@@ -15099,7 +15099,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "प्रस्ताव वापस लें"
 
-#: src/routes/Lobby.tsx:1247
+#: src/routes/Lobby.tsx:1249
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "द्वीप के बिना जहाज़ नहीं होते, इसलिए इस नक्शे की बाहरी भूमि तक नहीं पहुँचा जा सकता। द्वीप बंद करने के लिए इनमें से कोई नक्शा चुनें, या द्वीप चालू रखने के लिए वापस जाएँ।"
 
@@ -15177,7 +15177,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "समृद्धि वर्ष"
 
-#: src/routes/Game.tsx:10535
+#: src/routes/Game.tsx:10539
 msgid "Year of Plenty: pick 2 resources"
 msgstr "समृद्धि वर्ष: 2 संसाधन चुनें"
 
@@ -15462,12 +15462,12 @@ msgstr "आपने यह कार्ड खींचा"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "यह आपको लड़ाई में खोए हर घुड़सवार पर 3, बंदियों के बँटवारे में पासा फेंककर खाली हाथ रहने पर 3, राजद्रोह से 2, और समुद्री व्यापार से मिलता है।"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6366
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "आपको मिलेगा"
 
-#: src/routes/Game.tsx:6411
+#: src/routes/Game.tsx:6415
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "आप देंगे"
@@ -15536,8 +15536,8 @@ msgstr "आप अपने तीनों पुल बना चुके ह
 msgid "You have cards to discard"
 msgstr "आपको कार्ड त्यागने हैं"
 
-#: src/routes/Game.tsx:10365
-#: src/routes/Game.tsx:10399
+#: src/routes/Game.tsx:10369
+#: src/routes/Game.tsx:10403
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "आपने सभी {target, plural, one {# कार्ड चुन लिया है} other {# कार्ड चुन लिए हैं}}"
 
@@ -15655,16 +15655,16 @@ msgstr "आपके पास कोई जहाज़ नहीं बचा�
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "पानी पर आपका कोई जहाज़ नहीं है। अपनी किसी बंदरगाह बस्ती के बगल में एक बनाएँ।"
 
-#: src/routes/Game.tsx:10275
+#: src/routes/Game.tsx:10279
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "आपने सभी {count, plural, one {# कार्ड चुन लिया है} other {# कार्ड चुन लिए हैं}}"
 
-#: src/routes/Game.tsx:10560
+#: src/routes/Game.tsx:10564
 msgid "You have picked both cards"
 msgstr "आपने दोनों कार्ड चुन लिए हैं"
 
-#: src/routes/Game.tsx:9894
-#: src/routes/Game.tsx:9931
+#: src/routes/Game.tsx:9898
+#: src/routes/Game.tsx:9935
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "आपने सभी {need, plural, one {# कार्ड ले लिया है} other {# कार्ड ले लिए हैं}}"
 
@@ -15713,7 +15713,7 @@ msgstr "आपके पास कोई अयस्क नहीं है"
 msgid "card.holdNone.paper"
 msgstr "आपके पास कोई कागज़ नहीं है"
 
-#: src/routes/Game.tsx:10046
+#: src/routes/Game.tsx:10050
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "आपके पास देने के लिए कोई संसाधन नहीं है, इसलिए इससे कोई मजबूर नहीं होगा।"
 
@@ -15754,11 +15754,11 @@ msgstr "आप अधिकतम {FISH_TILE_CAP} टाइलें रख स�
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "आप <0>अधिकतम सात टाइलें</0> रख सकते हैं। यह टाइलों की गिनती है, मछली की नहीं: सात 3-मछली टाइलें इक्कीस मछली हैं और बिल्कुल वैध हैं। जो खिलाड़ी पहले से सीमा पर है वह <1>और कुछ नहीं खींचता</1>; इसके बजाय पकड़ उसकी किसी 1-मछली टाइल को नई से बदल सकती है, बारी में एक बार। पुराना जूता टाइल नहीं है और सात में नहीं गिना जाता।"
 
-#: src/routes/Game.tsx:9312
+#: src/routes/Game.tsx:9316
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "आप ज़्यादा से ज़्यादा 4 प्रगति कार्ड रख सकते हैं। एक त्यागें, या इसे बंद करके उसके बदले एक खेलें, जो बराबर ही गिना जाता है।"
 
-#: src/routes/Game.tsx:9317
+#: src/routes/Game.tsx:9321
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "आप ज़्यादा से ज़्यादा 4 प्रगति कार्ड रख सकते हैं। एक त्यागें। कार्ड खेलना भी उतना ही गिना जाता है, लेकिन केवल अपनी बारी में रोल के बाद।"
 
@@ -15882,12 +15882,12 @@ msgid "reveal.you.played"
 msgstr "आपने यह कार्ड खेला"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8445
+#: src/routes/Game.tsx:8449
 msgid "raiders.prompt.steal"
 msgstr "आपने 7 फेंका। चुनें कि किससे कार्ड चुराना है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8505
+#: src/routes/Game.tsx:8509
 msgid "explorers.prompt.pirate"
 msgstr "आपने 7 फेंका। अपना समुद्री डाकू जहाज़ किसी रोशन समुद्री टाइल पर रखें: वह उस खिलाड़ी से कार्ड चुराता है जिसका जहाज़ उसके बगल में है, और पास से गुज़रने वाले जहाज़ों से नज़राना वसूलता है।"
 
@@ -15918,7 +15918,7 @@ msgid "camel.place.what"
 msgstr "आपने वोट जीता। चुनें कि ऊँट किस कारवाँ में शामिल हो: किन्हीं भी दो ऊँटों के बीच का संधि-बिंदु उस पर निर्माण करने वाले को एक अंक देता है।"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8126
+#: src/routes/Game.tsx:8130
 msgid "camel.prompt.place"
 msgstr "आपने वोट जीता। ऊँट अब आपको रखना है।"
 
@@ -16094,11 +16094,11 @@ msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "आपके नक्शे"
 
-#: src/routes/Game.tsx:5675
+#: src/routes/Game.tsx:5679
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "आपकी चालें टेबल तक नहीं पहुँच रहीं। अभी फिर से जोड़ा जा रहा है; आपकी सीट रोकी हुई है, इसलिए कुछ नहीं खोता।"
 
-#: src/routes/Lobby.tsx:2039
+#: src/routes/Lobby.tsx:2052
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "आपका नाम"
@@ -16108,7 +16108,7 @@ msgstr "आपका नाम"
 msgid "error.NAME_LOCKED"
 msgstr "आपका नाम लॉक है। किसी मॉडरेटर से संपर्क करें।"
 
-#: src/routes/Lobby.tsx:2009
+#: src/routes/Lobby.tsx:2022
 msgid "Your name, color & decoration"
 msgstr "आपका नाम, रंग और सजावट"
 
@@ -16125,11 +16125,11 @@ msgstr "आपका प्रस्ताव"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "आपके अपने समुद्री डाकू जहाज़ को किसी नई जगह जाना होगा।"
 
-#: src/routes/Game.tsx:9307
+#: src/routes/Game.tsx:9311
 msgid "Your progress hand is full"
 msgstr "आपका प्रगति कार्ड हाथ भरा है"
 
-#: src/routes/Game.tsx:9353
+#: src/routes/Game.tsx:9357
 msgid "Your progress hand is over the limit."
 msgstr "आपका प्रगति कार्ड हाथ सीमा से ऊपर है।"
 
@@ -16150,7 +16150,7 @@ msgstr "आपके घुड़सवार"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "आपका स्कोर आपके सबसे अच्छे केवल-सड़क मार्ग और आपके सबसे अच्छे मिश्रित मार्ग में से <0>बेहतर</0> वाला होता है, इसलिए जहाज़ जोड़ने से आपका स्कोर कभी खराब नहीं हो सकता।"
 
-#: src/routes/Lobby.tsx:2018
+#: src/routes/Lobby.tsx:2031
 msgid "Your seat"
 msgstr "आपकी सीट"
 
@@ -16163,7 +16163,7 @@ msgstr "आपका सत्र समाप्त हो गया। कृ�
 msgid "Your ships do not reach this edge yet."
 msgstr "आपके जहाज़ अभी इस किनारे तक नहीं पहुँचते।"
 
-#: src/routes/Game.tsx:7178
+#: src/routes/Game.tsx:7182
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "आपके जहाज़, मिशन, और चाल चरण"
 
@@ -16191,7 +16191,7 @@ msgid "Your turn · {vp} VP"
 msgstr "आपकी बारी · {vp} वि.अं."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8711
 msgid "raiders.prompt.mustLeave"
 msgstr "जब तक किले से निकल सकने वाला कोई घुड़सवार वहाँ खड़ा है, आपकी बारी खत्म नहीं हो सकती।"
 
@@ -16223,7 +16223,7 @@ msgstr "आपका छकड़ा बोर्ड पर नहीं है�
 msgid "error.WAGON_LEVEL"
 msgstr "आपका छकड़ा इसके लिए पर्याप्त उन्नत नहीं है।"
 
-#: src/routes/Game.tsx:7190
+#: src/routes/Game.tsx:7194
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "आपका छकड़ा इस बारी में चल सकता है। बारी खत्म करने पर वह जहाँ है वहीं रहता है।"
 
