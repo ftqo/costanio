@@ -43,9 +43,9 @@ func playTurn(t *testing.T, s *State) []Event {
 	return append(log, step(t, s, Command{Player: s.Cur, Type: CmdEndTurn})...)
 }
 
-// The paired-player rule's order at five and six seats, the published "third
-// player to the left", and its half-table extension beyond: lead, paired seat,
-// then the lead's left neighbour leads.
+// The paired-player order at five through nine seats, the paired seat half the
+// table to the lead's left: lead, paired seat, then the lead's left neighbour
+// leads.
 func TestPairedTurnOrder(t *testing.T) {
 	for _, tc := range []struct {
 		players int
