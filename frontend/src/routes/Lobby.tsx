@@ -13,7 +13,8 @@ import {
   Globe,
   LockSimple,
 } from "@/lib/icons";
-import { ProfileMenu, avatarColor } from "@/components/SiteHeader";
+import { ProfileMenu } from "@/components/SiteHeader";
+import { seatColor } from "@/lib/hexgeo";
 import { ActivitySafeLink } from "@/components/ActivitySafeLink";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
 import { ExpansionShelf } from "@/components/lobby/ExpansionShelf";
@@ -24,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { DecoratedName, DecorationPreview } from "@/components/DecoratedName";
 import { ChatText } from "@/components/game/ChatText";
+import { chatSenderColor } from "@/lib/chatSenderColor";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { inActivityMode } from "@/lib/activity";
 import { shouldEnterGame } from "@/lib/enterGame";
@@ -1082,7 +1084,7 @@ export function Lobby() {
                     </button>
                   )}
                   <Avatar
-                    color={s.color || avatarColor(s.user_id)}
+                    color={s.color || seatColor(s.no)}
                     src={s.avatar || undefined}
                     name={s.user_name}
                     size={54}
@@ -1848,7 +1850,18 @@ export function Lobby() {
                     <span>
                       <b
                         className="font-semibold text-(--swatch)"
-                        style={{ "--swatch": avatarColor(c.user_id) } as React.CSSProperties}
+                        style={
+                          {
+                            // The seat card's colour, so a name in chat
+                            // matches its seat (and its pieces once dealt).
+                            "--swatch": chatSenderColor(
+                              c.user_id,
+                              summary?.seats,
+                              (no) =>
+                                summary?.seats.find((s) => s.no === no)?.color || seatColor(no),
+                            ),
+                          } as React.CSSProperties
+                        }
                       >
                         {c.from}
                       </b>
