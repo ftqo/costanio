@@ -313,6 +313,9 @@ func decideOfferTrade(s *State, cmd Command) ([]Event, error) {
 	if err := requireBuildTurn(s, cmd.Player); err != nil {
 		return nil, err
 	}
+	if s.PairedTurn {
+		return nil, ErrPairedNoTrade
+	}
 	d, err := decodeCmd[TradeOfferedData](cmd.Data)
 	if err != nil {
 		return nil, err

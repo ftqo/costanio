@@ -219,6 +219,15 @@ type GameConfig struct {
 	// (default) shuffles; "lobby" keeps seat/join order. The lobby applies it
 	// by permuting seats; the engine never reads it.
 	TurnOrder string `json:"turn_order,omitempty"`
+	// TurnMode selects the turn structure at five or more seats. "paired"
+	// (TurnModePaired) plays the paired-player rule: after each turn's player
+	// (the lead) finishes, the seat PairOffset places to their left takes a
+	// second, shorter turn in the same round, with no roll and no trading with
+	// other players (docs/rules/base.md, "Five to ten players"). Empty is the
+	// plain sequential order every game was played with before the rule
+	// existed, so older logs replay unchanged; the lobby writes "paired" into
+	// every new game. Ignored below five seats.
+	TurnMode string `json:"turn_mode,omitempty"`
 	// FriendlyRobber, when set, shields players still at their starting score
 	// (public VP <= State.FriendlyRobberMaxVP: 2, or 3 where setup deals a city)
 	// from the robber: they cannot be stolen from, and the robber may not be
@@ -284,6 +293,23 @@ const (
 	TurnOrderLobby  = "lobby"
 	TurnOrderRandom = "random"
 )
+
+// TurnModePaired is GameConfig.TurnMode's paired-player rule.
+const TurnModePaired = "paired"
+
+// PairedMinPlayers is the table size from which the paired-player rule applies.
+const PairedMinPlayers = 5
+
+// PairedTurns reports whether this game plays paired turns.
+func (c GameConfig) PairedTurns() bool {
+	return c.TurnMode == TurnModePaired && c.Players >= PairedMinPlayers
+}
+
+// PairOffset is how many seats to the lead's left the paired seat sits: the
+// published rule's "third player to the left" at five and six seats, and half
+// the table, rounded up, beyond that, which is the same number at five and six
+// and keeps a seat's paired turn as far from its own lead turn as it can be.
+func PairOffset(players int) int { return (players + 1) / 2 }
 
 // Hand is a resource multiset, indexed by board.Resource (index 0 unused).
 type Hand [6]int

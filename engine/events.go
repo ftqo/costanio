@@ -63,6 +63,12 @@ type StartingResData struct {
 
 type TurnStartedData struct {
 	Player PlayerID `json:"player"`
+	// Paired marks the paired seat's turn, which follows the lead's in the same
+	// round with no roll (GameConfig.TurnMode). Absent on every lead turn.
+	Paired bool `json:"paired,omitempty"`
+	// Lead is the seat whose roll this paired turn follows, set only with
+	// Paired, so a reader of the log needs no seat arithmetic.
+	Lead *PlayerID `json:"lead,omitempty"`
 }
 
 type DiceRolledData struct {

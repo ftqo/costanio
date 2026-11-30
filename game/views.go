@@ -258,14 +258,17 @@ type LegalView struct {
 
 // FullView is the complete redacted state for one viewer, sent on (re)connect.
 type FullView struct {
-	Seq             int                     `json:"seq"`
-	Viewer          engine.PlayerID         `json:"viewer"`
-	Config          engine.GameConfig       `json:"config"`
-	Phase           engine.Phase            `json:"phase"`
-	Cur             engine.PlayerID         `json:"cur"`
-	SetupRound      int                     `json:"setup_round"`
-	NeedRoad        bool                    `json:"need_road"`
-	Rolled          bool                    `json:"rolled"`
+	Seq        int               `json:"seq"`
+	Viewer     engine.PlayerID   `json:"viewer"`
+	Config     engine.GameConfig `json:"config"`
+	Phase      engine.Phase      `json:"phase"`
+	Cur        engine.PlayerID   `json:"cur"`
+	SetupRound int               `json:"setup_round"`
+	NeedRoad   bool              `json:"need_road"`
+	Rolled     bool              `json:"rolled"`
+	// PairedTurn: Cur is taking the paired seat's turn (GameConfig.TurnMode),
+	// which has no roll and no trading with other players.
+	PairedTurn      bool                    `json:"paired_turn,omitempty"`
 	RobberPending   bool                    `json:"robber_pending"`
 	PendingDiscards map[engine.PlayerID]int `json:"pending_discards,omitempty"`
 	Board           *board.Board            `json:"board"`
@@ -436,6 +439,7 @@ func newFullViewLegal(s *engine.State, viewer engine.PlayerID, acting bool, lega
 		SetupRound:    s.SetupRound,
 		NeedRoad:      s.NeedRoad,
 		Rolled:        s.Rolled,
+		PairedTurn:    s.PairedTurn,
 		RobberPending: s.RobberPending,
 		Bank:          s.Bank,
 		DevDeckCount:  s.DevDeck.Count(),

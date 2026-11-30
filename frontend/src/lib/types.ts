@@ -592,6 +592,12 @@ export interface FullView {
   setup_round?: number;
   need_road?: boolean;
   rolled?: boolean;
+  /**
+   * The seat on turn is taking the paired turn that follows another seat's
+   * roll at five or more players: no roll of its own, and no trading with
+   * other players (the bank and harbours stay open). engine GameConfig.TurnMode.
+   */
+  paired_turn?: boolean;
   robber_pending?: boolean;
   pending_discards?: Record<number, number>;
   board: Board;

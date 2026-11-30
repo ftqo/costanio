@@ -380,6 +380,11 @@ export const ERROR_COPY: Record<string, Copy> = {
     id: "error.BUILDING_OVER",
     message: "You can't build or trade any more this turn. The Movement phase is a one way door.",
   }),
+  PAIRED_NO_TRADE: msg({
+    id: "error.PAIRED_NO_TRADE",
+    message:
+      "On a paired turn you can trade with the bank and harbours, but not with other players.",
+  }),
   SHIP_NEEDS_WATER: msg({
     id: "error.SHIP_NEEDS_WATER",
     message: "Ships go on water. A coastal edge counts; two land hexes don't.",

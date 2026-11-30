@@ -173,6 +173,7 @@ func init() {
 	RegisterErrorCode(ErrNoResponse, "NO_RESPONSE")
 	RegisterErrorCode(ErrModulePending, "MODULE_PENDING")
 	RegisterErrorCode(ErrBuildingOver, "BUILDING_OVER")
+	RegisterErrorCode(ErrPairedNoTrade, "PAIRED_NO_TRADE")
 	// The rest of the base game's refusals.
 	RegisterErrorCode(ErrBadPlacement, "BAD_PLACEMENT")
 	RegisterErrorCode(ErrTooClose, "TOO_CLOSE")
