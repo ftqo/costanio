@@ -310,3 +310,119 @@ test("only one tip is open at a time", () => {
   expect(tips).toHaveLength(1);
   expect(tips[0].textContent).toBe("Brick");
 });
+
+// Inside the Discord Activity the app is a cross-origin iframe, and a cursor
+// that crosses the frame's edge quickly can leave without the trigger hearing a
+// `pointerout`. When it comes back in elsewhere, the frame sees a `pointerover`
+// from nowhere (no relatedTarget), so React synthesizes an enter there and no
+// leave on the old trigger. These replay that: the trigger never gets its out.
+function mountWithElsewhere() {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  root = createRoot(host);
+  act(() =>
+    root!.render(
+      <div>
+        <Tip title="Road">
+          <span id="trigger">hover me</span>
+        </Tip>
+        <p id="elsewhere">elsewhere</p>
+      </div>,
+    ),
+  );
+  return {
+    trigger: host.querySelector("#trigger")!,
+    elsewhere: host.querySelector("#elsewhere")!,
+  };
+}
+
+const tooltip = () => document.body.querySelector('[role="tooltip"]');
+const mouse = (type: string, init: PointerEventInit = {}) =>
+  new PointerEvent(type, { bubbles: true, pointerType: "mouse", ...init });
+
+test("a lost leave: the pointer re-entering elsewhere closes the tip", () => {
+  const { trigger, elsewhere } = mountWithElsewhere();
+  act(() => {
+    trigger.dispatchEvent(mouse("pointerover"));
+  });
+  expect(tooltip()).not.toBeNull();
+  act(() => {
+    elsewhere.dispatchEvent(mouse("pointerover", { relatedTarget: null }));
+  });
+  expect(tooltip()).toBeNull();
+});
+
+test("a lost leave: a move over something else closes the tip", () => {
+  const { trigger, elsewhere } = mountWithElsewhere();
+  act(() => {
+    trigger.dispatchEvent(mouse("pointerover"));
+  });
+  act(() => {
+    elsewhere.dispatchEvent(mouse("pointermove"));
+  });
+  expect(tooltip()).toBeNull();
+});
+
+test("a lost leave: the frame losing focus closes the tip", () => {
+  const { trigger } = mountWithElsewhere();
+  act(() => {
+    trigger.dispatchEvent(mouse("pointerover"));
+  });
+  act(() => {
+    window.dispatchEvent(new FocusEvent("blur"));
+  });
+  expect(tooltip()).toBeNull();
+});
+
+test("a quick sweep across two tips leaves neither up once the pointer is elsewhere", () => {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  root = createRoot(host);
+  act(() =>
+    root!.render(
+      <div>
+        <Tip title="Road">
+          <span id="a">a</span>
+        </Tip>
+        <Tip title="City">
+          <span id="b">b</span>
+        </Tip>
+        <p id="elsewhere">elsewhere</p>
+      </div>,
+    ),
+  );
+  const [a, b, elsewhere] = ["#a", "#b", "#elsewhere"].map((s) => host!.querySelector(s)!);
+  act(() => {
+    a.dispatchEvent(mouse("pointerover"));
+  });
+  act(() => {
+    b.dispatchEvent(mouse("pointerover", { relatedTarget: null }));
+  });
+  expect(tooltip()?.textContent).toBe("City");
+  act(() => {
+    elsewhere.dispatchEvent(mouse("pointerover", { relatedTarget: null }));
+  });
+  expect(tooltip()).toBeNull();
+});
+
+test("a moving pointer inside the trigger keeps the tip", () => {
+  const { trigger } = mountWithElsewhere();
+  act(() => {
+    trigger.dispatchEvent(mouse("pointerover"));
+  });
+  act(() => {
+    trigger.dispatchEvent(mouse("pointermove"));
+  });
+  expect(tooltip()?.textContent).toBe("Road");
+});
+
+test("a tip opened by keyboard focus ignores the mouse moving elsewhere", () => {
+  const { trigger, elsewhere } = mountWithElsewhere();
+  act(() => {
+    trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  });
+  act(() => {
+    elsewhere.dispatchEvent(mouse("pointermove"));
+  });
+  expect(tooltip()?.textContent).toBe("Road");
+});
