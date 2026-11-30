@@ -11,6 +11,7 @@ import {
   type LongPressHandlers,
 } from "@/lib/touch";
 import { useExplaining, answerGiven } from "@/lib/explainMode";
+import { useHoverGuard } from "@/lib/hoverGuard";
 
 /**
  * How long after a press a focus still counts as part of that press. Focus
@@ -151,6 +152,9 @@ export function Tip({
   const [pos, setPos] = React.useState<{ left: number; top: number } | null>(null);
   // Opened by a deliberate gesture, so it outlives the gesture.
   const [sticky, setSticky] = React.useState(false);
+  // Opened by the pointer arriving, so a lost leave has a second way out (see
+  // lib/hoverGuard). A tip opened by focus alone does not follow the mouse.
+  const [hovered, setHovered] = React.useState(false);
   const noHover = useNoHover();
   const explaining = useExplaining();
   const id = React.useId();
@@ -163,6 +167,7 @@ export function Tip({
     setAnchor(null);
     setPos(null);
     setSticky(false);
+    setHovered(false);
     if (current === hideRef.current) current = null;
   }, []);
   // A stable handle on `hide` for the module's one-open-tip slot to compare.
@@ -195,6 +200,7 @@ export function Tip({
    * re-cloned each render.
    */
   const hoverOut = React.useCallback(() => {
+    setHovered(false);
     setSticky((s) => {
       if (!s) {
         setAnchor(null);
@@ -204,6 +210,12 @@ export function Tip({
       return s;
     });
   }, []);
+
+  /** Hover's entry: `show`, remembering the pointer is why it is open. */
+  const hoverIn = React.useCallback(() => {
+    show();
+    setHovered(true);
+  }, [show]);
 
   const openSticky = React.useCallback(() => {
     // A second press on the same trigger closes what it opened.
@@ -251,6 +263,11 @@ export function Tip({
    * focus or a sticky tap.
    */
   const open = anchor !== null;
+
+  // The leave this tip depends on can be lost (the Discord Activity's iframe
+  // edge, chiefly), and a lost leave left the tip up for good. While a
+  // hover-opened tip is up, any sign the pointer is elsewhere closes it too.
+  useHoverGuard(open && hovered && !sticky, ref, hoverOut);
   React.useEffect(() => {
     if (!open) return;
     const reanchor = () => {
@@ -371,7 +388,7 @@ export function Tip({
     onClickCapture: handlers.onClickCapture,
     // Hover events only where hover is real; on a coarse pointer they fire once
     // on touchdown and never leave.
-    onPointerEnter: noHover ? undefined : () => show(),
+    onPointerEnter: noHover ? undefined : hoverIn,
     onPointerLeave: noHover ? undefined : hoverOut,
     // Focus, except when it is the press already being handled.
     //

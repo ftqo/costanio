@@ -289,6 +289,7 @@ import {
 } from "@/lib/board3d/markers";
 import { isClick, pickAt, pickTap, INFO_SNAP_RADIUS, type Snappable } from "@/lib/board3d/picking";
 import { hoverPickAt, type Body } from "@/lib/board3d/hoverPick";
+import { watchHoverExit } from "@/lib/hoverGuard";
 import { flatFitPoints } from "@/lib/board3d/fit";
 import { projectToFrame, type Projector } from "@/lib/board3d/project";
 import {
@@ -3296,6 +3297,16 @@ export const Board3D = React.memo(function Board3D({
     canvas.addEventListener("pointerup", onPointerUp);
     canvas.addEventListener("pointercancel", onPointerLeave);
     canvas.addEventListener("pointerleave", onPointerLeave);
+    // The leave above can be lost at the Discord Activity's iframe edge, which
+    // left the piece card and the build preview up after the pointer had gone.
+    // While the board thinks it holds the pointer, any sign it is elsewhere
+    // counts as the leave (see lib/hoverGuard).
+    const stopExitWatch = watchHoverExit(
+      () => canvas,
+      () => {
+        if (pointerOn) onPointerLeave();
+      },
+    );
 
     /**
      * Keep the board framed as the window's shape changes. The camera distance
@@ -3524,6 +3535,7 @@ export const Board3D = React.memo(function Board3D({
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerLeave);
       canvas.removeEventListener("pointerleave", onPointerLeave);
+      stopExitWatch();
       // A pending dwell would put a card up for a board that is gone.
       clearInfoTimer();
       // Same for a hold.
