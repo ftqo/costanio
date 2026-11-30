@@ -21,7 +21,7 @@ msgstr "-2 переможні очки за місце серед гравців
 msgid "…or build a counter-offer from your hand below"
 msgstr "…або склади зустрічну пропозицію з руки нижче"
 
-#: src/routes/Lobby.tsx:1911
+#: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· для початку потрібно {MIN_PLAYERS}"
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "«Вже займаєш» означає <0>будь-яку</0> твою будівлю, що вже торкається того суходолу, і кожен острів платить тобі <1>один раз</1>, скільки б поселень ти там потім не збудував."
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6873
+#: src/routes/Game.tsx:6877
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {залишилася # карта в колоді} few {залишилося # карти в колоді} many {залишилося # карт в колоді} other {залишилося # карти в колоді}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, one {залишилася # карта в колоді} few 
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8246
-#: src/routes/Game.tsx:8402
-#: src/routes/Game.tsx:9563
+#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8406
+#: src/routes/Game.tsx:9567
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# карта} few {# карти} many {# карт} other {# карти}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr ""
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2127
+#: src/routes/Lobby.tsx:2140
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (щоб відкрити, бустни сервер)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2128
+#: src/routes/Lobby.tsx:2141
 msgid "{0} (support to unlock)"
 msgstr "{0} (щоб відкрити, підтримай проєкт)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2073
+#: src/routes/Lobby.tsx:2086
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (колір для прихильників)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2088
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (надто схожий на колір іншого гравця)"
 
@@ -326,13 +326,13 @@ msgstr "{0} перемагає"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9745
+#: src/routes/Game.tsx:9749
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} хочуть реванш"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9740
+#: src/routes/Game.tsx:9744
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} хочуть реванш, натисни «Реванш», щоб почати"
 
@@ -392,7 +392,7 @@ msgstr "{defense} <0>проти</0> {cities}"
 msgid "{failures} failing"
 msgstr "Не пройдено: {failures}"
 
-#: src/routes/Game.tsx:9042
+#: src/routes/Game.tsx:9046
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# лицар} few {# лицарі} many {# лицарів} other {# лицаря}}"
 
@@ -447,7 +447,7 @@ msgstr "{hurried, plural, one {ще # місце за дві риби} few {ще
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · у черзі: {pool}"
 
-#: src/routes/Game.tsx:7530
+#: src/routes/Game.tsx:7534
 msgid "{label}, {total}"
 msgstr ""
 
@@ -703,12 +703,12 @@ msgstr "{name}: зараз на полі немає жодної законно�
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: клітинка {pos} з 7, вартість {vp} ПО"
 
-#: src/routes/Game.tsx:7607
-#: src/routes/Game.tsx:7736
+#: src/routes/Game.tsx:7611
+#: src/routes/Game.tsx:7740
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, не можна зіграти: {reason}"
 
-#: src/routes/Game.tsx:7609
+#: src/routes/Game.tsx:7613
 msgid "{named}, warning: {warn}"
 msgstr "{named}, попередження: {warn}"
 
@@ -717,11 +717,11 @@ msgstr "{named}, попередження: {warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr ""
 
-#: src/routes/Game.tsx:9097
+#: src/routes/Game.tsx:9101
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {Будівництво доріг: розмісти ще # безкоштовну дорогу або корабель} few {Будівництво доріг: розмісти ще # безкоштовні дороги або кораблі} many {Будівництво доріг: розмісти ще # безкоштовних доріг або кораблів} other {Будівництво доріг: розмісти ще # безкоштовної дороги або корабля}}"
 
-#: src/routes/Game.tsx:9103
+#: src/routes/Game.tsx:9107
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {Будівництво доріг: розмісти ще # безкоштовну дорогу} few {Будівництво доріг: розмісти ще # безкоштовні дороги} many {Будівництво доріг: розмісти ще # безкоштовних доріг} other {Будівництво доріг: розмісти ще # безкоштовної дороги}}"
 
@@ -1881,7 +1881,7 @@ msgstr "Поселення гравця {player} <0/> знову стоїть <1
 msgid "log.rivers.poorest"
 msgstr "{players}: у кожного жетон «Найбідніший поселенець»"
 
-#: src/routes/Lobby.tsx:1924
+#: src/routes/Lobby.tsx:1937
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} стане господарем і візьме керування лобі. Ти збережеш своє місце, але втратиш права господаря."
 
@@ -1907,7 +1907,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 будь-що"
 
-#: src/routes/Game.tsx:7558
+#: src/routes/Game.tsx:7562
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# карту можна зіграти зараз} few {# карти можна зіграти зараз} many {# карт можна зіграти зараз} other {# карти можна зіграти зараз}}, {locked, plural, one {# куплено цього ходу.} few {# куплено цього ходу.} many {# куплено цього ходу.} other {# куплено цього ходу.}}"
 
@@ -1925,7 +1925,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# гравець} few {# гравці} many {# гравців} other {# гравця}}"
 
-#: src/routes/Lobby.tsx:1908
+#: src/routes/Lobby.tsx:1921
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} за столом · {openSeats} вільних"
 
@@ -1983,27 +1983,27 @@ msgstr "{total} ПО"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {зіграно # гру} few {зіграно # гри} many {зіграно # ігор} other {зіграно # гри}}"
 
-#: src/routes/Game.tsx:7375
+#: src/routes/Game.tsx:7379
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: рівень {lvl} з 5"
 
-#: src/routes/Game.tsx:7374
+#: src/routes/Game.tsx:7378
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: рівень {lvl} з 5, метрополія"
 
-#: src/routes/Game.tsx:7370
+#: src/routes/Game.tsx:7374
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: рівень {lvl} з 5, метрополія. Покращити за допомогою «Крана»."
 
-#: src/routes/Game.tsx:7377
+#: src/routes/Game.tsx:7381
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: рівень {lvl} з 5, метрополія. Покращити."
 
-#: src/routes/Game.tsx:7371
+#: src/routes/Game.tsx:7375
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: рівень {lvl} з 5. Покращити за допомогою «Крана»."
 
-#: src/routes/Game.tsx:7378
+#: src/routes/Game.tsx:7382
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: рівень {lvl} з 5. Покращити."
 
@@ -2051,23 +2051,23 @@ msgstr "{victimName} не має пшениці"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} не має дерева"
 
-#: src/routes/Game.tsx:8290
+#: src/routes/Game.tsx:8294
 msgid "{vp} VP"
 msgstr "{vp} ПО"
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9824
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} ПО · {cards, plural, one {# карта} few {# карти} many {# карт} other {# карти}}"
 
-#: src/routes/Game.tsx:9051
+#: src/routes/Game.tsx:9055
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} віддає лицаря на свій вибір"
 
-#: src/routes/Game.tsx:9174
+#: src/routes/Game.tsx:9178
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} грає «Дезертира»: торкнися одного зі своїх лицарів, щоб віддати його"
 
-#: src/routes/Game.tsx:9630
+#: src/routes/Game.tsx:9634
 msgid "{who} wins!"
 msgstr "{who} перемагає!"
 
@@ -2803,7 +2803,7 @@ msgstr "13 очок"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 звичайних, 8 спеціальних)"
 
-#: src/routes/Game.tsx:7033
+#: src/routes/Game.tsx:7037
 msgid "2 gold buys a resource"
 msgstr "2 золота купують ресурс"
 
@@ -2948,7 +2948,7 @@ msgstr "Варвар не може там стояти."
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "Твоє місце грає бот. Повернися на нього, перш ніж робити хід."
 
-#: src/routes/Game.tsx:5904
+#: src/routes/Game.tsx:5908
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "Твоє місце займе бот, а ти й далі спостерігатимеш за столом. Якщо він зробить хід, ця гра не зарахується до твого рейтингу."
 
@@ -3030,7 +3030,7 @@ msgstr "Розрив зв’язку не пропускає твій хід о�
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "Гру, яка триває надзвичайно довго, <0>завершують примусово</0>, і перемога дістається лідеру за найбільшою кількістю очок, далі за містами, поселеннями, зіграними лицарями й найдовшою дорогою."
 
-#: src/routes/Game.tsx:10247
+#: src/routes/Game.tsx:10251
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "Золота копальня, з якою ти межуєш, дала дохід. Золото виплачується ресурсами на твій вибір."
 
@@ -3038,11 +3038,11 @@ msgstr "Золота копальня, з якою ти межуєш, дала �
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "Золотий гекс платить сусіднім забудовникам <0>вільним вибором будь-яких ресурсів</0>: один за кожне сусіднє поселення, два за кожне сусіднє місто. Золотий гекс <1>під розбійником</1> не дає нічого, як і будь-який інший."
 
-#: src/routes/Lobby.tsx:922
+#: src/routes/Lobby.tsx:924
 msgid "A guest is seated; public is Discord-only"
 msgstr "За столом є гість, публічні столи лише для Discord"
 
-#: src/routes/Lobby.tsx:945
+#: src/routes/Lobby.tsx:947
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "За столом є гість. Прибери його, щоб зробити цей стіл публічним."
 
@@ -3164,7 +3164,7 @@ msgid "log.raiders.landedAt"
 msgstr "Нападник висаджується на берег <0/> <1>на {num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8468
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.landingNumber"
 msgstr "Нападник висаджується на гекс із числом {n}. Прибережних гексів із числом {n} і однаково малою кількістю нападників: {count}. Торкнися того, куди він висадиться."
 
@@ -3269,7 +3269,7 @@ msgstr "Корабель, що закінчив крок на одному з й
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "Корабель, обидва кінці якого зайняті, зазвичай застиг, але є два винятки, які варто знати. <0>Кільце з кораблів, на якому немає жодної твоєї будівлі</0>, рухається повністю, кожен корабель у ньому. А маршрут, який виходить з одного твого поселення й повертається до нього ж, без інших будівель на ньому, лишає вільними <1>два кораблі, що торкаються цього поселення</1>. По-справжньому заблокований лише ланцюг, що несе <2>дві або більше</2> твоїх будівель."
 
-#: src/routes/Lobby.tsx:2156
+#: src/routes/Lobby.tsx:2169
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "Одна іскра за кожен спосіб підтримки: рожева за буст, синя за Discord, жовта за Ko-fi."
 
@@ -3414,7 +3414,7 @@ msgstr "Активні лицарі додають свій рівень до з
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "Активний: додає {level} до захисту від варварів"
 
-#: src/routes/Lobby.tsx:1173
+#: src/routes/Lobby.tsx:1175
 msgid "Add bot"
 msgstr "Додати бота"
 
@@ -3484,7 +3484,7 @@ msgstr "Усе це <0>публічне</0>: умови, хто прийняв, 
 msgid "All optional. Pick whatever fits, or just keep playing."
 msgstr "Усе необов’язкове. Обери те, що пасує, або просто грай далі."
 
-#: src/routes/Game.tsx:6994
+#: src/routes/Game.tsx:6998
 msgid "All six of your riders are on the board."
 msgstr "Усі шість твоїх вершників на полі."
 
@@ -3492,7 +3492,7 @@ msgstr "Усі шість твоїх вершників на полі."
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "Усі три йдуть одночасно, і в кожної своя <0>шкала</0> з початкової клітинки й ще семи, вартістю <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> очки. Маркери рухаються лише вперед, можуть стояти один на одному, а просування за останню клітинку пропадає. Той, хто <2>просунувся найдалі</2> шкалою, тримає і її бонусний жетон, вартістю <3>1 очко</3>; у разі нічиєї його зберігає той, хто прийшов першим."
 
-#: src/routes/Game.tsx:7991
+#: src/routes/Game.tsx:7995
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "Усі твої кораблі на полі. Вибери, який повернути в запас, потім вибери, де збудувати йому заміну. Його вантаж теж повертається в запас. Вартість: 1 дерево й 1 вівця."
 
@@ -3508,7 +3508,7 @@ msgstr "Разом з іншими"
 msgid "Already at the maximum level."
 msgstr "Уже на максимальному рівні."
 
-#: src/routes/Game.tsx:7540
+#: src/routes/Game.tsx:7544
 msgid "Already scoring, nothing to play."
 msgstr "Уже приносить очки, грати нічого."
 
@@ -3551,12 +3551,12 @@ msgid "Another player's road"
 msgstr "Дорога іншого гравця"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8434
+#: src/routes/Game.tsx:8438
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "Відповісти"
 
-#: src/routes/Lobby.tsx:1706
+#: src/routes/Lobby.tsx:1708
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "Будь-який острів"
@@ -3574,7 +3574,7 @@ msgstr "Будь-який із п'яти ресурсів, якщо він ще 
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "Будь-який завантажений тобою повтор, з будь-якої гри, зокрема надісланий кимось."
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Anyone can find and join this table"
 msgstr "Цей стіл може знайти й приєднатися будь-хто"
 
@@ -3590,11 +3590,11 @@ msgstr "Застосувати до лобі"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "Акведук: на кидку не-7, що не дав тобі нічого, візьми будь-який 1 ресурс, і тягни на 1–4"
 
-#: src/routes/Game.tsx:8882
+#: src/routes/Game.tsx:8886
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "Акведук: візьми з банку будь-який 1 ресурс"
 
-#: src/routes/Game.tsx:8881
+#: src/routes/Game.tsx:8885
 msgid "Aqueduct: the bank is empty"
 msgstr "Акведук: банк порожній"
 
@@ -3645,7 +3645,7 @@ msgstr "За твоїм власним курсом для цього ресур
 msgid "cosmetic.board.aurora"
 msgstr "Поле «Полярне сяйво»"
 
-#: src/routes/Game.tsx:10120
+#: src/routes/Game.tsx:10124
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "Авто"
@@ -3654,7 +3654,7 @@ msgstr "Авто"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "Автогра теж вирішує <0>одне рішення</0> й зупиняється. Вона ніколи не йде ланцюжком: після того як за тебе кинули кубики, годинник починається заново для наступної дії. Вона ніколи не будує й не обмінює замість тебе."
 
-#: src/routes/Lobby.tsx:1214
+#: src/routes/Lobby.tsx:1216
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "Назад"
@@ -3691,7 +3691,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "Збалансовано"
 
-#: src/routes/Lobby.tsx:1600
+#: src/routes/Lobby.tsx:1602
 msgid "Balanced number spread"
 msgstr "Збалансований розподіл чисел"
 
@@ -3700,13 +3700,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "Банк"
 
-#: src/routes/Game.tsx:6496
+#: src/routes/Game.tsx:6500
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "Банк"
 
-#: src/routes/Game.tsx:5526
-#: src/routes/Game.tsx:5821
+#: src/routes/Game.tsx:5530
+#: src/routes/Game.tsx:5825
 msgid "Bank & table status"
 msgstr "Банк і стан столу"
 
@@ -3724,7 +3724,7 @@ msgstr "Варвар"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "Відбито нападів варварів: {0}"
 
-#: src/routes/Lobby.tsx:1754
+#: src/routes/Lobby.tsx:1756
 msgid "Barbarian distance"
 msgstr "Відстань варварів"
 
@@ -3763,7 +3763,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "Варвари прорвалися: заплатити, щоб зберегти місто?"
 
-#: src/routes/Game.tsx:9245
+#: src/routes/Game.tsx:9249
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "Варвари прорвалися. Торкнися одного зі своїх міст, щоб віддати його (воно стане поселенням)"
 
@@ -3822,7 +3822,7 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "біля гекса {a}"
 
-#: src/routes/Lobby.tsx:1299
+#: src/routes/Lobby.tsx:1301
 msgid "best with {range}"
 msgstr "найкраще для {range}"
 
@@ -3838,7 +3838,7 @@ msgid "between {a} and {b}"
 msgstr "між гексами {a} і {b}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8099
+#: src/routes/Game.tsx:8103
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "Ставка"
@@ -3901,7 +3901,7 @@ msgstr "Порожній суходіл заповнює «Згенеруват�
 msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
 msgstr "Порожні клітинки заповнюються випадково вже за столом. Спершу натисни «Згенерувати» або «Попередній перегляд», щоб побачити поле й зберегти його."
 
-#: src/routes/Lobby.tsx:111
+#: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "Бліц"
@@ -3941,7 +3941,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "Поле"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1587
 msgid "Board numbers"
 msgstr "Числа поля"
 
@@ -3983,7 +3983,7 @@ msgstr "Бустер"
 msgid "terrain.border"
 msgstr "Межа"
 
-#: src/routes/Lobby.tsx:1106
+#: src/routes/Lobby.tsx:1108
 msgid "Bot"
 msgstr "Бот"
 
@@ -4037,7 +4037,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "Міст"
 
-#: src/routes/Game.tsx:6834
+#: src/routes/Game.tsx:6838
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "Міст"
@@ -4054,7 +4054,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "Міст"
 
-#: src/routes/Game.tsx:6830
+#: src/routes/Game.tsx:6834
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "Міст ({myBridgesLeft} з {bridgeTotal})"
@@ -4296,33 +4296,33 @@ msgstr "Може витіснити ворожих лицарів сили {belo
 msgid "can't act this turn"
 msgstr "не може діяти цього ходу"
 
-#: src/routes/Game.tsx:7545
-#: src/routes/Game.tsx:7725
+#: src/routes/Game.tsx:7549
+#: src/routes/Game.tsx:7729
 msgid "Can't play: {reason}"
 msgstr "Не можна зіграти: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5943
-#: src/routes/Game.tsx:6545
-#: src/routes/Game.tsx:6548
-#: src/routes/Game.tsx:7942
-#: src/routes/Game.tsx:8027
-#: src/routes/Game.tsx:8216
-#: src/routes/Game.tsx:8255
-#: src/routes/Game.tsx:8299
-#: src/routes/Game.tsx:8333
-#: src/routes/Game.tsx:9063
-#: src/routes/Game.tsx:9086
-#: src/routes/Game.tsx:9433
-#: src/routes/Game.tsx:9586
-#: src/routes/Game.tsx:9830
-#: src/routes/Game.tsx:10051
-#: src/routes/Game.tsx:10123
-#: src/routes/Game.tsx:10216
-#: src/routes/Game.tsx:10482
-#: src/routes/Game.tsx:10578
-#: src/routes/Lobby.tsx:1931
+#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:6549
+#: src/routes/Game.tsx:6552
+#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:8031
+#: src/routes/Game.tsx:8220
+#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8303
+#: src/routes/Game.tsx:8337
+#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9090
+#: src/routes/Game.tsx:9437
+#: src/routes/Game.tsx:9590
+#: src/routes/Game.tsx:9834
+#: src/routes/Game.tsx:10055
+#: src/routes/Game.tsx:10127
+#: src/routes/Game.tsx:10220
+#: src/routes/Game.tsx:10486
+#: src/routes/Game.tsx:10582
+#: src/routes/Lobby.tsx:1944
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -4426,7 +4426,7 @@ msgstr "Карт на руці"
 msgid "Cargo"
 msgstr "Вантаж"
 
-#: src/routes/Game.tsx:7113
+#: src/routes/Game.tsx:7117
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "Вантажний корабель"
@@ -4515,11 +4515,11 @@ msgstr "Прогнати варвара"
 msgid "Chase the barbarian {place}"
 msgstr "Прогнати варвара {place}"
 
-#: src/routes/Game.tsx:9158
+#: src/routes/Game.tsx:9162
 msgid "Chase: tap a land hex to push the robber"
 msgstr "Погоня: торкнися сухопутного гекса, щоб посунути розбійника"
 
-#: src/routes/Game.tsx:9164
+#: src/routes/Game.tsx:9168
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "Погоня: торкнися морського гекса, щоб посунути туди пірата"
 
@@ -4568,16 +4568,16 @@ msgstr "Вибери гекс, з якого взяти нападника."
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "Вибери корабель, потім підсвічену ціль. Доставляй рибу й прянощі до будь-якої з пристаней Ради."
 
-#: src/routes/Game.tsx:6369
+#: src/routes/Game.tsx:6373
 msgid "Choose cards above to ask for."
 msgstr "Вибери вище карти, які хочеш попросити."
 
-#: src/routes/Game.tsx:6247
-#: src/routes/Game.tsx:6418
+#: src/routes/Game.tsx:6251
+#: src/routes/Game.tsx:6422
 msgid "Choose cards from your hand below."
 msgstr "Вибери нижче карти зі своєї руки."
 
-#: src/routes/Lobby.tsx:1393
+#: src/routes/Lobby.tsx:1395
 msgid "Choose map"
 msgstr "Обрати мапу"
 
@@ -4591,7 +4591,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "Вибери, куди помістити покупку. Поселенець займає обидва місця, а екіпаж одне. Завантажуй і розвантажуй кораблі під час руху."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8602
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.barbarianChoose"
 msgstr "Вибери, якого варвара перемістити, потім торкнися підсвіченого порожнього ребра."
 
@@ -4621,7 +4621,7 @@ msgstr "Містам бракує, але перше вторгнення ігн
 msgid "Cities lost"
 msgstr "Втрачені міста"
 
-#: src/routes/Game.tsx:6783
+#: src/routes/Game.tsx:6787
 #: src/routes/HowToPlay.tsx:858
 msgctxt "a city piece"
 msgid "City"
@@ -4693,7 +4693,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "Очистити"
 
-#: src/routes/Game.tsx:9956
+#: src/routes/Game.tsx:9960
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "Очистити"
@@ -4714,13 +4714,13 @@ msgstr "Натисни клітинку, щоб намалювати вибра�
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "Натискай або перетягуй, щоб <0>малювати</0> вибраний ресурс чи число по клітинках."
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to discard"
 msgstr "Натисни, щоб скинути"
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to give in a trade"
 msgstr "Натисни, щоб віддати в обміні"
 
@@ -4761,8 +4761,8 @@ msgstr "Закрити"
 #: src/components/SiteHeader.tsx:307
 #: src/components/StoreShelves.tsx:967
 #: src/components/StoreShelves.tsx:967
-#: src/routes/Lobby.tsx:2022
-#: src/routes/Lobby.tsx:2022
+#: src/routes/Lobby.tsx:2035
+#: src/routes/Lobby.tsx:2035
 msgid "Close"
 msgstr "Закрити"
 
@@ -4816,7 +4816,7 @@ msgstr "Монета"
 msgid "Coins"
 msgstr "Монети"
 
-#: src/routes/Game.tsx:7285
+#: src/routes/Game.tsx:7289
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "Монети"
@@ -4850,7 +4850,7 @@ msgstr "Монети, зароблені будівництвом біля рі�
 msgid "bot.character.B"
 msgstr "Збирає порти й міняється за курсами, яких немає ні в кого іншого."
 
-#: src/routes/Lobby.tsx:2054
+#: src/routes/Lobby.tsx:2067
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "Колір"
@@ -4864,7 +4864,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "Торговий порт"
 
-#: src/routes/Game.tsx:10033
+#: src/routes/Game.tsx:10037
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "Торговий порт: обери, що витратити на кожного суперника"
 
@@ -4928,8 +4928,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "Товари, покращення міст і лицарі, що відбивають набіги варварів. Перегони до 13."
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6288
-#: src/routes/Game.tsx:10117
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:10121
 msgid "Confirm"
 msgstr "Підтвердити"
 
@@ -4943,7 +4943,7 @@ msgstr "Підтвердити"
 msgid "Connected accounts"
 msgstr "Підключені акаунти"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Connected to the table"
 msgstr "Підключено до столу"
 
@@ -4955,12 +4955,12 @@ msgstr "Підключення до гри…"
 msgid "Connecting to the table…"
 msgstr "Підключення до столу…"
 
-#: src/routes/Lobby.tsx:1142
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1144
+#: src/routes/Lobby.tsx:1912
 msgid "Connecting…"
 msgstr "Підключення…"
 
-#: src/routes/Game.tsx:5672
+#: src/routes/Game.tsx:5676
 msgid "Connection lost"
 msgstr "Зв’язок утрачено"
 
@@ -5012,8 +5012,8 @@ msgstr "Скопійовано"
 msgid "Copied!"
 msgstr "Скопійовано!"
 
-#: src/routes/Lobby.tsx:980
-#: src/routes/Lobby.tsx:1008
+#: src/routes/Lobby.tsx:982
+#: src/routes/Lobby.tsx:1010
 msgid "Copy link"
 msgstr "Копіювати посилання"
 
@@ -5047,7 +5047,7 @@ msgstr "Costanio – це гра про заселення та торгівлю
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio безкоштовна. Назавжди.<0/>І ніколи не «плати, щоб вигравати»."
 
-#: src/routes/Lobby.tsx:785
+#: src/routes/Lobby.tsx:787
 msgid "Could not add bot"
 msgstr "Не вдалося додати бота"
 
@@ -5076,7 +5076,7 @@ msgstr "Не вдалося завантажити цей повтор."
 msgid "Could not open that replay."
 msgstr "Не вдалося відкрити цей повтор."
 
-#: src/routes/Lobby.tsx:792
+#: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
 msgstr "Не вдалося прибрати те місце"
 
@@ -5084,10 +5084,10 @@ msgstr "Не вдалося прибрати те місце"
 msgid "Could not save name"
 msgstr "Не вдалося зберегти ім’я"
 
-#: src/routes/Lobby.tsx:427
-#: src/routes/Lobby.tsx:438
-#: src/routes/Lobby.tsx:681
-#: src/routes/Lobby.tsx:753
+#: src/routes/Lobby.tsx:429
+#: src/routes/Lobby.tsx:440
+#: src/routes/Lobby.tsx:683
+#: src/routes/Lobby.tsx:755
 msgid "Could not save that change"
 msgstr "Не вдалося оновити"
 
@@ -5095,16 +5095,16 @@ msgstr "Не вдалося оновити"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "Не вдалося надіслати відгук. Спробуй ще раз трохи згодом."
 
-#: src/routes/Lobby.tsx:807
+#: src/routes/Lobby.tsx:809
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "Не вдалося встановити колір"
 
-#: src/routes/Lobby.tsx:822
+#: src/routes/Lobby.tsx:824
 msgid "Could not set decoration"
 msgstr "Не вдалося встановити оздоблення"
 
-#: src/routes/Lobby.tsx:815
+#: src/routes/Lobby.tsx:817
 msgid "Could not set name"
 msgstr "Не вдалося встановити ім’я"
 
@@ -5112,19 +5112,19 @@ msgstr "Не вдалося встановити ім’я"
 msgid "Could not start a game"
 msgstr "Не вдалося почати гру"
 
-#: src/routes/Lobby.tsx:778
+#: src/routes/Lobby.tsx:780
 msgid "Could not start the game"
 msgstr "Не вдалося почати"
 
-#: src/routes/Lobby.tsx:848
+#: src/routes/Lobby.tsx:850
 msgid "Could not switch to spectator"
 msgstr "Не вдалося перейти в глядачі"
 
-#: src/routes/Lobby.tsx:862
+#: src/routes/Lobby.tsx:864
 msgid "Could not take a seat"
 msgstr "Не вдалося зайняти місце"
 
-#: src/routes/Lobby.tsx:800
+#: src/routes/Lobby.tsx:802
 msgid "Could not transfer host"
 msgstr "Не вдалося передати роль господаря"
 
@@ -5190,7 +5190,7 @@ msgstr "Не вдалося почати реванш."
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "Не вдалося синхронізувати ролі. Спробуй ще раз трохи згодом."
 
-#: src/routes/Game.tsx:6523
+#: src/routes/Game.tsx:6527
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "Зустрічна пропозиція"
@@ -5208,7 +5208,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "Кран"
 
-#: src/routes/Game.tsx:9457
+#: src/routes/Game.tsx:9461
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "Кран: обери гілку покращень міста, яку можна підняти на один товар дешевше за звичайну ціну."
 
@@ -5261,7 +5261,7 @@ msgstr "Валюта, яку ти віддаєш"
 msgid "Currency you request"
 msgstr "Валюта, яку ти просиш"
 
-#: src/routes/Lobby.tsx:1397
+#: src/routes/Lobby.tsx:1399
 msgid "Custom map"
 msgstr "Власна мапа"
 
@@ -5295,7 +5295,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "Відмовилися: {declinedNames}"
 
-#: src/routes/Lobby.tsx:268
+#: src/routes/Lobby.tsx:270
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "Зменшити"
@@ -5379,11 +5379,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "Дезертир"
 
-#: src/routes/Game.tsx:9019
+#: src/routes/Game.tsx:9023
 msgid "Deserter: choose an opponent"
 msgstr "Дезертир: обери суперника"
 
-#: src/routes/Game.tsx:9201
+#: src/routes/Game.tsx:9205
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "«Дезертир»: торкнися перехрестя на своїх дорогах, щоб поставити на заміну свого лицаря сили {deserterLevel}"
 
@@ -5411,7 +5411,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "Розвиток"
 
-#: src/routes/Game.tsx:6881
+#: src/routes/Game.tsx:6885
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "Карта розвитку"
@@ -5420,7 +5420,7 @@ msgstr "Карта розвитку"
 msgid "Dev cards held"
 msgstr "Карт розвитку на руках"
 
-#: src/routes/Game.tsx:6858
+#: src/routes/Game.tsx:6862
 #: src/routes/HowToPlay.tsx:868
 msgid "Development Card"
 msgstr "Карта розвитку"
@@ -5432,7 +5432,7 @@ msgstr "Карта розвитку"
 msgid "Development cards"
 msgstr "Карти розвитку"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1567
 msgid "Dice"
 msgstr "Кубики"
 
@@ -5458,15 +5458,15 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr "Дипломат"
 
-#: src/routes/Game.tsx:9126
+#: src/routes/Game.tsx:9130
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "«Дипломат»: торкнися підсвіченого місця, щоб перенести туди свою дорогу"
 
-#: src/routes/Game.tsx:9071
+#: src/routes/Game.tsx:9075
 msgid "Diplomat: your open road"
 msgstr "Дипломат: твоя відкрита дорога"
 
-#: src/routes/Game.tsx:9349
+#: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "Скинути"
@@ -5486,7 +5486,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "Скинути {discardNeed}"
 
-#: src/routes/Game.tsx:6235
+#: src/routes/Game.tsx:6239
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "Скинути {discardNeed} ({discardSum}/{discardNeed})"
 
@@ -5496,7 +5496,7 @@ msgstr "Скинути {discardNeed} ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "Спочатку скинь карти до свого ліміту руки."
 
-#: src/routes/Lobby.tsx:1514
+#: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
 msgstr "Ліміт скидання"
 
@@ -5590,7 +5590,7 @@ msgid "fish.spend.progressCard"
 msgstr "Взяти карту прогресу"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8310
+#: src/routes/Game.tsx:8314
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "Взяти карту прогресу: вибери колоду"
@@ -5627,7 +5627,7 @@ msgstr "Поїхати возом сюди"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "Їдь на підсвічене перехрестя. Доставка вантажу приносить 1 переможне очко."
 
-#: src/routes/Game.tsx:7197
+#: src/routes/Game.tsx:7201
 msgid "Drive, upgrade, buy, sell"
 msgstr "Їзда, покращення, купівля, продаж"
 
@@ -5640,7 +5640,7 @@ msgstr "Проганяє на"
 msgid "Driving a barbarian off"
 msgstr "Вигнання варвара"
 
-#: src/routes/Lobby.tsx:882
+#: src/routes/Lobby.tsx:884
 msgid "Drop your seat and watch"
 msgstr "Звільнити місце й дивитися"
 
@@ -5701,7 +5701,7 @@ msgstr "Кожна твоя метрополія стоїть на <0>іншом
 msgid "raiders.riders.rule"
 msgstr "Кожен твій вершник може переміститися один раз, до трьох ребер. За одну пшеницю один вершник може пройти до п'яти. Вершник не може закінчити рух на ребрі, де вже стоїть інший."
 
-#: src/routes/Game.tsx:10064
+#: src/routes/Game.tsx:10068
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "Кожна пропозиція коштує один твій ресурс. Карт на руці: {budget}, тож із {all} цих пропозицій ти можеш зробити не більше {budget}."
 
@@ -5793,7 +5793,7 @@ msgstr "Порожня рука"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "Порожньо. Їдь на будь-яку площу, щоб узяти вантаж."
 
-#: src/routes/Game.tsx:5613
+#: src/routes/Game.tsx:5617
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "Зазвичай це виправляє увімкнення апаратного прискорення або відкриття гри в іншому браузері."
 
@@ -5804,11 +5804,11 @@ msgid "End"
 msgstr "Кінець"
 
 #: src/routes/Game.tsx:3649
-#: src/routes/Game.tsx:6019
+#: src/routes/Game.tsx:6023
 msgid "End the game"
 msgstr "Завершити гру"
 
-#: src/routes/Game.tsx:5998
+#: src/routes/Game.tsx:6002
 msgid "End the game?"
 msgstr "Завершити гру?"
 
@@ -5867,8 +5867,8 @@ msgid "event die: unrolled"
 msgstr "кубик подій: не кинуто"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5560
-#: src/routes/Game.tsx:5842
+#: src/routes/Game.tsx:5564
+#: src/routes/Game.tsx:5846
 msgid "Event log"
 msgstr "Журнал подій"
 
@@ -5924,7 +5924,7 @@ msgstr "Кожен суперник, у якого переможних очок
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "Усі інші пари поєднуються, зокрема Острови й Лицарі."
 
-#: src/routes/Game.tsx:5935
+#: src/routes/Game.tsx:5939
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "Погодитися мають усі інші гравці. Одна відмова скасовує пропозицію, як і кінець цього ходу. Ти маєш одну пропозицію за хід."
 
@@ -5936,7 +5936,7 @@ msgstr "Погодитися мають усі інші гравці. Якщо �
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "Кожен інший гравець може прийняти, відхилити або <0>відповісти зустрічною</0> пропозицією зі своїми умовами. Відповідь <1>не остаточна</1>: доки пропозиція стоїть, ти можеш її змінити, замінити зустрічну пропозицію іншими умовами або забрати її зовсім, і так скільки завгодно разів. Відхиляють лише повторне надсилання тієї самої відповіді."
 
-#: src/routes/Game.tsx:6001
+#: src/routes/Game.tsx:6005
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "За всі інші місця грають боти, тож цей стіл можна завершити без їхньої згоди. Ти перемагаєш лише тоді, коли випереджаєш за очками, які видно всім. Інакше це нічия."
 
@@ -6034,7 +6034,7 @@ msgstr "Усе, що нижче, виведено з розкритого сід
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "Усе відбувається на <0>основному материку</0>. Замок стоїть у його центрі, нападники висаджуються лише на його прибережні гекси, а вершники ніколи не перетинають воду й не стають на зовнішній острів, зокрема й «Швидкий вершник». Якщо роздача лишає материку замало берега, поле збільшують, доки на ньому не буде щонайменше восьми прибережних гексів із числами."
 
-#: src/routes/Game.tsx:9684
+#: src/routes/Game.tsx:9688
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "Вийти"
@@ -6049,7 +6049,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "Вибори в одне торкання в доповненнях"
 
-#: src/routes/Lobby.tsx:1801
+#: src/routes/Lobby.tsx:1803
 msgid "Expansion options"
 msgstr "Налаштування доповнень"
 
@@ -6168,12 +6168,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "збалансоване"
 
-#: src/routes/Lobby.tsx:1595
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "Чесно"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1577
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "Чесні"
@@ -6284,7 +6284,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "Риба"
 
-#: src/routes/Game.tsx:7233
+#: src/routes/Game.tsx:7237
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "Риба"
@@ -6359,7 +6359,7 @@ msgstr "Виправ помилки нижче, щоб грати"
 msgid "Fleet"
 msgstr "Флот"
 
-#: src/routes/Game.tsx:7161
+#: src/routes/Game.tsx:7165
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "Флот"
@@ -6398,8 +6398,8 @@ msgstr "Трапилася помилка чи маєш ідею? Розкажи
 
 #: src/routes/Game.tsx:1357
 #: src/routes/Game.tsx:1464
-#: src/routes/Game.tsx:7432
-#: src/routes/Game.tsx:7463
+#: src/routes/Game.tsx:7436
+#: src/routes/Game.tsx:7467
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "Безкоштовно"
@@ -6409,7 +6409,7 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "Безкоштовно і за Pips"
 
-#: src/routes/Lobby.tsx:2096
+#: src/routes/Lobby.tsx:2109
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "Безкоштовні кольори плюс твої кольори прихильника. Бляклі зразки заблоковані або надто схожі на колір іншого гравця."
 
@@ -6417,7 +6417,7 @@ msgstr "Безкоштовні кольори плюс твої кольори �
 msgid "Free forever. Supporting only buys cosmetics."
 msgstr "Безкоштовно назавжди. Підтримка купує лише косметику."
 
-#: src/routes/Lobby.tsx:1618
+#: src/routes/Lobby.tsx:1620
 msgid "Friendly robber"
 msgstr "Дружній розбійник"
 
@@ -6469,7 +6469,7 @@ msgstr "Гру завершено"
 msgid "log.gameOver"
 msgstr "Гру завершено!"
 
-#: src/routes/Lobby.tsx:1374
+#: src/routes/Lobby.tsx:1376
 msgid "Game settings"
 msgstr "Налаштування гри"
 
@@ -6515,7 +6515,7 @@ msgstr "Згенерувати поле"
 msgid "Give"
 msgstr "Віддати"
 
-#: src/routes/Game.tsx:10413
+#: src/routes/Game.tsx:10417
 msgid "Give {total}/{target}"
 msgstr "Віддати {total}/{target}"
 
@@ -6529,7 +6529,7 @@ msgstr "Віддати 2 тканини"
 msgid "card.giveTwo.coin"
 msgstr "Віддати 2 монети"
 
-#: src/routes/Game.tsx:10150
+#: src/routes/Game.tsx:10154
 msgid "Give 2 of one commodity"
 msgstr "Віддай 2 одного товару"
 
@@ -6661,7 +6661,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "Золото"
 
-#: src/routes/Game.tsx:7020
+#: src/routes/Game.tsx:7024
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "Золото"
@@ -6735,7 +6735,7 @@ msgstr "Золото, колода й мета"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "Золото: не ресурс, його ніколи не скидають і ніколи не крадуть. 2 золота купують ресурс у банку."
 
-#: src/routes/Game.tsx:10239
+#: src/routes/Game.tsx:10243
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "Золото: обери {count, plural, one {# ресурс} few {# ресурси} many {# ресурсів} other {# ресурсу}}"
 
@@ -6874,7 +6874,7 @@ msgstr "Портові очки для «Начальника порту»: 1 з
 msgid "Harbour settlement"
 msgstr "Портове поселення"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7087
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "Портове поселення"
@@ -6911,7 +6911,7 @@ msgstr "Гекси"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "Приховане (яку карту краде розбійник, яку ти береш) працює на <0>другому, окремому сіді</0>. Так задумано: перший сід можна розкрити для перевірки, не показуючи нічиєї руки."
 
-#: src/routes/Lobby.tsx:962
+#: src/routes/Lobby.tsx:964
 msgid "Hide code"
 msgstr "Сховати код"
 
@@ -6953,7 +6953,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "Головна"
 
-#: src/routes/Lobby.tsx:1100
+#: src/routes/Lobby.tsx:1102
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "Господар"
@@ -6980,7 +6980,7 @@ msgstr "Скільки карт ти можеш тримати, перш ніж 
 msgid "How many cards you hold, and how many development cards"
 msgstr "Скільки карт у тебе на руці і скільки карт розвитку"
 
-#: src/routes/Lobby.tsx:1755
+#: src/routes/Lobby.tsx:1757
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "Скільки граней корабля на кубику подій потрібно флоту, щоб дістатися острова. Коротший шлях означає раніші й частіші напади."
 
@@ -7053,7 +7053,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "Якщо тебе немає й після <0>повного кола за столом</0>, твоє місце займає бот і грає далі. <1>Ти завжди можеш повернути його собі</1>, просто повернувшись."
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9640
+#: src/routes/Game.tsx:9644
 msgid "in {0} rolls"
 msgstr "за {0} кидків"
 
@@ -7103,7 +7103,7 @@ msgstr "У порядку ходу кожен гравець ставить <0>�
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "Неактивний: нічого не додає до захисту і не може діяти (активувати за 1 пшеницю)"
 
-#: src/routes/Lobby.tsx:280
+#: src/routes/Lobby.tsx:282
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "Збільшити"
@@ -7123,7 +7123,7 @@ msgid "Intrigue"
 msgstr "Інтрига"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8462
 msgid "raiders.prompt.intrigue"
 msgstr "«Інтрига»: торкнися гекса, щоб прибрати з нього одного нападника й додати його до своїх полонених."
 
@@ -7132,11 +7132,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "Винахідник"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9193
 msgid "Inventor: tap the first number token to swap"
 msgstr "Винахідник: торкнися першого числового жетона, щоб поміняти місцями"
 
-#: src/routes/Game.tsx:9191
+#: src/routes/Game.tsx:9195
 msgid "Inventor: tap the second number token to swap"
 msgstr "Винахідник: торкнися другого числового жетона, щоб поміняти місцями"
 
@@ -7145,11 +7145,11 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "Запросити"
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Invite only"
 msgstr "Лише за запрошенням"
 
-#: src/routes/Lobby.tsx:992
+#: src/routes/Lobby.tsx:994
 msgid "Invite options"
 msgstr "Налаштування запрошення"
 
@@ -7173,7 +7173,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "Очки за острови"
 
-#: src/routes/Lobby.tsx:1676
+#: src/routes/Lobby.tsx:1678
 msgid "Island bonus VP"
 msgstr "Бонусні ПО за острови"
 
@@ -7215,7 +7215,7 @@ msgstr "Мапам для Островів потрібна відкрита в�
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "Для Островів потрібна мапа з відкритим морем. Вибери мапу для Островів або вимкни Острови."
 
-#: src/routes/Lobby.tsx:1242
+#: src/routes/Lobby.tsx:1244
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "Островам потрібне відкрите море. Обери одну з цих мап, щоб увімкнути доповнення, або натисни Назад, щоб лишити Острови вимкненими."
 
@@ -7269,7 +7269,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "Вони <0>постійні й відкриті</0>. Ніщо їх не забирає, і суперники їх бачать."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8103
+#: src/routes/Game.tsx:8107
 msgid "camel.prompt.bid"
 msgstr "Твоя черга робити ставку за наступного верблюда."
 
@@ -7279,7 +7279,7 @@ msgid "fish.hint.removeRobber"
 msgstr "Він повністю виходить із гри, без крадіжки, і повертається, коли хтось наступного разу викине 7 або розіграє лицаря."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8273
+#: src/routes/Game.tsx:8277
 msgid "fish.boot.rule"
 msgstr "Він може піти лише гравцеві, у якого справи йдуть не гірше за твої. Тому, хто його тримає, для перемоги потрібно на очко більше."
 
@@ -7291,7 +7291,7 @@ msgstr "Карта переходить <0>тієї миті, коли змін�
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "Ним платять дорожнє мито, і <0>2 золота купують будь-який один ресурс</0> з банку, не більше двох разів за хід. Воно може бути на будь-якому боці обміну з іншим гравцем."
 
-#: src/routes/Game.tsx:9632
+#: src/routes/Game.tsx:9636
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "Нічия"
@@ -7355,8 +7355,8 @@ msgstr "Щойно синхронізовано. Спробуй ще раз за
 msgid "Just synced. Try again in a moment."
 msgstr "Щойно синхронізовано. Спробуй ще раз за мить."
 
-#: src/routes/Game.tsx:5977
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:5981
+#: src/routes/Game.tsx:6013
 msgid "Keep playing"
 msgstr "Продовжити гру"
 
@@ -7371,7 +7371,7 @@ msgstr "Працювати з формою"
 msgid "cosmetic.robber.keg"
 msgstr "Барило"
 
-#: src/routes/Game.tsx:6903
+#: src/routes/Game.tsx:6907
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "Лицар"
@@ -7392,7 +7392,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "Лицар"
 
-#: src/routes/Game.tsx:9236
+#: src/routes/Game.tsx:9240
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "Лицаря витіснено. Торкнися вільного перехрестя на своїх маршрутах, щоб перемістити його"
 
@@ -7612,7 +7612,7 @@ msgstr "Таблиця лідерів | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "Таблиця лідерів оновлюється кожні 24 години · <0>знайти стіл →</0>"
 
-#: src/routes/Lobby.tsx:874
+#: src/routes/Lobby.tsx:876
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "Вийти"
@@ -7622,11 +7622,11 @@ msgid "Leave & continue"
 msgstr "Вийти та продовжити"
 
 #: src/routes/Game.tsx:3656
-#: src/routes/Game.tsx:5920
+#: src/routes/Game.tsx:5924
 msgid "Leave & Spectate"
 msgstr "Вийти та спостерігати"
 
-#: src/routes/Game.tsx:5901
+#: src/routes/Game.tsx:5905
 msgid "Leave & Spectate?"
 msgstr "Вийти та спостерігати?"
 
@@ -7741,7 +7741,7 @@ msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "Завантажити"
 
-#: src/routes/Lobby.tsx:1359
+#: src/routes/Lobby.tsx:1361
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "Завантажити"
@@ -7934,11 +7934,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "Довжина найдовшого торгового шляху"
 
-#: src/routes/Game.tsx:9824
+#: src/routes/Game.tsx:9828
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "{who}: подивитися руку і взяти 2 карти"
 
-#: src/routes/Game.tsx:9567
+#: src/routes/Game.tsx:9571
 msgid "Look at {who}'s progress cards"
 msgstr "{who}: подивитися карти прогресу"
 
@@ -7975,29 +7975,29 @@ msgstr "Втрачено через розбійника"
 msgid "Luck vs table"
 msgstr "Удача проти столу"
 
-#: src/routes/Lobby.tsx:1699
+#: src/routes/Lobby.tsx:1701
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "Головний острів"
 
-#: src/routes/Lobby.tsx:1690
+#: src/routes/Lobby.tsx:1692
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "Головний острів: кожне стартове поселення ставиться на головний острів, а маленькі острови для кораблів. На мапі з островами схожого розміру головного острова немає, тож там дозволено будь-який. Будь-який острів: починай де хочеш."
 
-#: src/routes/Game.tsx:10103
+#: src/routes/Game.tsx:10107
 msgid "Make {who} no offer"
 msgstr "Не робити пропозиції гравцеві {who}"
 
-#: src/routes/Lobby.tsx:1076
-#: src/routes/Lobby.tsx:1943
+#: src/routes/Lobby.tsx:1078
+#: src/routes/Lobby.tsx:1956
 msgid "Make host"
 msgstr "Зробити господарем"
 
-#: src/routes/Lobby.tsx:1921
+#: src/routes/Lobby.tsx:1934
 msgid "Make host?"
 msgstr "Зробити господарем?"
 
-#: src/routes/Lobby.tsx:1390
+#: src/routes/Lobby.tsx:1392
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "Мапа"
@@ -8012,7 +8012,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "Редактор мап"
 
-#: src/routes/Lobby.tsx:1234
+#: src/routes/Lobby.tsx:1236
 msgid "Map builder →"
 msgstr "Редактор мап →"
 
@@ -8054,11 +8054,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "Старший купець"
 
-#: src/routes/Game.tsx:9793
+#: src/routes/Game.tsx:9797
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "Старший купець: обери, чию руку подивитися"
 
-#: src/routes/Game.tsx:9865
+#: src/routes/Game.tsx:9869
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "Старший купець ({victimName}): узяти {need, plural, one {# карту} few {# карти} many {# карт} other {# карти}}"
 
@@ -8074,12 +8074,12 @@ msgstr "збігається"
 msgid "max 3 cities"
 msgstr "щонайбільше 3 міста"
 
-#: src/routes/Game.tsx:7452
+#: src/routes/Game.tsx:7456
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "Максимальний рівень"
 
-#: src/routes/Lobby.tsx:213
+#: src/routes/Lobby.tsx:215
 msgid "Max players"
 msgstr "Максимум гравців"
 
@@ -8101,11 +8101,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "Середня"
 
-#: src/routes/Lobby.tsx:1656
+#: src/routes/Lobby.tsx:1658
 msgid "Memory mode"
 msgstr "Режим пам'яті"
 
-#: src/routes/Lobby.tsx:1643
+#: src/routes/Lobby.tsx:1645
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "Режим пам'яті приховує запас банку. Щоб це змінити, вимкни його."
 
@@ -8134,7 +8134,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "Торговий флот"
 
-#: src/routes/Game.tsx:6467
+#: src/routes/Game.tsx:6471
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "Купецька гільдія → віддай 2 одного товару, візьми будь-який 1"
 
@@ -8142,7 +8142,7 @@ msgstr "Купецька гільдія → віддай 2 одного това
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "Купецька гільдія: віддай 2 одного товару, візьми будь-який 1 інший товар чи ресурс, і тягни карти на 1–4"
 
-#: src/routes/Game.tsx:10146
+#: src/routes/Game.tsx:10150
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "Купецька гільдія: віддай 2 одного товару, візьми будь-який 1"
 
@@ -8162,7 +8162,7 @@ msgstr "Не вдалося об’єднати. Спробуй ще раз."
 msgid "Merging…"
 msgstr "Об’єднання…"
 
-#: src/routes/Game.tsx:7448
+#: src/routes/Game.tsx:7452
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "Метрополія"
@@ -8226,7 +8226,7 @@ msgstr "Монополія"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "«Монополія», «Рік достатку» і «Будівництво доріг» повністю, зокрема хто що втратив"
 
-#: src/routes/Game.tsx:7922
+#: src/routes/Game.tsx:7926
 msgid "Monopoly: take all of one resource"
 msgstr "Монополія: забери всі карти одного ресурсу"
 
@@ -8254,12 +8254,12 @@ msgid "Move"
 msgstr "Перемістити"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8699
+#: src/routes/Game.tsx:8703
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "Рухати"
 
-#: src/routes/Game.tsx:9141
+#: src/routes/Game.tsx:9145
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "Переміщення лицаря: торкнися підсвіченого місця, щоб перемістити його туди"
 
@@ -8273,7 +8273,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "Перемістити корабель"
 
-#: src/routes/Game.tsx:9135
+#: src/routes/Game.tsx:9139
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "Переміщення корабля: торкнися підсвіченого морського ребра, щоб перепливти туди"
 
@@ -8283,7 +8283,7 @@ msgid "Move the barbarian here"
 msgstr "Перемістити варвара сюди"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8622
+#: src/routes/Game.tsx:8626
 msgid "wagons.prompt.barbarian"
 msgstr "Перемісти варвара на підсвічене порожнє ребро."
 
@@ -8366,7 +8366,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "Перемісти своїх вершників"
 
-#: src/routes/Game.tsx:7062
+#: src/routes/Game.tsx:7066
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "Перемісти вершників: 3 ребра або 5 за пшеницю"
 
@@ -8374,16 +8374,16 @@ msgstr "Перемісти вершників: 3 ребра або 5 за пше
 msgid "Move your ships"
 msgstr "Перемісти свої кораблі"
 
-#: src/routes/Game.tsx:5762
+#: src/routes/Game.tsx:5766
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "Пересунути:"
 
-#: src/routes/Game.tsx:7059
+#: src/routes/Game.tsx:7063
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "Рух: 3 ребра, 5 за пшеницю"
 
-#: src/routes/Lobby.tsx:730
+#: src/routes/Lobby.tsx:732
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "Вибрано мапу «{mapName}»: на мапі «{fromName}» місць лише {fromSeats}."
 
@@ -8440,13 +8440,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "Збір"
 
-#: src/routes/Game.tsx:6972
+#: src/routes/Game.tsx:6976
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "Збір"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8655
+#: src/routes/Game.tsx:8659
 msgid "raiders.prompt.muster"
 msgstr "«Збір»: постав одного зі своїх вершників на вільне ребро біля замку."
 
@@ -8459,7 +8459,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "Н/д"
 
-#: src/routes/Lobby.tsx:2029
+#: src/routes/Lobby.tsx:2042
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "Ім’я"
@@ -8476,7 +8476,7 @@ msgstr "Назви ресурс; кожен інший гравець відда
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "Назви ресурс; візьми до 2 таких карт у кожного суперника."
 
-#: src/routes/Lobby.tsx:2103
+#: src/routes/Lobby.tsx:2116
 msgid "Name decoration"
 msgstr "Оздоблення імені"
 
@@ -8543,7 +8543,7 @@ msgstr "Щоб грати, обліковий запис не потрібен: 
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Немає міста для муру. Мур ставлять на місто, яким ти вже володієш, і кожне бере лише один."
 
-#: src/routes/Game.tsx:7304
+#: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Монет поки немає. Будуй біля річки або продавай у запас."
 
@@ -8567,7 +8567,7 @@ msgstr "Жодна досліджена мілина поки не може пр
 msgid "No finished games yet. Play one and it will be here."
 msgstr "Завершених ігор поки немає. Зіграй одну, і вона з'явиться тут."
 
-#: src/routes/Game.tsx:7267
+#: src/routes/Game.tsx:7271
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "Риби поки немає. Вона приходить з озера та з рибних місць."
 
@@ -8575,7 +8575,7 @@ msgstr "Риби поки немає. Вона приходить з озера 
 msgid "No games played yet. Jump into a table!"
 msgstr "Ще жодної зіграної гри. Сідай за стіл!"
 
-#: src/routes/Game.tsx:7039
+#: src/routes/Game.tsx:7043
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "Золота поки немає. Воно надходить із боїв, від «Зради» та від продажу ресурсів."
 
@@ -8596,21 +8596,21 @@ msgid "No new road or settlement may touch it"
 msgstr "Ні нова дорога, ні нове поселення не можуть його торкатися"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9022
+#: src/routes/Game.tsx:9026
 msgid "No opponent has a knight to give up."
 msgstr "У жодного суперника немає лицаря, якого можна віддати."
 
-#: src/routes/Game.tsx:10042
+#: src/routes/Game.tsx:10046
 msgid "No opponent holds a commodity to take."
 msgstr "У жодного суперника немає товару, який можна забрати."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8235
+#: src/routes/Game.tsx:8239
 msgid "fish.steal.none"
 msgstr "У жодного суперника немає карти, яку можна вкрасти."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8385
+#: src/routes/Game.tsx:8389
 msgid "raiders.steal.none"
 msgstr "У жодного суперника немає карти, яку можна вкрасти."
 
@@ -8623,7 +8623,7 @@ msgstr "У жодного суперника немає товарів."
 msgid "No opponent is holding a progress card to take."
 msgstr "У жодного суперника немає карти прогресу, яку можна забрати."
 
-#: src/routes/Game.tsx:9551
+#: src/routes/Game.tsx:9555
 msgid "No opponent is holding a progress card."
 msgstr "Жоден суперник не тримає карти прогресу."
 
@@ -8693,7 +8693,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "Жоден стіл не підходить під ці фільтри. Створи свій!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8636
+#: src/routes/Game.tsx:8640
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "Ні, дякую"
@@ -8733,7 +8733,7 @@ msgid "camel.place.what.nobody"
 msgstr "Ставок ніхто не зробив, тож верблюда ставиш ти як той, хто завершує хід. Вибери, до якого каравану він приєднається: перехрестя між будь-якими двома верблюдами приносить очко тому, хто має на ньому будівлю."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8118
+#: src/routes/Game.tsx:8122
 msgid "camel.prompt.place.nobody"
 msgstr "Ніхто не поставив, тож верблюда ставиш ти, бо завершив хід."
 
@@ -8747,7 +8747,7 @@ msgstr "Ніхто не поставив, тож верблюд дістаєть
 msgid "log.rivers.wealthiestNobody"
 msgstr "«Найзаможнішого поселенця» не тримає ніхто: за монетами нічия"
 
-#: src/routes/Game.tsx:9805
+#: src/routes/Game.tsx:9809
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "Ніхто не випереджає тебе за публічними переможними очками, тож немає в кого підглянути."
 
@@ -8757,7 +8757,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "Ніхто не випереджає тебе за відкритими переможними очками."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8280
+#: src/routes/Game.tsx:8284
 msgid "fish.boot.none"
 msgstr "Ні в кого справи не йдуть так добре, як у тебе. Він лишається."
 
@@ -8778,7 +8778,7 @@ msgstr "Ніхто нічого не виробив"
 msgid "Nobody rolled a die in this game."
 msgstr "У цій грі ніхто не кидав кубик."
 
-#: src/routes/Lobby.tsx:1657
+#: src/routes/Lobby.tsx:1659
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "Ніхто не рахує за тебе: ні запасу банку, ні очок і кількості карт на картках гравців, а журнал подій поступово згасає. Лишається тільки те, чого поле саме не підкаже."
 
@@ -8793,7 +8793,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "немає"
 
-#: src/routes/Lobby.tsx:2113
+#: src/routes/Lobby.tsx:2126
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "Немає"
@@ -8824,7 +8824,7 @@ msgstr "Жоден твій вершник уже не може рухатися
 msgid "error.NO_CHASE"
 msgstr "Жоден твій корабель не готовий прогнати пірата. Корабель, що рухався цього ходу, битися не може."
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:112
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "Звичайний"
@@ -8853,7 +8853,7 @@ msgstr "Не за Pips"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "Цьому гравцеві не належить: дає +2 тому, хто здобуде."
 
-#: src/routes/Game.tsx:6534
+#: src/routes/Game.tsx:6538
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8930,7 +8930,7 @@ msgstr "Номер"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "Фішки з числами беруться зі стандартного мішка на 18 фішок: одна 2, одна 12, по дві кожної з 3–6 і 8–11, і жодної 7. Поле з 19 гексів – це рівно цей мішок. Більші поля зберігають ті самі <0>пропорції</0>, а не повторюють мішок, тож <1>2 і 12 залишаються вдвічі рідшими</1> за будь-яке інше число, хоч яким великим стане острів. Фішки, що лишилися після розподілу, дістаються тим числам, яким найбільше бракує до їхньої частки."
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1610
 msgid "Numbers may clump; some spots get hot"
 msgstr "Числа можуть скупчуватися; деякі місця стають гарячими"
 
@@ -8956,22 +8956,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "вимкнено"
 
-#: src/routes/Lobby.tsx:1725
+#: src/routes/Lobby.tsx:1727
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "Вимкнено: на 7 завжди рухається суходільний розбійник, а пірата в морі немає."
 
-#: src/routes/Game.tsx:6527
+#: src/routes/Game.tsx:6531
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "Запропонувати"
 
 #: src/routes/Game.tsx:3642
-#: src/routes/Game.tsx:5954
+#: src/routes/Game.tsx:5958
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "Запропонувати нічию"
 
-#: src/routes/Game.tsx:5932
+#: src/routes/Game.tsx:5936
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "Запропонувати нічию?"
@@ -9074,7 +9074,7 @@ msgid "fish.hint.steal"
 msgstr "Одна випадкова карта в гравця, якого ти назвеш."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8378
+#: src/routes/Game.tsx:8382
 msgid "raiders.steal.rule"
 msgstr "Одна випадкова карта. Нічого не переміщується, і жоден гекс не блокується: у цьому сценарії немає розбійника."
 
@@ -9168,7 +9168,7 @@ msgstr "Під загрозою лише прибережна смуга. Зам
 msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
 msgstr "Тут лише доповнення, що змінюють мапу; їх видно в попередньому перегляді, і їх вмикають для столу, який ти відкриєш. Увімкнення чи вимкнення Островів замінює поле типовою мапою цього режиму. Лицарів та решту доповнень вибирають у лобі."
 
-#: src/routes/Lobby.tsx:1380
+#: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
 msgstr "Змінювати налаштування може лише господар."
 
@@ -9197,7 +9197,7 @@ msgstr "Відкрити Discord"
 msgid "Open Ko-fi"
 msgstr "Відкрити Ko-fi"
 
-#: src/routes/Lobby.tsx:1162
+#: src/routes/Lobby.tsx:1164
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "Вільне місце"
@@ -9336,12 +9336,12 @@ msgid "fish.panel.passBoot"
 msgstr "Передати старий чобіт"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8265
+#: src/routes/Game.tsx:8269
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "Передати старий чобіт"
 
-#: src/routes/Lobby.tsx:1347
+#: src/routes/Lobby.tsx:1349
 #: src/routes/MapBuilder.tsx:812
 msgid "Paste a map code"
 msgstr "Встав код мапи"
@@ -9371,12 +9371,12 @@ msgid "rivers.pillage.rule"
 msgstr "Заплати викуп монетами ({PILLAGE_BUYOUT_COINS}), і місто встоїть. Або віддай одне: торкнися одного зі своїх міст на полі, і воно знову стане поселенням (1 очко)."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8685
+#: src/routes/Game.tsx:8689
 msgid "raiders.prompt.payFish"
 msgstr "Заплатити натомість двома рибами"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8683
+#: src/routes/Game.tsx:8687
 msgid "raiders.prompt.payGrain"
 msgstr "Заплатити натомість пшеницею"
 
@@ -9438,7 +9438,7 @@ msgstr "Обери грань на кожному кубику."
 msgid "error.NAME_REQUIRED"
 msgstr "Обери ім’я."
 
-#: src/routes/Game.tsx:9797
+#: src/routes/Game.tsx:9801
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "Обери гравця, який випереджає тебе за публічними переможними очками; ти побачиш його руку і візьмеш 2 карти."
 
@@ -9447,11 +9447,11 @@ msgstr "Обери гравця, який випереджає тебе за п�
 msgid "error.SLOT_REQUIRED"
 msgstr "Спочатку обери слот."
 
-#: src/routes/Lobby.tsx:1221
+#: src/routes/Lobby.tsx:1223
 msgid "Pick a standard map"
 msgstr "Обери стандартну мапу"
 
-#: src/routes/Lobby.tsx:1219
+#: src/routes/Lobby.tsx:1221
 msgid "Pick an Islands map"
 msgstr "Обери мапу Островів"
 
@@ -9489,7 +9489,7 @@ msgstr "Набори фігурок"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1724
+#: src/routes/Lobby.tsx:1726
 msgid "Pirate"
 msgstr "Пірат"
 
@@ -9510,7 +9510,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "Пірат"
 
-#: src/routes/Game.tsx:5773
+#: src/routes/Game.tsx:5777
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "Пірат"
@@ -9525,7 +9525,7 @@ msgid "Pirate lairs"
 msgstr "Піратські лігва"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8109
+#: src/routes/Game.tsx:8113
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "Постав"
@@ -9612,7 +9612,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "Постав купця на гекс, що виробляє ресурс, поруч з однією зі своїх будівель: він вартий 1 ПО, поки ти його тримаєш, і ти міняєш ресурс того гекса з банком за 2:1. Золоті гекси, пустеля та озеро не виробляють ресурсу, тож купця на них поставити не можна."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8647
+#: src/routes/Game.tsx:8651
 msgid "raiders.prompt.path"
 msgstr "Постав нападника на підсвічене ребро його гекса."
 
@@ -9630,7 +9630,7 @@ msgstr "Поставити дорогу й корабель"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "Постав свій корабель із поселенцем біля свого портового поселення"
 
-#: src/routes/Game.tsx:5787
+#: src/routes/Game.tsx:5791
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "Поставити:"
@@ -9665,8 +9665,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "Грати"
 
-#: src/routes/Game.tsx:7630
-#: src/routes/Game.tsx:7748
+#: src/routes/Game.tsx:7634
+#: src/routes/Game.tsx:7752
 msgctxt "play this card now"
 msgid "Play"
 msgstr "Розіграти"
@@ -9687,7 +9687,7 @@ msgstr "Зіграти {0} тут"
 msgid "Play | Costanio"
 msgstr "Грати | Costanio"
 
-#: src/routes/Game.tsx:9334
+#: src/routes/Game.tsx:9338
 msgid "Play a card instead"
 msgstr "Натомість зіграти карту"
 
@@ -9695,7 +9695,7 @@ msgstr "Натомість зіграти карту"
 msgid "Play a Swift Journey"
 msgstr "Розіграти «Швидку поїздку»"
 
-#: src/routes/Lobby.tsx:1560
+#: src/routes/Lobby.tsx:1562
 msgid "Play in seating order"
 msgstr "Грати за порядком місць"
 
@@ -9754,7 +9754,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "Гравці"
 
-#: src/routes/Lobby.tsx:1619
+#: src/routes/Lobby.tsx:1621
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "Гравців, у яких досі стартовий рахунок (2 очки, або 3, якщо починаєш із містом), не можна обкрасти"
 
@@ -9786,7 +9786,7 @@ msgstr "Будь ласка, увійди знову."
 msgid "error.UNAUTHENTICATED"
 msgstr "Будь ласка, увійди."
 
-#: src/routes/Lobby.tsx:1677
+#: src/routes/Lobby.tsx:1679
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "Очки гравцеві за перше поселення на кожному острові, до якого він дістанеться після розстановки. 0 вимикає очки за дослідження."
 
@@ -9885,7 +9885,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "Полонені"
 
-#: src/routes/Game.tsx:7065
+#: src/routes/Game.tsx:7069
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "Полонених: {myPrisoners}. Двоє варті очка; один нічого не вартий."
 
@@ -9907,8 +9907,8 @@ msgstr "Політика конфіденційності"
 msgid "Privacy Policy | Costanio"
 msgstr "Політика конфіденційності | Costanio"
 
-#: src/routes/Lobby.tsx:916
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:918
+#: src/routes/Lobby.tsx:935
 msgctxt "table privacy"
 msgid "Private"
 msgstr "Приватний"
@@ -10009,8 +10009,8 @@ msgstr "Протанопія / протаномалія (інший червон
 msgid "Provisional rating"
 msgstr "Попередній рейтинг"
 
-#: src/routes/Lobby.tsx:918
-#: src/routes/Lobby.tsx:935
+#: src/routes/Lobby.tsx:920
+#: src/routes/Lobby.tsx:937
 msgctxt "table privacy"
 msgid "Public"
 msgstr "Публічний"
@@ -10126,7 +10126,7 @@ msgid "Quarry"
 msgstr "Каменоломня"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1323
+#: src/routes/Lobby.tsx:1325
 #: src/routes/MapBuilder.tsx:845
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
@@ -10194,7 +10194,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "випадково"
 
-#: src/routes/Lobby.tsx:1603
+#: src/routes/Lobby.tsx:1605
 msgctxt "board number placement"
 msgid "Random"
 msgstr "Випадково"
@@ -10204,12 +10204,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "Випадково"
 
-#: src/routes/Lobby.tsx:1579
+#: src/routes/Lobby.tsx:1581
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "Випадково"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1552
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "Випадково"
@@ -10275,29 +10275,29 @@ msgstr "Досягнення нових берегів винагороджує�
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "Прочитай <0>Мета</0> та <1>Твій хід</1> на вкладці «Базова гра», і цього вже достатньо, щоб грати. Усе інше тут на випадок, коли гра зробить щось, чому ти захочеш знайти пояснення."
 
-#: src/routes/Lobby.tsx:1140
+#: src/routes/Lobby.tsx:1142
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "Готово"
 
-#: src/routes/Lobby.tsx:1147
+#: src/routes/Lobby.tsx:1149
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "Готовий"
 
-#: src/routes/Lobby.tsx:1767
+#: src/routes/Lobby.tsx:1769
 msgid "recommended: {recBarbDist}"
 msgstr "рекомендовано: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1527
+#: src/routes/Lobby.tsx:1529
 msgid "recommended: {recDiscard}"
 msgstr "рекомендовано: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1410
+#: src/routes/Lobby.tsx:1412
 msgid "recommended: {recMapName}"
 msgstr "рекомендовано: {recMapName}"
 
-#: src/routes/Lobby.tsx:1502
+#: src/routes/Lobby.tsx:1504
 msgid "recommended: {recVP}"
 msgstr "рекомендовано: {recVP}"
 
@@ -10336,13 +10336,13 @@ msgstr "Відхилити"
 msgid "Rejoin"
 msgstr "Повернутися"
 
-#: src/routes/Game.tsx:5745
-#: src/routes/Game.tsx:6172
+#: src/routes/Game.tsx:5749
+#: src/routes/Game.tsx:6176
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "Повернутися"
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "Спокійний"
@@ -10351,7 +10351,7 @@ msgstr "Спокійний"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "Спокійний 120 с, Звичайний 60 с або Бліц 30 с. Усі інші таймери масштабуються, щоб уміститися в нього."
 
-#: src/routes/Game.tsx:9083
+#: src/routes/Game.tsx:9087
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "Перемістити"
@@ -10360,11 +10360,11 @@ msgstr "Перемістити"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "Переміщення корабля <0>може</0> погіршити ситуацію, бо титул перераховується при кожній побудові корабля і кожному переміщенні корабля."
 
-#: src/routes/Game.tsx:9672
+#: src/routes/Game.tsx:9676
 msgid "Rematch"
 msgstr "Реванш"
 
-#: src/routes/Game.tsx:9080
+#: src/routes/Game.tsx:9084
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "Прибрати"
@@ -10388,7 +10388,7 @@ msgstr "Прибрати вівцю"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "Прибери будь-яку дорогу з вільним кінцем; якщо вона твоя, можеш відбудувати її в іншому місці."
 
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove bot"
 msgstr "Прибрати бота"
 
@@ -10413,7 +10413,7 @@ msgstr "Прибрати руду"
 msgid "card.remove.paper"
 msgstr "Прибрати папір"
 
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove player"
 msgstr "Прибрати гравця"
 
@@ -10437,16 +10437,16 @@ msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "Замінити"
 
-#: src/routes/Game.tsx:7987
+#: src/routes/Game.tsx:7991
 msgid "Replace a cargo ship"
 msgstr "Замінити вантажний корабель"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8019
+#: src/routes/Game.tsx:8023
 msgid "Replace ship {0}"
 msgstr "Замінити корабель {0}"
 
-#: src/routes/Game.tsx:9210
+#: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Сила лицаря на заміну"
 
@@ -10476,13 +10476,13 @@ msgstr "Повідомити"
 msgid "Report a translation problem on Discord"
 msgstr "Повідомити про помилку перекладу в Discord"
 
-#: src/routes/Game.tsx:5391
-#: src/routes/Lobby.tsx:1863
+#: src/routes/Game.tsx:5395
+#: src/routes/Lobby.tsx:1876
 msgid "Report message"
 msgstr "Поскаржитися на повідомлення"
 
-#: src/routes/Game.tsx:5395
-#: src/routes/Lobby.tsx:1867
+#: src/routes/Game.tsx:5399
+#: src/routes/Lobby.tsx:1880
 msgid "Report submitted"
 msgstr "Скаргу надіслано"
 
@@ -10490,7 +10490,7 @@ msgstr "Скаргу надіслано"
 msgid "Request"
 msgstr "Попросити"
 
-#: src/routes/Game.tsx:6318
+#: src/routes/Game.tsx:6322
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "Запит"
@@ -10535,7 +10535,7 @@ msgstr "Попросити пшеницю"
 msgid "card.request.wood"
 msgstr "Попросити дерево"
 
-#: src/routes/Game.tsx:9430
+#: src/routes/Game.tsx:9434
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Скинути"
@@ -10549,18 +10549,18 @@ msgstr "Скинути до порожньої мапи"
 msgid "Reset to lobby"
 msgstr "Скинути до лобі"
 
-#: src/routes/Game.tsx:9417
+#: src/routes/Game.tsx:9421
 msgid "Reset to lobby?"
 msgstr "Скинути до лобі?"
 
-#: src/components/board/Board3D.tsx:539
 #: src/components/board/Board3D.tsx:540
+#: src/components/board/Board3D.tsx:541
 #: src/components/board/ZoomControls.tsx:36
 msgid "Reset view"
 msgstr "Скинути вигляд"
 
-#: src/routes/Game.tsx:5877
-#: src/routes/Game.tsx:5878
+#: src/routes/Game.tsx:5881
+#: src/routes/Game.tsx:5882
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "Скинути вигляд"
@@ -10604,7 +10604,7 @@ msgstr "Ресурси й товари разом: саме їх рахують,
 msgid "Result"
 msgstr "Результат"
 
-#: src/routes/Game.tsx:5734
+#: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Результати"
 
@@ -10651,7 +10651,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "Вершники"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7052
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "Вершники"
@@ -10688,8 +10688,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "дорога"
 
-#: src/routes/Game.tsx:5793
-#: src/routes/Game.tsx:6740
+#: src/routes/Game.tsx:5797
+#: src/routes/Game.tsx:6744
 #: src/routes/HowToPlay.tsx:838
 #: src/routes/HowToPlay.tsx:3739
 msgctxt "a road piece"
@@ -10748,7 +10748,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "Розбійник"
 
-#: src/routes/Game.tsx:5768
+#: src/routes/Game.tsx:5772
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "Розбійник"
@@ -10876,7 +10876,7 @@ msgstr "Плисти сюди"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "Щоб доставити, допливи до будь-якої з пристаней гекса Ради."
 
-#: src/routes/Game.tsx:7175
+#: src/routes/Game.tsx:7179
 msgid "Sail, explore, deliver"
 msgstr "Плисти, досліджувати, доставляти"
 
@@ -10902,7 +10902,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "пісок"
 
-#: src/routes/Lobby.tsx:2049
+#: src/routes/Lobby.tsx:2062
 msgid "Save"
 msgstr "Зберегти"
 
@@ -10920,7 +10920,7 @@ msgstr "Зберегти"
 msgid "Save failed"
 msgstr "Не вдалося зберегти"
 
-#: src/routes/Lobby.tsx:1309
+#: src/routes/Lobby.tsx:1311
 msgid "Saved maps"
 msgstr "Збережені мапи"
 
@@ -10933,7 +10933,7 @@ msgstr "Збережено до твоєї бібліотеки."
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "Забагато збережень мап. Зачекай трохи."
 
-#: src/routes/Lobby.tsx:1843
+#: src/routes/Lobby.tsx:1845
 msgid "Say hi to your table…"
 msgstr "Привітайся зі столом…"
 
@@ -10941,8 +10941,8 @@ msgstr "Привітайся зі столом…"
 msgid "Say something to the table…"
 msgstr "Скажи щось столу…"
 
-#: src/routes/Game.tsx:10652
-#: src/routes/Lobby.tsx:2198
+#: src/routes/Game.tsx:10656
+#: src/routes/Lobby.tsx:2211
 msgid "Say something…"
 msgstr "Скажи щось…"
 
@@ -11060,11 +11060,11 @@ msgstr "Колір місця"
 msgid "Seat colors"
 msgstr "Кольори місць"
 
-#: src/routes/Lobby.tsx:2010
+#: src/routes/Lobby.tsx:2023
 msgid "Seat cosmetics"
 msgstr "Косметика місця"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1557
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "Розсадка"
@@ -11109,7 +11109,7 @@ msgstr "Продати 3 за 1 золото"
 msgid "rivers.coins.goods.title"
 msgstr "Продати товар за монету"
 
-#: src/routes/Game.tsx:7298
+#: src/routes/Game.tsx:7302
 msgid "Sell for coins, or buy with them"
 msgstr "Продавати за монети або купувати за них"
 
@@ -11118,7 +11118,7 @@ msgstr "Продавати за монети або купувати за них
 msgid "raiders.gold.sellFor"
 msgstr "Продати однакові ресурси за 1 золото"
 
-#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7305
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "Продавати ресурси за монети або купити ресурс за монети"
 
@@ -11143,8 +11143,8 @@ msgstr "Продаж банку оплачується золотом за ти�
 msgid "Send"
 msgstr "Надіслати"
 
-#: src/routes/Game.tsx:10657
-#: src/routes/Lobby.tsx:2203
+#: src/routes/Game.tsx:10661
+#: src/routes/Lobby.tsx:2216
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "Надіслати"
@@ -11201,7 +11201,7 @@ msgstr "Підготовка поля"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: src/routes/Lobby.tsx:1378
+#: src/routes/Lobby.tsx:1380
 msgid "Settings update live."
 msgstr "Налаштування оновлюються наживо."
 
@@ -11211,7 +11211,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "Поселення"
 
-#: src/routes/Game.tsx:6764
+#: src/routes/Game.tsx:6768
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "Поселення"
@@ -11351,9 +11351,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "корабель"
 
-#: src/routes/Game.tsx:5798
-#: src/routes/Game.tsx:6804
-#: src/routes/Game.tsx:6806
+#: src/routes/Game.tsx:5802
+#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6810
 #: src/routes/HowToPlay.tsx:1280
 #: src/routes/HowToPlay.tsx:3766
 msgctxt "a ship piece"
@@ -11367,7 +11367,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "Корабель"
 
-#: src/routes/Game.tsx:6803
+#: src/routes/Game.tsx:6807
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "Корабель ({left})"
@@ -11446,25 +11446,25 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "Показувати банк"
 
-#: src/routes/Lobby.tsx:1640
+#: src/routes/Lobby.tsx:1642
 msgid "Show bank supply"
 msgstr "Показувати запас банку"
 
-#: src/routes/Lobby.tsx:1781
+#: src/routes/Lobby.tsx:1783
 msgid "Show city improvements"
 msgstr "Показувати покращення міст"
 
-#: src/routes/Lobby.tsx:962
-#: src/routes/Lobby.tsx:967
-#: src/routes/Lobby.tsx:999
+#: src/routes/Lobby.tsx:964
+#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:1001
 msgid "Show code"
 msgstr "Показати код"
 
-#: src/routes/Lobby.tsx:1782
+#: src/routes/Lobby.tsx:1784
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "Показувати рівні Торгівлі / Політики / Науки кожного гравця на його картці в панелі гравців. Вимкни, щоб перегони за метрополії лишилися між вами."
 
-#: src/routes/Lobby.tsx:1644
+#: src/routes/Lobby.tsx:1646
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "Показувати, скільки кожного ресурсу лишилося в банку. Вимкни для складнішої гри, де гравці стежать за банком самі."
 
@@ -11482,7 +11482,7 @@ msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Більше про кожного гравця"
 
-#: src/routes/Lobby.tsx:1552
+#: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
 msgstr "Перемішувати порядок ходу на старті"
 
@@ -11527,13 +11527,13 @@ msgstr "Оскільки каравани тільки ростуть, пере�
 msgid "Six figures, and how they march"
 msgstr "Шість фігур і як вони ходять"
 
-#: src/routes/Game.tsx:10106
+#: src/routes/Game.tsx:10110
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "Пропустити"
 
 #: src/routes/HowToPlay.tsx:4235
-#: src/routes/Lobby.tsx:1741
+#: src/routes/Lobby.tsx:1743
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "Пропустити перший напад"
@@ -11639,7 +11639,7 @@ msgstr "Звукові ефекти"
 msgid "Special cards"
 msgstr "Особливі карти"
 
-#: src/routes/Lobby.tsx:884
+#: src/routes/Lobby.tsx:886
 msgid "Spectate"
 msgstr "Спостерігати"
 
@@ -11679,15 +11679,15 @@ msgid "Spend fish on a road here"
 msgstr "Витратити рибу на дорогу тут"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7252
-#: src/routes/Game.tsx:7262
+#: src/routes/Game.tsx:7256
+#: src/routes/Game.tsx:7266
 msgid "Spend fish: {0}"
 msgstr "Витратити рибу: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7254
-#: src/routes/Game.tsx:7263
+#: src/routes/Game.tsx:7258
+#: src/routes/Game.tsx:7267
 msgid "Spend fish: {0} to {1}"
 msgstr "Витратити рибу: {0} на {1}"
 
@@ -11696,7 +11696,7 @@ msgstr "Витратити рибу: {0} на {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "Витратити золото"
 
-#: src/routes/Game.tsx:7036
+#: src/routes/Game.tsx:7040
 msgid "Spend gold: 2 for a resource"
 msgstr "Витратити золото: 2 за ресурс"
 
@@ -11750,7 +11750,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "Шпигун"
 
-#: src/routes/Game.tsx:8936
+#: src/routes/Game.tsx:8940
 msgid "Spy: take a card from {who}"
 msgstr "{who}: взяти карту (Шпигун)"
 
@@ -11764,7 +11764,7 @@ msgstr "Команда"
 msgid "Stands on a {rate} harbour"
 msgstr "Стоїть на порту {rate}"
 
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1912
 msgid "Start game"
 msgstr "Почати гру"
 
@@ -11810,11 +11810,11 @@ msgstr "Гра лише проти ботів – це перк для прих�
 msgid "Starting game…"
 msgstr "Запуск гри…"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1691
 msgid "Starting island"
 msgstr "Стартовий острів"
 
-#: src/routes/Game.tsx:9658
+#: src/routes/Game.tsx:9662
 msgid "Starting rematch…"
 msgstr "Запуск реваншу…"
 
@@ -11823,7 +11823,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "Показник"
 
-#: src/routes/Game.tsx:5912
+#: src/routes/Game.tsx:5916
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "Залишитися"
@@ -11849,13 +11849,13 @@ msgid "Steal a card from {who}"
 msgstr "{who}: вкрасти карту"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8226
+#: src/routes/Game.tsx:8230
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "Вкрасти карту: обери суперника"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8370
+#: src/routes/Game.tsx:8374
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "Вкрасти карту: вибери суперника"
@@ -11872,7 +11872,7 @@ msgstr "На хід назад"
 msgid "Step forward one move"
 msgstr "На хід уперед"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Still connecting to the table"
 msgstr "Досі підключаємося до столу"
 
@@ -11909,7 +11909,7 @@ msgstr "Просто з верху колоди."
 msgid "Strength {level} of 3"
 msgstr "Сила {level} з 3"
 
-#: src/routes/Game.tsx:9225
+#: src/routes/Game.tsx:9229
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "Сила {n}"
@@ -11949,7 +11949,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "Підтримка"
 
-#: src/routes/Lobby.tsx:2163
+#: src/routes/Lobby.tsx:2176
 msgid "Support →"
 msgstr "Підтримка →"
 
@@ -11991,11 +11991,11 @@ msgid "Supporting is set up on the website."
 msgstr "Підтримка оформлюється на сайті."
 
 #: src/routes/Game.tsx:3664
-#: src/routes/Game.tsx:5987
+#: src/routes/Game.tsx:5991
 msgid "Surrender"
 msgstr "Здатися"
 
-#: src/routes/Game.tsx:5966
+#: src/routes/Game.tsx:5970
 msgid "Surrender?"
 msgstr "Здатися?"
 
@@ -12052,7 +12052,7 @@ msgid "Swift Rider"
 msgstr "Швидкий вершник"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8651
+#: src/routes/Game.tsx:8655
 msgid "raiders.prompt.swift"
 msgstr "«Швидкий вершник»: ти можеш поставити одного зі своїх вершників на будь-яке вільне ребро поля."
 
@@ -12087,9 +12087,9 @@ msgid "System"
 msgstr "Системна"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5566
-#: src/routes/Game.tsx:5845
-#: src/routes/Lobby.tsx:1838
+#: src/routes/Game.tsx:5570
+#: src/routes/Game.tsx:5849
+#: src/routes/Lobby.tsx:1840
 msgid "Table chat"
 msgstr "Чат столу"
 
@@ -12102,19 +12102,19 @@ msgstr "Ліміт столу:"
 msgid "Table settings"
 msgstr "Налаштування столу"
 
-#: src/routes/Game.tsx:10300
+#: src/routes/Game.tsx:10304
 msgid "Take {total}/{count}"
 msgstr "Взяти {total}/{count}"
 
-#: src/routes/Game.tsx:9959
+#: src/routes/Game.tsx:9963
 msgid "Take {total}/{need}"
 msgstr "Взяти {total}/{need}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10579
 msgid "Take {total}/2"
 msgstr "Взяти {total}/2"
 
-#: src/routes/Game.tsx:10184
+#: src/routes/Game.tsx:10188
 msgid "Take 1"
 msgstr "Взяти 1"
 
@@ -12186,12 +12186,12 @@ msgid "fish.spend.takeResource"
 msgstr "Взяти ресурс із банку"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8186
+#: src/routes/Game.tsx:8190
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "Взяти ресурс із банку"
 
-#: src/routes/Lobby.tsx:889
+#: src/routes/Lobby.tsx:891
 msgid "Take a seat"
 msgstr "Сісти за стіл"
 
@@ -12234,12 +12234,12 @@ msgstr "Взяти всі цеглини, що є у грі"
 msgid "card.takeEvery.sheep"
 msgstr "Взяти всіх овець, що є у грі"
 
-#: src/routes/Game.tsx:8924
+#: src/routes/Game.tsx:8928
 msgid "Take nothing"
 msgstr "Не брати нічого"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8422
+#: src/routes/Game.tsx:8426
 msgid "raiders.steal.skip"
 msgstr "Нічого не брати"
 
@@ -12336,7 +12336,7 @@ msgid "Takes tools"
 msgstr "Приймає інструменти"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8757
+#: src/routes/Game.tsx:8761
 msgid "fish.prompt.bridge"
 msgstr "Торкнися місця для мосту, щоб збудувати там міст за 6 риб. Монети за міст ти все одно отримуєш."
 
@@ -12344,22 +12344,22 @@ msgstr "Торкнися місця для мосту, щоб збудувати
 msgid "tap a hex to move the robber to"
 msgstr "торкнися гекса, на який перемістити розбійника"
 
-#: src/routes/Game.tsx:9119
+#: src/routes/Game.tsx:9123
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "Торкнися сухопутного гекса, щоб перемістити розбійника, потім обери, кого пограбувати"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8523
+#: src/routes/Game.tsx:8527
 msgid "explorers.prompt.sail"
 msgstr "Торкнися підсвіченого ребра, щоб пропливти один крок. Корабель лишається вибраним, доки в нього не скінчаться очки руху або він не відкриє гекс."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8568
+#: src/routes/Game.tsx:8572
 msgid "wagons.prompt.drive"
 msgstr "Торкнися підсвіченого перехрестя, щоб поїхати туди. Залишилося очок руху: {wagonMpLeft}."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8537
+#: src/routes/Game.tsx:8541
 msgid "explorers.prompt.found"
 msgstr "Торкнися підсвіченого перехрестя, щоб висадити туди поселенця."
 
@@ -12371,7 +12371,7 @@ msgstr "Торкнися гравця, щоб укласти угоду"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "торкнись гекса, що виробляє ресурс, поруч з однією зі своїх будівель"
 
-#: src/routes/Game.tsx:9117
+#: src/routes/Game.tsx:9121
 msgid "Tap a sea hex to move the pirate"
 msgstr "Торкнися морського гекса, щоб перемістити пірата"
 
@@ -12401,46 +12401,46 @@ msgstr "Торкнись будь-чого, щоб дізнатися, що во
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "торкнися одного зі своїх поселень, щоб покращити його за 2 руди і 1 пшеницю"
 
-#: src/routes/Game.tsx:9150
+#: src/routes/Game.tsx:9154
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "Торкнися міста, щоб звести стіну. Стіна вміщає дві додаткові карти і приймає перший удар варварів"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8541
+#: src/routes/Game.tsx:8545
 msgid "explorers.prompt.landCrew"
 msgstr "Торкнися підсвіченого перехрестя, щоб висадити екіпаж на берег."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8545
+#: src/routes/Game.tsx:8549
 msgid "explorers.prompt.takeCrew"
 msgstr "Торкнися підсвіченого перехрестя, щоб узяти екіпаж назад на борт."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8549
+#: src/routes/Game.tsx:8553
 msgid "explorers.prompt.loadHaul"
 msgstr "Торкнися підсвіченого перехрестя, щоб узяти улов на борт."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8670
+#: src/routes/Game.tsx:8674
 msgid "raiders.prompt.riderMove"
 msgstr "Торкнися місця, де має опинитися цей вершник. Ребра понад три коштують одну пшеницю, і її платять за цього одного вершника."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8665
+#: src/routes/Game.tsx:8669
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "Торкнися місця, де має опинитися цей вершник. Ребра понад три коштують дві риби, які платять за цього одного вершника цілими жетонами: жетон на 3 риби витрачається цілим."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8769
+#: src/routes/Game.tsx:8773
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "Торкнися місця для дороги чи корабля. Фішку буде збудовано там за 5 риб."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8773
+#: src/routes/Game.tsx:8777
 msgid "fish.prompt.freeRoad.placed"
 msgstr "Торкнися місця для дороги. Її буде збудовано там за 5 риб."
 
-#: src/routes/Lobby.tsx:1489
+#: src/routes/Lobby.tsx:1491
 msgid "Target VP"
 msgstr "Цільові ПО"
 
@@ -12625,7 +12625,7 @@ msgstr "Це вся пшениця суперника"
 msgid "card.allTheirs.wood"
 msgstr "Це все дерево суперника"
 
-#: src/routes/Lobby.tsx:1365
+#: src/routes/Lobby.tsx:1367
 #: src/routes/MapBuilder.tsx:529
 msgid "That isn't a valid map code."
 msgstr "Це недійсний код мапи."
@@ -12753,7 +12753,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "Ця сторінка на нашому сайті, тож доводить менше, ніж здається. Та сама перевірка вміщається в один файл без залежностей, який можна завантажити з тієї сторінки й запустити самому на своєму збереженому журналі гри."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8577
+#: src/routes/Game.tsx:8581
 msgid "wagons.prompt.hex"
 msgstr "Це ребро межує з двома гексами. Вибери, до якого з них приєднається варвар."
 
@@ -12807,7 +12807,7 @@ msgstr "Цей вершник уже рухався цього ходу. Кож�
 msgid "error.NO_OPEN_ROAD"
 msgstr "Ця дорога не має вільного кінця."
 
-#: src/routes/Game.tsx:8888
+#: src/routes/Game.tsx:8892
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "Цей кидок нічого тобі не дав, тож твій Акведук натомість дає одну карту."
 
@@ -12977,7 +12977,7 @@ msgstr "Варвари можуть зруйнувати лише твоє мі�
 msgid "The barbarians, and rolling a 7"
 msgstr "Варвари й кидок 7"
 
-#: src/routes/Lobby.tsx:1742
+#: src/routes/Lobby.tsx:1744
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "Перша висадка варварів минає без шкоди: жодне місто не руйнується, і жодного захисника не нагороджують."
 
@@ -13007,7 +13007,7 @@ msgstr "Поле росте разом із кількістю гравців. �
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "Поле є шестикутником із гексів, і воно <0>росте разом зі столом</0>. Costanio садить від 2 до 10 гравців, тож класичний острів із 19 гексів це лише малий розмір."
 
-#: src/routes/Game.tsx:5607
+#: src/routes/Game.tsx:5611
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "Для поля потрібен WebGL, який цей браузер вимкнув або не підтримує. Решта столу працює, але ти не зможеш бачити мапу чи клацати по ній."
 
@@ -13038,7 +13038,7 @@ msgstr "Верблюд приєднується до каравану {n}"
 msgid "The Caravans"
 msgstr "Каравани"
 
-#: src/routes/Game.tsx:7004
+#: src/routes/Game.tsx:7008
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "Карту відкривають і виконують одразу. На руці нічого не лишається."
 
@@ -13136,7 +13136,7 @@ msgstr "Уся палітра з 64 кольорів"
 msgid "log.gameDrawn"
 msgstr "Гра завершується внічию"
 
-#: src/routes/Game.tsx:5969
+#: src/routes/Game.tsx:5973
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "Гра завершиться зараз, і перемагає твій суперник. За здачу гри, яку ти вважаєш завершеною, немає жодного штрафу."
 
@@ -13491,7 +13491,7 @@ msgstr "Годинник ходу вимірює бездіяльність, а 
 msgid "the turn timer"
 msgstr "таймер ходу"
 
-#: src/routes/Game.tsx:9338
+#: src/routes/Game.tsx:9342
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "Якщо ти не зробиш ні того, ні іншого, таймер ходу все одно вирішить це за тебе."
 
@@ -13513,7 +13513,7 @@ msgid "camel.place.what.tie"
 msgstr "Голоси розділилися порівну, тож верблюда ставиш ти як той, хто завершує хід. Вибери, до якого каравану він приєднається: перехрестя між будь-якими двома верблюдами приносить очко тому, чия будівля на ньому стоїть."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8122
+#: src/routes/Game.tsx:8126
 msgid "camel.prompt.place.tie"
 msgstr "У голосуванні нічия, тож верблюда ставиш ти, бо завершив хід."
 
@@ -13531,7 +13531,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "Віз уже завершив рух у цьому ході."
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7226
 msgid "The wagon is at the top level."
 msgstr "Віз уже на найвищому рівні."
 
@@ -13642,11 +13642,11 @@ msgstr "Між діями вони роблять паузу приблизно 
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "Вони як слід грають базову гру та «Лицарів», а для кораблів «Островів» і сценарних елементів переходять до простішої гри."
 
-#: src/routes/Game.tsx:5604
+#: src/routes/Game.tsx:5608
 msgid "This browser can't draw the board"
 msgstr "Цей браузер не може намалювати поле"
 
-#: src/routes/Game.tsx:7624
+#: src/routes/Game.tsx:7628
 msgid "This card is never played. It already counts toward your score."
 msgstr "Цю карту ніколи не розігрують. Вона вже зарахована до твого рахунку."
 
@@ -13675,7 +13675,7 @@ msgstr "Ця власна мапа – суцільний масив суход�
 msgid "This document is in English, the version that applies."
 msgstr "Цей документ складено англійською мовою, і чинною є саме англійська версія."
 
-#: src/routes/Game.tsx:9420
+#: src/routes/Game.tsx:9424
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "Це завершує гру для всіх і повертає стіл до лобі."
 
@@ -13786,7 +13786,7 @@ msgstr "На цій мапі не вміститься стільки гравц
 msgid "mapIssue.fallback"
 msgstr "У цієї мапи є проблема, яку редактор поки що не може описати."
 
-#: src/routes/Lobby.tsx:1717
+#: src/routes/Lobby.tsx:1719
 msgid "This map has no main island, so any island is allowed"
 msgstr "На цій мапі немає головного острова, тож дозволено будь-який"
 
@@ -13799,7 +13799,7 @@ msgstr "На цій мапі лише один порт, а щоб «Начал�
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "Для Нападників цій мапі потрібен більший материк із виробничою місцевістю всередині."
 
-#: src/routes/Lobby.tsx:735
+#: src/routes/Lobby.tsx:737
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "На цій мапі вміщується до {seatsN} гравців. Вибери більшу мапу, щоб посадити більше."
 
@@ -13913,7 +13913,7 @@ msgstr "Три попередження, а наступне – це довіч
 msgid "log.barb.tied"
 msgstr "Нічия за найсильнішого захисника, кожен бере карту прогресу: {players}"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9274
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "Нічия за найсильнішого захисника: візьми карту прогресу з колоди на твій вибір"
 
@@ -14013,11 +14013,11 @@ msgid "Timing"
 msgstr "Час розіграшу"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5720
+#: src/routes/Game.tsx:5724
 msgid "hud.targetWithBoot"
 msgstr "до {bootTargetVp} (старий чобіт)"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5726
 msgid "to {targetVp}"
 msgstr "до {targetVp}"
 
@@ -14025,12 +14025,12 @@ msgstr "до {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "Щоб перемістити корабель, <0>торкнися його</0> на полі й вибери «Перемістити корабель», потім торкнися одного з підсвічених морських ребер. «Скасувати» поверне його на місце."
 
-#: src/routes/Game.tsx:6532
+#: src/routes/Game.tsx:6536
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "тому гравцеві"
 
-#: src/routes/Game.tsx:6538
+#: src/routes/Game.tsx:6542
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "усьому столу"
@@ -14274,7 +14274,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "«Зрада» не може перемістити нападників так. Вона бере двох із різних гексів і ставить їх на два інші незахоплені прибережні гекси."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8443
+#: src/routes/Game.tsx:8447
 msgid "raiders.prompt.treason"
 msgstr "«Зраду» плануєш ти."
 
@@ -14295,7 +14295,7 @@ msgstr "Пробуємо знову…"
 msgid "Turn {0}"
 msgstr "Хід {0}"
 
-#: src/routes/Lobby.tsx:1538
+#: src/routes/Lobby.tsx:1540
 msgid "Turn order"
 msgstr "Порядок ходів"
 
@@ -14308,7 +14308,7 @@ msgstr "Порядок ходів"
 msgid "Turn the sound on"
 msgstr "Увімкнути звук"
 
-#: src/routes/Lobby.tsx:1471
+#: src/routes/Lobby.tsx:1473
 msgid "Turn timer"
 msgstr "Таймер ходу"
 
@@ -14359,7 +14359,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "Два порти поставили б свої причали на одному водному гексі."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8473
+#: src/routes/Game.tsx:8477
 msgid "raiders.prompt.landing"
 msgstr "Це число є на двох гексах, і нападників на них порівну мало, тож ти вибираєш, куди висадиться нападник."
 
@@ -14388,7 +14388,7 @@ msgid "camel.bid.coalition"
 msgstr "Двоє чи більше учасників, які назвали те саме розміщення, об'єднують голоси, і якщо разом вони мають більшість, то перемагають найбільшого окремого учасника. Саме для цього розміщення й варто називати."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8487
+#: src/routes/Game.tsx:8491
 msgid "explorers.prompt.pirateVictim"
 msgstr "Двоє гравців мають кораблі біля цього гекса. Кого грабує пірат?"
 
@@ -14476,7 +14476,7 @@ msgid "Unplayed development cards."
 msgstr "Незіграні карти розвитку."
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1120
+#: src/routes/Lobby.tsx:1122
 msgid "Unrated"
 msgstr "Без рейтингу"
 
@@ -14488,7 +14488,7 @@ msgstr "Доки варвари не нападуть <0>хоча б раз</0>,
 msgid "Upgrade"
 msgstr "Покращити"
 
-#: src/routes/Game.tsx:7207
+#: src/routes/Game.tsx:7211
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "Покращити"
@@ -14501,7 +14501,7 @@ msgstr "Покращ поселення до міста за 2 руди й 1 п�
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "Покращ перед поїздкою: дерево ×{woodCost}, вівця ×1, руда ×1."
 
-#: src/routes/Game.tsx:7224
+#: src/routes/Game.tsx:7228
 msgid "Upgrade before the wagon starts moving."
 msgstr "Покращуй віз до того, як він почне рух."
 
@@ -14524,7 +14524,7 @@ msgstr "Покращення до рівня {0}, перед поїздкою"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "Покращення купують <0>під час будівництва</0>, а не під час їзди. По одному рівню за раз, без пропусків і без шляху назад."
 
-#: src/routes/Lobby.tsx:296
+#: src/routes/Lobby.tsx:298
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "застосувати"
@@ -14550,7 +14550,7 @@ msgstr "Перевірити гру"
 msgid "Verify a Game | Costanio"
 msgstr "Перевірка гри | Costanio"
 
-#: src/routes/Game.tsx:9730
+#: src/routes/Game.tsx:9734
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "Перевірити кубики"
@@ -14594,7 +14594,7 @@ msgstr "Переможні очки за будівлі цього місця м
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "Переможні очки в будівлях цього місця, що стоять біля портів: 1 за поселення, 2 за місто. «Начальник порту» дістається тому, хто лідирує сам, і лише починаючи з трьох."
 
-#: src/routes/Game.tsx:9689
+#: src/routes/Game.tsx:9693
 msgid "View board"
 msgstr "Переглянути поле"
 
@@ -14606,11 +14606,11 @@ msgstr "Переглянути профіль"
 msgid "Volume"
 msgstr "Гучність"
 
-#: src/routes/Game.tsx:9676
+#: src/routes/Game.tsx:9680
 msgid "Vote rematch"
 msgstr "Голосувати за реванш"
 
-#: src/routes/Game.tsx:9674
+#: src/routes/Game.tsx:9678
 msgid "Voted ✓"
 msgstr "Проголосовано ✓"
 
@@ -14650,7 +14650,7 @@ msgstr "ПО за три твої маркери місій і бонусні ж
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "проти 10 безкоштовних пресетів, для кольору твого місця."
 
-#: src/routes/Game.tsx:7184
+#: src/routes/Game.tsx:7188
 msgid "Wagon"
 msgstr "Віз"
 
@@ -14659,7 +14659,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "Віз"
 
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8565
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "Віз"
@@ -14744,7 +14744,7 @@ msgstr "чекає"
 msgid "Waiting for {waitingNames}…"
 msgstr "Чекаємо: {waitingNames}…"
 
-#: src/routes/Lobby.tsx:1903
+#: src/routes/Lobby.tsx:1916
 msgid "Waiting for host…"
 msgstr "Очікування господаря…"
 
@@ -14759,11 +14759,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "Очікування, поки гравці скинуть карти."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8390
+#: src/routes/Game.tsx:8394
 msgid "raiders.steal.waiting"
 msgstr "Чекаємо, поки інші гравці скинуть карти. Потім вибирай."
 
-#: src/routes/Game.tsx:6922
+#: src/routes/Game.tsx:6926
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "Стіна"
@@ -14821,7 +14821,7 @@ msgid "Watch replay"
 msgstr "Дивитися повтор"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9715
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "Дивитися повтор"
@@ -14835,7 +14835,7 @@ msgstr "Передивись цю гру хід за ходом"
 msgid "bot.character.Moriarty"
 msgstr "Стежить за тим, хто попереду, і ставить розбійника туди, де це найболючіше."
 
-#: src/routes/Lobby.tsx:1187
+#: src/routes/Lobby.tsx:1189
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Дивляться:"
@@ -14853,7 +14853,7 @@ msgstr "Способи підтримати"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "Цю сторінку віддаємо ми, тож вона доводить менше, ніж здається. Та сама перевірка вміщається в один файл без залежностей і без встановлення. Збережи його, збережи журнал гри та запусти сам."
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9048
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "найслабший: {weakest}"
@@ -14872,7 +14872,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "Весілля"
 
-#: src/routes/Game.tsx:10337
+#: src/routes/Game.tsx:10341
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "«Весілля»: віддай {target, plural, one {# карту} few {# карти} many {# карт} other {# карти}} гравцеві {recipient}"
 
@@ -15103,7 +15103,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "Відкликати пропозицію"
 
-#: src/routes/Lobby.tsx:1247
+#: src/routes/Lobby.tsx:1249
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "Без Островів немає кораблів, тож до зовнішньої суші цієї мапи не дістатися. Обери одну з цих мап, щоб вимкнути Острови, або натисни «Назад», щоб залишити їх увімкненими."
 
@@ -15181,7 +15181,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "Рік достатку"
 
-#: src/routes/Game.tsx:10535
+#: src/routes/Game.tsx:10539
 msgid "Year of Plenty: pick 2 resources"
 msgstr "Рік достатку: обери 2 ресурси"
 
@@ -15466,12 +15466,12 @@ msgstr "Ти тягнеш цю карту"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "Ти отримуєш його по 3 за кожного свого вершника, втраченого в бою, 3 за кидок під час поділу полонених, якщо лишаєшся ні з чим, 2 від «Зради», а також від морської торгівлі."
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6366
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "Ти отримуєш"
 
-#: src/routes/Game.tsx:6411
+#: src/routes/Game.tsx:6415
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "Ти віддаєш"
@@ -15540,8 +15540,8 @@ msgstr "Усі три твої мости вже збудовано. Більш�
 msgid "You have cards to discard"
 msgstr "Тобі треба скинути карти"
 
-#: src/routes/Game.tsx:10365
-#: src/routes/Game.tsx:10399
+#: src/routes/Game.tsx:10369
+#: src/routes/Game.tsx:10403
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "{target, plural, one {Обрано # карту} few {Обрано всі # карти} many {Обрано всі # карт} other {Обрано всі # карти}}"
 
@@ -15659,16 +15659,16 @@ msgstr "У тебе не залишилося кораблів."
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "У тебе немає кораблів на воді. Збудуй один біля свого портового поселення."
 
-#: src/routes/Game.tsx:10275
+#: src/routes/Game.tsx:10279
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "{count, plural, one {Обрано # карту} few {Обрано всі # карти} many {Обрано всі # карт} other {Обрано всі # карти}}"
 
-#: src/routes/Game.tsx:10560
+#: src/routes/Game.tsx:10564
 msgid "You have picked both cards"
 msgstr "Обидві карти вибрано"
 
-#: src/routes/Game.tsx:9894
-#: src/routes/Game.tsx:9931
+#: src/routes/Game.tsx:9898
+#: src/routes/Game.tsx:9935
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "{need, plural, one {Взято # карту} few {Взято всі # карти} many {Взято всі # карт} other {Взято всі # карти}}"
 
@@ -15717,7 +15717,7 @@ msgstr "У тебе немає руди"
 msgid "card.holdNone.paper"
 msgstr "У тебе немає паперу"
 
-#: src/routes/Game.tsx:10046
+#: src/routes/Game.tsx:10050
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "У тебе немає ресурсів, які можна запропонувати, тож це нікого не змусить."
 
@@ -15758,11 +15758,11 @@ msgstr "Жетонів можна тримати не більше {FISH_TILE_CA
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "Тримати можна <0>не більше семи жетонів</0>. Це кількість жетонів, а не риб: сім жетонів по 3 риби дають двадцять одну рибу, і це цілком законно. Гравець, що вже досяг межі, <1>більше нічого не тягне</1>; натомість улов може замінити один із його жетонів на 1 рибу свіжим, раз за хід. Старий чобіт не є жетоном і до семи не входить."
 
-#: src/routes/Game.tsx:9312
+#: src/routes/Game.tsx:9316
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "На руці можна тримати щонайбільше 4 карти прогресу. Скинь одну або закрий це і зіграй карту, це зараховується так само."
 
-#: src/routes/Game.tsx:9317
+#: src/routes/Game.tsx:9321
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "На руці можна тримати щонайбільше 4 карти прогресу. Скинь одну. Зіграна карта теж зараховується, але лише у твій хід після кидка."
 
@@ -15886,12 +15886,12 @@ msgid "reveal.you.played"
 msgstr "Ти розігруєш цю карту"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8445
+#: src/routes/Game.tsx:8449
 msgid "raiders.prompt.steal"
 msgstr "Випало 7. Вибери, у кого вкрасти карту."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8505
+#: src/routes/Game.tsx:8509
 msgid "explorers.prompt.pirate"
 msgstr "Випало 7. Постав свій піратський корабель на підсвічений морський гекс: він краде карту в гравця, чий корабель стоїть поруч, і стягує данину з кораблів, що пропливають повз."
 
@@ -15922,7 +15922,7 @@ msgid "camel.place.what"
 msgstr "Голосування виграно. Вибери, до якого каравану приєднається верблюд: перехрестя між будь-якими двома верблюдами приносить очко тому, чия будівля на ньому стоїть."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8126
+#: src/routes/Game.tsx:8130
 msgid "camel.prompt.place"
 msgstr "Голосування за тобою. Верблюда ставиш ти."
 
@@ -16098,11 +16098,11 @@ msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "Твої мапи"
 
-#: src/routes/Game.tsx:5675
+#: src/routes/Game.tsx:5679
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "Твої ходи не доходять до столу. Перепідключаємося; місце за тобою тримають, тож нічого не втрачено."
 
-#: src/routes/Lobby.tsx:2039
+#: src/routes/Lobby.tsx:2052
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "Твоє ім’я"
@@ -16112,7 +16112,7 @@ msgstr "Твоє ім’я"
 msgid "error.NAME_LOCKED"
 msgstr "Твоє ім’я заблоковано. Звернись до модератора."
 
-#: src/routes/Lobby.tsx:2009
+#: src/routes/Lobby.tsx:2022
 msgid "Your name, color & decoration"
 msgstr "Твоє ім’я, колір і оздоблення"
 
@@ -16129,11 +16129,11 @@ msgstr "Твоя пропозиція"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "Твій власний піратський корабель мусить переміститися на нове місце."
 
-#: src/routes/Game.tsx:9307
+#: src/routes/Game.tsx:9311
 msgid "Your progress hand is full"
 msgstr "Твоя рука карт прогресу заповнена"
 
-#: src/routes/Game.tsx:9353
+#: src/routes/Game.tsx:9357
 msgid "Your progress hand is over the limit."
 msgstr "Твоя рука карт прогресу перевищує ліміт."
 
@@ -16154,7 +16154,7 @@ msgstr "Твої вершники"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "Твій результат – це <0>кращий</0> з двох: найкращий маршрут лише з доріг і найкращий змішаний маршрут, тож кораблі ніколи не погіршать результату."
 
-#: src/routes/Lobby.tsx:2018
+#: src/routes/Lobby.tsx:2031
 msgid "Your seat"
 msgstr "Твоє місце"
 
@@ -16167,7 +16167,7 @@ msgstr "Термін сесії минув. Увійди ще раз."
 msgid "Your ships do not reach this edge yet."
 msgstr "Твої кораблі поки не дістають до цього ребра."
 
-#: src/routes/Game.tsx:7178
+#: src/routes/Game.tsx:7182
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "Твої кораблі, місії та фаза руху"
 
@@ -16195,7 +16195,7 @@ msgid "Your turn · {vp} VP"
 msgstr "Твій хід · {vp} ПО"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8711
 msgid "raiders.prompt.mustLeave"
 msgstr "Твій хід не може закінчитися, доки біля замку стоїть вершник, який міг би з нього піти."
 
@@ -16227,7 +16227,7 @@ msgstr "Твого воза немає на полі."
 msgid "error.WAGON_LEVEL"
 msgstr "Твій віз недостатньо покращений для цього."
 
-#: src/routes/Game.tsx:7190
+#: src/routes/Game.tsx:7194
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "Твій віз може рухатися цього ходу. Якщо завершити хід, він лишиться на місці."
 

@@ -21,7 +21,7 @@ msgstr "-2 vítězné body pro hráče, který patří mezi ty s nejmenším po�
 msgid "…or build a counter-offer from your hand below"
 msgstr "…nebo si dole z ruky poskládej protinabídku"
 
-#: src/routes/Lobby.tsx:1911
+#: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· ke spuštění je potřeba {MIN_PLAYERS}"
 
@@ -38,7 +38,7 @@ msgstr "„Už obýváš“ znamená <0>jakoukoli</0> tvou stavbu, která se té
 
 # NOTE: PLURAL: the verb has to move with the arm as well as the noun (1 zbývá / 3 zbývají / 5 zbývá), so the arms are not a single frame with a swapped noun; many is gen sg 'karty', other gen pl 'karet'.
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6873
+#: src/routes/Game.tsx:6877
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {v balíčku zbývá # karta} few {v balíčku zbývají # karty} many {v balíčku zbývá # karty} other {v balíčku zbývá # karet}}"
 
@@ -46,9 +46,9 @@ msgstr "{0, plural, one {v balíčku zbývá # karta} few {v balíčku zbývají
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8246
-#: src/routes/Game.tsx:8402
-#: src/routes/Game.tsx:9563
+#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8406
+#: src/routes/Game.tsx:9567
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# karta} few {# karty} many {# karty} other {# karet}}"
 
@@ -227,24 +227,24 @@ msgid "{0} ({1} Pips)"
 msgstr ""
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2127
+#: src/routes/Lobby.tsx:2140
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (odemkneš boostem serveru)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2128
+#: src/routes/Lobby.tsx:2141
 msgid "{0} (support to unlock)"
 msgstr "{0} (odemkneš podporou)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2073
+#: src/routes/Lobby.tsx:2086
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (barva pro podporovatele)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2088
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (příliš blízko barvě jiného hráče)"
 
@@ -337,14 +337,14 @@ msgstr "{0} vyhrává"
 # NOTE: LENGTH: „Odveta: {0}/{1}“ (15 with 1-digit values) vs „{0}/{1} want a rematch“ (21). Shorter, so no overflow risk.
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9745
+#: src/routes/Game.tsx:9749
 msgid "{0}/{1} want a rematch"
 msgstr "Odveta: {0}/{1}"
 
 # NOTE: TERM: the button label is repeated verbatim („tlačítkem Odveta“) so the sentence points at something the player can see.
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9740
+#: src/routes/Game.tsx:9744
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "Odveta: {0}/{1}, spustíš ji tlačítkem Odveta"
 
@@ -405,7 +405,7 @@ msgstr "{defense} <0>proti</0> {cities}"
 msgid "{failures} failing"
 msgstr "Neprošlo: {failures}"
 
-#: src/routes/Game.tsx:9042
+#: src/routes/Game.tsx:9046
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# rytíř} few {# rytíři} many {# rytíře} other {# rytířů}}"
 
@@ -462,7 +462,7 @@ msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · {pool} ve frontě"
 
 # NOTE: BLANK: „{label}, {total}“ is two placeholders and a comma; Czech punctuates identically.
-#: src/routes/Game.tsx:7530
+#: src/routes/Game.tsx:7534
 msgid "{label}, {total}"
 msgstr ""
 
@@ -739,12 +739,12 @@ msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: pole {pos} ze 7, hodnota {vp} VB"
 
 # NOTE: GENDER: „nelze zahrát“ is impersonal, avoiding any agreement with the card in {named}.
-#: src/routes/Game.tsx:7607
-#: src/routes/Game.tsx:7736
+#: src/routes/Game.tsx:7611
+#: src/routes/Game.tsx:7740
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, nelze zahrát: {reason}"
 
-#: src/routes/Game.tsx:7609
+#: src/routes/Game.tsx:7613
 msgid "{named}, warning: {warn}"
 msgstr "{named}, upozornění: {warn}"
 
@@ -755,12 +755,12 @@ msgstr ""
 
 # NOTE: CASE: accusative after „postav“. The „or ship“ disjunct has to be inflected in parallel with the road count, which is what the English hides.
 # NOTE: TERM: card title Stavba cest per §8.
-#: src/routes/Game.tsx:9097
+#: src/routes/Game.tsx:9101
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {Stavba cest: postav ještě # cestu nebo loď zdarma} few {Stavba cest: postav ještě # cesty nebo lodě zdarma} many {Stavba cest: postav ještě # cesty nebo lodi zdarma} other {Stavba cest: postav ještě # cest nebo lodí zdarma}}"
 
 # NOTE: CASE: accusative after „postav“.
-#: src/routes/Game.tsx:9103
+#: src/routes/Game.tsx:9107
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {Stavba cest: postav ještě # cestu zdarma} few {Stavba cest: postav ještě # cesty zdarma} many {Stavba cest: postav ještě # cesty zdarma} other {Stavba cest: postav ještě # cest zdarma}}"
 
@@ -1986,7 +1986,7 @@ msgstr "Osada hráče {player} <0/> znovu stojí <1>(+{vp} VB)</1>"
 msgid "log.rivers.poorest"
 msgstr "{players}: každý drží žeton „Nejchudší osadník“"
 
-#: src/routes/Lobby.tsx:1924
+#: src/routes/Lobby.tsx:1937
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} se stane hostitelem a převezme ovládání předsíně. Své místo si necháš, ale o pravomoci hostitele přijdeš."
 
@@ -2013,7 +2013,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 cokoli"
 
-#: src/routes/Game.tsx:7558
+#: src/routes/Game.tsx:7562
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# karta k zahrání} few {# karty k zahrání} many {# karty k zahrání} other {# karet k zahrání}}, {locked, plural, one {# karta koupena v tomto tahu.} few {# karty koupeny v tomto tahu.} many {# karty koupeno v tomto tahu.} other {# karet koupeno v tomto tahu.}}"
 
@@ -2031,7 +2031,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# hráč} few {# hráči} many {# hráče} other {# hráčů}}"
 
-#: src/routes/Lobby.tsx:1908
+#: src/routes/Lobby.tsx:1921
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} obsazeno · {openSeats} volno"
 
@@ -2096,29 +2096,29 @@ msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {# odehraná hra} few {# odehrané hry} many {# odehrané hry} other {# odehraných her}}"
 
 # NOTE: CASE: the track name LEADS the string, so it is a nominative in every value. This is the shape src/locales/README.md recommends and it is the reason this entry is safe.
-#: src/routes/Game.tsx:7375
+#: src/routes/Game.tsx:7379
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: úroveň {lvl} z 5"
 
 # NOTE: CASE: track name leads, nominative.
-#: src/routes/Game.tsx:7374
+#: src/routes/Game.tsx:7378
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: úroveň {lvl} z 5, metropole"
 
-#: src/routes/Game.tsx:7370
+#: src/routes/Game.tsx:7374
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: úroveň {lvl} z 5, metropole. Vylepši kartou Jeřáb."
 
-#: src/routes/Game.tsx:7377
+#: src/routes/Game.tsx:7381
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: úroveň {lvl} z 5, metropole. Vylepši."
 
 # NOTE: CASE: card title undeclined after 'kartou', as above.
-#: src/routes/Game.tsx:7371
+#: src/routes/Game.tsx:7375
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: úroveň {lvl} z 5. Vylepši kartou Jeřáb."
 
-#: src/routes/Game.tsx:7378
+#: src/routes/Game.tsx:7382
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: úroveň {lvl} z 5. Vylepši."
 
@@ -2168,23 +2168,23 @@ msgstr "{victimName} nemá žádnou pšenici"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} nemá žádné dřevo"
 
-#: src/routes/Game.tsx:8290
+#: src/routes/Game.tsx:8294
 msgid "{vp} VP"
 msgstr "{vp} VB"
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9824
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} VB · {cards, plural, one {# karta} few {# karty} many {# karty} other {# karet}}"
 
-#: src/routes/Game.tsx:9051
+#: src/routes/Game.tsx:9055
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} odevzdá rytíře podle vlastní volby"
 
-#: src/routes/Game.tsx:9174
+#: src/routes/Game.tsx:9178
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} hraje Dezertéra: klepni na jednoho ze svých rytířů a odevzdej ho"
 
-#: src/routes/Game.tsx:9630
+#: src/routes/Game.tsx:9634
 msgid "{who} wins!"
 msgstr "{who} vyhrává!"
 
@@ -2978,7 +2978,7 @@ msgstr "13 bodů"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 obecných, 8 konkrétních)"
 
-#: src/routes/Game.tsx:7033
+#: src/routes/Game.tsx:7037
 msgid "2 gold buys a resource"
 msgstr "2 zlata koupí surovinu"
 
@@ -3142,7 +3142,7 @@ msgstr "Barbar tam stát nemůže."
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "Tvoje místo hraje bot. Než uděláš tah, vrať se na něj."
 
-#: src/routes/Game.tsx:5904
+#: src/routes/Game.tsx:5908
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "Tvoje místo převezme bot a ty se budeš dál dívat na stůl. Pokud udělá tah, tato hra se ti nezapočítá do hodnocení."
 
@@ -3232,7 +3232,7 @@ msgstr "Odpojení tě nepřeskočí okamžitě. Hodiny ti běží dál a po při
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "Hra, která běží mimořádně dlouho, se <0>ukončí natvrdo</0> a výhra připadne vedoucímu podle nejvíc bodů, pak nejvíc měst, nejvíc osad, nejvíc zahraných rytířů a nejdelší cesty."
 
-#: src/routes/Game.tsx:10247
+#: src/routes/Game.tsx:10251
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "Zlatý důl, se kterým sousedíš, vynesl. Zlato se vyplácí v surovinách, které si vybereš."
 
@@ -3241,12 +3241,12 @@ msgid "A gold hex pays its adjacent builders <0>resources of their own free choi
 msgstr "Zlaté políčko platí sousedícím stavitelům <0>volný výběr libovolné suroviny (nebo surovin)</0>: jednu za každou sousední osadu, dvě za každé sousední město. Zlaté políčko <1>pod zlodějem</1> nevydává nic, jako každé jiné."
 
 # NOTE: TERM: 'host' for a guest account collides with 'hostitel' (host of a table). They are different words in Czech but share a stem, and this string is short enough that the collision is visible.
-#: src/routes/Lobby.tsx:922
+#: src/routes/Lobby.tsx:924
 msgid "A guest is seated; public is Discord-only"
 msgstr "Sedí tu host; veřejný stůl je jen pro Discord"
 
 # NOTE: TERM: same host/guest stem collision as above.
-#: src/routes/Lobby.tsx:945
+#: src/routes/Lobby.tsx:947
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "Sedí tu host. Odeber ho, aby šel stůl zveřejnit."
 
@@ -3378,7 +3378,7 @@ msgid "log.raiders.landedAt"
 msgstr "Nájezdník se vyloďuje <0/> <1>s číslem {num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8468
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.landingNumber"
 msgstr "Nájezdník se vyloďuje na políčko s číslem {n}. Pobřežních políček s číslem {n} a stejně malým počtem nájezdníků: {count}. Klepni na to, kde přistane."
 
@@ -3487,7 +3487,7 @@ msgstr "Loď, která skončí krok na jedné z jeho křižovatek, ho odkryje"
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "Loď, která má oba konce obsazené, bývá zablokovaná, ale dva tvary jsou výjimky, které stojí za to znát. <0>Kruh lodí, na kterém nestojí žádná tvá stavba</0>, je pohyblivý celý, každá loď v něm. A trasa, která vychází z jedné tvé osady a smyčkou se vrací do téže osady a nestojí na ní žádná další stavba, nechává volné <1>dvě lodě, které se té osady dotýkají</1>. Skutečně zamčený je jen řetěz, na kterém stojí <2>dvě nebo více</2> tvých staveb."
 
-#: src/routes/Lobby.tsx:2156
+#: src/routes/Lobby.tsx:2169
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "Jiskra za každý způsob podpory: růžová za boost, modrá za Discord, žlutá za Ko-fi."
 
@@ -3645,7 +3645,7 @@ msgid "Active: adds {level} to the barbarian defense"
 msgstr "Aktivní: přidává {level} k obraně proti barbarům"
 
 # NOTE: ANIMACY: 'bot' is treated as masculine animate per the glossary, so the accusative is 'bota', not 'bot'.
-#: src/routes/Lobby.tsx:1173
+#: src/routes/Lobby.tsx:1175
 msgid "Add bot"
 msgstr "Přidej bota"
 
@@ -3719,7 +3719,7 @@ msgstr "Všechno je <0>veřejné</0>: podmínky, kdo přijal, kdo odmítl, i to,
 msgid "All optional. Pick whatever fits, or just keep playing."
 msgstr "Všechno dobrovolné. Vyber si, co ti sedí, nebo prostě hraj dál."
 
-#: src/routes/Game.tsx:6994
+#: src/routes/Game.tsx:6998
 msgid "All six of your riders are on the board."
 msgstr "Všech šest tvých jezdců je na plánu."
 
@@ -3727,7 +3727,7 @@ msgstr "Všech šest tvých jezdců je na plánu."
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "Všechny tři běží zároveň a každá má vlastní <0>stupnici</0> se startovním polem a sedmi dalšími v hodnotě <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> bodů. Značky jdou jen dopředu, mohou stát na sobě a postup za poslední pole propadá. Kdo je na stupnici <2>nejdál</2>, drží i její bonusový žeton v hodnotě <3>1 bodu</3>; při remíze si ho nechává ten, kdo dorazil první."
 
-#: src/routes/Game.tsx:7991
+#: src/routes/Game.tsx:7995
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "Všechny tvé lodě jsou na plánu. Vyber, kterou vrátit do zásoby, a pak vyber, kde postavit její náhradu. Její náklad se také vrací do zásoby. Cena: 1 dřevo a 1 ovce."
 
@@ -3743,7 +3743,7 @@ msgstr "Spolu s ostatními"
 msgid "Already at the maximum level."
 msgstr "Už je na nejvyšší úrovni."
 
-#: src/routes/Game.tsx:7540
+#: src/routes/Game.tsx:7544
 msgid "Already scoring, nothing to play."
 msgstr "Už boduje, není co hrát."
 
@@ -3789,12 +3789,12 @@ msgid "Another player's road"
 msgstr "Cesta jiného hráče"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8434
+#: src/routes/Game.tsx:8438
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "Odpověz"
 
-#: src/routes/Lobby.tsx:1706
+#: src/routes/Lobby.tsx:1708
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "Kterýkoli ostrov"
@@ -3812,7 +3812,7 @@ msgstr "Kterákoli z pěti surovin, pokud ji banka ještě má."
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "Jakýkoli záznam, který sis stáhl, z libovolné hry, i takový, co ti někdo poslal."
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Anyone can find and join this table"
 msgstr "Tenhle stůl může kdokoli najít a připojit se k němu"
 
@@ -3830,11 +3830,11 @@ msgstr "Použij v předsíni"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "Akvadukt: při hodu jiném než 7, který ti nic nedá, si vezmi 1 libovolnou surovinu, a líznutí při 1–4"
 
-#: src/routes/Game.tsx:8882
+#: src/routes/Game.tsx:8886
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "Akvadukt: vezmi si z banky 1 libovolnou surovinu"
 
-#: src/routes/Game.tsx:8881
+#: src/routes/Game.tsx:8885
 msgid "Aqueduct: the bank is empty"
 msgstr "Akvadukt: banka je prázdná"
 
@@ -3886,7 +3886,7 @@ msgid "cosmetic.board.aurora"
 msgstr "Hrací plán Polární záře"
 
 # NOTE: LENGTH: 'Auto' 4 chars, 'Automaticky' 11, on a small secondary button beside 'Potvrď' and 'Zrušit'. 'Auto' exists in Czech as a word but means 'a car', so it cannot be borrowed here. 'Sám' is forbidden (gendered).
-#: src/routes/Game.tsx:10120
+#: src/routes/Game.tsx:10124
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "Automaticky"
@@ -3896,7 +3896,7 @@ msgstr "Automaticky"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "Automatický tah vyřeší vždy <0>jedno rozhodnutí</0> a skončí. Nikdy se neřetězí: když za tebe hodí, časomíra se pro tvůj další krok spustí znovu od začátku. Nikdy za tebe nebude stavět ani obchodovat."
 
-#: src/routes/Lobby.tsx:1214
+#: src/routes/Lobby.tsx:1216
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "Zpět"
@@ -3933,7 +3933,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "Vyváženě"
 
-#: src/routes/Lobby.tsx:1600
+#: src/routes/Lobby.tsx:1602
 msgid "Balanced number spread"
 msgstr "Vyvážené rozložení čísel"
 
@@ -3942,13 +3942,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "Banka"
 
-#: src/routes/Game.tsx:6496
+#: src/routes/Game.tsx:6500
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "Banka"
 
-#: src/routes/Game.tsx:5526
-#: src/routes/Game.tsx:5821
+#: src/routes/Game.tsx:5530
+#: src/routes/Game.tsx:5825
 msgid "Bank & table status"
 msgstr "Banka a stav stolu"
 
@@ -3967,7 +3967,7 @@ msgstr "Barbar"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "Odražené útoky barbarů: {0}"
 
-#: src/routes/Lobby.tsx:1754
+#: src/routes/Lobby.tsx:1756
 msgid "Barbarian distance"
 msgstr "Vzdálenost barbarů"
 
@@ -4006,7 +4006,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "Barbaři prorazili: zaplatit za zachování města?"
 
-#: src/routes/Game.tsx:9245
+#: src/routes/Game.tsx:9249
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "Barbaři prolomili obranu. Klepni na město, které obětuješ (změní se v osadu)"
 
@@ -4068,7 +4068,7 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "u políčka {a}"
 
-#: src/routes/Lobby.tsx:1299
+#: src/routes/Lobby.tsx:1301
 msgid "best with {range}"
 msgstr "nejlépe s {range}"
 
@@ -4085,7 +4085,7 @@ msgid "between {a} and {b}"
 msgstr "mezi políčky {a} a {b}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8099
+#: src/routes/Game.tsx:8103
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "Licituj"
@@ -4149,7 +4149,7 @@ msgstr "Prázdnou souš vyplní „Generovat“."
 msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
 msgstr "Prázdná políčka se losují u stolu. Nejdřív použij „Generovat“ nebo „Náhled“: plán uvidíš a můžeš si ho ponechat."
 
-#: src/routes/Lobby.tsx:111
+#: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "Blesková"
@@ -4191,7 +4191,7 @@ msgid "Board"
 msgstr "Hrací plán"
 
 # NOTE: TERM: the short 'plán' is used here because the surrounding settings row is already about the board, which is the condition the glossary sets for shortening.
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1587
 msgid "Board numbers"
 msgstr "Čísla na plánu"
 
@@ -4236,7 +4236,7 @@ msgid "terrain.border"
 msgstr "Okraj"
 
 # NOTE: BLANK: 'Bot' is 'bot' in Czech and the label is capitalised in this slot, so the Czech string would be byte-identical to the msgid. Blanked deliberately so it falls back to the English rather than tripping the msgstr-equals-msgid check.
-#: src/routes/Lobby.tsx:1106
+#: src/routes/Lobby.tsx:1108
 msgid "Bot"
 msgstr ""
 
@@ -4290,7 +4290,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "Most"
 
-#: src/routes/Game.tsx:6834
+#: src/routes/Game.tsx:6838
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "Most"
@@ -4307,7 +4307,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "Most"
 
-#: src/routes/Game.tsx:6830
+#: src/routes/Game.tsx:6834
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "Most ({myBridgesLeft} z {bridgeTotal})"
@@ -4562,33 +4562,33 @@ msgstr "Může vytlačit nepřátelské rytíře síly {below} a nižší"
 msgid "can't act this turn"
 msgstr "v tomto tahu nemůže jednat"
 
-#: src/routes/Game.tsx:7545
-#: src/routes/Game.tsx:7725
+#: src/routes/Game.tsx:7549
+#: src/routes/Game.tsx:7729
 msgid "Can't play: {reason}"
 msgstr "Nelze zahrát: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5943
-#: src/routes/Game.tsx:6545
-#: src/routes/Game.tsx:6548
-#: src/routes/Game.tsx:7942
-#: src/routes/Game.tsx:8027
-#: src/routes/Game.tsx:8216
-#: src/routes/Game.tsx:8255
-#: src/routes/Game.tsx:8299
-#: src/routes/Game.tsx:8333
-#: src/routes/Game.tsx:9063
-#: src/routes/Game.tsx:9086
-#: src/routes/Game.tsx:9433
-#: src/routes/Game.tsx:9586
-#: src/routes/Game.tsx:9830
-#: src/routes/Game.tsx:10051
-#: src/routes/Game.tsx:10123
-#: src/routes/Game.tsx:10216
-#: src/routes/Game.tsx:10482
-#: src/routes/Game.tsx:10578
-#: src/routes/Lobby.tsx:1931
+#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:6549
+#: src/routes/Game.tsx:6552
+#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:8031
+#: src/routes/Game.tsx:8220
+#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8303
+#: src/routes/Game.tsx:8337
+#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9090
+#: src/routes/Game.tsx:9437
+#: src/routes/Game.tsx:9590
+#: src/routes/Game.tsx:9834
+#: src/routes/Game.tsx:10055
+#: src/routes/Game.tsx:10127
+#: src/routes/Game.tsx:10220
+#: src/routes/Game.tsx:10486
+#: src/routes/Game.tsx:10582
+#: src/routes/Lobby.tsx:1944
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -4699,7 +4699,7 @@ msgstr "Karty v ruce"
 msgid "Cargo"
 msgstr "Náklad"
 
-#: src/routes/Game.tsx:7113
+#: src/routes/Game.tsx:7117
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "Nákladní loď"
@@ -4789,11 +4789,11 @@ msgstr "Zažeň barbara"
 msgid "Chase the barbarian {place}"
 msgstr "Zažeň barbara {place}"
 
-#: src/routes/Game.tsx:9158
+#: src/routes/Game.tsx:9162
 msgid "Chase: tap a land hex to push the robber"
 msgstr "Pronásledování: klepni na pevninské políčko a posuň zloděje"
 
-#: src/routes/Game.tsx:9164
+#: src/routes/Game.tsx:9168
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "Zahánění: klepni na mořské políčko, kam piráta vytlačit"
 
@@ -4846,16 +4846,16 @@ msgstr "Vyber políčko, ze kterého vezmeš nájezdníka."
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "Vyber loď, pak zvýrazněný cíl. Ryby a koření doručuj k některému z kotvišť Rady."
 
-#: src/routes/Game.tsx:6369
+#: src/routes/Game.tsx:6373
 msgid "Choose cards above to ask for."
 msgstr "Nahoře vyber karty, o které chceš požádat."
 
-#: src/routes/Game.tsx:6247
-#: src/routes/Game.tsx:6418
+#: src/routes/Game.tsx:6251
+#: src/routes/Game.tsx:6422
 msgid "Choose cards from your hand below."
 msgstr "Dole vyber karty ze své ruky."
 
-#: src/routes/Lobby.tsx:1393
+#: src/routes/Lobby.tsx:1395
 msgid "Choose map"
 msgstr "Vyber mapu"
 
@@ -4869,7 +4869,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "Vyber, kam umístit nákup. Osadník zabere obě místa, posádka jedno. Lodě nakládej a vykládej během pohybu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8602
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.barbarianChoose"
 msgstr "Vyber, kterého barbara přesunout, a pak klepni na zvýrazněnou prázdnou hranu."
 
@@ -4900,7 +4900,7 @@ msgstr "Města nemají dost obránců, ale první invaze se nepočítá"
 msgid "Cities lost"
 msgstr "Ztracená města"
 
-#: src/routes/Game.tsx:6783
+#: src/routes/Game.tsx:6787
 #: src/routes/HowToPlay.tsx:858
 msgctxt "a city piece"
 msgid "City"
@@ -4976,7 +4976,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "Vyčisti"
 
-#: src/routes/Game.tsx:9956
+#: src/routes/Game.tsx:9960
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "Vyčisti"
@@ -4998,13 +4998,13 @@ msgstr "Klepnutím na políčko vybarvíš vybranou surovinu nebo číslo. <0>P�
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "Klepnutím nebo tažením <0>vybarvuj</0> vybranou surovinu nebo číslo přes políčka."
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to discard"
 msgstr "Klepnutím odhodíš"
 
-#: src/routes/Game.tsx:6642
-#: src/routes/Game.tsx:6691
+#: src/routes/Game.tsx:6646
+#: src/routes/Game.tsx:6695
 msgid "Click to give in a trade"
 msgstr "Klepnutím nabídneš do výměny"
 
@@ -5049,8 +5049,8 @@ msgstr "Zavřít"
 #: src/components/SiteHeader.tsx:307
 #: src/components/StoreShelves.tsx:967
 #: src/components/StoreShelves.tsx:967
-#: src/routes/Lobby.tsx:2022
-#: src/routes/Lobby.tsx:2022
+#: src/routes/Lobby.tsx:2035
+#: src/routes/Lobby.tsx:2035
 msgid "Close"
 msgstr "Zavřít"
 
@@ -5107,7 +5107,7 @@ msgstr "Mince"
 msgid "Coins"
 msgstr "Mince"
 
-#: src/routes/Game.tsx:7285
+#: src/routes/Game.tsx:7289
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "Mince"
@@ -5141,7 +5141,7 @@ msgstr "Mince vydělané stavěním u řeky. Nejsou to suroviny: při 7 se nikdy
 msgid "bot.character.B"
 msgstr "Sbírá přístavy a obchoduje za kurzy, jaké nikdo jiný nemá."
 
-#: src/routes/Lobby.tsx:2054
+#: src/routes/Lobby.tsx:2067
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "Barva"
@@ -5155,7 +5155,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "Obchodní přístav"
 
-#: src/routes/Game.tsx:10033
+#: src/routes/Game.tsx:10037
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "Obchodní přístav: vyber, co u každého soupeře utratíš"
 
@@ -5224,8 +5224,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "Komodity, vylepšení města a rytíři, kteří odrážejí nájezdy barbarů. Závod na 13 bodů."
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6288
-#: src/routes/Game.tsx:10117
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:10121
 msgid "Confirm"
 msgstr "Potvrď"
 
@@ -5239,7 +5239,7 @@ msgstr "Potvrď"
 msgid "Connected accounts"
 msgstr "Propojené účty"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Connected to the table"
 msgstr "Připojeno ke stolu"
 
@@ -5251,13 +5251,13 @@ msgstr "Připojování ke hře…"
 msgid "Connecting to the table…"
 msgstr "Připojování ke stolu…"
 
-#: src/routes/Lobby.tsx:1142
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1144
+#: src/routes/Lobby.tsx:1912
 msgid "Connecting…"
 msgstr "Připojování…"
 
 # NOTE: GENDER: a short passive participle, but it agrees with "spojení" (n), not with a person, so §1's ban does not apply. Noted because the shape looks like the forbidden one.
-#: src/routes/Game.tsx:5672
+#: src/routes/Game.tsx:5676
 msgid "Connection lost"
 msgstr "Spojení přerušeno"
 
@@ -5310,8 +5310,8 @@ msgid "Copied!"
 msgstr "Zkopírováno!"
 
 # NOTE: REGISTER: "Kopírovat" is an infinitive by Czech UI convention (§9), against the perfective-imperative default for buttons.
-#: src/routes/Lobby.tsx:980
-#: src/routes/Lobby.tsx:1008
+#: src/routes/Lobby.tsx:982
+#: src/routes/Lobby.tsx:1010
 msgid "Copy link"
 msgstr "Kopírovat odkaz"
 
@@ -5349,7 +5349,7 @@ msgstr "Costanio je hra o osidlování a obchodování na šestiúhelníkovém o
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio je zdarma. Navždy.<0/>A vítězství se tu nedá koupit."
 
-#: src/routes/Lobby.tsx:785
+#: src/routes/Lobby.tsx:787
 msgid "Could not add bot"
 msgstr "Nepodařilo se přidat bota"
 
@@ -5378,7 +5378,7 @@ msgstr "Ten záznam se nepodařilo načíst."
 msgid "Could not open that replay."
 msgstr "Ten záznam se nepodařilo otevřít."
 
-#: src/routes/Lobby.tsx:792
+#: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
 msgstr "Nepodařilo se odebrat to místo"
 
@@ -5386,10 +5386,10 @@ msgstr "Nepodařilo se odebrat to místo"
 msgid "Could not save name"
 msgstr "Nepodařilo se uložit jméno"
 
-#: src/routes/Lobby.tsx:427
-#: src/routes/Lobby.tsx:438
-#: src/routes/Lobby.tsx:681
-#: src/routes/Lobby.tsx:753
+#: src/routes/Lobby.tsx:429
+#: src/routes/Lobby.tsx:440
+#: src/routes/Lobby.tsx:683
+#: src/routes/Lobby.tsx:755
 msgid "Could not save that change"
 msgstr "Nepodařilo se uložit změnu"
 
@@ -5397,16 +5397,16 @@ msgstr "Nepodařilo se uložit změnu"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "Zpětnou vazbu se nepodařilo odeslat. Zkus to za chvíli znovu."
 
-#: src/routes/Lobby.tsx:807
+#: src/routes/Lobby.tsx:809
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "Nepodařilo se nastavit barvu"
 
-#: src/routes/Lobby.tsx:822
+#: src/routes/Lobby.tsx:824
 msgid "Could not set decoration"
 msgstr "Nepodařilo se nastavit ozdobu"
 
-#: src/routes/Lobby.tsx:815
+#: src/routes/Lobby.tsx:817
 msgid "Could not set name"
 msgstr "Nepodařilo se nastavit jméno"
 
@@ -5414,19 +5414,19 @@ msgstr "Nepodařilo se nastavit jméno"
 msgid "Could not start a game"
 msgstr "Nepodařilo se spustit hru"
 
-#: src/routes/Lobby.tsx:778
+#: src/routes/Lobby.tsx:780
 msgid "Could not start the game"
 msgstr "Nepodařilo se spustit hru"
 
-#: src/routes/Lobby.tsx:848
+#: src/routes/Lobby.tsx:850
 msgid "Could not switch to spectator"
 msgstr "Nepodařilo se přepnout na diváka"
 
-#: src/routes/Lobby.tsx:862
+#: src/routes/Lobby.tsx:864
 msgid "Could not take a seat"
 msgstr "Nepodařilo se obsadit místo"
 
-#: src/routes/Lobby.tsx:800
+#: src/routes/Lobby.tsx:802
 msgid "Could not transfer host"
 msgstr "Nepodařilo se předat roli hostitele"
 
@@ -5492,7 +5492,7 @@ msgstr "Odvetu se nepodařilo spustit."
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "Nepodařilo se synchronizovat role. Zkus to za chvíli znovu."
 
-#: src/routes/Game.tsx:6523
+#: src/routes/Game.tsx:6527
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "Protinabídka"
@@ -5512,7 +5512,7 @@ msgid "Crane"
 msgstr "Jeřáb"
 
 # NOTE: TERM: "track" (the Trade/Politics/Science ladder) = "obor", following the rules manual's "three disciplines" = "tři obory". "Dráha" and "linie" are the literal options and both read as athletics; the glossary names the three tracks but never the category noun.
-#: src/routes/Game.tsx:9457
+#: src/routes/Game.tsx:9461
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "Jeřáb: vyber obor vylepšení města a posuň ho o úroveň o jednu komoditu levněji, než je běžné."
 
@@ -5565,7 +5565,7 @@ msgstr "Měna, kterou dáváš"
 msgid "Currency you request"
 msgstr "Měna, o kterou žádáš"
 
-#: src/routes/Lobby.tsx:1397
+#: src/routes/Lobby.tsx:1399
 msgid "Custom map"
 msgstr "Vlastní mapa"
 
@@ -5600,7 +5600,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "Odmítli: {declinedNames}"
 
-#: src/routes/Lobby.tsx:268
+#: src/routes/Lobby.tsx:270
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "Snížit"
@@ -5688,11 +5688,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "Dezertér"
 
-#: src/routes/Game.tsx:9019
+#: src/routes/Game.tsx:9023
 msgid "Deserter: choose an opponent"
 msgstr "Dezertér: vyber soupeře"
 
-#: src/routes/Game.tsx:9201
+#: src/routes/Game.tsx:9205
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "Dezertér: klepni na křižovatku na svých cestách a postav náhradního rytíře síly {deserterLevel}"
 
@@ -5721,7 +5721,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "Rozvoj"
 
-#: src/routes/Game.tsx:6881
+#: src/routes/Game.tsx:6885
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "Karta rozvoje"
@@ -5730,7 +5730,7 @@ msgstr "Karta rozvoje"
 msgid "Dev cards held"
 msgstr "Držené karty rozvoje"
 
-#: src/routes/Game.tsx:6858
+#: src/routes/Game.tsx:6862
 #: src/routes/HowToPlay.tsx:868
 msgid "Development Card"
 msgstr "Karta rozvoje"
@@ -5742,7 +5742,7 @@ msgstr "Karta rozvoje"
 msgid "Development cards"
 msgstr "Karty rozvoje"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1567
 msgid "Dice"
 msgstr "Kostky"
 
@@ -5772,16 +5772,16 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr ""
 
-#: src/routes/Game.tsx:9126
+#: src/routes/Game.tsx:9130
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "Diplomat: klepni na zvýrazněné místo a přesuň tam svou cestu"
 
-#: src/routes/Game.tsx:9071
+#: src/routes/Game.tsx:9075
 msgid "Diplomat: your open road"
 msgstr "Diplomat: tvá cesta s volným koncem"
 
 # NOTE: TERM: this one is a button that reopens the picker, so it takes the perfective imperative, unlike the two "Discard" labels beside it which are nouns. Three senses of one English word, split three ways.
-#: src/routes/Game.tsx:9349
+#: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "Odhoď"
@@ -5801,7 +5801,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "Odhoď {discardNeed}"
 
-#: src/routes/Game.tsx:6235
+#: src/routes/Game.tsx:6239
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "Odhoď {discardNeed} ({discardSum}/{discardNeed})"
 
@@ -5811,7 +5811,7 @@ msgstr "Odhoď {discardNeed} ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "Nejdřív odhoď karty na limit ruky."
 
-#: src/routes/Lobby.tsx:1514
+#: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
 msgstr "Limit karet v ruce"
 
@@ -5907,7 +5907,7 @@ msgid "fish.spend.progressCard"
 msgstr "Lízni si kartu pokroku"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8310
+#: src/routes/Game.tsx:8314
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "Lízni si kartu pokroku: vyber balíček"
@@ -5944,7 +5944,7 @@ msgstr "Jeď vozem sem"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "Jeď na zvýrazněnou křižovatku. Doruč náklad a získáš 1 vítězný bod."
 
-#: src/routes/Game.tsx:7197
+#: src/routes/Game.tsx:7201
 msgid "Drive, upgrade, buy, sell"
 msgstr "Jízda, vylepšení, nákup, prodej"
 
@@ -5957,7 +5957,7 @@ msgstr "Zahání na"
 msgid "Driving a barbarian off"
 msgstr "Zahánění barbara"
 
-#: src/routes/Lobby.tsx:882
+#: src/routes/Lobby.tsx:884
 msgid "Drop your seat and watch"
 msgstr "Uvolni místo a sleduj"
 
@@ -6022,7 +6022,7 @@ msgstr "Každá tvá metropole stojí na <0>jiném městě</0> a <1>vybíráš s
 msgid "raiders.riders.rule"
 msgstr "Každý tvůj jezdec se smí pohnout jednou, až o tři hrany. Jedna pšenice posune jednoho jezdce na pět. Jezdec nesmí skončit na hraně, kde už nějaký stojí."
 
-#: src/routes/Game.tsx:10064
+#: src/routes/Game.tsx:10068
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "Každá nabídka stojí jednu z tvých surovin, takže se surovinami v ruce ({budget}) můžeš podat nejvýš {budget} z těchto {all} nabídek."
 
@@ -6117,7 +6117,7 @@ msgstr "Prázdná ruka"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "Prázdno. Jeď na kterékoli náměstí a naber náklad."
 
-#: src/routes/Game.tsx:5613
+#: src/routes/Game.tsx:5617
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "Obvykle pomůže zapnout hardwarovou akceleraci nebo otevřít hru v jiném prohlížeči."
 
@@ -6128,12 +6128,12 @@ msgid "End"
 msgstr "Ukonči"
 
 #: src/routes/Game.tsx:3649
-#: src/routes/Game.tsx:6019
+#: src/routes/Game.tsx:6023
 msgid "End the game"
 msgstr "Ukonči hru"
 
 # NOTE: REGISTER: infinitive in the dialog title, as with "Smazat tuto mapu?"; the button under it keeps the imperative.
-#: src/routes/Game.tsx:5998
+#: src/routes/Game.tsx:6002
 msgid "End the game?"
 msgstr "Ukončit hru?"
 
@@ -6195,8 +6195,8 @@ msgid "event die: unrolled"
 msgstr "kostka událostí: nehozená"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5560
-#: src/routes/Game.tsx:5842
+#: src/routes/Game.tsx:5564
+#: src/routes/Game.tsx:5846
 msgid "Event log"
 msgstr "Záznam událostí"
 
@@ -6254,7 +6254,7 @@ msgstr "Každý soupeř, který má aspoň tolik vítězných bodů co ty, odhod
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "Všechny ostatní dvojice se kombinují, včetně Ostrovů a Rytířů."
 
-#: src/routes/Game.tsx:5935
+#: src/routes/Game.tsx:5939
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "Musí souhlasit všichni ostatní hráči. Jedno odmítnutí nabídku ukončí, stejně jako konec tohoto tahu. Na tah máš jednu nabídku."
 
@@ -6266,7 +6266,7 @@ msgstr "Musí souhlasit všichni ostatní hráči. Bez odpovědi nabídka vyprš
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "Každý další hráč může přijmout, odmítnout, nebo <0>podat protinabídku</0> s vlastními podmínkami. Odpověď <1>není konečná</1>: dokud nabídka platí, můžeš ji změnit, nahradit protinabídku jinými podmínkami, nebo ji vzít úplně zpět, a to jakkoli často. Odmítne se jedině to, když stejnou odpověď pošleš dvakrát."
 
-#: src/routes/Game.tsx:6001
+#: src/routes/Game.tsx:6005
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "Všechna ostatní místa hrají boti, takže tenhle stůl může skončit i bez jejich souhlasu. Vyhraješ jen tehdy, když vedeš na bodech, které vidí všichni. Jinak je to remíza."
 
@@ -6368,7 +6368,7 @@ msgstr "Všechno níž bylo spočítané ze zveřejněného seedu a všechno sed
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "Všechno se děje na <0>hlavní pevnině</0>. Hrad stojí v jejím středu, nájezdníci se vyloďují jen na její pobřežní políčka a jezdci nikdy nepřekračují vodu ani nestojí na vnějším ostrově, a to ani s „Rychlým jezdcem“. Pokud rozdání nechá té pevnině málo pobřeží, plán se zvětšuje, dokud nemá aspoň osm pobřežních políček s čísly."
 
-#: src/routes/Game.tsx:9684
+#: src/routes/Game.tsx:9688
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "Odejdi"
@@ -6384,7 +6384,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "Rozšíření: výběr na jedno klepnutí"
 
-#: src/routes/Lobby.tsx:1801
+#: src/routes/Lobby.tsx:1803
 msgid "Expansion options"
 msgstr "Možnosti rozšíření"
 
@@ -6507,13 +6507,13 @@ msgstr "vyvážené"
 
 # NOTE: TERM: same call as the lowercase manual entry: number placement „Fair“ = „Vyvážené“, not „Férové“.
 # NOTE: CASE: neuter, agreeing with an elided „rozmístění (čísel)“.
-#: src/routes/Lobby.tsx:1595
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "Vyvážené"
 
 # NOTE: CASE: the ending assumes an elided neuter „rozdělení“; if the control renders it beside „kostky“ it wants „Spravedlivé“ as feminine plural, which is the same string by coincidence.
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1577
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "Spravedlivé"
@@ -6633,7 +6633,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "Ryby"
 
-#: src/routes/Game.tsx:7233
+#: src/routes/Game.tsx:7237
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "Ryby"
@@ -6709,7 +6709,7 @@ msgstr "Než začneš hrát, oprav chyby níže"
 msgid "Fleet"
 msgstr "Flotila"
 
-#: src/routes/Game.tsx:7161
+#: src/routes/Game.tsx:7165
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "Flotila"
@@ -6748,8 +6748,8 @@ msgstr "Objevila se chyba, nebo máš nápad? Napiš nám, co se stalo nebo co c
 
 #: src/routes/Game.tsx:1357
 #: src/routes/Game.tsx:1464
-#: src/routes/Game.tsx:7432
-#: src/routes/Game.tsx:7463
+#: src/routes/Game.tsx:7436
+#: src/routes/Game.tsx:7467
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "Zdarma"
@@ -6759,7 +6759,7 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "Zdarma i za Pips"
 
-#: src/routes/Lobby.tsx:2096
+#: src/routes/Lobby.tsx:2109
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "Barvy zdarma plus tvé podporovatelské barvy. Vybledlé vzorky jsou zamčené nebo příliš podobné barvě jiného hráče."
 
@@ -6767,7 +6767,7 @@ msgstr "Barvy zdarma plus tvé podporovatelské barvy. Vybledlé vzorky jsou zam
 msgid "Free forever. Supporting only buys cosmetics."
 msgstr "Zdarma napořád. Podpora kupuje jen kosmetiku."
 
-#: src/routes/Lobby.tsx:1618
+#: src/routes/Lobby.tsx:1620
 msgid "Friendly robber"
 msgstr "Přátelský zloděj"
 
@@ -6820,7 +6820,7 @@ msgstr "Konec hry"
 msgid "log.gameOver"
 msgstr "Konec hry!"
 
-#: src/routes/Lobby.tsx:1374
+#: src/routes/Lobby.tsx:1376
 msgid "Game settings"
 msgstr "Nastavení hry"
 
@@ -6868,7 +6868,7 @@ msgstr "Generovat plán"
 msgid "Give"
 msgstr "Dát"
 
-#: src/routes/Game.tsx:10413
+#: src/routes/Game.tsx:10417
 msgid "Give {total}/{target}"
 msgstr "Dej {total}/{target}"
 
@@ -6882,7 +6882,7 @@ msgstr "Dej 2 látky"
 msgid "card.giveTwo.coin"
 msgstr "Dej 2 mince"
 
-#: src/routes/Game.tsx:10150
+#: src/routes/Game.tsx:10154
 msgid "Give 2 of one commodity"
 msgstr "Dej 2 stejné komodity"
 
@@ -7017,7 +7017,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "Zlato"
 
-#: src/routes/Game.tsx:7020
+#: src/routes/Game.tsx:7024
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "Zlato"
@@ -7093,7 +7093,7 @@ msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a res
 msgstr "Zlato: není surovina, nikdy se neodhazuje a nikdy se nekrade. 2 zlata koupí surovinu z banky."
 
 # NOTE: PLURAL: `many` is the genitive singular „suroviny“ (fractions only) and is a homograph of `few`; that is correct for a feminine noun and is not a copy of `other`.
-#: src/routes/Game.tsx:10239
+#: src/routes/Game.tsx:10243
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "Zlato: vyber si {count, plural, one {# surovinu} few {# suroviny} many {# suroviny} other {# surovin}}"
 
@@ -7234,7 +7234,7 @@ msgstr "Přístavní body pro „Správce přístavu“: 1 za osadu tady, 2 za m
 msgid "Harbour settlement"
 msgstr "Přístavní osada"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7087
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "Přístavní osada"
@@ -7273,7 +7273,7 @@ msgstr "Políčka"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "Skryté věci (kterou kartu zloděj ukradne, kterou si dobereš) běží na <0>druhém, odděleném seedu</0>. Je to záměr: první seed jde zveřejnit ke kontrole, aniž by se tím komukoli odkryla ruka."
 
-#: src/routes/Lobby.tsx:962
+#: src/routes/Lobby.tsx:964
 msgid "Hide code"
 msgstr "Skryj kód"
 
@@ -7316,7 +7316,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "Domů"
 
-#: src/routes/Lobby.tsx:1100
+#: src/routes/Lobby.tsx:1102
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "Hostitel"
@@ -7345,7 +7345,7 @@ msgstr "Kolik karet můžeš držet, než tě sedmička donutí odhazovat. 5 až
 msgid "How many cards you hold, and how many development cards"
 msgstr "Kolik karet držíš a kolik máš karet rozvoje"
 
-#: src/routes/Lobby.tsx:1755
+#: src/routes/Lobby.tsx:1757
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "Kolik stran s lodí na kostce událostí potřebuje flotila, aby doplula k ostrovu. Kratší znamená dřívější a častější útoky."
 
@@ -7430,7 +7430,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "Pokud jsi pryč i po <0>celém kole kolem stolu</0>, tvé místo převezme bot a hraje dál. <1>Kdykoli si ho můžeš vzít zpět</1> tím, že se vrátíš."
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9640
+#: src/routes/Game.tsx:9644
 msgid "in {0} rolls"
 msgstr "ve {0} hodech"
 
@@ -7485,7 +7485,7 @@ msgstr "V pořadí tahů každý hráč postaví <0>přístavní osadu</0>, bez 
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "Neaktivní: nepřidává nic k obraně a nemůže jednat (aktivace za 1 pšenici)"
 
-#: src/routes/Lobby.tsx:280
+#: src/routes/Lobby.tsx:282
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "Zvýšit"
@@ -7505,7 +7505,7 @@ msgid "Intrigue"
 msgstr "Intrika"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8462
 msgid "raiders.prompt.intrigue"
 msgstr "Intrika: klepni na políčko, sundej z něj jednoho nájezdníka a přidej ho ke svým zajatcům."
 
@@ -7515,11 +7515,11 @@ msgid "Inventor"
 msgstr "Vynálezce"
 
 # NOTE: TERM: „číselný žeton“ for number token per §3.1 „žeton“; the purpose clause is a relative clause because Czech has no idiomatic „to swap“ infinitive of purpose here
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9193
 msgid "Inventor: tap the first number token to swap"
 msgstr "Vynálezce: klepni na první číselný žeton, který se má prohodit"
 
-#: src/routes/Game.tsx:9191
+#: src/routes/Game.tsx:9195
 msgid "Inventor: tap the second number token to swap"
 msgstr "Vynálezce: klepni na druhý číselný žeton, který se má prohodit"
 
@@ -7528,11 +7528,11 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "Pozvi"
 
-#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:931
 msgid "Invite only"
 msgstr "Jen na pozvánku"
 
-#: src/routes/Lobby.tsx:992
+#: src/routes/Lobby.tsx:994
 msgid "Invite options"
 msgstr "Možnosti pozvánky"
 
@@ -7557,7 +7557,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "Body za ostrovy"
 
-#: src/routes/Lobby.tsx:1676
+#: src/routes/Lobby.tsx:1678
 msgid "Island bonus VP"
 msgstr "Bonusové VB za ostrov"
 
@@ -7602,7 +7602,7 @@ msgstr "Mapy pro Ostrovy potřebují otevřenou vodu. Vybarvi nějaká mořská 
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "Ostrovy potřebují mapu s otevřeným mořem. Vyber mapu pro Ostrovy, nebo Ostrovy vypni."
 
-#: src/routes/Lobby.tsx:1242
+#: src/routes/Lobby.tsx:1244
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "Ostrovy potřebují otevřené moře. Vyber jednu z těchto map, aby se Ostrovy zapnuly, nebo se přes Zpět vrať a nech Ostrovy vypnuté."
 
@@ -7662,7 +7662,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "Jsou <0>trvalé a veřejné</0>. Nic je nevezme zpět a soupeři je vidí."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8103
+#: src/routes/Game.tsx:8107
 msgid "camel.prompt.bid"
 msgstr "Jsi na řadě s nabídkou na dalšího velblouda."
 
@@ -7672,7 +7672,7 @@ msgid "fish.hint.removeRobber"
 msgstr "Zcela odchází ze hry, bez krádeže, a vrací se, až někdo příště hodí 7 nebo zahraje rytíře."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8273
+#: src/routes/Game.tsx:8277
 msgid "fish.boot.rule"
 msgstr "Může jít jen k hráči, kterému se daří aspoň tak dobře jako tobě. Kdo ji drží, potřebuje k výhře o bod navíc."
 
@@ -7684,7 +7684,7 @@ msgstr "Karta se přesouvá <0>v okamžiku, kdy se změní body</0>, ne na konci
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "Platí se jím mýtné na cestách a <0>2 zlata koupí kteroukoli jednu surovinu</0> z banky, nejvýš dvakrát za tah. Může být na kterékoli straně výměny s jiným hráčem."
 
-#: src/routes/Game.tsx:9632
+#: src/routes/Game.tsx:9636
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "Remíza"
@@ -7752,8 +7752,8 @@ msgid "Just synced. Try again in a moment."
 msgstr "Právě proběhla synchronizace. Zkus to za chvíli znovu."
 
 # NOTE: ASPECT: imperfective „Hraj“ per §6, because continuing is ongoing; perfective „Zahraj dál“ is not Czech
-#: src/routes/Game.tsx:5977
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:5981
+#: src/routes/Game.tsx:6013
 msgid "Keep playing"
 msgstr "Hraj dál"
 
@@ -7768,7 +7768,7 @@ msgstr "Tvarovat dál"
 msgid "cosmetic.robber.keg"
 msgstr "Soudek"
 
-#: src/routes/Game.tsx:6903
+#: src/routes/Game.tsx:6907
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "Rytíř"
@@ -7791,7 +7791,7 @@ msgid "Knight"
 msgstr "Rytíř"
 
 # NOTE: GENDER: the l-participle „vytlačen“ agrees with „rytíř“ (the piece), not with any player, so it is safe; no player name reaches this frame
-#: src/routes/Game.tsx:9236
+#: src/routes/Game.tsx:9240
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "Rytíř byl vytlačen. Klepni na volnou křižovatku podél svých cest, kam ho přesunout"
 
@@ -8032,7 +8032,7 @@ msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "Žebříček se aktualizuje každých 24 hodin · <0>najdi stůl →</0>"
 
 # NOTE: TERM: the glossary gives „opusť“ for leave, but „Opusť“ needs an object and this button has none. Chose the intransitive „Odejdi“ for the bare label; „Opusť stůl“ stays where the object is written
-#: src/routes/Lobby.tsx:874
+#: src/routes/Lobby.tsx:876
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "Odejdi"
@@ -8044,11 +8044,11 @@ msgstr "Odejdi a pokračuj"
 # NOTE: ASPECT: „sleduj“ is imperfective per §7, spectating is ongoing
 # NOTE: CASE: the English capitalises „Spectate“ mid-phrase; the Czech does not
 #: src/routes/Game.tsx:3656
-#: src/routes/Game.tsx:5920
+#: src/routes/Game.tsx:5924
 msgid "Leave & Spectate"
 msgstr "Odejdi a sleduj"
 
-#: src/routes/Game.tsx:5901
+#: src/routes/Game.tsx:5905
 msgid "Leave & Spectate?"
 msgstr "Odejít a sledovat?"
 
@@ -8172,7 +8172,7 @@ msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "Načti"
 
-#: src/routes/Lobby.tsx:1359
+#: src/routes/Lobby.tsx:1361
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "Načti"
@@ -8375,12 +8375,12 @@ msgid "Longest trade route length"
 msgstr "Délka nejdelší obchodní trasy"
 
 # NOTE: CASE: English possessive '{who}'s hand'; Czech needs a genitive of the name, which a display name cannot supply, so the head noun 'hráče' is inserted and {who} stays undeclined (glossary §11.7)
-#: src/routes/Game.tsx:9824
+#: src/routes/Game.tsx:9828
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "Nahlédni do ruky hráče {who} a vezmi si 2 karty"
 
 # NOTE: CASE: same possessive workaround as the sibling string, head noun 'hráče' inserted before the undeclinable {who}
-#: src/routes/Game.tsx:9567
+#: src/routes/Game.tsx:9571
 msgid "Look at {who}'s progress cards"
 msgstr "Prohlédni si karty pokroku hráče {who}"
 
@@ -8421,29 +8421,29 @@ msgstr "Ukradeno zlodějem"
 msgid "Luck vs table"
 msgstr "Štěstí vůči stolu"
 
-#: src/routes/Lobby.tsx:1699
+#: src/routes/Lobby.tsx:1701
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "Hlavní ostrov"
 
-#: src/routes/Lobby.tsx:1690
+#: src/routes/Lobby.tsx:1692
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "Hlavní ostrov: každá startovní osada jde na hlavní ostrov a malé ostrovy jsou to, k čemu jsou lodě. Mapa z podobně velkých ostrovů hlavní ostrov nemá, takže tam je povolen kterýkoli ostrov. Kterýkoli ostrov: začni, kde chceš."
 
-#: src/routes/Game.tsx:10103
+#: src/routes/Game.tsx:10107
 msgid "Make {who} no offer"
 msgstr "Nedávej hráči {who} žádnou nabídku"
 
-#: src/routes/Lobby.tsx:1076
-#: src/routes/Lobby.tsx:1943
+#: src/routes/Lobby.tsx:1078
+#: src/routes/Lobby.tsx:1956
 msgid "Make host"
 msgstr "Jmenuj hostitelem"
 
-#: src/routes/Lobby.tsx:1921
+#: src/routes/Lobby.tsx:1934
 msgid "Make host?"
 msgstr "Jmenovat hostitelem?"
 
-#: src/routes/Lobby.tsx:1390
+#: src/routes/Lobby.tsx:1392
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "Mapa"
@@ -8458,7 +8458,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "Editor map"
 
-#: src/routes/Lobby.tsx:1234
+#: src/routes/Lobby.tsx:1236
 msgid "Map builder →"
 msgstr "Editor map →"
 
@@ -8500,12 +8500,12 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "Mistr kupec"
 
-#: src/routes/Game.tsx:9793
+#: src/routes/Game.tsx:9797
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "Mistr kupec: vyber, komu nahlédneš do ruky"
 
 # NOTE: CASE: 'vezmi si' governs the accusative, so the `one` arm is 'kartu' (acc sg), not the nominative 'karta' the plural table lists. `few` is nom/acc pl 'karty', `many` gen sg 'karty', `other` gen pl 'karet'.
-#: src/routes/Game.tsx:9865
+#: src/routes/Game.tsx:9869
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "Mistr kupec: vezmi si od hráče {victimName} {need, plural, one {# kartu} few {# karty} many {# karty} other {# karet}}"
 
@@ -8522,12 +8522,12 @@ msgstr "sedí"
 msgid "max 3 cities"
 msgstr "max. 3 města"
 
-#: src/routes/Game.tsx:7452
+#: src/routes/Game.tsx:7456
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "Nejvyšší úroveň"
 
-#: src/routes/Lobby.tsx:213
+#: src/routes/Lobby.tsx:215
 msgid "Max players"
 msgstr "Max. hráčů"
 
@@ -8550,11 +8550,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "Střední"
 
-#: src/routes/Lobby.tsx:1656
+#: src/routes/Lobby.tsx:1658
 msgid "Memory mode"
 msgstr "Paměťový režim"
 
-#: src/routes/Lobby.tsx:1643
+#: src/routes/Lobby.tsx:1645
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "Paměťový režim skrývá zásobu banky. Chceš-li to změnit, vypni ho."
 
@@ -8583,7 +8583,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "Kupecká flotila"
 
-#: src/routes/Game.tsx:6467
+#: src/routes/Game.tsx:6471
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "Kupecký cech → dej 2 komodity, vezmi si libovolnou 1"
 
@@ -8592,7 +8592,7 @@ msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a re
 msgstr "Cech kupců: dej 2 stejné komodity, vezmi si 1 jinou komoditu nebo surovinu a lízni si při 1–4"
 
 # NOTE: TERM: 'give 2 of one commodity' rendered '2 stejné komodity' (two of the same), which is what the rule means and what the sibling string 'give 2 of a commodity' leaves implicit
-#: src/routes/Game.tsx:10146
+#: src/routes/Game.tsx:10150
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "Kupecký cech: dej 2 stejné komodity, vezmi si libovolnou 1"
 
@@ -8613,7 +8613,7 @@ msgstr "Sloučení se nezdařilo. Zkus to prosím znovu."
 msgid "Merging…"
 msgstr "Slučuji…"
 
-#: src/routes/Game.tsx:7448
+#: src/routes/Game.tsx:7452
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "Metropole"
@@ -8681,7 +8681,7 @@ msgstr "Monopol"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "Monopol, Rok hojnosti a Stavba cest v plném znění, včetně toho, kdo co ztratil"
 
-#: src/routes/Game.tsx:7922
+#: src/routes/Game.tsx:7926
 msgid "Monopoly: take all of one resource"
 msgstr "Monopol: vezmi si všechny karty jedné suroviny"
 
@@ -8711,12 +8711,12 @@ msgid "Move"
 msgstr "Přesuň"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8699
+#: src/routes/Game.tsx:8703
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "Pohyb"
 
-#: src/routes/Game.tsx:9141
+#: src/routes/Game.tsx:9145
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "Pohyb rytíře: klepni na zvýrazněné místo, kam ho přesunout"
 
@@ -8730,7 +8730,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "Přesuň loď"
 
-#: src/routes/Game.tsx:9135
+#: src/routes/Game.tsx:9139
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "Pohyb lodi: klepni na zvýrazněnou mořskou hranu, kam doplout"
 
@@ -8740,7 +8740,7 @@ msgid "Move the barbarian here"
 msgstr "Přesuň barbara sem"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8622
+#: src/routes/Game.tsx:8626
 msgid "wagons.prompt.barbarian"
 msgstr "Přesuň barbara na zvýrazněnou prázdnou hranu."
 
@@ -8828,7 +8828,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "Pohni svými jezdci"
 
-#: src/routes/Game.tsx:7062
+#: src/routes/Game.tsx:7066
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "Pohni jezdci: 3 hrany, nebo 5 za pšenici"
 
@@ -8836,16 +8836,16 @@ msgstr "Pohni jezdci: 3 hrany, nebo 5 za pšenici"
 msgid "Move your ships"
 msgstr "Pohni svými loděmi"
 
-#: src/routes/Game.tsx:5762
+#: src/routes/Game.tsx:5766
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "Přesun:"
 
-#: src/routes/Game.tsx:7059
+#: src/routes/Game.tsx:7063
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "Pohyb: 3 hrany, 5 za pšenici"
 
-#: src/routes/Lobby.tsx:730
+#: src/routes/Lobby.tsx:732
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "Přesunuto na mapu „{mapName}“: na mapě „{fromName}“ je míst jen {fromSeats}."
 
@@ -8908,13 +8908,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "Nábor"
 
-#: src/routes/Game.tsx:6972
+#: src/routes/Game.tsx:6976
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "Nábor"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8655
+#: src/routes/Game.tsx:8659
 msgid "raiders.prompt.muster"
 msgstr "Nábor: postav jednoho ze svých jezdců na volnou hranu u hradu."
 
@@ -8927,7 +8927,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "Netýká se"
 
-#: src/routes/Lobby.tsx:2029
+#: src/routes/Lobby.tsx:2042
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "Jméno"
@@ -8945,7 +8945,7 @@ msgstr "Urči surovinu; každý další hráč ti odevzdá všechny, které má.
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "Urči surovinu; od každého soupeře si vezmi až 2."
 
-#: src/routes/Lobby.tsx:2103
+#: src/routes/Lobby.tsx:2116
 msgid "Name decoration"
 msgstr "Ozdoba jména"
 
@@ -9015,7 +9015,7 @@ msgstr "Ke hraní nepotřebuješ účet, stačí otevřít stůl nebo jít po od
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Není co obehnat hradbou. Hradba jde na město, které už vlastníš, a každé unese jen jednu."
 
-#: src/routes/Game.tsx:7304
+#: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Zatím žádné mince. Stav u řeky nebo prodávej do zásoby."
 
@@ -9039,7 +9039,7 @@ msgstr "Žádná prozkoumaná mělčina zatím nemůže přijmout úlovek."
 msgid "No finished games yet. Play one and it will be here."
 msgstr "Zatím žádné dohrané hry. Zahraj si a objeví se tady."
 
-#: src/routes/Game.tsx:7267
+#: src/routes/Game.tsx:7271
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "Zatím žádné ryby. Berou se z jezera a z rybářských revírů."
 
@@ -9048,7 +9048,7 @@ msgstr "Zatím žádné ryby. Berou se z jezera a z rybářských revírů."
 msgid "No games played yet. Jump into a table!"
 msgstr "Zatím žádné odehrané hry. Sedni si ke stolu!"
 
-#: src/routes/Game.tsx:7039
+#: src/routes/Game.tsx:7043
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "Zatím žádné zlato. Pochází z bitev, ze „Zrady“ a z prodeje surovin."
 
@@ -9072,21 +9072,21 @@ msgid "No new road or settlement may touch it"
 msgstr "Žádná nová cesta ani osada se ho nesmí dotýkat"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9022
+#: src/routes/Game.tsx:9026
 msgid "No opponent has a knight to give up."
 msgstr "Žádný soupeř nemá rytíře, o kterého by mohl přijít."
 
-#: src/routes/Game.tsx:10042
+#: src/routes/Game.tsx:10046
 msgid "No opponent holds a commodity to take."
 msgstr "Žádný soupeř nedrží komoditu, kterou by šlo vzít."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8235
+#: src/routes/Game.tsx:8239
 msgid "fish.steal.none"
 msgstr "Žádný soupeř nedrží kartu, kterou by šlo ukrást."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8385
+#: src/routes/Game.tsx:8389
 msgid "raiders.steal.none"
 msgstr "Žádný soupeř nedrží kartu, kterou by šlo ukrást."
 
@@ -9099,7 +9099,7 @@ msgstr "Žádný soupeř nedrží komoditu."
 msgid "No opponent is holding a progress card to take."
 msgstr "Žádný soupeř nedrží kartu pokroku, kterou by šlo vzít."
 
-#: src/routes/Game.tsx:9551
+#: src/routes/Game.tsx:9555
 msgid "No opponent is holding a progress card."
 msgstr "Žádný soupeř nedrží kartu pokroku."
 
@@ -9171,7 +9171,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "Těmto filtrům neodpovídá žádný stůl. Založ jeden!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8636
+#: src/routes/Game.tsx:8640
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "Ne, díky"
@@ -9211,7 +9211,7 @@ msgid "camel.place.what.nobody"
 msgstr "Nikdo nepřihodil, takže velbloud připadá tobě za ukončení tahu. Vyber, ke které karavaně se připojí: křižovatka mezi kterýmikoli dvěma velbloudy má hodnotu bodu pro toho, kdo na ní má stavbu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8118
+#: src/routes/Game.tsx:8122
 msgid "camel.prompt.place.nobody"
 msgstr "Nikdo nelicitoval, a tak za ukončení tahu pokládáš velblouda ty."
 
@@ -9225,7 +9225,7 @@ msgstr "Nikdo nelicitoval, a tak velbloud připadá hráči {player}, který pr�
 msgid "log.rivers.wealthiestNobody"
 msgstr "„Nejbohatšího osadníka“ nedrží nikdo: nejvíc mincí má víc hráčů"
 
-#: src/routes/Game.tsx:9805
+#: src/routes/Game.tsx:9809
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "Ve veřejných vítězných bodech tě nikdo nepředstihuje, takže není komu nahlédnout do ruky."
 
@@ -9235,7 +9235,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "Nikdo tě nepředbíhá ve veřejných vítězných bodech."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8280
+#: src/routes/Game.tsx:8284
 msgid "fish.boot.none"
 msgstr "Nikomu se nedaří tak dobře jako tobě. Zůstává ti."
 
@@ -9257,7 +9257,7 @@ msgstr "Nikdo nic netěží"
 msgid "Nobody rolled a die in this game."
 msgstr "V téhle hře nikdo nehodil kostkou."
 
-#: src/routes/Lobby.tsx:1657
+#: src/routes/Lobby.tsx:1659
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "Nikdo za tebe nepočítá: žádná zásoba banky, žádná skóre ani počty karet na kartách hráčů, a záznam událostí postupně bledne. Zůstane jen to, co ti plán sám neřekne."
 
@@ -9273,7 +9273,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "žádné"
 
-#: src/routes/Lobby.tsx:2113
+#: src/routes/Lobby.tsx:2126
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "Žádná"
@@ -9304,7 +9304,7 @@ msgstr "Žádný z tvých jezdců už v tomto tahu nemá pohyb. Kup kartu a při
 msgid "error.NO_CHASE"
 msgstr "Žádná z tvých lodí není připravená zahnat piráta. Loď, která se v tomto tahu pohnula, nemůže bojovat."
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:112
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "Normální"
@@ -9333,7 +9333,7 @@ msgstr "Ne za Pips"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "Tento hráč ji nedrží: má hodnotu +2 pro toho, kdo ji získá."
 
-#: src/routes/Game.tsx:6534
+#: src/routes/Game.tsx:6538
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -9415,7 +9415,7 @@ msgstr "Číslo"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "Číselné žetony pocházejí ze standardního pytlíku o 18 žetonech: jedna 2, jedna 12, po dvou od 3–6 a 8–11, a žádná 7. Plán o 19 políčkách je přesně tenhle pytlík. Větší plány zachovávají stejné <0>poměry</0>, místo aby pytlík opakovaly, takže <1>2 a 12 jsou vždy o polovinu vzácnější</1> než ostatní čísla, ať je ostrov jakkoli velký. Žetony, které po rozdělení zbydou, připadnou těm číslům, kterým do jejich podílu chybí nejvíc."
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1610
 msgid "Numbers may clump; some spots get hot"
 msgstr "Čísla se mohou nakupit, některá místa budou hodně vydatná"
 
@@ -9443,22 +9443,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "vypnuto"
 
-#: src/routes/Lobby.tsx:1725
+#: src/routes/Lobby.tsx:1727
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "Vypnuto: 7 vždy přesune pozemního zloděje a na moři žádný pirát není."
 
-#: src/routes/Game.tsx:6527
+#: src/routes/Game.tsx:6531
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "Nabídni"
 
 #: src/routes/Game.tsx:3642
-#: src/routes/Game.tsx:5954
+#: src/routes/Game.tsx:5958
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "Nabídni remízu"
 
-#: src/routes/Game.tsx:5932
+#: src/routes/Game.tsx:5936
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "Nabídnout remízu?"
@@ -9571,7 +9571,7 @@ msgid "fish.hint.steal"
 msgstr "Jedna náhodná karta od hráče, kterého určíš."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8378
+#: src/routes/Game.tsx:8382
 msgid "raiders.steal.rule"
 msgstr "Jedna karta náhodně. Nic se nepřesouvá a žádné políčko se neblokuje: tento scénář nemá zloděje."
 
@@ -9672,7 +9672,7 @@ msgstr "Ohrožen je jen pobřežní lem. Hrad, poušť a (spolu s Rybáři) jeze
 msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
 msgstr "Jsou tu jen rozšíření, která mění mapu; ukazují se v náhledu a zapnou se pro stůl, který otevřeš. Zapnutí nebo vypnutí Ostrovů nahradí plán výchozí mapou toho režimu. Rytíře a ostatní se vybírají v předsíni."
 
-#: src/routes/Lobby.tsx:1380
+#: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
 msgstr "Nastavení může měnit jen hostitel."
 
@@ -9703,7 +9703,7 @@ msgstr "Otevři Discord"
 msgid "Open Ko-fi"
 msgstr "Otevři Ko-fi"
 
-#: src/routes/Lobby.tsx:1162
+#: src/routes/Lobby.tsx:1164
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "Volné místo"
@@ -9847,12 +9847,12 @@ msgid "fish.panel.passBoot"
 msgstr "Předej starou botu"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8265
+#: src/routes/Game.tsx:8269
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "Předej starou botu"
 
-#: src/routes/Lobby.tsx:1347
+#: src/routes/Lobby.tsx:1349
 #: src/routes/MapBuilder.tsx:812
 msgid "Paste a map code"
 msgstr "Vlož kód mapy"
@@ -9882,12 +9882,12 @@ msgid "rivers.pillage.rule"
 msgstr "Zaplať {PILLAGE_BUYOUT_COINS} mincí a město vydrží. Nebo se jednoho vzdej: klepni na plánu na jedno ze svých měst a stane se zase osadou (1 bod)."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8685
+#: src/routes/Game.tsx:8689
 msgid "raiders.prompt.payFish"
 msgstr "Zaplať místo toho dvěma rybami"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8683
+#: src/routes/Game.tsx:8687
 msgid "raiders.prompt.payGrain"
 msgstr "Zaplať místo toho pšenicí"
 
@@ -9954,7 +9954,7 @@ msgid "error.NAME_REQUIRED"
 msgstr "Vyber jméno."
 
 # NOTE: GENDER: "jeho" agrees with the common noun "hráč" (grammatically masculine), not with the person, which is what §1 permits; there is no gender-neutral Czech third-person possessive and the antecedent is a noun, not a display name.
-#: src/routes/Game.tsx:9797
+#: src/routes/Game.tsx:9801
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "Vyber hráče, který je před tebou ve veřejných vítězných bodech; uvidíš jeho ruku a vezmeš si 2 karty."
 
@@ -9964,12 +9964,12 @@ msgstr "Vyber hráče, který je před tebou ve veřejných vítězných bodech;
 msgid "error.SLOT_REQUIRED"
 msgstr "Nejdřív vyber slot."
 
-#: src/routes/Lobby.tsx:1221
+#: src/routes/Lobby.tsx:1223
 msgid "Pick a standard map"
 msgstr "Vyber standardní mapu"
 
 # NOTE: CASE: the expansion name in the genitive after "mapa"; "Ostrovy" is the de-branded expansion title per glossary §2.3.
-#: src/routes/Lobby.tsx:1219
+#: src/routes/Lobby.tsx:1221
 msgid "Pick an Islands map"
 msgstr "Vyber mapu Ostrovů"
 
@@ -10009,7 +10009,7 @@ msgstr "Sady figurek"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1724
+#: src/routes/Lobby.tsx:1726
 msgid "Pirate"
 msgstr "Pirát"
 
@@ -10030,7 +10030,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "Pirát"
 
-#: src/routes/Game.tsx:5773
+#: src/routes/Game.tsx:5777
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "Pirát"
@@ -10045,7 +10045,7 @@ msgid "Pirate lairs"
 msgstr "Pirátská doupata"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8109
+#: src/routes/Game.tsx:8113
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "Polož"
@@ -10132,7 +10132,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "Polož kupce na políčko produkující surovinu vedle některé své budovy: dokud ho držíš, má hodnotu 1 VB a surovinu toho políčka měníš s bankou v poměru 2:1. Zlatá políčka, poušť a jezera žádnou surovinu neprodukují, takže na ně kupce položit nelze."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8647
+#: src/routes/Game.tsx:8651
 msgid "raiders.prompt.path"
 msgstr "Umísti nájezdníka na zvýrazněnou hranu jeho políčka."
 
@@ -10150,7 +10150,7 @@ msgstr "Polož cestu a loď"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "Umísti svou loď s osadníkem u své přístavní osady"
 
-#: src/routes/Game.tsx:5787
+#: src/routes/Game.tsx:5791
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "Umísti:"
@@ -10192,8 +10192,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "Hraj"
 
-#: src/routes/Game.tsx:7630
-#: src/routes/Game.tsx:7748
+#: src/routes/Game.tsx:7634
+#: src/routes/Game.tsx:7752
 msgctxt "play this card now"
 msgid "Play"
 msgstr "Zahraj"
@@ -10214,7 +10214,7 @@ msgstr "Zahraj {0} sem"
 msgid "Play | Costanio"
 msgstr "Hraj | Costanio"
 
-#: src/routes/Game.tsx:9334
+#: src/routes/Game.tsx:9338
 msgid "Play a card instead"
 msgstr "Zahraj místo toho kartu"
 
@@ -10223,7 +10223,7 @@ msgid "Play a Swift Journey"
 msgstr "Zahraj „Rychlou jízdu“"
 
 # NOTE: GENDER: reflexive passive avoids any agreement.
-#: src/routes/Lobby.tsx:1560
+#: src/routes/Lobby.tsx:1562
 msgid "Play in seating order"
 msgstr "Hraje se v pořadí míst"
 
@@ -10284,7 +10284,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "Hráči"
 
-#: src/routes/Lobby.tsx:1619
+#: src/routes/Lobby.tsx:1621
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "Hráče se stále počátečním skóre (2 body, nebo 3, když začínáš s městem) nelze okrást"
 
@@ -10320,7 +10320,7 @@ msgstr "Přihlas se znovu."
 msgid "error.UNAUTHENTICATED"
 msgstr "Přihlas se."
 
-#: src/routes/Lobby.tsx:1677
+#: src/routes/Lobby.tsx:1679
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "Body pro hráče za první osadu na každém ostrově, na který po přípravě dorazí. 0 bodování za průzkum vypne."
 
@@ -10426,7 +10426,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "Zajatci"
 
-#: src/routes/Game.tsx:7065
+#: src/routes/Game.tsx:7069
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "Zajatci: {myPrisoners}. Dva mají hodnotu bodu; jeden nemá hodnotu žádnou."
 
@@ -10450,8 +10450,8 @@ msgid "Privacy Policy | Costanio"
 msgstr "Zásady ochrany osobních údajů | Costanio"
 
 # NOTE: GENDER: masculine to agree with 'stůl' (m-inan), per glossary §7. Safe here because the segmented control is inside a row labelled 'Soukromí' about the table.
-#: src/routes/Lobby.tsx:916
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:918
+#: src/routes/Lobby.tsx:935
 msgctxt "table privacy"
 msgid "Private"
 msgstr "Soukromý"
@@ -10559,8 +10559,8 @@ msgid "Provisional rating"
 msgstr "Předběžné hodnocení"
 
 # NOTE: GENDER: masculine to agree with 'stůl' (m-inan), paired with 'Soukromý'.
-#: src/routes/Lobby.tsx:918
-#: src/routes/Lobby.tsx:935
+#: src/routes/Lobby.tsx:920
+#: src/routes/Lobby.tsx:937
 msgctxt "table privacy"
 msgid "Public"
 msgstr "Veřejný"
@@ -10677,7 +10677,7 @@ msgid "Quarry"
 msgstr "Lom"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1323
+#: src/routes/Lobby.tsx:1325
 #: src/routes/MapBuilder.tsx:845
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
@@ -10746,7 +10746,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "náhodné"
 
-#: src/routes/Lobby.tsx:1603
+#: src/routes/Lobby.tsx:1605
 msgctxt "board number placement"
 msgid "Random"
 msgstr "Náhodně"
@@ -10756,12 +10756,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "Náhodně"
 
-#: src/routes/Lobby.tsx:1579
+#: src/routes/Lobby.tsx:1581
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "Náhodně"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1552
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "Náhodně"
@@ -10833,29 +10833,29 @@ msgstr "Dosah přes vodu se vyplácí: <0>první osada, kterou hráč postaví n
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "Přečti si <0>Cíl hry</0> a <1>Tvůj tah</1> na kartě Základní hra a víš toho na hraní dost. Všechno ostatní je tu pro chvíle, kdy hra udělá něco, co si chceš nechat vysvětlit."
 
-#: src/routes/Lobby.tsx:1140
+#: src/routes/Lobby.tsx:1142
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "Připojeno"
 
-#: src/routes/Lobby.tsx:1147
+#: src/routes/Lobby.tsx:1149
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "Připraveno"
 
-#: src/routes/Lobby.tsx:1767
+#: src/routes/Lobby.tsx:1769
 msgid "recommended: {recBarbDist}"
 msgstr "doporučeno: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1527
+#: src/routes/Lobby.tsx:1529
 msgid "recommended: {recDiscard}"
 msgstr "doporučeno: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1410
+#: src/routes/Lobby.tsx:1412
 msgid "recommended: {recMapName}"
 msgstr "doporučeno: {recMapName}"
 
-#: src/routes/Lobby.tsx:1502
+#: src/routes/Lobby.tsx:1504
 msgid "recommended: {recVP}"
 msgstr "doporučeno: {recVP}"
 
@@ -10895,13 +10895,13 @@ msgid "Rejoin"
 msgstr "Vrať se do hry"
 
 # NOTE: TERM: this 'Rejoin' takes your seat back from the bot that has been playing it, which 'Vrať se do hry' does not say; 'Převezmi místo' does. Deliberately different from the dock's 'Rejoin' above.
-#: src/routes/Game.tsx:5745
-#: src/routes/Game.tsx:6172
+#: src/routes/Game.tsx:5749
+#: src/routes/Game.tsx:6176
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "Převezmi místo"
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "Klidná"
@@ -10912,7 +10912,7 @@ msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fi
 msgstr "Klidná 120 s, Normální 60 s nebo Blesková 30 s. Všechny ostatní hodiny se tomu přizpůsobí."
 
 # NOTE: LENGTH: 6 chars vs 'Relocate' 8, fits.
-#: src/routes/Game.tsx:9083
+#: src/routes/Game.tsx:9087
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "Přesuň"
@@ -10923,11 +10923,11 @@ msgstr "Přesuň"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "Přesun lodi skóre zhoršit <0>může</0>, protože se titul přepočítává při každé stavbě lodi i každém jejím přesunu."
 
-#: src/routes/Game.tsx:9672
+#: src/routes/Game.tsx:9676
 msgid "Rematch"
 msgstr "Odveta"
 
-#: src/routes/Game.tsx:9080
+#: src/routes/Game.tsx:9084
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "Odeber"
@@ -10953,7 +10953,7 @@ msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewher
 msgstr "Odeber libovolnou cestu s volným koncem; pokud je tvoje, můžeš ji postavit jinde."
 
 # NOTE: CASE: 'bot' is masculine animate (glossary §4.6), so the accusative singular equals the genitive: 'bota', not 'bot'.
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove bot"
 msgstr "Odeber bota"
 
@@ -10980,7 +10980,7 @@ msgid "card.remove.paper"
 msgstr "Odeber papír"
 
 # NOTE: CASE: masculine animate accusative = genitive, 'hráče'.
-#: src/routes/Lobby.tsx:1063
+#: src/routes/Lobby.tsx:1065
 msgid "Remove player"
 msgstr "Odeber hráče"
 
@@ -11004,16 +11004,16 @@ msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "Nahradit"
 
-#: src/routes/Game.tsx:7987
+#: src/routes/Game.tsx:7991
 msgid "Replace a cargo ship"
 msgstr "Nahradit nákladní loď"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8019
+#: src/routes/Game.tsx:8023
 msgid "Replace ship {0}"
 msgstr "Nahradit loď {0}"
 
-#: src/routes/Game.tsx:9210
+#: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Síla náhradního rytíře"
 
@@ -11044,14 +11044,14 @@ msgstr "Hlášení"
 msgid "Report a translation problem on Discord"
 msgstr "Nahlas problém s překladem na Discordu"
 
-#: src/routes/Game.tsx:5391
-#: src/routes/Lobby.tsx:1863
+#: src/routes/Game.tsx:5395
+#: src/routes/Lobby.tsx:1876
 msgid "Report message"
 msgstr "Nahlas zprávu"
 
 # NOTE: GENDER: passive participle agreeing with 'hlášení' (n), not with the reporter.
-#: src/routes/Game.tsx:5395
-#: src/routes/Lobby.tsx:1867
+#: src/routes/Game.tsx:5399
+#: src/routes/Lobby.tsx:1880
 msgid "Report submitted"
 msgstr "Hlášení odesláno"
 
@@ -11059,7 +11059,7 @@ msgstr "Hlášení odesláno"
 msgid "Request"
 msgstr "Požádat"
 
-#: src/routes/Game.tsx:6318
+#: src/routes/Game.tsx:6322
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "Chci"
@@ -11105,7 +11105,7 @@ msgstr "Vyžádej si pšenici"
 msgid "card.request.wood"
 msgstr "Vyžádej si dřevo"
 
-#: src/routes/Game.tsx:9430
+#: src/routes/Game.tsx:9434
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Resetuj"
@@ -11119,18 +11119,18 @@ msgstr "Vrátit na prázdnou mapu"
 msgid "Reset to lobby"
 msgstr "Resetuj do předsíně"
 
-#: src/routes/Game.tsx:9417
+#: src/routes/Game.tsx:9421
 msgid "Reset to lobby?"
 msgstr "Resetovat do předsíně?"
 
-#: src/components/board/Board3D.tsx:539
 #: src/components/board/Board3D.tsx:540
+#: src/components/board/Board3D.tsx:541
 #: src/components/board/ZoomControls.tsx:36
 msgid "Reset view"
 msgstr "Srovnej pohled"
 
-#: src/routes/Game.tsx:5877
-#: src/routes/Game.tsx:5878
+#: src/routes/Game.tsx:5881
+#: src/routes/Game.tsx:5882
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "Srovnej pohled"
@@ -11176,7 +11176,7 @@ msgstr "Suroviny a komodity dohromady, tedy to, co se počítá při hodu 7."
 msgid "Result"
 msgstr "Výsledek"
 
-#: src/routes/Game.tsx:5734
+#: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Výsledky"
 
@@ -11224,7 +11224,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "Jezdci"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7052
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "Jezdci"
@@ -11262,8 +11262,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "cesta"
 
-#: src/routes/Game.tsx:5793
-#: src/routes/Game.tsx:6740
+#: src/routes/Game.tsx:5797
+#: src/routes/Game.tsx:6744
 #: src/routes/HowToPlay.tsx:838
 #: src/routes/HowToPlay.tsx:3739
 msgctxt "a road piece"
@@ -11323,7 +11323,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "Zloděj"
 
-#: src/routes/Game.tsx:5768
+#: src/routes/Game.tsx:5772
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "Zloděj"
@@ -11458,7 +11458,7 @@ msgstr "Pluj sem"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "Pro doručení dopluj k některému z kotvišť políčka Rady."
 
-#: src/routes/Game.tsx:7175
+#: src/routes/Game.tsx:7179
 msgid "Sail, explore, deliver"
 msgstr "Pluj, objevuj, doručuj"
 
@@ -11484,7 +11484,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "písek"
 
-#: src/routes/Lobby.tsx:2049
+#: src/routes/Lobby.tsx:2062
 msgid "Save"
 msgstr "Ulož"
 
@@ -11502,7 +11502,7 @@ msgstr "Ulož"
 msgid "Save failed"
 msgstr "Uložení se nezdařilo"
 
-#: src/routes/Lobby.tsx:1309
+#: src/routes/Lobby.tsx:1311
 msgid "Saved maps"
 msgstr "Uložené mapy"
 
@@ -11516,7 +11516,7 @@ msgstr "Uloženo do tvé knihovny."
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "Ukládáš hodně map. Chvíli počkej."
 
-#: src/routes/Lobby.tsx:1843
+#: src/routes/Lobby.tsx:1845
 msgid "Say hi to your table…"
 msgstr "Pozdrav svůj stůl…"
 
@@ -11524,8 +11524,8 @@ msgstr "Pozdrav svůj stůl…"
 msgid "Say something to the table…"
 msgstr "Napiš něco stolu…"
 
-#: src/routes/Game.tsx:10652
-#: src/routes/Lobby.tsx:2198
+#: src/routes/Game.tsx:10656
+#: src/routes/Lobby.tsx:2211
 msgid "Say something…"
 msgstr "Napiš něco…"
 
@@ -11655,11 +11655,11 @@ msgid "Seat colors"
 msgstr "Barvy míst"
 
 # NOTE: TERM: aria-label on the button opening the name/colour/decoration dialog (Lobby.tsx:1839). "Kosmetika místa" is the literal calque and reads as make-up; "Vzhled místa" says what the dialog does. The glossary does not settle "cosmetics".
-#: src/routes/Lobby.tsx:2010
+#: src/routes/Lobby.tsx:2023
 msgid "Seat cosmetics"
 msgstr "Vzhled místa"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1557
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "Podle usazení"
@@ -11706,7 +11706,7 @@ msgstr "Prodej 3 za 1 zlato"
 msgid "rivers.coins.goods.title"
 msgstr "Prodej komoditu za minci"
 
-#: src/routes/Game.tsx:7298
+#: src/routes/Game.tsx:7302
 msgid "Sell for coins, or buy with them"
 msgstr "Prodávej za mince, nebo za ně kupuj"
 
@@ -11715,7 +11715,7 @@ msgstr "Prodávej za mince, nebo za ně kupuj"
 msgid "raiders.gold.sellFor"
 msgstr "Prodej stejné suroviny za 1 zlato"
 
-#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7305
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "Prodávej suroviny za mince, nebo kup surovinu za mince"
 
@@ -11740,8 +11740,8 @@ msgstr "Prodej bance se vyplácí ve zlatě podle kurzu, který ti dávají tvé
 msgid "Send"
 msgstr "Odeslat"
 
-#: src/routes/Game.tsx:10657
-#: src/routes/Lobby.tsx:2203
+#: src/routes/Game.tsx:10661
+#: src/routes/Lobby.tsx:2216
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "Odešli"
@@ -11803,7 +11803,7 @@ msgstr "Příprava plánu"
 msgid "Settings"
 msgstr "Nastavení"
 
-#: src/routes/Lobby.tsx:1378
+#: src/routes/Lobby.tsx:1380
 msgid "Settings update live."
 msgstr "Nastavení se mění živě."
 
@@ -11813,7 +11813,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "Osada"
 
-#: src/routes/Game.tsx:6764
+#: src/routes/Game.tsx:6768
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "Osada"
@@ -11963,9 +11963,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "loď"
 
-#: src/routes/Game.tsx:5798
-#: src/routes/Game.tsx:6804
-#: src/routes/Game.tsx:6806
+#: src/routes/Game.tsx:5802
+#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6810
 #: src/routes/HowToPlay.tsx:1280
 #: src/routes/HowToPlay.tsx:3766
 msgctxt "a ship piece"
@@ -11979,7 +11979,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "Loď"
 
-#: src/routes/Game.tsx:6803
+#: src/routes/Game.tsx:6807
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "Loď ({left})"
@@ -12064,28 +12064,28 @@ msgid "Show bank"
 msgstr "Zobrazit banku"
 
 # NOTE: LENGTH: Show bank supply (16) → Zobrazit zásobu banky (22) on a settings-row label.
-#: src/routes/Lobby.tsx:1640
+#: src/routes/Lobby.tsx:1642
 msgid "Show bank supply"
 msgstr "Zobrazit zásobu banky"
 
 # NOTE: LENGTH: Show city improvements (22) → Zobrazit vylepšení měst (23), fits.
-#: src/routes/Lobby.tsx:1781
+#: src/routes/Lobby.tsx:1783
 msgid "Show city improvements"
 msgstr "Zobrazit vylepšení měst"
 
 # NOTE: REGISTER: a real button (Lobby.tsx:813, toggling the invite code into the button face), so the perfective imperative, unlike the Show* switches above.
-#: src/routes/Lobby.tsx:962
-#: src/routes/Lobby.tsx:967
-#: src/routes/Lobby.tsx:999
+#: src/routes/Lobby.tsx:964
+#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:1001
 msgid "Show code"
 msgstr "Ukaž kód"
 
 # NOTE: CASE: the three track names are in the genitive after "úrovně", per the glossary's per-track case table.
-#: src/routes/Lobby.tsx:1782
+#: src/routes/Lobby.tsx:1784
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "Zobrazí u každého hráče úrovně Obchodu / Politiky / Vědy na jeho kartě v liště hráčů. Vypni, ať si závod o metropole necháte pro sebe."
 
-#: src/routes/Lobby.tsx:1644
+#: src/routes/Lobby.tsx:1646
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "Zobrazí, kolik z každé suroviny bance zbývá. Vypni pro těžší hru, kde si banku hlídají hráči sami."
 
@@ -12104,7 +12104,7 @@ msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Víc o každém hráči"
 
-#: src/routes/Lobby.tsx:1552
+#: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
 msgstr "Pořadí tahů se na začátku zamíchá"
 
@@ -12152,13 +12152,13 @@ msgstr "Karavany se jen rozrůstají, takže křižovatka, která už jednou le�
 msgid "Six figures, and how they march"
 msgstr "Šest figurek a jak táhnou"
 
-#: src/routes/Game.tsx:10106
+#: src/routes/Game.tsx:10110
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "Přeskočit"
 
 #: src/routes/HowToPlay.tsx:4235
-#: src/routes/Lobby.tsx:1741
+#: src/routes/Lobby.tsx:1743
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "Přeskočit první útok"
@@ -12267,7 +12267,7 @@ msgstr "Zvukové efekty"
 msgid "Special cards"
 msgstr "Zvláštní karty"
 
-#: src/routes/Lobby.tsx:884
+#: src/routes/Lobby.tsx:886
 msgid "Spectate"
 msgstr "Sleduj"
 
@@ -12307,15 +12307,15 @@ msgid "Spend fish on a road here"
 msgstr "Postav sem cestu za ryby"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7252
-#: src/routes/Game.tsx:7262
+#: src/routes/Game.tsx:7256
+#: src/routes/Game.tsx:7266
 msgid "Spend fish: {0}"
 msgstr "Utrať ryby: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7254
-#: src/routes/Game.tsx:7263
+#: src/routes/Game.tsx:7258
+#: src/routes/Game.tsx:7267
 msgid "Spend fish: {0} to {1}"
 msgstr "Utrať ryby: {0} na {1}"
 
@@ -12324,7 +12324,7 @@ msgstr "Utrať ryby: {0} na {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "Utrať zlato"
 
-#: src/routes/Game.tsx:7036
+#: src/routes/Game.tsx:7040
 msgid "Spend gold: 2 for a resource"
 msgstr "Utrať zlato: 2 za surovinu"
 
@@ -12379,7 +12379,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "Špeh"
 
-#: src/routes/Game.tsx:8936
+#: src/routes/Game.tsx:8940
 msgid "Spy: take a card from {who}"
 msgstr "Špeh: vezmi si kartu od {who}"
 
@@ -12393,7 +12393,7 @@ msgstr "Tým"
 msgid "Stands on a {rate} harbour"
 msgstr "Stojí na přístavu {rate}"
 
-#: src/routes/Lobby.tsx:1899
+#: src/routes/Lobby.tsx:1912
 msgid "Start game"
 msgstr "Začni hru"
 
@@ -12440,11 +12440,11 @@ msgstr "Hra jen proti botům je výhoda pro podporovatele."
 msgid "Starting game…"
 msgstr "Spouští se hra…"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1691
 msgid "Starting island"
 msgstr "Startovní ostrov"
 
-#: src/routes/Game.tsx:9658
+#: src/routes/Game.tsx:9662
 msgid "Starting rematch…"
 msgstr "Spouští se odveta…"
 
@@ -12453,7 +12453,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "Údaj"
 
-#: src/routes/Game.tsx:5912
+#: src/routes/Game.tsx:5916
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "Zůstaň"
@@ -12479,13 +12479,13 @@ msgid "Steal a card from {who}"
 msgstr "Ukradni kartu od {who}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8226
+#: src/routes/Game.tsx:8230
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "Ukraď kartu: vyber soupeře"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8370
+#: src/routes/Game.tsx:8374
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "Ukraď kartu: vyber soupeře"
@@ -12502,7 +12502,7 @@ msgstr "O tah zpět"
 msgid "Step forward one move"
 msgstr "O tah vpřed"
 
-#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1135
 msgid "Still connecting to the table"
 msgstr "Připojování ke stolu ještě probíhá"
 
@@ -12540,7 +12540,7 @@ msgstr "Rovnou z vrchu balíčku."
 msgid "Strength {level} of 3"
 msgstr "Síla {level} ze 3"
 
-#: src/routes/Game.tsx:9225
+#: src/routes/Game.tsx:9229
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "Síla {n}"
@@ -12583,7 +12583,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "Podpoř"
 
-#: src/routes/Lobby.tsx:2163
+#: src/routes/Lobby.tsx:2176
 msgid "Support →"
 msgstr "Podpoř →"
 
@@ -12628,11 +12628,11 @@ msgid "Supporting is set up on the website."
 msgstr "Podpora se nastavuje na webu."
 
 #: src/routes/Game.tsx:3664
-#: src/routes/Game.tsx:5987
+#: src/routes/Game.tsx:5991
 msgid "Surrender"
 msgstr "Vzdej se"
 
-#: src/routes/Game.tsx:5966
+#: src/routes/Game.tsx:5970
 msgid "Surrender?"
 msgstr "Vzdát se?"
 
@@ -12690,7 +12690,7 @@ msgid "Swift Rider"
 msgstr "Rychlý jezdec"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8651
+#: src/routes/Game.tsx:8655
 msgid "raiders.prompt.swift"
 msgstr "Rychlý jezdec: smíš postavit jednoho ze svých jezdců na kteroukoli volnou hranu plánu."
 
@@ -12725,9 +12725,9 @@ msgid "System"
 msgstr "Systém"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5566
-#: src/routes/Game.tsx:5845
-#: src/routes/Lobby.tsx:1838
+#: src/routes/Game.tsx:5570
+#: src/routes/Game.tsx:5849
+#: src/routes/Lobby.tsx:1840
 msgid "Table chat"
 msgstr "Chat stolu"
 
@@ -12741,19 +12741,19 @@ msgstr "Limit stolu:"
 msgid "Table settings"
 msgstr "Nastavení stolu"
 
-#: src/routes/Game.tsx:10300
+#: src/routes/Game.tsx:10304
 msgid "Take {total}/{count}"
 msgstr "Vezmi {total}/{count}"
 
-#: src/routes/Game.tsx:9959
+#: src/routes/Game.tsx:9963
 msgid "Take {total}/{need}"
 msgstr "Vezmi {total}/{need}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10579
 msgid "Take {total}/2"
 msgstr "Vezmi {total}/2"
 
-#: src/routes/Game.tsx:10184
+#: src/routes/Game.tsx:10188
 msgid "Take 1"
 msgstr "Vezmi 1"
 
@@ -12827,12 +12827,12 @@ msgid "fish.spend.takeResource"
 msgstr "Vezmi si surovinu z banky"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8186
+#: src/routes/Game.tsx:8190
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "Vezmi si surovinu z banky"
 
-#: src/routes/Lobby.tsx:889
+#: src/routes/Lobby.tsx:891
 msgid "Take a seat"
 msgstr "Sedni si"
 
@@ -12875,12 +12875,12 @@ msgstr "Vezmi si všechny cihly ve hře"
 msgid "card.takeEvery.sheep"
 msgstr "Vezmi si všechny ovce ve hře"
 
-#: src/routes/Game.tsx:8924
+#: src/routes/Game.tsx:8928
 msgid "Take nothing"
 msgstr "Neber si nic"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8422
+#: src/routes/Game.tsx:8426
 msgid "raiders.steal.skip"
 msgstr "Nic nebrat"
 
@@ -12981,7 +12981,7 @@ msgid "Takes tools"
 msgstr "Přijímá nářadí"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8757
+#: src/routes/Game.tsx:8761
 msgid "fish.prompt.bridge"
 msgstr "Klepni na místo pro most a postav tam most za 6 ryb. Mince za most stále dostaneš ty."
 
@@ -12989,22 +12989,22 @@ msgstr "Klepni na místo pro most a postav tam most za 6 ryb. Mince za most stá
 msgid "tap a hex to move the robber to"
 msgstr "klepni na políčko, kam se zloděj přesune"
 
-#: src/routes/Game.tsx:9119
+#: src/routes/Game.tsx:9123
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "Klepni na pevninské políčko, kam přesuneš zloděje, pak vyber, koho okradeš"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8523
+#: src/routes/Game.tsx:8527
 msgid "explorers.prompt.sail"
 msgstr "Klepni na zvýrazněnou hranu a pluj o jeden krok. Loď zůstane vybraná, dokud jí nedojde pohyb nebo neobjeví políčko."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8568
+#: src/routes/Game.tsx:8572
 msgid "wagons.prompt.drive"
 msgstr "Klepni na zvýrazněnou křižovatku a jeď tam. Zbývající pohyb: {wagonMpLeft}."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8537
+#: src/routes/Game.tsx:8541
 msgid "explorers.prompt.found"
 msgstr "Klepni na zvýrazněnou křižovatku a vysaď tam osadníka."
 
@@ -13016,7 +13016,7 @@ msgstr "Klepni na hráče a uzavři obchod"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "klepni na políčko produkující surovinu vedle některé své budovy"
 
-#: src/routes/Game.tsx:9117
+#: src/routes/Game.tsx:9121
 msgid "Tap a sea hex to move the pirate"
 msgstr "Klepni na mořské políčko, kam přesuneš piráta"
 
@@ -13049,46 +13049,46 @@ msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "klepni na svou osadu, kterou za 2 rudy a 1 pšenici rozšíříš"
 
 # NOTE: TERM: "to wall" rendered as the verb "opevnit" because Czech has no verb from "hradba"; the noun stays "hradba" per glossary
-#: src/routes/Game.tsx:9150
+#: src/routes/Game.tsx:9154
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "Klepni na město, které opevníš. Hradba udrží dvě karty navíc a schytá první úder barbarů"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8541
+#: src/routes/Game.tsx:8545
 msgid "explorers.prompt.landCrew"
 msgstr "Klepni na zvýrazněnou křižovatku a vysaď posádku na břeh."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8545
+#: src/routes/Game.tsx:8549
 msgid "explorers.prompt.takeCrew"
 msgstr "Klepni na zvýrazněnou křižovatku a vezmi posádku zpět na palubu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8549
+#: src/routes/Game.tsx:8553
 msgid "explorers.prompt.loadHaul"
 msgstr "Klepni na zvýrazněnou křižovatku a vezmi úlovek na palubu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8670
+#: src/routes/Game.tsx:8674
 msgid "raiders.prompt.riderMove"
 msgstr "Klepni, kde má ten jezdec skončit. Pohyb za třetí hranu stojí jednu pšenici, placenou jen za toho jednoho jezdce."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8665
+#: src/routes/Game.tsx:8669
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "Klepni, kde má ten jezdec skončit. Pohyb za třetí hranu stojí dvě ryby, placené za toho jednoho jezdce celými žetony: žeton se 3 rybami se utratí celý."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8769
+#: src/routes/Game.tsx:8773
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "Klepni, kam má jít cesta nebo loď. Postaví se tam za 5 ryb."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8773
+#: src/routes/Game.tsx:8777
 msgid "fish.prompt.freeRoad.placed"
 msgstr "Klepni, kam má jít cesta. Postaví se tam za 5 ryb."
 
-#: src/routes/Lobby.tsx:1489
+#: src/routes/Lobby.tsx:1491
 msgid "Target VP"
 msgstr "Cílové VB"
 
@@ -13284,7 +13284,7 @@ msgstr "Víc pšenice už nemá"
 msgid "card.allTheirs.wood"
 msgstr "Víc dřeva už nemá"
 
-#: src/routes/Lobby.tsx:1365
+#: src/routes/Lobby.tsx:1367
 #: src/routes/MapBuilder.tsx:529
 msgid "That isn't a valid map code."
 msgstr "Tohle není platný kód mapy."
@@ -13419,7 +13419,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "Ta stránka je na našem webu, takže dokazuje míň, než to vypadá. Stejná kontrola se vejde do jednoho souboru bez závislostí, ke stažení z té stránky, a můžeš si ji pustit sám proti svému uloženému záznamu hry."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8577
+#: src/routes/Game.tsx:8581
 msgid "wagons.prompt.hex"
 msgstr "Ta hrana sousedí se dvěma políčky. Vyber, ke kterému se barbar přidá."
 
@@ -13473,7 +13473,7 @@ msgstr "Tento jezdec se už v tomto tahu pohnul. Každý tvůj jezdec se pohybuj
 msgid "error.NO_OPEN_ROAD"
 msgstr "Ta cesta nemá volný konec."
 
-#: src/routes/Game.tsx:8888
+#: src/routes/Game.tsx:8892
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "Tento hod ti nic nevynesl, takže tvůj Akvadukt ti místo toho vyplatí jednu kartu."
 
@@ -13653,7 +13653,7 @@ msgstr "Barbaři můžou srovnat se zemí jen tvé město."
 msgid "The barbarians, and rolling a 7"
 msgstr "Barbaři a hod 7"
 
-#: src/routes/Lobby.tsx:1742
+#: src/routes/Lobby.tsx:1744
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "První vylodění barbarů neškodí: žádné město není zničeno a žádný obránce odměněn."
 
@@ -13684,7 +13684,7 @@ msgstr "Hrací plán roste s počtem hráčů. Viz Základní hra → Příprava
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "Hrací plán je šestiúhelník složený z políček a <0>roste se stolem</0>. Costanio usadí 2 až 10 hráčů, takže klasický ostrov o 19 políčkách je jen ta nejmenší velikost."
 
-#: src/routes/Game.tsx:5607
+#: src/routes/Game.tsx:5611
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "Hrací plán potřebuje WebGL, které má tenhle prohlížeč vypnuté nebo ho nepodporuje. Zbytek stolu funguje dál, ale plán neuvidíš ani do něj nebudeš moct klikat."
 
@@ -13716,7 +13716,7 @@ msgstr "Velbloud se přidává ke karavaně {n}"
 msgid "The Caravans"
 msgstr "Karavany"
 
-#: src/routes/Game.tsx:7004
+#: src/routes/Game.tsx:7008
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "Karta se hned odkryje a vyřeší. Nic se nedrží v ruce."
 
@@ -13824,7 +13824,7 @@ msgstr "Celá paleta 64 barev"
 msgid "log.gameDrawn"
 msgstr "Hra končí remízou"
 
-#: src/routes/Game.tsx:5969
+#: src/routes/Game.tsx:5973
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "Hra teď skončí a vyhrává tvůj soupeř. Za vzdání hry, která je pro tebe rozhodnutá, není žádný postih."
 
@@ -14193,7 +14193,7 @@ msgstr "Časomíra měří nečinnost, ne délku tahu"
 msgid "the turn timer"
 msgstr "časomíra"
 
-#: src/routes/Game.tsx:9338
+#: src/routes/Game.tsx:9342
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "Když neuděláš ani jedno, vyřeší to za tebe časomíra."
 
@@ -14217,7 +14217,7 @@ msgid "camel.place.what.tie"
 msgstr "Hlasování skončilo remízou, takže velbloud připadá tobě za ukončení tahu. Vyber, ke které karavaně se připojí: křižovatka mezi kterýmikoli dvěma velbloudy má hodnotu bodu pro toho, kdo na ní má stavbu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8122
+#: src/routes/Game.tsx:8126
 msgid "camel.prompt.place.tie"
 msgstr "Hlasování skončilo nerozhodně, a tak za ukončení tahu pokládáš velblouda ty."
 
@@ -14236,7 +14236,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "Vůz už v tomto tahu pohyb ukončil."
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7226
 msgid "The wagon is at the top level."
 msgstr "Vůz je na nejvyšší úrovni."
 
@@ -14353,11 +14353,11 @@ msgstr "Mezi akcemi se zhruba na půldruhé sekundy zastaví, aby se jejich tahy
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "Základní hru a Rytíře hrají pořádně, u lodí z Ostrovů a u figurek ze scénářů přecházejí na jednodušší hru."
 
-#: src/routes/Game.tsx:5604
+#: src/routes/Game.tsx:5608
 msgid "This browser can't draw the board"
 msgstr "Tento prohlížeč neumí vykreslit hrací plán"
 
-#: src/routes/Game.tsx:7624
+#: src/routes/Game.tsx:7628
 msgid "This card is never played. It already counts toward your score."
 msgstr "Tahle karta se nikdy nehraje. Do skóre se ti počítá už teď."
 
@@ -14386,7 +14386,7 @@ msgstr "Tato vlastní mapa je jedna souvislá pevnina bez moře a Ostrovy potře
 msgid "This document is in English, the version that applies."
 msgstr "Tento dokument je v angličtině a závazná je právě tato verze."
 
-#: src/routes/Game.tsx:9420
+#: src/routes/Game.tsx:9424
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "Tím hra pro všechny skončí a stůl se vrátí do předsíně."
 
@@ -14500,7 +14500,7 @@ msgstr "Na tuto mapu se tolik hráčů nevejde. Vyber větší mapu."
 msgid "mapIssue.fallback"
 msgstr "Tato mapa má problém, který editor zatím neumí popsat."
 
-#: src/routes/Lobby.tsx:1717
+#: src/routes/Lobby.tsx:1719
 msgid "This map has no main island, so any island is allowed"
 msgstr "Tato mapa nemá hlavní ostrov, takže je povolen kterýkoli ostrov"
 
@@ -14513,7 +14513,7 @@ msgstr "Tato mapa má jen jeden přístav a Správce přístavu potřebuje aspo�
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "Tato mapa potřebuje pro Nájezdníky větší pevninu s výrobním terénem ve vnitrozemí."
 
-#: src/routes/Lobby.tsx:735
+#: src/routes/Lobby.tsx:737
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "Maximální počet hráčů na této mapě: {seatsN}. Vyber větší mapu, aby se vešlo víc."
 
@@ -14631,7 +14631,7 @@ msgstr "Tři varování a další už je trvalý ban."
 msgid "log.barb.tied"
 msgstr "Shoda na nejsilnějším obránci, každý si líže kartu pokroku: {players}"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9274
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "Shoda na nejsilnějším obránci: lízni si kartu pokroku z balíčku podle vlastní volby"
 
@@ -14734,12 +14734,12 @@ msgid "Timing"
 msgstr "Načasování"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5720
+#: src/routes/Game.tsx:5724
 msgid "hud.targetWithBoot"
 msgstr "na {bootTargetVp} (stará bota)"
 
 # NOTE: LENGTH: cs 2 chars + placeholder vs en 2 + placeholder, inside a narrow pill beside the ruleset label; no growth, recorded because the pill is the tightest slot on the HUD.
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5726
 msgid "to {targetVp}"
 msgstr "na {targetVp}"
 
@@ -14747,12 +14747,12 @@ msgstr "na {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "Chceš-li ji přesunout, <0>klepni na loď</0> na plánu a vyber Přesunout loď, pak klepni na jednu ze zvýrazněných mořských hran. Zrušit ji vrátí zpět."
 
-#: src/routes/Game.tsx:6532
+#: src/routes/Game.tsx:6536
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "tomu hráči"
 
-#: src/routes/Game.tsx:6538
+#: src/routes/Game.tsx:6542
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "celému stolu"
@@ -15007,7 +15007,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "„Zrada“ nemůže přesunout nájezdníky takhle. Bere dva z různých políček a staví je na dvě jiná nedobytá pobřežní políčka."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8443
+#: src/routes/Game.tsx:8447
 msgid "raiders.prompt.treason"
 msgstr "„Zradu“ plánuješ ty."
 
@@ -15028,7 +15028,7 @@ msgstr "Zkoušíme to znovu…"
 msgid "Turn {0}"
 msgstr "Tah {0}"
 
-#: src/routes/Lobby.tsx:1538
+#: src/routes/Lobby.tsx:1540
 msgid "Turn order"
 msgstr "Pořadí tahů"
 
@@ -15042,7 +15042,7 @@ msgstr "Pořadí tahů"
 msgid "Turn the sound on"
 msgstr "Zapni zvuk"
 
-#: src/routes/Lobby.tsx:1471
+#: src/routes/Lobby.tsx:1473
 msgid "Turn timer"
 msgstr "Časomíra"
 
@@ -15097,7 +15097,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "Dva přístavy by měly mola na stejném vodním políčku."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8473
+#: src/routes/Game.tsx:8477
 msgid "raiders.prompt.landing"
 msgstr "Dvě políčka mají to číslo a stejně málo nájezdníků, takže vybíráš, kam nájezdník přistane."
 
@@ -15128,7 +15128,7 @@ msgid "camel.bid.coalition"
 msgstr "Dva nebo víc dražitelů, kteří uvedou totéž umístění, sloučí hlasy a většina mezi nimi porazí největšího jednotlivého dražitele. Právě k tomu uvedení umístění slouží."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8487
+#: src/routes/Game.tsx:8491
 msgid "explorers.prompt.pirateVictim"
 msgstr "Dva hráči mají lodě vedle toho políčka. Koho pirát okrade?"
 
@@ -15218,7 +15218,7 @@ msgstr "Nezahrané karty rozvoje."
 
 # NOTE: GENDER: masculine adjective referring to the reader; „Bez hodnocení" is the genderless escape if that matters.
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1120
+#: src/routes/Lobby.tsx:1122
 msgid "Unrated"
 msgstr "Nehodnocený"
 
@@ -15231,7 +15231,7 @@ msgstr "Dokud barbaři <0>jednou</0> nezaútočí, sedmička nedělá nic jinéh
 msgid "Upgrade"
 msgstr "Vylepši"
 
-#: src/routes/Game.tsx:7207
+#: src/routes/Game.tsx:7211
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "Vylepši"
@@ -15245,7 +15245,7 @@ msgstr "Rozšiř osadu na město za 2 rudy a 1 pšenici místo obvyklých 3 a 2.
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "Vylepši vůz před jízdou: dřevo ×{woodCost}, 1 ovce a 1 ruda."
 
-#: src/routes/Game.tsx:7224
+#: src/routes/Game.tsx:7228
 msgid "Upgrade before the wagon starts moving."
 msgstr "Vylepši, než se vůz rozjede."
 
@@ -15268,7 +15268,7 @@ msgstr "Vylepši na úroveň {0}, před jízdou"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "Vylepšení se kupují <0>během stavění</0>, ne během jízdy. Po jedné úrovni, bez přeskakování a bez cesty zpět."
 
-#: src/routes/Lobby.tsx:296
+#: src/routes/Lobby.tsx:298
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "použij"
@@ -15294,7 +15294,7 @@ msgstr "Ověř hru"
 msgid "Verify a Game | Costanio"
 msgstr "Ověření hry | Costanio"
 
-#: src/routes/Game.tsx:9730
+#: src/routes/Game.tsx:9734
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "Ověř kostky"
@@ -15339,7 +15339,7 @@ msgid "Victory points in this seat's buildings standing on harbours: 1 for a set
 msgstr "Vítězné body ve stavbách tohoto místa stojících u přístavů: 1 za osadu, 2 za město. „Správce přístavu“ jde tomu, kdo vede sám, a to až od tří."
 
 # NOTE: TERM: bare „plán" per glossary §7's rule that the short form is used only where the surface is already about the board; this button sits on the post-game overlay of a game. Full „Zobraz hrací plán" is 17 chars.
-#: src/routes/Game.tsx:9689
+#: src/routes/Game.tsx:9693
 msgid "View board"
 msgstr "Zobraz plán"
 
@@ -15351,11 +15351,11 @@ msgstr "Zobraz profil"
 msgid "Volume"
 msgstr "Hlasitost"
 
-#: src/routes/Game.tsx:9676
+#: src/routes/Game.tsx:9680
 msgid "Vote rematch"
 msgstr "Hlasuj pro odvetu"
 
-#: src/routes/Game.tsx:9674
+#: src/routes/Game.tsx:9678
 msgid "Voted ✓"
 msgstr "Hlasováno ✓"
 
@@ -15396,7 +15396,7 @@ msgstr "VB za tvé tři značky misí a bonusové žetony"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "oproti 10 volným přednastaveným barvám, pro barvu tvého místa."
 
-#: src/routes/Game.tsx:7184
+#: src/routes/Game.tsx:7188
 msgid "Wagon"
 msgstr "Vůz"
 
@@ -15405,7 +15405,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "Vůz"
 
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8565
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "Vůz"
@@ -15490,7 +15490,7 @@ msgstr "čeká"
 msgid "Waiting for {waitingNames}…"
 msgstr "Čeká se na: {waitingNames}…"
 
-#: src/routes/Lobby.tsx:1903
+#: src/routes/Lobby.tsx:1916
 msgid "Waiting for host…"
 msgstr "Čeká se na hostitele…"
 
@@ -15505,11 +15505,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "Čeká se, až hráči odhodí karty."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8390
+#: src/routes/Game.tsx:8394
 msgid "raiders.steal.waiting"
 msgstr "Čeká se, až ostatní hráči odhodí karty. Pak vyber."
 
-#: src/routes/Game.tsx:6922
+#: src/routes/Game.tsx:6926
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "Hradba"
@@ -15567,7 +15567,7 @@ msgid "Watch replay"
 msgstr "Sleduj záznam"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9715
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "Sleduj záznam"
@@ -15581,7 +15581,7 @@ msgstr "Přehraj si tuhle hru tah po tahu"
 msgid "bot.character.Moriarty"
 msgstr "Sleduje toho, kdo vede, a staví zloděje tam, kde to bolí."
 
-#: src/routes/Lobby.tsx:1187
+#: src/routes/Lobby.tsx:1189
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Sledují:"
@@ -15599,7 +15599,7 @@ msgstr "Jak podpořit"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "Tuhle stránku servírujeme my, takže dokazuje míň, než to vypadá. Stejná kontrola se vejde do jednoho souboru bez závislostí a bez instalace. Ulož si ho, ulož si záznam hry a pusť si to sám."
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9048
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "nejslabší: {weakest}"
@@ -15618,7 +15618,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "Svatba"
 
-#: src/routes/Game.tsx:10337
+#: src/routes/Game.tsx:10341
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "Svatba: dej {target, plural, one {# kartu} few {# karty} many {# karty} other {# karet}} hráči {recipient}"
 
@@ -15864,7 +15864,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "Stáhni nabídku"
 
-#: src/routes/Lobby.tsx:1247
+#: src/routes/Lobby.tsx:1249
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "Bez Ostrovů nejsou lodě, takže na vnější pevninu této mapy se nedá dostat. Vyber jednu z těchto map a Ostrovy se vypnou, nebo se vrať tlačítkem Zpět a Ostrovy zůstanou zapnuté."
 
@@ -15946,7 +15946,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "Rok hojnosti"
 
-#: src/routes/Game.tsx:10535
+#: src/routes/Game.tsx:10539
 msgid "Year of Plenty: pick 2 resources"
 msgstr "Rok hojnosti: vyber 2 suroviny"
 
@@ -16246,13 +16246,13 @@ msgstr "Lížeš si tuto kartu"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "Získáváš ho po 3 za každého svého jezdce ztraceného v bitvě, 3 za hod při dělení zajatců, pokud odejdeš s prázdnou, 2 ze „Zrady“ a z námořního obchodu."
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6366
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "Dostaneš"
 
 # NOTE: LENGTH: 'Dáváš' (5) is shorter than 'You give' (8); fits.
-#: src/routes/Game.tsx:6411
+#: src/routes/Game.tsx:6415
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "Dáváš"
@@ -16323,8 +16323,8 @@ msgstr "Musíš odhodit karty"
 
 # NOTE: GENDER: 'You have chosen' is a 2sg past; rebuilt as the impersonal passive participle 'Vybráno', which is neuter and agrees with nothing.
 # NOTE: PLURAL: four arms from glossary §4; many is the genitive singular 'karty', other the genitive plural 'karet'.
-#: src/routes/Game.tsx:10365
-#: src/routes/Game.tsx:10399
+#: src/routes/Game.tsx:10369
+#: src/routes/Game.tsx:10403
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "Vybráno vše: {target, plural, one {# karta} few {# karty} many {# karty} other {# karet}}"
 
@@ -16445,18 +16445,18 @@ msgstr "Nemáš na vodě žádné lodě. Postav jednu u své přístavní osady.
 
 # NOTE: GENDER: 2sg past rebuilt as an impersonal passive participle.
 # NOTE: CASE: count moved behind a colon; see the parallel {target} entry.
-#: src/routes/Game.tsx:10275
+#: src/routes/Game.tsx:10279
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "Vybráno vše: {count, plural, one {# karta} few {# karty} many {# karty} other {# karet}}"
 
 # NOTE: GENDER: 'vybrány' agrees with 'karty' (f pl), not with the reader.
-#: src/routes/Game.tsx:10560
+#: src/routes/Game.tsx:10564
 msgid "You have picked both cards"
 msgstr "Vybrány jsou obě karty"
 
 # NOTE: GENDER: 2sg past rebuilt as an impersonal passive participle.
-#: src/routes/Game.tsx:9894
-#: src/routes/Game.tsx:9931
+#: src/routes/Game.tsx:9898
+#: src/routes/Game.tsx:9935
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "Vzato vše: {need, plural, one {# karta} few {# karty} many {# karty} other {# karet}}"
 
@@ -16507,7 +16507,7 @@ msgid "card.holdNone.paper"
 msgstr "Nemáš žádný papír"
 
 # NOTE: GENDER: same restructure as its reachability.ts sibling.
-#: src/routes/Game.tsx:10046
+#: src/routes/Game.tsx:10050
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "Nemáš žádné suroviny k nabídnutí, takže by to nikoho nedonutilo."
 
@@ -16551,11 +16551,11 @@ msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of
 msgstr "Smíš držet <0>nejvýš sedm žetonů</0>. Je to počet žetonů, ne ryb: sedm žetonů se 3 rybami je dvacet jedna ryb a je to naprosto v pořádku. Hráč, který už je na limitu, <1>už nic nebere</1>; místo toho může úlovek jednou za tah vyměnit jeden z jeho žetonů s 1 rybou za čerstvý. Stará bota není žeton a do sedmi se nepočítá."
 
 # NOTE: LENGTH: 116 chars against the English's 108, in a 12px centred block under an overlay title. Fits, but it is two lines either way.
-#: src/routes/Game.tsx:9312
+#: src/routes/Game.tsx:9316
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "V ruce smíš mít nejvýš 4 karty pokroku. Jednu odhoď, nebo tohle zavři a místo toho jednu zahraj, což platí stejně."
 
-#: src/routes/Game.tsx:9317
+#: src/routes/Game.tsx:9321
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "V ruce smíš mít nejvýš 4 karty pokroku. Jednu odhoď. Zahrání karty platí taky, ale jen ve vlastním tahu po hodu."
 
@@ -16686,12 +16686,12 @@ msgid "reveal.you.played"
 msgstr "Hraješ tuto kartu"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8445
+#: src/routes/Game.tsx:8449
 msgid "raiders.prompt.steal"
 msgstr "Padla sedmička. Vyber, komu ukradneš kartu."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8505
+#: src/routes/Game.tsx:8509
 msgid "explorers.prompt.pirate"
 msgstr "Padla sedmička. Postav svou pirátskou loď na zvýrazněné mořské políčko: ukradne kartu hráči, jehož loď stojí vedle, a vybírá výpalné od lodí, které proplouvají kolem."
 
@@ -16723,7 +16723,7 @@ msgid "camel.place.what"
 msgstr "Hlasování je vyhrané. Vyber, ke které karavaně se velbloud připojí: křižovatka mezi kterýmikoli dvěma velbloudy má hodnotu bodu pro toho, kdo na ní staví."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8126
+#: src/routes/Game.tsx:8130
 msgid "camel.prompt.place"
 msgstr "Hlasování je tvoje. Velblouda pokládáš ty."
 
@@ -16915,11 +16915,11 @@ msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "Tvoje mapy"
 
-#: src/routes/Game.tsx:5675
+#: src/routes/Game.tsx:5679
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "Tvoje tahy se ke stolu nedostávají. Připojujeme se znovu; místo ti drží, takže se nic neztratí."
 
-#: src/routes/Lobby.tsx:2039
+#: src/routes/Lobby.tsx:2052
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "Tvoje jméno"
@@ -16932,7 +16932,7 @@ msgid "error.NAME_LOCKED"
 msgstr "Tvoje jméno je uzamčené. Ozvi se moderátorovi."
 
 # NOTE: TERM: 'ozdoba' for 'decoration' (the name decoration a supporter gets); 'dekorace' is stage scenery in Czech.
-#: src/routes/Lobby.tsx:2009
+#: src/routes/Lobby.tsx:2022
 msgid "Your name, color & decoration"
 msgstr "Tvoje jméno, barva a ozdoba"
 
@@ -16949,11 +16949,11 @@ msgstr "Tvoje nabídka"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "Tvá vlastní pirátská loď se musí přesunout na nové místo."
 
-#: src/routes/Game.tsx:9307
+#: src/routes/Game.tsx:9311
 msgid "Your progress hand is full"
 msgstr "Tvoje ruka karet pokroku je plná"
 
-#: src/routes/Game.tsx:9353
+#: src/routes/Game.tsx:9357
 msgid "Your progress hand is over the limit."
 msgstr "Tvoje ruka karet pokroku je nad limitem."
 
@@ -16978,7 +16978,7 @@ msgstr "Tví jezdci"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "Tvoje skóre je <0>to lepší</0> z tvé nejlepší čistě cestní trasy a tvé nejlepší smíšené trasy, takže přidání lodí ti skóre nikdy nezhorší."
 
-#: src/routes/Lobby.tsx:2018
+#: src/routes/Lobby.tsx:2031
 msgid "Your seat"
 msgstr "Tvoje místo"
 
@@ -16992,7 +16992,7 @@ msgstr "Tvoje relace vypršela. Přihlas se znovu."
 msgid "Your ships do not reach this edge yet."
 msgstr "Tvoje lodě k této hraně zatím nedosahují."
 
-#: src/routes/Game.tsx:7178
+#: src/routes/Game.tsx:7182
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "Tvé lodě, mise a fáze pohybu"
 
@@ -17022,7 +17022,7 @@ msgid "Your turn · {vp} VP"
 msgstr "Tvůj tah · {vp} VB"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8711
 msgid "raiders.prompt.mustLeave"
 msgstr "Tvůj tah nemůže skončit, dokud u hradu stojí jezdec, který by z něj mohl odjet."
 
@@ -17055,7 +17055,7 @@ msgstr "Tvůj vůz není na plánu."
 msgid "error.WAGON_LEVEL"
 msgstr "Tvůj vůz na to není dost vylepšený."
 
-#: src/routes/Game.tsx:7190
+#: src/routes/Game.tsx:7194
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "Tvůj vůz se může v tomto tahu pohnout. Když tah ukončíš, zůstane, kde je."
 
