@@ -21,7 +21,14 @@
    without a site copy and a HUD copy. */
 
 body {
-  /* M PLUS Rounded at 400 is spindly at 13-14px; 500 is the body weight. */
+  /* DM Sans reads at 400 at 13-14px. */
+  font-weight: 400;
+}
+body:lang(ru),
+body:lang(uk),
+body:lang(vi) {
+  /* Those locales keep M PLUS Rounded (index.css), which is spindly at 400
+     at 13-14px; 500 is its body weight. */
   font-weight: 500;
 }
 

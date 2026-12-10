@@ -105,10 +105,11 @@
     U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
     U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
-/* Harbour: the previous type set. The Punchboard block at the end of this file
-   now sets the families (Dela Gothic One, M PLUS Rounded 1c, Podkova); these
-   faces stay because Nunito still supplies the ellipsis glyph and the scripts
-   the new faces lack fall back through them.
+/* Harbour: an earlier type set. The Punchboard block at the end of this file
+   now sets the families (Bowlby One, Archivo Black, DM Sans; Dela Gothic One and
+   M PLUS Rounded 1c for Cyrillic and Vietnamese); these faces stay because
+   Nunito still supplies the ellipsis glyph for M PLUS and some scripts fall
+   back through them.
 
    - Baloo 2 (display): the wordmark, page titles, section and dialog
      headings, the homepage headline, the big numbers. Set at 800
@@ -802,18 +803,18 @@
    --------------------------------------------------------------------------- */
 :root:lang(zh-Hans) {
   --font-sans:
-    "Nunito", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
     "Nunito Fallback", sans-serif;
   --font-display:
-    "Baloo 2", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Archivo Black", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
     "Baloo 2 Fallback", sans-serif;
 }
 :root:lang(ja) {
   --font-sans:
-    "Nunito", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
+    "DM Sans", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
     "Nunito Fallback", sans-serif;
   --font-display:
-    "Baloo 2", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
+    "Archivo Black", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
     "Baloo 2 Fallback", sans-serif;
 }
 
@@ -826,11 +827,11 @@
    so a Hindi heading is bold platform sans. */
 :root:lang(hi) {
   --font-sans:
-    "Nunito", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN",
+    "DM Sans", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN",
     "Nunito Fallback", sans-serif;
   --font-display:
-    "Baloo 2", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN",
-    "Baloo 2 Fallback", sans-serif;
+    "Archivo Black", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari",
+    "Devanagari Sangam MN", "Baloo 2 Fallback", sans-serif;
 }
 
 /* Uppercasing and Latin tracking, both wrong for CJK.
@@ -3789,12 +3790,99 @@
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Type set, picked 10 Dec 2026: Bowlby One (wordmark), Archivo Black
+   (display), DM Sans (text); card titles stay Vollkorn SC. All three are Latin
+   and Latin Extended only, so Russian, Ukrainian and Vietnamese keep the whole
+   previous Punchboard set (Dela Gothic One, M PLUS Rounded 1c) by :lang()
+   below rather than mixing faces mid-word. Each is metric-matched to the face
+   it replaces, measured in Chromium at 100px. */
+@font-face {
+  font-family: "Bowlby One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bowlbyone-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  /* Natural size (3% narrower than Dela in COSTAN.IO); Dela's line box and
+     baseline, so the header does not move. */
+  size-adjust: 100%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/archivoblack-400-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+  /* Matched to Dela Gothic One as set above: same advance (7% wider at full
+     size) and the same line box and baseline, so no heading moves. */
+  size-adjust: 93.4%;
+  ascent-override: 115.6%;
+  descent-override: 55.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/archivoblack-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  /* Matched to Dela Gothic One as set above: same advance (7% wider at full
+     size) and the same line box and baseline, so no heading moves. */
+  size-adjust: 93.4%;
+  ascent-override: 115.6%;
+  descent-override: 55.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/dmsans-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+  /* Matched to M PLUS Rounded 1c as set above: same advance and x-height at
+     98%, same line box and baseline, so no element moves. */
+  size-adjust: 98%;
+  ascent-override: 103.05%;
+  descent-override: 35.67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/dmsans-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  /* Matched to M PLUS Rounded 1c as set above: same advance and x-height at
+     98%, same line box and baseline, so no element moves. */
+  size-adjust: 98%;
+  ascent-override: 103.05%;
+  descent-override: 35.67%;
+  line-gap-override: 0%;
+}
 :root {
   font-synthesis: none;
-  --font-wordmark: "Dela Gothic One", "M PLUS Rounded 1c", sans-serif;
-  --font-display: "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
-  --font-sans:
-    "Costan Ellipsis", "M PLUS Rounded 1c", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
+  --font-display: "Archivo Black", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --font-sans: "DM Sans", "M PLUS Rounded 1c", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-heavy: 400;
 
   --pb-edge: #1b1f3b;
@@ -3892,6 +3980,15 @@
   --hud-card-radius: 10px;
   --hud-tile-radius: 10px;
   --hud-chip-radius: 6px;
+}
+:root:lang(ru),
+:root:lang(uk),
+:root:lang(vi) {
+  /* Scripts the new set lacks (Cyrillic, Vietnamese): the whole previous
+     Punchboard set, so one face draws each word. The wordmark stays Latin. */
+  --font-display: "Costan Digits", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --font-sans:
+    "Costan Ellipsis", "M PLUS Rounded 1c", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .dark {
   /* Ink darker than the card, as in light mode: a near-black keyline and
@@ -4349,8 +4446,10 @@ button.disabled\:opacity-70:disabled {
   line-gap-override: 0%;
 }
 :root {
-  --font-wordmark: "Costan Digits", "Dela Gothic One", "M PLUS Rounded 1c", sans-serif;
-  --font-display: "Costan Digits", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
+  /* Archivo Black's zero is an oval, so the digits patch is for the Dela
+     locales only (:lang(ru), :lang(uk), :lang(vi) below). */
+  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
+  --font-display: "Archivo Black", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
   --elev: #f0f2f6;
   --hud-shadow: none;
   --hud-award-bg: #ffd84a;
@@ -4367,12 +4466,15 @@ button.disabled\:opacity-70:disabled {
   --selected: #ffd84a;
   --selected-ink: #1b1f3b;
 }
-.font-display,
-.font-wordmark {
+/* Dela Gothic One sets its words tight; the locales still on it (see
+   :lang(ru) above) open them up. Archivo Black and Bowlby One need nothing. */
+:lang(ru) .font-display,
+:lang(uk) .font-display,
+:lang(vi) .font-display {
   word-spacing: 0.12em;
 }
 .hud-root {
-  --font-wordmark: "Costan Digits", "Dela Gothic One", "M PLUS Rounded 1c", sans-serif;
+  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
   /* The HUD's button tokens follow the site's roles. */
   --color-btn-primary: var(--btn-primary);
   --color-btn-primary-ink: #ffffff;
