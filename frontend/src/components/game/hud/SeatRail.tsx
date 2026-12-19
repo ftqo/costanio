@@ -581,6 +581,37 @@ const SeatTile = React.memo(function SeatTile({
   if (!v.present) return null;
   const [drawnKind, drawnId] = drawn ? (drawn.split(":") as [CardKind, string]) : [null, ""];
 
+  // The collapsed phone strip shows scores for four seats at once.
+  // The whole strip still toggles the detailed cards and keeps the timers.
+  if (density === "micro" && !fill) {
+    const name = chrome.label(seat, v.viewName);
+    return (
+      <div
+        ref={anchors?.ref(`seat:${seat}`)}
+        data-seat-tile={seat}
+        data-active={v.active ? "true" : undefined}
+        data-mine={mine ? "true" : undefined}
+        style={{ "--pc": chrome.color(seat) } as React.CSSProperties}
+        className={cn(
+          "hud-crow hud-pc relative flex min-w-16 max-w-44 flex-1 flex-col overflow-hidden px-1 text-xs",
+          mine ? "hud-surf-own" : GLASS,
+        )}
+      >
+        <div className="flex min-w-0 items-center justify-center gap-1 font-bold">
+          <span className="hud-score-dot size-2 shrink-0 rounded-full" />
+          <span className="truncate">
+            {mine ? i18n._(msg({ message: "you", context: "marks your own seat panel" })) : name}
+          </span>
+        </div>
+        <div className="text-center font-bold tabular-nums">
+          {i18n._(msg({ message: `${v.vp} VP`, context: "compact seat row: a seat's score" }))}
+        </div>
+        <div className="h-0.75">
+          <SeatTimerBar remainingMs={v.deadlineMs} budgetMs={v.budgetMs} frozen={frozen} />
+        </div>
+      </div>
+    );
+  }
   const data: PlayerCardData = {
     seat,
     name: (
@@ -855,7 +886,7 @@ const CompactSeatRow = React.memo(function CompactSeatRow({
           {!narrow && (
             <Stat
               className="h-6 px-0.5 text-[12px] [&>span:last-child]:min-w-[2ch]"
-              icon={<Icons.devCard size={13} />}
+              icon={v.knights ? <Icons.progress size={13} /> : <Icons.devCard size={13} />}
               value={deck}
               title={deckTitle}
             />
@@ -1316,7 +1347,7 @@ export const SeatRail = React.memo(function SeatRail({
         "flex cursor-pointer flex-row overflow-x-auto",
         // The row may fill the viewport less the cluster's inset on each side,
         // read from the variable the cluster sets.
-        "max-w-[calc(100vw-var(--hud-inset,0.5rem)*2)]",
+        "w-[calc(100vw-var(--hud-inset,0.5rem)*2)]",
         "no-scrollbar",
       )}
     >
@@ -1327,7 +1358,7 @@ export const SeatRail = React.memo(function SeatRail({
       {ownSeated && (
         <>
           {tile(shape.viewer, true)}
-          <span aria-hidden className="w-1.5 shrink-0" />
+          {railOpen && <span aria-hidden className="w-1.5 shrink-0" />}
         </>
       )}
       {opponents.map((seat) => tile(seat))}

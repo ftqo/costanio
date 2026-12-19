@@ -4,7 +4,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { lingui } from "@lingui/vite-plugin";
 import path from "node:path";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Backend origin the dev proxy forwards to. Override with BACKEND_ORIGIN when
 // the Go server runs elsewhere.
@@ -51,7 +52,7 @@ const verifierDownload = (): Plugin => {
  * splitting would not help either:
  *
  *  - The entry (594 kB, 188 kB gzipped) is react-dom, the @tanstack router and
- *    query, tailwind-merge, the Phosphor icons used, and the app's lib/ and
+ *    query, tailwind-merge, the shared SVG icons, and the app's lib/ and
  *    components/. All of it is needed before the first route mounts, so a
  *    manual split only adds a round trip.
  *  - `loader-*.js` (667 kB, 173 kB gzipped) is three.js, GLTFLoader and the
@@ -120,7 +121,23 @@ const catalogPreload = (): Plugin => {
   };
 };
 
+// Public art keeps stable filenames for the Krita export pipeline. Version
+// each immutable URL independently so rebaking one card only evicts that card.
+const artDir = path.resolve(__dirname, "public/assets");
+const artVersions = Object.fromEntries(
+  readdirSync(artDir)
+    .filter((file) => file.endsWith(".webp"))
+    .map((file) => [
+      file,
+      createHash("sha256")
+        .update(readFileSync(path.join(artDir, file)))
+        .digest("hex")
+        .slice(0, 16),
+    ]),
+);
+
 export default defineConfig({
+  define: { __ART_VERSIONS__: JSON.stringify(artVersions) },
   plugins: [
     verifierDownload(),
     catalogPreload(),

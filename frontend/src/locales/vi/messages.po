@@ -2416,10 +2416,6 @@ msgstr "<0>Rời chỗ và ngồi xem</0> giao ngay chỗ ngồi của bạn cho
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>Cấp 5 là vĩnh viễn.</0> Một lần giành cần cấp cao hơn hẳn và 5 là mức tối đa, nên người giữ cấp 5 không bao giờ bị đánh bật."
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "<0>Đăng nhập bằng Discord</0> để mở bàn, hoặc vào một bàn riêng bằng mã ở dưới."
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "<0>Độc Quyền</0> nhắm vào một thứ mà không đối thủ nào đang giữ vẫn là một nước hợp lệ, và vẫn dùng hết thẻ của bạn cho lượt này."
@@ -3608,6 +3604,10 @@ msgstr "Đến một quảng trường"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "Đến một quảng trường <0>không</0> nhận hàng của bạn thì chẳng có tác dụng gì, và vẫn kết thúc chuyến đi. Đi nhầm quảng trường là phí một lượt, và đó là một sai lầm thật sự mà người chơi có thể mắc."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "Phím mũi tên để di chuyển · Enter để áp dụng · Home để về giữa"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "Giám Mục"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Lửa đen"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "Chức năng Tạo sẽ lấp đầy phần đất trống."
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "Các ô trống sẽ được chọn ngẫu nhiên khi vào bàn. Hãy bấm Tạo hoặc Xem trước để thấy bàn chơi và giữ lại."
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "Các ô trống sẽ được điền khi bắt đầu chơi."
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "Chớp nhoáng"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "Bị chặn"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "Khung vẽ"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "Kích thước vùng vẽ"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "Đã chiếm: cho 2 vàng mỗi công trình kề bên khi số của nó được tung ra"
@@ -4536,6 +4540,10 @@ msgstr "Chat cần một <0>tài khoản Discord đã liên kết</0>. Có hai p
 msgid "Check this game against the seed we committed to"
 msgstr "Đối chiếu ván này với hạt giống chúng tôi đã cam kết"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "Đang kiểm tra bản đồ…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "Chọn ô khác"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Chọn một tệp"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "Chọn cảng rồi nhấn vào một cạnh ven biển. Di chuyển cảng có thể thay đổi độ cân bằng của bản đồ."
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4796,6 +4808,10 @@ msgstr "Vải"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "Bờ biển"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "Bờ biển"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5065,6 +5081,10 @@ msgstr "Không trang bị được món đó"
 msgid "Could not join that table."
 msgstr "Không vào được bàn đó."
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "Không thể tải bảng xếp hạng."
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "Không tải được bản phát lại đó."
@@ -5072,6 +5092,10 @@ msgstr "Không tải được bản phát lại đó."
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "Không mở được bản phát lại đó."
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "Không thể làm mới danh sách bàn."
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "Không vào chỗ được"
 msgid "Could not transfer host"
 msgstr "Không chuyển được quyền chủ bàn"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "Không thể kiểm tra bản đồ này."
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "Không sao chép được"
@@ -5156,6 +5184,10 @@ msgstr "Không tải được lịch sử trận đấu."
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "Không tải thêm được trận đấu."
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "Không thể tải cửa hàng."
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "Nhà Ngoại Giao: hãy chạm một vị trí được đánh dấu đ�
 msgid "Diplomat: your open road"
 msgstr "Nhà Ngoại Giao: con đường còn đầu mở của bạn"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "Bỏ"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "Bỏ {discardNeed} thẻ ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "Hãy bỏ thẻ xuống mức giới hạn tay trước."
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "Bỏ bản nháp?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "Tải mọi nước đi của ván này dưới dạng JSON"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "Tải bản phát lại"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "Đã khôi phục bản nháp"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "Không thể lưu bản nháp. Hãy lưu bản đồ trước khi rời đi."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "Kéo để vẽ đất. Dùng Nước để xóa và Di chuyển để kéo bàn chơi."
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "tẩy"
 msgid "Error 404"
 msgstr "Lỗi 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "Nhấn Esc để thoát chế độ di chuyển"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "xúc xắc sự kiện"
@@ -5990,10 +6047,6 @@ msgstr "Mỗi con tàu có một <0>khoang tàu</0> và mỗi khu định cư c�
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "Mọi món trang trí dành cho người ủng hộ ở đây là của bạn, và <0/> vào số dư của bạn mỗi tháng."
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "Mọi ô đều đã được đặt. Hãy tô đè lên, hoặc bấm Tạo để tạo ngẫu nhiên lại."
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Tạo"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "Chức năng Tạo đã chia tài nguyên và chip số cân bằng theo hình dạng của bạn. Tô đè lên sẽ làm mất hết sự cân bằng đó, và một bàn chơi có cảm giác sai thường là do hình dạng sai. Trước hết hãy thử thêm hoặc bớt đất rồi tạo lại."
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "Chức năng Tạo đã đặt cảng quanh đường bờ biển bạn vẽ. Di chuyển chúng bằng tay sẽ làm mất hết sự cân bằng đó, và một bờ biển có cảm giác sai thường là do hình dạng sai. Trước hết hãy thử vẽ lại đường bờ biển rồi tạo lại."
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "Tạo bàn chơi mới để xem trước?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "Đang tải khá nhiều lịch sử. Hãy thử lại sau chút nữa."
 msgid "Loading leaderboard…"
 msgstr "Đang tải bảng xếp hạng…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "Đang tải cửa hàng…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "Đang tải bàn…"
@@ -7837,6 +7890,10 @@ msgstr "Đăng nhập | Costanio"
 msgid "Log in for ranked"
 msgstr "Hãy đăng nhập để chơi xếp hạng"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "Đăng nhập để xem màu chỗ ngồi, bộ quân cờ, quân cướp và trang trí tên."
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "Hãy đăng nhập để dựng bản đồ"
@@ -7846,6 +7903,10 @@ msgstr "Hãy đăng nhập để dựng bản đồ"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "Hãy đăng nhập để tạo một bàn"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "Đăng nhập để tạo hoặc tham gia bàn công khai. Bạn có thể vào bàn riêng bằng liên kết mời mà không cần tài khoản."
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "Hãy đăng nhập để xem những ván bạn đã chơi."
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "Hãy đăng nhập để xem trang cá nhân của bạn"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Đăng nhập bằng Discord"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "Trình dựng bản đồ →"
 msgid "Map Builder | Costanio"
 msgstr "Trình dựng bản đồ | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "Trình sửa bản đồ"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "Tên bản đồ"
@@ -8026,6 +8087,10 @@ msgstr "Tên bản đồ"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Bản đồ bờ biển"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "Bản đồ chưa được kiểm tra"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "Không cần tài khoản để chơi, chỉ cần mở một bàn hoặ
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Không có thành phố nào để xây tường. Một bức tường đặt trên thành phố bạn đã có, và mỗi thành phố chỉ nhận một bức."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "Không có bờ biển"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Chưa có tiền xu. Hãy xây dọc theo sông, hoặc bán cho kho chung."
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "Hiện không có vật phẩm trang trí."
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "Không trả tiền để thắng, trang trí không bao giờ tác đ�
 msgid "camel.bid.prefer.none"
 msgstr "Không có ưu tiên"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "Hiện không có bàn công khai."
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "Hiện không có bàn công khai nào. Hãy mở một bàn!"
@@ -8684,6 +8761,10 @@ msgstr "Cũng không tàu nào được đi vào hay rời khỏi các cạnh đ
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "Không có bàn nào với mã đó."
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "Không có bàn nào phù hợp với các bộ lọc này."
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "Một thẻ ngẫu nhiên, từ một người chơi bạn chỉ định
 msgid "raiders.steal.rule"
 msgstr "Một thẻ ngẫu nhiên. Không có gì bị di chuyển và không ô nào bị chặn: kịch bản này không có tên cướp."
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "Một sa mạc ở ô trung tâm, như bàn chơi tiêu chuẩn. Khi tắt, lần tung sẽ đặt sa mạc ở bất cứ đâu."
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "Chỉ người từng ngồi ở một bàn mới công bố được h�
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Chỉ dải ven biển là có nguy cơ. Lâu đài, sa mạc và (khi chơi cùng Ngư Dân) cái hồ không mang một chip số duy nhất và không bao giờ bị chiếm, các ô nội địa cũng vậy."
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "Chỉ các bản mở rộng thay đổi bản đồ mới có ở đây; chúng hiện trong bản xem trước và được bật cho bàn bạn mở. Bật hoặc tắt Đảo sẽ thay bàn chơi bằng bản đồ mặc định của chế độ đó. Kỵ Sĩ và các bản còn lại được chọn trong phòng chờ."
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "Tổng quan"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "Tô <0>Đất</0> để thêm ô và <1>Nước</1> để xóa ô. Đất trống sẽ được chức năng Tạo lấp đầy; nước chia đất thành các đảo riêng biệt sẽ biến nó thành bản đồ <2>Đảo</2>."
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "Hãy tô ít nhất 3 ô đất"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "Vẽ tài nguyên và số hoặc kéo để đổi chỗ. Chỉnh sửa thủ công có thể ảnh hưởng đến độ cân bằng của bản đồ."
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "Vẽ đảo rồi tạo bàn chơi hoặc chỉnh sửa từng ô."
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "Các cặp bị phòng chờ từ chối"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "Di chuyển"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "Chọn một bản đồ Đảo"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "Chọn bản phát lại khác"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "Chọn bản mở rộng, tô một hình dạng, tạo bàn chơi, rồi chơi hoặc chia sẻ nó."
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "Công khai"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "Bàn công khai chỉ dành cho Discord. Hãy đăng nhập để tạo hoặc vào một bàn. Có liên kết mời? Bạn vào được một bàn riêng mà không cần tài khoản."
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "Công khai với mọi người"
@@ -10428,6 +10501,10 @@ msgstr "Bỏ lúa mì"
 msgid "card.remove.wood"
 msgstr "Bỏ gỗ"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "Thay thế"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "Thay một tàu hàng"
 msgid "Replace ship {0}"
 msgstr "Thay tàu {0}"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "Thay thế bản đồ này?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Sức mạnh kỵ sĩ thay thế"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "Thay tài nguyên, số và cảng. Nước và vàng giữ nguyên vị trí."
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Đưa về phòng chờ"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "Đặt lại thành bản đồ trống"
+msgid "Reset to default map"
+msgstr "Khôi phục bản đồ mặc định"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "Kết quả"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Kết quả"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "Thử lại"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "Tung ra <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "Tung ra <0>{total}</0><1>, đó là tên cướp</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "Tung ngẫu nhiên tài nguyên, chip số và cảng lên hình dạng; nước và vàng giữ nguyên. Để trao cho ai đó đúng bàn chơi bạn đang có, hãy dùng Chia sẻ mã."
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "Mã seed: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "Đặt sẵn cho chỗ ngồi của bạn ở các bàn mới. Bạn vẫn đổi được theo từng ván. Có thêm màu trong <0>cửa hàng</0>."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "Chọn ô thứ hai"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "Hiện chi tiết trận đấu"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Hiện thêm thông tin về mỗi người chơi"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "Đang hiển thị bảng xếp hạng gần nhất."
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "Chuyển sang chế độ tối"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "Chuyển sang chế độ sáng"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "Chuyển chế độ Đảo sẽ thay bàn chơi. Chọn các luật khác trong phòng chờ."
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "Bản đồ này không có đảo chính, nên đảo nào cũng đư�
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Bản đồ này chỉ có một cảng, mà Trưởng Cảng cần ít nhất 2 cảng thì thẻ của nó mới có thể giành được. Ván sẽ không bắt đầu. Hãy chọn bản đồ khác, hoặc tắt Trưởng Cảng."
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "Một số ô chưa hoàn tất. Tạo bàn chơi sẽ thay tài nguyên, số và cảng hiện tại. Bạn có thể hoàn tác sau khi đóng bản xem trước."
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "Để mắt tới bất kỳ ai đang dẫn đầu, và đặt tên cư�
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Đang xem:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "Nước"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "Lượt của bạn không thể kết thúc khi một kỵ binh có th�
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "Lượt của bạn, từng bước một"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "Các thay đổi chưa lưu sẽ bị mất."
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

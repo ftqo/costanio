@@ -5,7 +5,24 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { i18n } from "@lingui/core";
 import type { MessageDescriptor } from "@lingui/core";
-import { ArrowsLeftRight, ArrowFatUp, Lightning, Question } from "@/lib/icons";
+import {
+  ArrowsLeftRight,
+  ArrowFatUp,
+  Lightning,
+  Question,
+  Flag,
+  DiceFive,
+  Buildings,
+  Trophy,
+  Skull,
+  Sparkle,
+  Compass,
+  Stack,
+  GearSix,
+  CircleNotch,
+  Eye,
+  Robot,
+} from "@/lib/icons";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Screen } from "@/components/Screen";
 import { PageBody } from "@/components/PageBody";
@@ -16,6 +33,8 @@ import { Die } from "@/components/board/Die";
 import { ResIcon, CardFace } from "@/components/asset/AssetParts";
 import { PieceArt } from "@/components/game/PieceIcon";
 import { Icons } from "@/components/game/hudIcons";
+import { scenarioIcons } from "@/components/game/scenarioIcons";
+import { CamelGlyph } from "@/components/game/moduleGlyphs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cardVariants } from "@/components/ui/card";
@@ -263,7 +282,7 @@ function Sec({
       id={id}
       className={cn(
         cardVariants({ shadow: "hard" }),
-        "scroll-mt-4 px-6 py-5 flex flex-col gap-3.5 max-[640px]:px-4.5",
+        "scroll-mt-4 max-[900px]:scroll-mt-20 px-6 py-5 flex flex-col gap-3.5 max-[640px]:px-4.5",
       )}
     >
       <div className="flex items-center gap-2.5 flex-wrap">
@@ -368,6 +387,7 @@ function PieceRow({
 
 interface Chapter {
   id: string;
+  icon: ReactNode;
   label: ReactNode;
   render: () => ReactNode;
 }
@@ -506,6 +526,7 @@ const TURN_STEPS = [
 const baseChapters: Chapter[] = [
   {
     id: "base-goal",
+    icon: <Flag weight="bold" size={16} />,
     label: <Trans>Goal &amp; overview</Trans>,
     render: () => (
       <Sec
@@ -557,6 +578,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-setup",
+    icon: <Icons.settlement size={16} />,
     label: <Trans>Setup</Trans>,
     render: () => (
       <Sec id="base-setup" title={<Trans>Setting up the board</Trans>}>
@@ -686,6 +708,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-turn",
+    icon: <DiceFive weight="bold" size={16} />,
     label: <Trans>Your turn</Trans>,
     render: () => (
       <Sec id="base-turn" title={<Trans>Your turn, step by step</Trans>}>
@@ -783,6 +806,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-seven",
+    icon: <Icons.discard size={16} />,
     label: <Trans context="chapter: what a roll of 7 does">Rolling a 7</Trans>,
     render: () => (
       <Sec id="base-seven" title={<Trans>Rolling a 7: the robber</Trans>}>
@@ -829,6 +853,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-build",
+    icon: <Buildings weight="bold" size={16} />,
     label: <Trans>Building &amp; costs</Trans>,
     render: () => (
       <Sec id="base-build" title={<Trans>What things cost</Trans>}>
@@ -900,6 +925,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-dev",
+    icon: <Icons.dev size={16} />,
     label: <Trans>Development cards</Trans>,
     render: () => (
       <Sec id="base-dev" title={<Trans>Development cards</Trans>}>
@@ -1000,6 +1026,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-special",
+    icon: <Icons.keptVp size={16} />,
     label: <Trans>Special cards</Trans>,
     render: () => (
       <Sec
@@ -1059,6 +1086,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-trade",
+    icon: <ArrowsLeftRight weight="bold" size={16} />,
     label: <Trans context="chapter: trading">Trading</Trans>,
     render: () => (
       <Sec id="base-trade" title={<Trans context="chapter: trading">Trading</Trans>}>
@@ -1140,6 +1168,7 @@ const baseChapters: Chapter[] = [
   },
   {
     id: "base-victory",
+    icon: <Trophy weight="bold" size={16} />,
     label: <Trans context="chapter: how to win">Winning</Trans>,
     render: () => (
       <Sec
@@ -1216,6 +1245,7 @@ const baseChapters: Chapter[] = [
 const islandsChapters: Chapter[] = [
   {
     id: "isl-overview",
+    icon: <Icons.island size={16} />,
     label: <Trans context="chapter: expansion overview">Overview</Trans>,
     render: () => (
       <Sec id="isl-overview" title={<Trans>Islands: sail to new shores</Trans>}>
@@ -1265,6 +1295,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-ships",
+    icon: <Icons.ship size={16} />,
     label: <Trans context="chapter: the ship piece">Ships</Trans>,
     render: () => (
       <Sec id="isl-ships" title={<Trans>Building ships</Trans>}>
@@ -1382,6 +1413,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-move",
+    icon: <Icons.road size={16} />,
     label: <Trans>Moving ships</Trans>,
     render: () => (
       <Sec
@@ -1450,6 +1482,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-pirate",
+    icon: <Skull weight="bold" size={16} />,
     label: <Trans>The pirate</Trans>,
     render: () => (
       <Sec id="isl-pirate" title={<Trans>The pirate</Trans>}>
@@ -1495,6 +1528,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-gold",
+    icon: <Sparkle weight="bold" size={16} />,
     label: <Trans>Gold hexes</Trans>,
     render: () => (
       <Sec
@@ -1538,6 +1572,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-route",
+    icon: <Icons.routeLength size={16} />,
     label: <Trans>Longest Trade Route</Trans>,
     render: () => (
       <Sec
@@ -1578,6 +1613,7 @@ const islandsChapters: Chapter[] = [
   },
   {
     id: "isl-explore",
+    icon: <Compass weight="bold" size={16} />,
     label: <Trans>Exploration points</Trans>,
     render: () => (
       <Sec
@@ -1742,6 +1778,7 @@ function ProgressDeckList({ deck }: { deck: ProgressDeck }) {
 const knightsChapters: Chapter[] = [
   {
     id: "ck-overview",
+    icon: <Icons.knightShield size={16} />,
     label: <Trans context="chapter: expansion overview">Overview</Trans>,
     render: () => (
       <Sec
@@ -1785,6 +1822,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-commodities",
+    icon: <Icons.commodity size={16} />,
     label: <Trans>Commodities</Trans>,
     render: () => (
       <Sec id="ck-commodities" title={<Trans>Commodities, and how to trade them</Trans>}>
@@ -1856,6 +1894,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-improve",
+    icon: <Icons.city size={16} />,
     label: <Trans>City improvements</Trans>,
     render: () => (
       <Sec id="ck-improve" title={<Trans>City improvements: three tracks</Trans>}>
@@ -1907,6 +1946,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-barbarians",
+    icon: <Icons.barbarian size={16} />,
     label: <Trans>Event die &amp; barbarians</Trans>,
     render: () => (
       <Sec id="ck-barbarians" title={<Trans>The event die &amp; the barbarians</Trans>}>
@@ -1988,6 +2028,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-knights",
+    icon: <Icons.knight size={16} />,
     label: <Trans context="chapter: the knight piece">Knights</Trans>,
     render: () => (
       <Sec id="ck-knights" title={<Trans context="chapter: the knight piece">Knights</Trans>}>
@@ -2113,6 +2154,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-progress",
+    icon: <Icons.progress size={16} />,
     label: <Trans>Progress cards</Trans>,
     render: () => (
       <Sec
@@ -2175,6 +2217,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-seven",
+    icon: <Icons.discard size={16} />,
     label: <Trans context="chapter: what a roll of 7 does">Rolling a 7</Trans>,
     render: () => (
       <Sec id="ck-seven" title={<Trans>The 7-roll discard</Trans>}>
@@ -2214,6 +2257,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-walls",
+    icon: <Icons.wall size={16} />,
     label: <Trans>City walls</Trans>,
     render: () => (
       <Sec id="ck-walls" title={<Trans>City walls</Trans>}>
@@ -2255,6 +2299,7 @@ const knightsChapters: Chapter[] = [
   },
   {
     id: "ck-victory",
+    icon: <Trophy weight="bold" size={16} />,
     label: <Trans context="chapter: how to win">Winning</Trans>,
     render: () => (
       <Sec
@@ -2446,6 +2491,7 @@ const WAGON_LEVELS: { level: number; mp: string; gold: string; chase: ReactNode 
 const scenarioChapters: Chapter[] = [
   {
     id: "sc-intro",
+    icon: <Stack weight="bold" size={16} />,
     label: <Trans>About scenarios</Trans>,
     render: () => (
       <Sec id="sc-intro" title={<Trans>Scenario variants</Trans>}>
@@ -2550,6 +2596,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-fish",
+    icon: <Icons.fish size={16} />,
     label: <Trans context="scenario name">Fishermen</Trans>,
     render: () => (
       <Sec
@@ -2709,6 +2756,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-caravans",
+    icon: <CamelGlyph size={16} />,
     label: <Trans>The Caravans</Trans>,
     render: () => (
       <Sec
@@ -2862,6 +2910,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-harbormaster",
+    icon: <Icons.harbor size={16} />,
     label: <Trans context="scenario name">Harbormaster</Trans>,
     render: () => (
       <Sec
@@ -2990,6 +3039,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-rivers",
+    icon: <Icons.bridge size={16} />,
     label: <Trans>The Rivers</Trans>,
     render: () => (
       <Sec
@@ -3192,6 +3242,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-wagons",
+    icon: <scenarioIcons.wagon weight="bold" size={16} />,
     label: <Trans>Wagons: the circuit</Trans>,
     render: () => (
       <Sec
@@ -3310,6 +3361,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-wagons-drive",
+    icon: <Icons.road size={16} />,
     label: <Trans>Wagons: driving</Trans>,
     render: () => (
       <Sec id="sc-wagons-drive" title={<Trans>Moving the wagon</Trans>}>
@@ -3395,7 +3447,7 @@ const scenarioChapters: Chapter[] = [
         </Panel>
         <Panel title={<Trans>The wagon track</Trans>}>
           <PieceRow
-            glyph={<Icons.dev size={22} />}
+            glyph={<scenarioIcons.wagon weight="bold" size={22} />}
             name={<Trans>Levels 2, 3</Trans>}
             items={[
               ["wood", 1],
@@ -3404,7 +3456,7 @@ const scenarioChapters: Chapter[] = [
             ]}
           />
           <PieceRow
-            glyph={<Icons.dev size={22} />}
+            glyph={<scenarioIcons.wagon weight="bold" size={22} />}
             name={<Trans>Levels 4, 5</Trans>}
             items={[
               ["wood", 2],
@@ -3490,6 +3542,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-wagons-score",
+    icon: <Icons.gold size={16} />,
     label: <Trans>Wagons: gold and winning</Trans>,
     render: () => (
       <Sec
@@ -3655,6 +3708,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-explorers-setup",
+    icon: <scenarioIcons.hset weight="bold" size={16} />,
     label: <Trans>Explorers: setting out</Trans>,
     render: () => (
       <Sec
@@ -3747,9 +3801,8 @@ const scenarioChapters: Chapter[] = [
               </span>
             }
           />
-          {/* An anchor rather than the city model: Explorers has no cities. */}
           <PieceRow
-            glyph={<Icons.harbor size={22} />}
+            glyph={<scenarioIcons.hset weight="bold" size={22} />}
             name={<Trans>Harbour settlement</Trans>}
             items={[
               ["wheat", 2],
@@ -3772,7 +3825,7 @@ const scenarioChapters: Chapter[] = [
             }
           />
           <PieceRow
-            glyph={<Icons.hand size={22} />}
+            glyph={<scenarioIcons.person weight="bold" size={22} />}
             name={<Trans>Settler</Trans>}
             cost="settlement"
             right={
@@ -3782,7 +3835,7 @@ const scenarioChapters: Chapter[] = [
             }
           />
           <PieceRow
-            glyph={<Icons.hand size={22} />}
+            glyph={<scenarioIcons.crew weight="bold" size={22} />}
             name={<Trans>Crew</Trans>}
             items={[
               ["sheep", 1],
@@ -3816,6 +3869,7 @@ const scenarioChapters: Chapter[] = [
   },
   {
     id: "sc-explorers",
+    icon: <Compass weight="bold" size={16} />,
     label: <Trans>Explorers: the voyage</Trans>,
     render: () => (
       <Sec
@@ -4313,6 +4367,7 @@ const CLOCKS: { id: string; what: ReactNode; budget: ReactNode; onExpiry: ReactN
 const onlineChapters: Chapter[] = [
   {
     id: "on-settings",
+    icon: <GearSix weight="bold" size={16} />,
     label: <Trans>Table settings</Trans>,
     render: () => (
       <Sec id="on-settings" title={<Trans>What the host chooses</Trans>}>
@@ -4365,6 +4420,7 @@ const onlineChapters: Chapter[] = [
   },
   {
     id: "on-clocks",
+    icon: <CircleNotch weight="bold" size={16} />,
     label: <Trans>Clocks &amp; auto-play</Trans>,
     render: () => (
       <Sec id="on-clocks" title={<Trans>Clocks, and what happens when one runs out</Trans>}>
@@ -4425,6 +4481,7 @@ const onlineChapters: Chapter[] = [
   },
   {
     id: "on-visible",
+    icon: <Eye weight="bold" size={16} />,
     label: <Trans>What everyone can see</Trans>,
     render: () => (
       <Sec id="on-visible" title={<Trans>What everyone can see</Trans>}>
@@ -4494,6 +4551,7 @@ const onlineChapters: Chapter[] = [
   },
   {
     id: "on-dice",
+    icon: <DiceFive weight="bold" size={16} />,
     label: <Trans>Dice &amp; fairness</Trans>,
     render: () => (
       <Sec id="on-dice" title={<Trans>Dice, and how you can check them</Trans>}>
@@ -4555,6 +4613,7 @@ const onlineChapters: Chapter[] = [
   },
   {
     id: "on-leaving",
+    icon: <Robot weight="bold" size={16} />,
     label: <Trans>Disconnects &amp; bots</Trans>,
     render: () => (
       <Sec id="on-leaving" title={<Trans>Leaving, disconnects, and bots</Trans>}>
@@ -4617,6 +4676,7 @@ const onlineChapters: Chapter[] = [
   },
   {
     id: "on-ranked",
+    icon: <Trophy weight="bold" size={16} />,
     label: <Trans>Ranked &amp; conduct</Trans>,
     render: () => (
       <Sec id="on-ranked" title={<Trans>Ranked play, and conduct</Trans>}>
@@ -4687,6 +4747,7 @@ const onlineChapters: Chapter[] = [
 const raidersChapters: Chapter[] = [
   {
     id: "rd-intro",
+    icon: <scenarioIcons.raider weight="bold" size={16} />,
     label: <Trans>What changes</Trans>,
     render: () => (
       <Sec
@@ -4748,6 +4809,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-landing",
+    icon: <Icons.ship size={16} />,
     label: <Trans>The landings</Trans>,
     render: () => (
       <Sec id="rd-landing" title={<Trans>Every build brings them ashore</Trans>}>
@@ -4785,6 +4847,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-conquest",
+    icon: <scenarioIcons.castle weight="bold" size={16} />,
     label: <Trans>Conquered hexes</Trans>,
     render: () => (
       <Sec id="rd-conquest" title={<Trans>Three raiders take a hex</Trans>}>
@@ -4824,6 +4887,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-cards",
+    icon: <Icons.hand size={16} />,
     label: <Trans>The four cards</Trans>,
     render: () => (
       <Sec id="rd-cards" title={<Trans>Buying an army</Trans>}>
@@ -4872,6 +4936,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-riders",
+    icon: <scenarioIcons.rider weight="bold" size={16} />,
     label: <Trans>Your riders</Trans>,
     render: () => (
       <Sec id="rd-riders" title={<Trans>Six figures, and how they march</Trans>}>
@@ -4919,6 +4984,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-battle",
+    icon: <Icons.knight size={16} />,
     label: <Trans>The battle sweep</Trans>,
     render: () => (
       <Sec id="rd-battle" title={<Trans>After everyone has moved</Trans>}>
@@ -4969,6 +5035,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-gold",
+    icon: <Icons.gold size={16} />,
     label: <Trans>Gold and the 7</Trans>,
     render: () => (
       <Sec id="rd-gold" title={<Trans>A counter, not a card</Trans>}>
@@ -5005,6 +5072,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-with-others",
+    icon: <Stack weight="bold" size={16} />,
     label: <Trans>With the other expansions</Trans>,
     render: () => (
       <Sec id="rd-with-others" title={<Trans>Raiders alongside the rest</Trans>}>
@@ -5078,6 +5146,7 @@ const raidersChapters: Chapter[] = [
   },
   {
     id: "rd-victory",
+    icon: <Trophy weight="bold" size={16} />,
     label: <Trans>Winning</Trans>,
     render: () => (
       <Sec
@@ -5333,11 +5402,30 @@ export function HowToPlay() {
         />
 
         <div className="grid grid-cols-[250px_1fr] gap-4 max-[900px]:grid-cols-1">
+          <label className="hidden max-[900px]:flex sticky top-1 z-10 rounded-card bg-secondary-background items-center gap-2 shadow-hard p-2 text-sm font-semibold">
+            <span className="pl-1">
+              <Trans>Chapters</Trans>
+            </span>
+            <select
+              className="min-w-0 flex-1 rounded-control bg-elev px-2 py-2"
+              value={active}
+              onChange={(event) => go(event.target.value)}
+            >
+              {tab.chapters.map((chapter) => (
+                <option key={chapter.id} value={chapter.id}>
+                  {chapter.label}
+                </option>
+              ))}
+            </select>
+          </label>
           {/* sidebar */}
-          <div className="flex flex-col gap-3.5 self-start sticky top-4 max-[900px]:static max-[900px]:order-2">
+          <div className="flex flex-col gap-3.5 self-start sticky top-4 max-[900px]:static">
             <nav
               aria-label={t`Chapters`}
-              className={cn(cardVariants({ shadow: "hard" }), "p-3 flex flex-col gap-0.5")}
+              className={cn(
+                cardVariants({ shadow: "hard" }),
+                "p-3 flex flex-col gap-0.5 max-[900px]:hidden",
+              )}
             >
               <div className="flex items-center gap-2 mb-1.5 px-2">
                 <div className="w-7 h-7 overflow-hidden">
@@ -5361,7 +5449,7 @@ export function HowToPlay() {
                   onClick={() => go(c.id)}
                   aria-current={c.id === active ? "true" : undefined}
                   className={cn(
-                    "relative text-left rounded-lg px-3 py-1.5 text-[13px] cursor-pointer transition-colors",
+                    "relative flex items-center gap-2 text-left rounded-lg px-3 py-1.5 text-[13px] cursor-pointer transition-colors",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     // The chapter in view: the selected yellow print fill.
                     c.id === active
@@ -5369,15 +5457,23 @@ export function HowToPlay() {
                       : "text-muted hover:text-foreground hover:bg-elev",
                   )}
                 >
-                  {c.label}
+                  <span aria-hidden className="shrink-0">
+                    {c.icon}
+                  </span>
+                  <span>{c.label}</span>
                 </button>
               ))}
             </nav>
-            <div className={cn(cardVariants({ shadow: "hard" }), "p-4 flex flex-col gap-2.5")}>
+            <div
+              className={cn(
+                cardVariants({ shadow: "hard" }),
+                "p-4 flex flex-col gap-2.5 max-[900px]:flex-row max-[900px]:items-center max-[900px]:justify-between max-[900px]:p-2",
+              )}
+            >
               <div className="text-[12px] font-semibold text-muted">
                 <Trans>New here?</Trans>
               </div>
-              <div className="text-[13px] text-muted leading-relaxed">
+              <div className="text-[13px] text-muted leading-relaxed max-[900px]:hidden">
                 <Trans>
                   Read <strong className="font-semibold text-foreground">The goal</strong> and{" "}
                   <strong className="font-semibold text-foreground">Your turn</strong> on the Base
@@ -5385,10 +5481,14 @@ export function HowToPlay() {
                   something you want explained.
                 </Trans>
               </div>
-              <Button size="sm" className="self-start" onClick={() => selectTab("base")}>
+              <Button
+                size="sm"
+                className="self-start"
+                onClick={() => (tab.key === "base" ? go("base-goal") : selectTab("base"))}
+              >
                 <Trans>Start with the basics</Trans>
               </Button>
-              <div className="text-[12px] text-muted leading-normal">
+              <div className="text-[12px] text-muted leading-normal max-[900px]:hidden">
                 <Trans>A play-along tutorial is on the way.</Trans>
               </div>
             </div>

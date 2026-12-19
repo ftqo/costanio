@@ -2,7 +2,7 @@
 //
 // Build-time only: nothing in the app imports this directory. It is the core
 // of `scripts/compose-tiles.ts`, which writes ordinary `.glb` tiles from
-// hand-authored components (see art/README.md, "Recipe-built tiles"). It lives
+// source components (see art/README.md, "Recipe-built tiles"). It lives
 // under `src/` so vitest can test it, and imports only its own files so Node
 // can run it directly (type stripping, no bundler).
 //

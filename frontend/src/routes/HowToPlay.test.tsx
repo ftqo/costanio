@@ -74,6 +74,16 @@ afterEach(() => {
 });
 
 describe("HowToPlay scrolling", () => {
+  it("lets mobile readers jump straight to a chapter", () => {
+    mount();
+    const picker = container.querySelector("select")!;
+    picker.value = "base-trade";
+    act(() => {
+      picker.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(h.navigate).toHaveBeenCalledWith(expect.objectContaining({ hash: "base-trade" }));
+  });
+
   it("does not touch history on mount or scroll", () => {
     // Spied before mount: the scroll-spy publishes its first chapter during
     // mount, and a later spy would miss that write.

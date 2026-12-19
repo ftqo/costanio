@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Lucky Cube" stroke-linejoin="round" stroke-linecap="round">
+  <title>Lucky Cube</title>
+  <path fill="#FF7859" d="M50 5L91 28L50 51L9 28Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#1766BD" d="M9 28L50 51V96L9 72Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FFBE45" d="M91 28L50 51V96L91 72Z" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="50" cy="28" r="6" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <circle cx="29" cy="50" r="5" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <circle cx="29" cy="72" r="5" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <circle cx="70" cy="61" r="5" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <circle cx="80" cy="44" r="4" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <circle cx="60" cy="78" r="4" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+</svg>

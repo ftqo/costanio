@@ -74,7 +74,7 @@ function vEq(x: Vertex, y: Vertex) {
   return x.q === y.q && x.r === y.r && x.side === y.side;
 }
 
-function harborOnEdge(h: Harbor, e: Edge): boolean {
+export function harborOnEdge(h: Harbor, e: Edge): boolean {
   const [v0, v1] = h.verts;
   return (vEq(v0, e.a) && vEq(v1, e.b)) || (vEq(v0, e.b) && vEq(v1, e.a));
 }

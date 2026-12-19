@@ -23,18 +23,18 @@ export function ZoomControls({
   return (
     <div className={`absolute z-20 flex flex-col gap-1 ${className || "bottom-2 right-2"}`}>
       <Tip title={t`Zoom in`}>
-        <button type="button" className={btn} onClick={onZoomIn}>
+        <button aria-label={t`Zoom in`} type="button" className={btn} onClick={onZoomIn}>
           <Plus weight="bold" size={14} />
         </button>
       </Tip>
       <Tip title={t`Zoom out`}>
-        <button type="button" className={btn} onClick={onZoomOut}>
+        <button aria-label={t`Zoom out`} type="button" className={btn} onClick={onZoomOut}>
           <Minus weight="bold" size={14} />
         </button>
       </Tip>
       {/* Same reticle as the game HUD's reset orb, for the same "reset view" action. */}
       <Tip title={t`Reset view`}>
-        <button type="button" className={btn} onClick={onReset}>
+        <button aria-label={t`Reset view`} type="button" className={btn} onClick={onReset}>
           <ResetView size={14} />
         </button>
       </Tip>

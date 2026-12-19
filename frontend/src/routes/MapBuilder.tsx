@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Screen } from "@/components/Screen";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageTitle";
-import { CaretDown, Cube, Path } from "@/lib/icons";
+import { CaretDown, Cube, PencilSimple } from "@/lib/icons";
 import { inActivityMode } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,7 +34,7 @@ import { GALLERY } from "@/lib/maps/gallery";
  * player islands map, which is the islands board a table of four is dealt.
  */
 const ISLANDS_DEFAULT_MAP = "shores";
-import { blankBoard, centerDesert, hasBlanks, stripToShape } from "@/lib/maps/board";
+import { blankBoard, centerDesert, detectMode, hasBlanks, stripToShape } from "@/lib/maps/board";
 import { useLint } from "@/lib/maps/useLint";
 import { randomSeed } from "@/lib/preview/seed";
 import { useBoardHistory } from "./mapbuilder/useBoardHistory";
@@ -70,6 +70,11 @@ const BUILDER_EXPANSIONS: ReadonlySet<keyof Expansions> = new Set<keyof Expansio
 const seatsFor = (rec: { min: number; max: number }) => Math.min(10, Math.max(3, rec.max));
 
 export function MapBuilder() {
+  const { me } = useAuth();
+  return <BuilderSession key={me?.id ?? "guest"} />;
+}
+
+function BuilderSession() {
   const { t, i18n } = useLingui();
   const { me } = useAuth();
   const navigate = useNavigate();
@@ -155,6 +160,11 @@ export function MapBuilder() {
   // number. Playable (the engine rolls the rest at the table), but not what the
   // preview shows until it has been generated.
   const blanks = hasBlanks(built);
+  // Adding a single hex to a finished map must not reroll the existing design.
+  const hasDesign =
+    built.harbors.length > 0 ||
+    detectMode(built) === "design" ||
+    built.tiles.some((tile) => tile.res === "none");
 
   // Islands is a choice that installs a map. The switch is always live, and
   // toggling it resets the board to that mode's default: on installs the 3-4
@@ -175,9 +185,9 @@ export function MapBuilder() {
   // eligibility (gold needs Islands, Islands needs water) shows as a blocking
   // lint error rather than an opaque error at Play time. Only lint errors
   // block.
-  const issues = useLint(built, landCount >= 3, ruleset);
+  const { status: checkStatus, issues, retry } = useLint(built, !!me && landCount >= 3, ruleset);
   const hasError = issues.some((i) => i.severity === "error");
-  const valid = landCount >= 3 && !hasError;
+  const valid = landCount >= 3 && checkStatus === "checked" && !hasError;
   const rec = recommendedPlayers(built);
   const seats = seatsFor(rec);
 
@@ -200,8 +210,82 @@ export function MapBuilder() {
   // A loaded board (a share code, a saved map, the lobby's handoff) is the
   // board, whatever state its tiles are in: a bare shape has blank land the
   // roll fills, a designed one is pinned all the way down.
-  function receiveBoard(b: Board) {
+  async function receiveBoard(b: Board) {
+    if (
+      dirty &&
+      !(await confirm({
+        title: t`Replace this map?`,
+        body: t`Your unsaved changes will be lost.`,
+        confirmText: t`Replace`,
+        tone: "danger",
+      }))
+    )
+      return false;
     setBoard(b);
+    return true;
+  }
+
+  const [rollError, setRollError] = React.useState<{ message: string; retry: () => void } | null>(
+    null,
+  );
+  React.useEffect(() => setRollError(null), [built]);
+  const [restored, setRestored] = React.useState(false);
+  const [storageFailed, setStorageFailed] = React.useState(false);
+  const [draftKey, setDraftKey] = React.useState("");
+  const values = { board, name, exp, seed, portSeed, rollMode, centerDesertOn };
+  const snapshot = JSON.stringify(values);
+  const initial = React.useRef(values);
+  const [baseline, setBaseline] = React.useState(snapshot);
+  const dirty = snapshot !== baseline;
+
+  React.useEffect(() => {
+    if (!draftKey || inStroke) return;
+    try {
+      if (dirty)
+        sessionStorage.setItem(
+          draftKey,
+          JSON.stringify({ snapshot, previous: history.previous, source }),
+        );
+      else if (source) sessionStorage.setItem(draftKey, JSON.stringify({ source }));
+      else sessionStorage.removeItem(draftKey);
+      setStorageFailed(false);
+    } catch {
+      setStorageFailed(true);
+    }
+  }, [draftKey, snapshot, dirty, inStroke, history.previous, source]);
+
+  async function discardDraft() {
+    if (
+      !(await confirm({
+        title: t`Discard draft?`,
+        body: t`Your unsaved changes will be lost.`,
+        confirmText: t`Discard`,
+        tone: "danger",
+      }))
+    )
+      return;
+    resetToSource(source);
+  }
+
+  // A lobby handoff outlives the edits. Discard restores the original map
+  // and rules, and the next reload must still target this same table.
+  function resetToSource(src: BuilderSource | null) {
+    const original = {
+      ...initial.current,
+      board: src?.cfg.board ?? initial.current.board,
+      exp: parseExpansions(src?.cfg.ruleset ?? "base"),
+    };
+    history.reset(original.board);
+    setName(original.name);
+    setExp(original.exp);
+    setSeed(original.seed);
+    setPortSeed(original.portSeed);
+    setRollMode(original.rollMode);
+    setCenterDesertOn(original.centerDesertOn);
+    setBaseline(JSON.stringify(original));
+    setRestored(false);
+    setNotice(null);
+    setSource(src);
   }
 
   // Opened from a lobby's "Map builder →"? Load the map selected there and
@@ -213,14 +297,54 @@ export function MapBuilder() {
   // table.
   const handoffConsumed = React.useRef(false);
   React.useEffect(() => {
-    if (handoffConsumed.current) return;
+    if (!me || handoffConsumed.current) return;
     handoffConsumed.current = true;
     const src = takeBuilderSource();
-    setSource(src);
-    // The lobby's expansions come along, so the preview shows the table the
-    // host is actually setting up and Apply hands back the same set.
-    if (src) setExp(parseExpansions(src.cfg.ruleset));
+    if (src) resetToSource(src);
     const b = takeBuilderBoard();
+    // Keep lobby edits on their own history entry so opening a table never
+    // overwrites a standalone map. Back and reload retain the entry.
+    const entry = window.history.state as { mapDraftSlot?: string } | null;
+    const slot = src || b ? crypto.randomUUID() : entry?.mapDraftSlot;
+    if (src || b) window.history.replaceState({ ...entry, mapDraftSlot: slot }, "");
+    const key = "costan:mapdraft:v1:" + me.id + (slot ? ":" + slot : "");
+    setDraftKey(key);
+    if (!src && !b) {
+      try {
+        const stored = sessionStorage.getItem(key);
+        if (!stored) return;
+        const { snapshot, previous, source } = JSON.parse(stored) as {
+          snapshot?: string;
+          previous?: Board;
+          source?: BuilderSource;
+        };
+        if (source) resetToSource(source);
+        if (!snapshot) return;
+        const draft = JSON.parse(snapshot) as typeof values;
+        if (
+          !Array.isArray(draft.board?.tiles) ||
+          !Array.isArray(draft.board.harbors) ||
+          !draft.exp ||
+          typeof draft.name !== "string"
+        )
+          return;
+        if (previous) {
+          history.reset(previous);
+          setBoard(draft.board);
+        } else history.reset(draft.board);
+
+        setName(draft.name);
+        setExp(draft.exp);
+        setSeed(draft.seed);
+        setPortSeed(draft.portSeed);
+        setRollMode(draft.rollMode);
+        setCenterDesertOn(draft.centerDesertOn);
+        setRestored(true);
+      } catch {
+        setStorageFailed(true);
+      }
+      return;
+    }
     if (b) {
       history.reset(b);
       setNotice(
@@ -254,6 +378,7 @@ export function MapBuilder() {
     setSeed(s);
     setPortSeed(ps);
     setBusy(true);
+    setRollError(null);
     setNotice(null);
     try {
       const { board: rolled, seed: used } = await api.randomizeMap(
@@ -268,7 +393,10 @@ export function MapBuilder() {
       setBoard(rolled);
       return true;
     } catch (e) {
-      setNotice(apiErrorText(e, blanks ? t`Couldn't generate` : t`Couldn't regenerate`));
+      setRollError({
+        message: apiErrorText(e, blanks ? t`Couldn't generate` : t`Couldn't regenerate`),
+        retry: () => void generate({ seed: s, portSeed: ps }),
+      });
       return false;
     } finally {
       setBusy(false);
@@ -285,8 +413,9 @@ export function MapBuilder() {
   // Randomize are for. A tile roll lays ports too (`randomizeMap` returns both),
   // so the Harbors tab then finds ports already present.
   function rollForTool(tool: "shape" | "tiles" | "harbors") {
-    if (busy || !valid) return;
-    if (tool === "tiles" && blanks) void generate({ seed: randomSeed(), portSeed: "" });
+    if (busy || landCount < 3 || hasError) return;
+    if (tool === "tiles" && blanks && !hasDesign)
+      void generate({ seed: randomSeed(), portSeed: "" });
     else if (tool === "harbors" && built.harbors.length === 0) void rerollHarbors(randomSeed());
   }
 
@@ -304,7 +433,7 @@ export function MapBuilder() {
     return true;
   }
 
-  // The copy, per tab. Both say the same thing: the shape is the lever.
+  // The copy describes what each manual tool changes.
   function handEditWarning(tool: "tiles" | "harbors") {
     return {
       suppressKey: "builder-hand-edit",
@@ -320,15 +449,13 @@ export function MapBuilder() {
       body:
         tool === "tiles" ? (
           <Trans>
-            Generate already deals resources and numbers balanced against your shape. Painting over
-            them keeps none of that, and a board that feels wrong is usually the wrong shape. Try
-            adding or removing land and generating again first.
+            Paint resources and numbers or drag to swap them. Manual edits can change the balance of
+            the map.
           </Trans>
         ) : (
           <Trans>
-            Generate already lays harbours around the coast you drew. Moving them by hand keeps none
-            of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping
-            the coastline and generating again first.
+            Choose a harbour and click a coastal edge. Moving harbours can change the balance of the
+            map.
           </Trans>
         ),
     };
@@ -339,6 +466,16 @@ export function MapBuilder() {
   // engine would roll it again at the table with its own seed.
   async function openPreview() {
     if (!valid) return;
+    if (
+      blanks &&
+      hasDesign &&
+      !(await confirm({
+        title: t`Generate a new board for preview?`,
+        body: t`This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview.`,
+        confirmText: t`Generate board`,
+      }))
+    )
+      return;
     if (blanks && !(await generate())) return;
     setPreviewOpen(true);
   }
@@ -404,6 +541,7 @@ export function MapBuilder() {
   // port seed (or a fresh one), leaving the tiles alone.
   async function rerollHarbors(withSeed?: string) {
     setBusy(true);
+    setRollError(null);
     setNotice(null);
     try {
       const { board: ported, seed: used } = await api.harborsMap(built, withSeed);
@@ -412,7 +550,10 @@ export function MapBuilder() {
         setPortSeed(used);
       }
     } catch (e) {
-      setNotice(apiErrorText(e, t`Couldn't place harbours`));
+      setRollError({
+        message: apiErrorText(e, t`Couldn't place harbours`),
+        retry: () => void rerollHarbors(withSeed),
+      });
     } finally {
       setBusy(false);
     }
@@ -441,6 +582,8 @@ export function MapBuilder() {
     setNotice(null);
     try {
       await api.saveMap(name.trim(), built);
+      setBaseline(snapshot);
+      setRestored(false);
       setNotice(t`Saved to your library.`);
       void savedMaps.refetch();
     } catch (e) {
@@ -476,6 +619,13 @@ export function MapBuilder() {
             ruleset,
           ),
         });
+        if (draftKey) {
+          try {
+            sessionStorage.removeItem(draftKey);
+          } catch {
+            /* Storage unavailable */
+          }
+        }
         void navigate({ to: "/lobby", search: { g: source.id } });
         return;
       }
@@ -522,7 +672,7 @@ export function MapBuilder() {
     setNotice(null);
     try {
       const { board: b } = await api.decodeMap(c);
-      receiveBoard(b);
+      if (!(await receiveBoard(b))) return;
       setImportText("");
       setNotice(t`Loaded map from code.`);
     } catch {
@@ -534,10 +684,10 @@ export function MapBuilder() {
     return (
       <Screen>
         <SiteHeader active="mapbuilder" compact />
-        <div className="text-center py-20">
-          <div className="text-[18px] font-semibold mb-3">
+        <main className="text-center py-20">
+          <h1 className="text-lg font-semibold mb-3">
             <Trans>Log in to build maps</Trans>
-          </div>
+          </h1>
           {/* /login escapes the Activity (and bounces on to /lobby), so the
               login affordance is web-only. In the Activity me is always set. */}
           {!inActivityMode() && (
@@ -547,7 +697,7 @@ export function MapBuilder() {
               </Link>
             </Button>
           )}
-        </div>
+        </main>
       </Screen>
     );
   }
@@ -577,27 +727,30 @@ export function MapBuilder() {
     <Screen>
       <SiteHeader active="mapbuilder" compact />
 
-      <PageBody>
+      <PageBody className="max-sm:px-3">
         <PageTitle
-          icon={<Path weight="bold" size={26} />}
+          icon={<PencilSimple weight="bold" size={26} />}
           title={<Trans context="page title of the map editor">Map builder</Trans>}
           subtitle={
-            <Trans>
-              Pick expansions, paint a shape, generate a board, then play it or share it.
-            </Trans>
+            <Trans>Paint the island, then generate a board or edit individual tiles.</Trans>
           }
         />
-        {/* On a phone the canvas comes first and sticks to the top while the
-            controls scroll beneath (`max-sm:`), so the brush and board stay in
-            reach; on a phone held sideways it is the sticky left column
-            (`squat:`). Below 1100px otherwise it is one column. */}
-        <div className="grid grid-cols-[250px_1fr_300px] gap-4 max-[1100px]:grid-cols-1 squat:grid-cols-2 squat:items-start">
-          {/* Tools column: the editor's palettes portal in here, left of the
-              canvas, with the roll under them. The roll sits here because a tab
-              click can spend a seed, and the seed field should be beside the
-              tab that spent it. The right column holds what is done with a
-              finished map (preview, expansions, save, play, share). */}
-          <div className="contents min-[1101px]:flex min-[1101px]:flex-col min-[1101px]:gap-3 min-[1101px]:sticky min-[1101px]:top-4 min-[1101px]:self-start squat:flex squat:flex-col squat:gap-3 squat:col-start-2 squat:row-start-1">
+        {storageFailed && (
+          <div role="alert">
+            <Trans>Draft storage unavailable. Save before leaving.</Trans>
+          </div>
+        )}
+        {restored && dirty && (
+          <div role="status" className="flex gap-3 items-center text-sm mb-2">
+            <Trans>Draft restored</Trans>
+            <Button size="sm" variant="secondary" onClick={() => void discardDraft()}>
+              <Trans>Discard</Trans>
+            </Button>
+          </div>
+        )}
+        {/* Tablets keep the board alongside both groups of controls. */}
+        <div className="grid gap-4 grid-cols-1 min-[760px]:grid-cols-[250px_minmax(0,1fr)] min-[1101px]:grid-cols-[250px_minmax(0,1fr)_300px] squat:grid-cols-2 squat:items-start">
+          <div className="flex flex-col gap-3 min-[1101px]:sticky min-[1101px]:top-4 min-[1101px]:self-start squat:col-start-2 squat:row-start-1">
             <div ref={setToolsSlot} className="contents" />
             <GeneratePanel
               seeds={seeds}
@@ -611,8 +764,8 @@ export function MapBuilder() {
           {/* Canvas column. */}
           <div
             className={cn(
-              "bg-secondary-background border border-rim shadow-hard rounded-card p-3 flex flex-col gap-2 self-start min-[1101px]:sticky min-[1101px]:top-4",
-              "max-sm:order-first max-sm:sticky max-sm:top-0 max-sm:z-10 max-sm:self-stretch max-sm:p-2",
+              "bg-secondary-background border border-rim shadow-hard rounded-card p-3 flex flex-col gap-2 self-start sticky top-4 min-w-0 min-[760px]:max-[1101px]:row-span-2 min-[760px]:max-[1101px]:col-start-2 min-[760px]:max-[1101px]:row-start-1",
+              "max-[760px]:order-first max-[760px]:top-0 max-[760px]:z-10 max-[760px]:p-2",
               "squat:col-start-1 squat:row-start-1 squat:row-span-2 squat:sticky squat:top-2 squat:z-10 squat:p-2",
             )}
           >
@@ -626,14 +779,32 @@ export function MapBuilder() {
               <Button size="sm" variant="secondary" disabled={busy || !canRedo} onClick={redo}>
                 <Trans>Redo</Trans>
               </Button>
-              <div className="ml-auto text-[12px] text-muted">
-                {blanks ? (
-                  <Trans>Blank land is filled by Generate.</Trans>
-                ) : (
-                  <Trans>Every tile is set. Paint over it, or Generate to roll again.</Trans>
-                )}
+              <div role="status" className="ml-auto text-xs font-semibold tabular-nums text-muted">
+                {!rollable ? <Trans>Paint at least 3 land tiles</Trans> : tileCount}
               </div>
             </div>
+            {rollError && (
+              <div
+                role="alert"
+                className="flex items-center justify-between gap-2 text-sm text-red-ink"
+              >
+                {rollError.message}
+                <Button size="sm" disabled={busy} onClick={rollError.retry}>
+                  <Trans>Retry</Trans>
+                </Button>
+              </div>
+            )}
+            {checkStatus === "failed" && (
+              <div
+                role="alert"
+                className="flex items-center justify-between gap-2 text-sm text-red-ink"
+              >
+                <Trans>Couldn’t check this map.</Trans>
+                <Button size="sm" onClick={retry}>
+                  <Trans>Retry</Trans>
+                </Button>
+              </div>
+            )}
             <DesignEditor
               board={built}
               onBoardChange={setBoard}
@@ -693,11 +864,11 @@ export function MapBuilder() {
                 onClick={() => setExpOpen((v) => !v)}
                 className="flex items-center gap-2 text-left"
               >
-                <span className="shrink-0 text-[12px] font-semibold text-muted">
+                <span className="shrink-0 text-xs font-semibold text-muted">
                   <Trans context="map builder panel heading">Expansions</Trans>
                 </span>
                 {!expOpen && (
-                  <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">
+                  <span className="min-w-0 flex-1 truncate text-xs font-semibold">
                     {chosen.length ? formatList(chosen) : <Trans>Base game</Trans>}
                   </span>
                 )}
@@ -721,10 +892,7 @@ export function MapBuilder() {
                   />
                   <div className="text-[13px] text-muted leading-[1.45]">
                     <Trans>
-                      Only the expansions that change the map are here; they show in the preview and
-                      are switched on for the table you open. Switching Islands on or off replaces
-                      the board with that mode's default map. Knights and the rest are picked in the
-                      lobby.
+                      Switching Islands replaces the board. Choose other game rules in the lobby.
                     </Trans>
                   </div>
                 </>
@@ -733,13 +901,15 @@ export function MapBuilder() {
 
             {/* validity + save/play */}
             <div className="bg-secondary-background border border-rim shadow-hard rounded-card p-3.5 flex flex-col gap-2">
-              <div
-                className={`text-[14px] font-semibold ${valid ? "text-green-ink" : "text-red-ink"}`}
-              >
+              <div className={`text-sm font-semibold ${valid ? "text-green-ink" : "text-red-ink"}`}>
                 {/* Two whole sentences: "islands" and "base" are adjectives
                   here and agree differently across languages. */}
                 {landCount < 3 ? (
                   <Trans>Paint at least 3 land tiles</Trans>
+                ) : checkStatus === "pending" ? (
+                  <Trans>Checking map…</Trans>
+                ) : checkStatus === "failed" ? (
+                  <Trans>Map unchecked</Trans>
                 ) : !valid ? (
                   <Trans>Fix the errors below to play</Trans>
                 ) : islandsOn ? (
@@ -755,45 +925,52 @@ export function MapBuilder() {
               </div>
               {blanks && valid && (
                 <div className="text-[13px] text-muted leading-[1.45]">
-                  <Trans>
-                    Blank tiles are rolled at the table. Generate or Preview first to see the board
-                    and keep it.
-                  </Trans>
+                  <Trans>Blank tiles are filled when the game starts.</Trans>
                 </div>
               )}
-              <Input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t`Map name`}
-                maxLength={60}
-              />
-              <div className="flex gap-2">
+              <form
+                className="flex items-center gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!busy) void save();
+                }}
+              >
+                <Input
+                  value={name}
+                  className="min-w-0"
+                  onChange={(e) => setName(e.target.value)}
+                  aria-label={t`Map name`}
+                  placeholder={t`Map name`}
+                  maxLength={60}
+                />
                 <Button
+                  type="submit"
                   size="sm"
                   variant="secondary"
                   disabled={busy || !valid || !name.trim()}
-                  onClick={() => {
-                    void save();
-                  }}
                 >
                   <Trans context="save the map to your library">Save</Trans>
                 </Button>
-              </div>
-              {notice && <div className="text-[12.5px] text-muted">{notice}</div>}
+              </form>
+              {notice && (
+                <div role="status" className="text-[12.5px] text-muted">
+                  {notice}
+                </div>
+              )}
             </div>
 
             {/* lint warnings */}
-            {rollable && <WarningsPanel issues={issues} onHighlight={setHighlight} />}
+            {checkStatus === "checked" && (
+              <WarningsPanel issues={issues} onHighlight={setHighlight} />
+            )}
 
             {/* share a code */}
             <div className="bg-secondary-background border border-rim shadow-hard rounded-card p-3.5 flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-muted">
+                <span className="text-xs font-semibold text-muted">
                   <Trans context="map builder panel heading">Share a code</Trans>
                 </span>
-                {copyMsg && (
-                  <span className="text-[12px] font-semibold text-green-ink">{copyMsg}</span>
-                )}
+                {copyMsg && <span className="text-xs font-semibold text-green-ink">{copyMsg}</span>}
               </div>
               <Button
                 size="sm"
@@ -827,7 +1004,7 @@ export function MapBuilder() {
             {/* saved maps library: only the current user's own maps */}
             {myMaps.length > 0 && (
               <div className="bg-secondary-background border border-rim shadow-hard rounded-card p-3.5 flex flex-col gap-1.5">
-                <div className="text-[12px] font-semibold text-muted">
+                <div className="text-xs font-semibold text-muted">
                   <Trans context="map builder panel heading">Your maps</Trans>
                 </div>
                 {myMaps.map((m) => (
@@ -836,7 +1013,7 @@ export function MapBuilder() {
                     className="flex items-center gap-2 border-b border-line py-1.5 last:border-0"
                   >
                     <button
-                      onClick={() => receiveBoard(m.board)}
+                      onClick={() => void receiveBoard(m.board)}
                       className="flex-1 text-left text-[13.5px] font-semibold hover:text-blue-ink"
                     >
                       {m.name}{" "}

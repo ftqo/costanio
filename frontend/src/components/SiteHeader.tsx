@@ -113,8 +113,14 @@ function MenuSep() {
 // 720px, where the inline nav and wordmark are hidden. Never in the Discord
 // Activity.
 //
-// Memoised with no props, so game-screen re-renders do not reach it.
-export const HamburgerMenu = React.memo(function HamburgerMenu() {
+// The game can put its current table details above the destination links.
+export const HamburgerMenu = React.memo(function HamburgerMenu({
+  forceVisible = false,
+  children,
+}: {
+  forceVisible?: boolean;
+  children?: React.ReactNode;
+}) {
   const navigate = useNavigate();
   // The hook subscribes to the i18n context, so a language change still
   // re-renders through the memo.
@@ -122,7 +128,9 @@ export const HamburgerMenu = React.memo(function HamburgerMenu() {
   if (inActivityMode()) return null;
   return (
     <Menu
-      className="hidden max-[720px]:block squat:block shrink-0"
+      className={
+        forceVisible ? "mr-auto shrink-0" : "hidden max-[720px]:block squat:block shrink-0"
+      }
       align="start"
       shadow={false}
       // Matches the profile avatar at the other end of the row. On the site: a
@@ -135,6 +143,7 @@ export const HamburgerMenu = React.memo(function HamburgerMenu() {
       trigger={<List weight="bold" size={20} />}
       triggerLabel={t({ message: "Menu", context: "site navigation menu button" })}
     >
+      {children}
       <MenuItem onSelect={() => void navigate({ to: "/" })}>
         <Trans context="site navigation">Home</Trans>
       </MenuItem>
@@ -321,37 +330,64 @@ export const ProfileMenu = React.memo(function ProfileMenu({
 export function SiteHeader({ active, compact = false }: { active?: NavKey; compact?: boolean }) {
   const { t, i18n } = useLingui();
   const { me, loading } = useAuth();
+  const masthead = React.useRef<HTMLElement>(null);
+  const [collapsed, setCollapsed] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const bar = masthead.current;
+    const nav = bar?.querySelector("nav");
+    const brand = bar?.firstElementChild;
+    const account = bar?.lastElementChild;
+    if (!bar || !nav || !brand || !account || typeof ResizeObserver === "undefined") return;
+    // Measure the natural widths even when the menu is collapsed. This handles
+    // long translations, late font loads and a balance that changes after login.
+    const measure = () => {
+      const css = getComputedStyle(bar);
+      const available =
+        bar.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      const wanted =
+        (brand as HTMLElement).offsetWidth +
+        nav.offsetWidth +
+        (account as HTMLElement).offsetWidth +
+        2 * parseFloat(css.columnGap);
+      setCollapsed(wanted > available);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const el of [bar, nav, brand, account]) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   // In the Discord Activity the header carries only the inert wordmark. It
   // only shows in brief loading or error states.
   if (inActivityMode()) {
     return (
-      <div
+      <header
         className={cn(
           "flex items-center",
           compact ? "px-6 py-3.5 max-[640px]:px-3" : "px-6 py-4 max-[640px]:px-3",
         )}
       >
         <BrandPill className="font-wordmark font-[800] text-on-background text-[20px] leading-none tracking-[1px] px-1 py-1.5 rounded-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-      </div>
+      </header>
     );
   }
   return (
-    <div
+    <header
+      ref={masthead}
+      data-site-masthead=""
       className={cn(
         "flex items-center gap-5 max-[640px]:gap-2.5",
         compact ? "px-6 py-3.5 max-[640px]:px-3" : "px-6 py-4 max-[640px]:px-3",
       )}
     >
-      {/* Desktop only: below 720px, and on a sideways phone (`squat`), the
-          hamburger replaces it. */}
-      <BrandPill className="max-[720px]:hidden squat:hidden font-wordmark font-[800] text-on-background text-[20px] leading-none tracking-[1px] px-1 py-1.5 rounded-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-      <HamburgerMenu />
-      {/* `flex-wrap`, so longer translations wrap to a second row instead of
-          pushing the profile cluster off screen between 720px and ~920px.
-          `whitespace-nowrap` per link keeps breaks between destinations. */}
-      {/* The gap tightens below 1320px so the seven links stay on one row
-          down to the hamburger breakpoint in English. */}
-      <nav className="flex flex-wrap gap-x-5 max-[1320px]:gap-x-3.5 max-[1080px]:gap-x-2.5 gap-y-1 text-[14px] font-semibold max-[720px]:hidden squat:hidden">
+      {/* On small screens the mark sits beside the hamburger. */}
+      <BrandPill className="font-wordmark font-[800] text-on-background text-[20px] leading-none tracking-[1px] px-1 py-1.5 rounded-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+      <HamburgerMenu forceVisible={collapsed} />
+      <nav
+        className={cn(
+          "flex w-max shrink-0 gap-x-5 max-[1320px]:gap-x-3.5 max-[1080px]:gap-x-2.5 gap-y-1 text-sm font-semibold max-[720px]:hidden squat:hidden",
+          collapsed && "fixed right-0 top-0 invisible pointer-events-none",
+        )}
+      >
         {NAV.map((n) => (
           <Link
             key={n.key}
@@ -371,7 +407,7 @@ export function SiteHeader({ active, compact = false }: { active?: NavKey; compa
           </Link>
         ))}
       </nav>
-      <div className="ml-auto flex gap-3 max-[640px]:gap-2 items-center">
+      <div className="ml-auto flex shrink-0 gap-3 max-[640px]:gap-2 items-center">
         {/* Drawn for everybody, since signed-out visitors have no profile
             menu. */}
         <LanguagePicker />
@@ -387,7 +423,7 @@ export function SiteHeader({ active, compact = false }: { active?: NavKey; compa
               // A link to the store, so a piece that hovers and presses like
               // the toggle beside it (pb-site.css, `data-pb-piece`).
               data-pb-piece=""
-              className="flex max-[380px]:hidden items-center gap-1.5 h-8 bg-secondary-background text-foreground border border-transparent rounded-control px-3 text-[13px] font-semibold font-num tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex max-[400px]:hidden items-center gap-1.5 h-8 bg-secondary-background text-foreground border border-transparent rounded-control px-3 text-[13px] font-semibold font-num tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <PipIcon className="text-amber-ink" />
               {formatNumber(me.pips)}
@@ -416,6 +452,6 @@ export function SiteHeader({ active, compact = false }: { active?: NavKey; compa
           </Button>
         )}
       </div>
-    </div>
+    </header>
   );
 }

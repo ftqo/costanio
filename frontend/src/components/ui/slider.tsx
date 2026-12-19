@@ -7,8 +7,9 @@ export const Slider = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {
     trackClassName?: string;
     thumbSize?: number;
+    thumbLabel?: string;
   }
->(({ className, trackClassName, thumbSize = 24, ...props }, ref) => (
+>(({ className, trackClassName, thumbSize = 24, thumbLabel, ...props }, ref) => (
   <SliderPrimitive.Root
     ref={ref}
     data-ui-slider=""
@@ -27,6 +28,7 @@ export const Slider = React.forwardRef<
     </SliderPrimitive.Track>
     <SliderPrimitive.Thumb
       data-ui-slider-thumb=""
+      aria-label={thumbLabel}
       className="block rounded-full border border-border bg-secondary-background shadow-hard-sm cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       style={{ width: thumbSize, height: thumbSize }}
     />

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 104" stroke="#102d46" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <title>Costan.io builder tile</title>
+  <path fill="#fff4d5" d="M43 6Q48 3 53 6L86 25Q91 28 91 34V70Q91 76 86 79L53 98Q48 101 43 98L10 79Q5 76 5 70V34Q5 28 10 25Z"/>
+  <path fill="#ffd572" d="M24 44Q23 59 28 67L20 65L24 87L43 98Q48 101 53 98L72 87L72 65Q75 55 72 43Z"/>
+  <path fill="#e59842" d="M62 61L108 74L64 74Z"/>
+  <path fill="#102d46" stroke="none" d="M42 55a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0M61 54a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0"/>
+  <path fill="#f37a43" d="M22 40Q27 19 47 19Q70 17 75 44L15 48L15 41Z"/>
+  <path fill="none" stroke-width="3" d="M43 26Q34 29 33 37"/>
+</svg>

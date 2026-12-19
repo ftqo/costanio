@@ -30,12 +30,12 @@
 //     sorted by direction index and joined with an underscore: three straights
 //     (`e_w`, `ne_sw`, `nw_se`) and six 120 degree bends (`ne_w`, `e_nw`,
 //     `e_sw`, `w_se`, `ne_se`, `nw_sw`). Four of the eight non-`e_w` shapes are
-//     hand-authored and four are their mirrors (`ne_w`/`e_nw`, `ne_sw`/`nw_se`,
+//     originals and four are their mirrors (`ne_w`/`e_nw`, `ne_sw`/`nw_se`,
 //     `e_sw`/`w_se`, `ne_se`/`nw_sw`); a mirror is real reflected geometry, not
 //     a negative scale, which would flip winding and break the flat-shaded
 //     normals.
 //   * Each of the nine on six terrains: mountains, hills, pasture and swamp
-//     (the four in the reference layout, all hand-made), plus forest and
+//     (the four in the reference layout, all with their own blends), plus forest and
 //     fields, whose tiles are recipe-built (`make compose-tiles`): the
 //     pasture's channel of each shape composed into the shipped forest and
 //     fields tiles.
@@ -47,7 +47,7 @@
 //   * Plus the plain marsh, which carries no channel.
 //
 // 9 x 6 = 54, plus 6 more for the second `e_w` meander, plus 6 sources, plus the
-// marsh: 67 files (47 hand-made, 20 composed). All are on disk, and there is no
+// marsh: 67 files (47 source, 20 composed). All are on disk, and there is no
 // fallback for a missing key: a missing file draws plain terrain rather than a
 // plausible wrong channel, and `rivers.test.ts` asserts the pending set is
 // empty.
@@ -68,7 +68,7 @@ import { TILES } from "../manifest.generated";
 import type { OwnedPlacement } from "./islands";
 
 /**
- * The six terrains a channel is drawn on. The first four are hand-made; forest
+ * The six terrains a channel is drawn on. The first four have their own blends; forest
  * and fields are recipe-built (`make compose-tiles`, art/recipes/): the
  * pasture's channel of each shape composed into the shipped forest and fields
  * tiles, so their mouths match the pasture's exactly.
@@ -342,7 +342,7 @@ const TILE_FAMILY: Partial<Record<Resource, RiverFamily>> = {
   brick: "hills",
   sheep: "pasture",
   swamp: "swamp",
-  // Forest and fields: tiles composed rather than hand-made (see
+  // Forest and fields: tiles composed rather than exported (see
   // RIVER_FAMILIES).
   wood: "forest",
   wheat: "fields",

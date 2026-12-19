@@ -1,7 +1,6 @@
 // The Explorers harbour art, measured off the shipped file.
 //
-// There is no Explorers layer to hold the art against yet, so this pins what
-// the asset promises:
+// The quay and its cargo share four constraints.
 //
 //   1. the quay is an add-on: it stands beside whatever building the player's
 //      piece set draws on the vertex and never draws one itself;
@@ -275,8 +274,7 @@ test("every face is flat-shaded", () => {
 });
 
 test("the family is between 200 and 600 triangles", () => {
-  // 138 faces across three items, a quarter of one tile. Pinned loosely: a
-  // subdivided or bevelled rebuild would be an order of magnitude off.
+  // Include the crane, hook, bollards and both cargo figures in the budget.
   const tris = [...HARBOR.values()].reduce((n, p) => n + p.tris.length, 0);
   expect(tris).toBeLessThan(600);
   expect(tris).toBeGreaterThan(200);

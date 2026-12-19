@@ -36,7 +36,13 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Boat, X } from "@/lib/icons";
-import { canPlaceHarbor, coastEdges, setHarbor, type HarborBrush } from "@/lib/maps/harbors";
+import {
+  harborOnEdge,
+  canPlaceHarbor,
+  coastEdges,
+  setHarbor,
+  type HarborBrush,
+} from "@/lib/maps/harbors";
 import type { Board, BoardTile, Edge, Hex, Resource, MapIssue } from "@/lib/types";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@/lib/linguiRuntime";
@@ -217,12 +223,7 @@ export function DesignEditor({
     other: "# harbours placed.",
   });
   const svgRef = React.useRef<SVGSVGElement>(null);
-  const pz = usePanZoom({
-    svgRef,
-    panButtons: [1, 2],
-    min: BUILDER_MIN_ZOOM,
-    initial: BUILDER_DESIGN_ZOOM,
-  }); // primary paints/drags; middle/right pan
+  const [panning, setPanning] = React.useState(false);
   const [toolMode, setToolMode] = React.useState<ToolMode>(initialTool);
   const [shapeBrush, setShapeBrush] = React.useState<ShapeBrush>("land");
   // The canvas extent: opens at the smallest rectangle that holds the board
@@ -231,6 +232,21 @@ export function DesignEditor({
   const [canvas, setCanvas] = React.useState(() => Math.max(DEFAULT_CANVAS, fitCanvas(board)));
   const fit = fitCanvas(board);
   const size = Math.max(canvas, fit);
+  const pz = usePanZoom({
+    svgRef,
+    primaryPan: panning,
+    panButtons: [1, 2],
+    min: BUILDER_MIN_ZOOM,
+    initial: size === DEFAULT_CANVAS && fit === MIN_CANVAS ? BUILDER_DESIGN_ZOOM : 1,
+  });
+  const resetView = pz.reset;
+  // Only reframing on canvas resize keeps a brush stroke stationary as
+  // the outermost row of land is painted or erased.
+  const previousSize = React.useRef(size);
+  React.useLayoutEffect(() => {
+    if (previousSize.current !== size) resetView();
+    previousSize.current = size;
+  }, [size, resetView]);
   const cells = React.useMemo(() => rectHexes(size), [size]);
   const [layer, setLayer] = React.useState<Layer>("resource");
   const [resTool, setResTool] = React.useState<Resource>("wood");
@@ -366,7 +382,7 @@ export function DesignEditor({
 
   function onPointerDown(e: React.PointerEvent) {
     pz.bind.onPointerDown(e); // middle/right button → pan
-    if (busy) return;
+    if (busy || panning || e.isPrimary === false) return;
     if (toolMode === "harbors") return; // edge clicks handled via onClick on the SVG lines
     if (e.button !== 0) return; // only the primary button paints/drags
     const t = targetAt(e);
@@ -399,6 +415,7 @@ export function DesignEditor({
 
   function onPointerMove(e: React.PointerEvent) {
     pz.bind.onPointerMove(e);
+    if (panning || e.isPrimary === false) return;
     if (toolMode === "harbors") return;
     if (toolMode === "shape") {
       if (!painting.current) return;
@@ -433,6 +450,7 @@ export function DesignEditor({
 
   function onPointerUp(e: React.PointerEvent) {
     pz.bind.onPointerUp(e);
+    if (panning || e.isPrimary === false) return;
     if (toolMode === "shape" || paintMode === "draw") {
       endPaint();
       return;
@@ -459,7 +477,7 @@ export function DesignEditor({
   }
 
   function onHarborEdgeClick(e: Edge) {
-    if (busy) return;
+    if (busy || panning) return;
     // The blocked edges are inert, but a keyboard or programmatic click still
     // must not stack two docks on one hex.
     if (!canPlaceHarbor(board, e)) return;
@@ -475,8 +493,125 @@ export function DesignEditor({
     setToolMode(m);
   }
 
+  // One tab stop for the whole canvas. Keyboard navigation uses the full
+  // viewBox so the active cell stays visible regardless of pointer zoom.
+  const [keyboard, setKeyboard] = React.useState(false);
+  const [cursor, setCursor] = React.useState<Hex>({ q: 0, r: 0 });
+  const [edgeIndex, setEdgeIndex] = React.useState(0);
+  const [swapFrom, setSwapFrom] = React.useState<Hex | null>(null);
+  const instructions = React.useId();
+  const cols = 5 * size;
+  const index = Math.max(
+    0,
+    cells.findIndex((h) => hexKey(h) === hexKey(cursor)),
+  );
+  const active = cells[index];
+  const tile = board.tiles.find((x) => hexKey(x.hex) === hexKey(active));
+  const coast = toolMode === "harbors";
+  const edge =
+    coast && coastalEdges.length ? coastalEdges[edgeIndex % coastalEdges.length] : undefined;
+  const port = edge && board.harbors.find((h) => harborOnEdge(h, edge));
+  const portLabel =
+    port &&
+    HARBOR_BRUSHES.find((b) => b.key === (port.ratio === 3 ? "3:1" : "2:1-" + port.res))?.label();
+  const midpoint = edge && edgeMid(edge, S);
+  const swapping = toolMode === "tiles" && paintMode === "swap";
+  const brush = coast
+    ? HARBOR_BRUSHES.find((b) => b.key === brushKey(harborBrush))?.label()
+    : toolMode === "shape"
+      ? _(SHAPE_BRUSH_LABEL[shapeBrush])
+      : swapping
+        ? _(PAINT_MODE_LABEL.swap)
+        : layer === "resource"
+          ? _(terrainWord(resTool))
+          : numTool;
+  const terrain = !tile
+    ? t`Water`
+    : tile.res === "land"
+      ? _(SHAPE_BRUSH_LABEL.land)
+      : _(terrainWord(tile.res));
+  const position = coast
+    ? edge
+      ? [
+          t`Coast`,
+          (edgeIndex % coastalEdges.length) + 1,
+          "/",
+          coastalEdges.length,
+          canPlaceHarbor(board, edge) ? portLabel : t`Blocked`,
+        ].join(" ")
+      : t`No coast`
+    : [active.q, ",", active.r, terrain, tile?.num || ""].join(" ");
+  function onCanvasKey(event: React.KeyboardEvent<SVGSVGElement>) {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const key = event.key;
+    if (key === "Escape") {
+      setSwapFrom(null);
+      setPanning(false);
+      return;
+    }
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "Enter", " "].includes(key))
+      return;
+    event.preventDefault();
+    setKeyboard(true);
+    if (key === "Home") {
+      setCursor({ q: 0, r: 0 });
+      setEdgeIndex(0);
+      return;
+    }
+    if (key.startsWith("Arrow")) {
+      const delta = key === "ArrowLeft" || key === "ArrowUp" ? -1 : 1;
+      if (coast) {
+        const n = coastalEdges.length;
+        if (n) setEdgeIndex((edgeIndex + n + delta) % n);
+      } else {
+        const horizontal = key === "ArrowLeft" || key === "ArrowRight";
+        const next = index + delta * (horizontal ? 1 : cols);
+        if (cells[next] && (!horizontal || cells[next].r === active.r)) setCursor(cells[next]);
+      }
+      return;
+    }
+    if (busy || panning || event.repeat) return;
+    if (coast) {
+      if (edge) onHarborEdgeClick(edge);
+      return;
+    }
+    lastPaintKey.current = null;
+    if (toolMode === "shape") {
+      shapeBuf.current = board;
+      shapeAt(active);
+    } else if (tile && swapping) {
+      if (!swapFrom) setSwapFrom(active);
+      else {
+        onBoardChange({
+          ...board,
+          tiles: applyDrag({
+            tiles: board.tiles,
+            from: swapFrom,
+            to: active,
+            layer,
+            paintLayer: layer,
+            moved: true,
+            paintRes: resTool,
+            paintNum: numTool,
+          }),
+        });
+        setSwapFrom(null);
+      }
+    } else if (tile) {
+      paintBuf.current = board.tiles;
+      paintAt(active);
+    }
+    lastPaintKey.current = null;
+  }
+
   const tools = (
-    <div className="flex flex-col gap-3">
+    <div
+      data-builder-tools=""
+      className="flex flex-col gap-3"
+      onClickCapture={(event) => {
+        if ((event.target as Element).closest("button")) setPanning(false);
+      }}
+    >
       <div className="bg-secondary-background border border-rim shadow-hard rounded-card p-3.5 flex flex-col gap-2">
         {/* tool mode tabs */}
         <div className="flex gap-1.5">
@@ -484,6 +619,8 @@ export function DesignEditor({
             <button
               key={m}
               data-tooltab={m}
+              aria-pressed={toolMode === m}
+              disabled={busy}
               onClick={() => void chooseTool(m)}
               className={`flex-1 border rounded-base px-3 py-1 text-[12px] font-semibold capitalize ${toolMode === m ? "border-transparent bg-selected text-selected-ink" : "border-line hover:bg-elev"}`}
             >
@@ -502,6 +639,7 @@ export function DesignEditor({
               <span className="text-[12px] font-semibold">{size}</span>
             </div>
             <Slider
+              thumbLabel={t`Canvas size`}
               min={MIN_CANVAS}
               max={MAX_CANVAS}
               step={1}
@@ -516,6 +654,7 @@ export function DesignEditor({
                 <button
                   key={b}
                   data-shapebrush={b}
+                  aria-pressed={!panning && shapeBrush === b}
                   onClick={() => setShapeBrush(b)}
                   className={`flex items-center gap-1.5 border rounded-base px-2 py-1.5 text-[12px] font-semibold ${shapeBrush === b ? "border-transparent bg-selected text-selected-ink" : "border-line hover:bg-elev"}`}
                 >
@@ -535,23 +674,20 @@ export function DesignEditor({
               ))}
             </div>
             {onReset && (
-              // Destructive: a red piece.
               <Button
-                tone="danger"
-                size="field"
+                variant="secondary"
+                size="sm"
                 pill={false}
                 data-shapeaction="reset"
                 onClick={onReset}
                 className="mt-1"
               >
-                <Trans context="map builder, clear the canvas">Reset to a blank map</Trans>
+                <Trans context="map builder, clear the canvas">Reset to default map</Trans>
               </Button>
             )}
             <div className="text-[13px] text-muted leading-[1.45] mt-1">
               <Trans>
-                Paint <b>Land</b> to add tiles and <b>Water</b> to erase them. Blank land is filled
-                by Generate; water that splits the land into separate islands makes it an{" "}
-                <b>Islands</b> map.
+                Drag to paint land. Use Water to erase it. Choose Pan to move the board.
               </Trans>
             </div>
           </>
@@ -566,6 +702,7 @@ export function DesignEditor({
                 <button
                   key={pm}
                   data-paintmode={pm}
+                  aria-pressed={paintMode === pm}
                   onClick={() => setPaintMode(pm)}
                   className={`flex-1 border rounded-base px-3 py-1 text-[12px] font-semibold capitalize ${paintMode === pm ? "border-transparent bg-selected text-selected-ink" : "border-line hover:bg-elev"}`}
                 >
@@ -583,6 +720,7 @@ export function DesignEditor({
                 <button
                   key={r}
                   data-restool={r}
+                  aria-pressed={!panning && layer === "resource" && resTool === r}
                   onClick={() => {
                     setLayer("resource");
                     setResTool(r);
@@ -604,6 +742,7 @@ export function DesignEditor({
                 <button
                   key={n}
                   data-numtool={n}
+                  aria-pressed={!panning && layer === "number" && numTool === n}
                   onClick={() => {
                     setLayer("number");
                     setNumTool(n);
@@ -642,6 +781,7 @@ export function DesignEditor({
                 <button
                   key={b.key}
                   data-harbortool={b.key}
+                  aria-pressed={!panning && brushKey(harborBrush) === b.key}
                   onClick={() => setHarborBrush(b.brush)}
                   className={`flex items-center gap-1.5 border rounded-base px-2 py-1.5 text-[12px] font-semibold capitalize ${brushKey(harborBrush) === b.key ? "border-transparent bg-selected text-selected-ink" : "border-line hover:bg-elev"}`}
                 >
@@ -692,11 +832,32 @@ export function DesignEditor({
           draws them as pieces. */}
       <div
         data-pb-mapcanvas=""
-        className="relative bg-ocean rounded-base overflow-hidden flex items-center justify-center h-[54vh] min-h-90 max-sm:h-[46svh] max-sm:min-h-65 squat:h-[calc(100svh-5.5rem)] squat:min-h-50"
+        className="relative bg-ocean rounded-base overflow-hidden flex items-center justify-center h-[54vh] min-h-90 max-[760px]:h-[37svh] max-[760px]:min-h-48 squat:h-[calc(100svh-5.5rem)] squat:min-h-50"
       >
+        <button
+          type="button"
+          data-pan-tool=""
+          aria-pressed={panning}
+          onClick={() => setPanning(!panning)}
+          className="absolute left-3 top-3 z-10 rounded-full px-3 py-2 text-xs font-semibold"
+        >
+          <Trans>Pan</Trans>
+        </button>
         <svg
           ref={svgRef}
-          viewBox={vb.str}
+          tabIndex={0}
+          role="application"
+          aria-label={t`Map editor`}
+          aria-describedby={instructions}
+          onFocus={(event) => setKeyboard(event.currentTarget.matches(":focus-visible"))}
+          onBlur={() => {
+            setKeyboard(false);
+            setSwapFrom(null);
+          }}
+          onKeyDown={onCanvasKey}
+          onPointerDownCapture={() => setKeyboard(false)}
+          data-panning={panning}
+          viewBox={keyboard ? [vb.x - S, vb.y - S, vb.w + S * 2, vb.h + S * 2].join(" ") : vb.str}
           className={`block w-full h-full select-none touch-none ${dragVis && toolMode === "tiles" ? "cursor-grabbing" : ""}`}
           onContextMenu={(e) => e.preventDefault()}
           onPointerDown={onPointerDown}
@@ -705,11 +866,14 @@ export function DesignEditor({
           onPointerLeave={() => {
             if (toolMode === "shape" || paintMode === "draw") endPaint();
           }}
-          onPointerCancel={() => {
-            if (toolMode === "shape" || paintMode === "draw") endPaint();
+          onPointerCancel={(e) => {
+            pz.bind.onPointerCancel(e);
+            endPaint();
+            drag.current = null;
+            setDragVis(null);
           }}
         >
-          <g transform={pz.transform}>
+          <g transform={keyboard ? undefined : pz.transform}>
             {/* The water cells: a faint outline over the ocean so the whole
                 canvas is visible and, in shape mode, paintable. */}
             {cells.map((hex) =>
@@ -1008,6 +1172,29 @@ export function DesignEditor({
                   </g>
                 );
               })()}
+            {keyboard && (
+              <g pointerEvents="none" fill="none" stroke="currentColor">
+                {["white", "var(--color-ink)"].map((color, i) =>
+                  midpoint ? (
+                    <circle
+                      key={color}
+                      cx={midpoint.x}
+                      cy={midpoint.y}
+                      r={15}
+                      stroke={color}
+                      strokeWidth={i ? 5 : 10}
+                    />
+                  ) : (
+                    <polygon
+                      key={color}
+                      points={hexPolygon(active, S)}
+                      stroke={color}
+                      strokeWidth={i ? 5 : 10}
+                    />
+                  ),
+                )}
+              </g>
+            )}
           </g>
         </svg>
         <ZoomControls
@@ -1018,6 +1205,20 @@ export function DesignEditor({
         />
       </div>
 
+      <div id={instructions} className={keyboard ? "text-xs font-semibold" : "sr-only"}>
+        {panning ? (
+          <Trans>Escape to exit Pan</Trans>
+        ) : (
+          <Trans>Arrows to move · Enter to apply · Home to center</Trans>
+        )}
+        <div aria-live="polite">
+          {keyboard && (
+            <>
+              {brush} · {position} {swapFrom && <Trans>Select the second tile</Trans>}
+            </>
+          )}
+        </div>
+      </div>
       {/* Tool controls: into the sidebar slot when provided, else inline. */}
       {/* Inline, the tool panel keeps a gap from the canvas rather than
           fusing to its foot. */}

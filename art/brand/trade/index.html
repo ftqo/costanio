@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costan.io · The trade</title>
+<style>
+@font-face{font-family:Fraunces;src:url('../../../frontend/public/fonts/fraunces-700.woff2')}
+@font-face{font-family:Sans;src:url('../../../frontend/public/fonts/dmsans-v2-latin.woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#edf6ff;color:#102d46;font:16px Sans,system-ui}
+main{max-width:1460px;margin:auto;padding:24px}
+header,nav,figcaption,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,figcaption{justify-content:space-between}
+h1,b{font:32px Fraunces;margin:0}
+b{font-size:20px}
+nav{position:sticky;z-index:2;top:0;padding:14px 0;background:#edf6ff}
+button,select{font:inherit;padding:7px 14px;background:white;color:inherit;border-radius:20px;border:1px solid #bdd4ed;cursor:pointer}
+button[aria-pressed=true]{background:#125abd;color:white;border-color:transparent}
+a{color:#125abd;text-underline-offset:4px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+figure{margin:0;border-radius:15px;overflow:hidden;background:white}
+figcaption{padding:10px 16px}
+figure>a{position:relative;display:block}
+.art{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.banner .art{aspect-ratio:680/240}
+span{font:3.5cqw Fraunces;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#102d46;letter-spacing:-.05em;gap:.15em}
+figure{container-type:inline-size}
+figure:nth-child(2) span,figure:nth-child(4) span,figure:nth-child(6) span{transform:translateY(-15%)}
+figure:nth-child(3) span{transform:translateX(3%);font-size:3cqw}
+figure:nth-child(5) span,figure:nth-child(8) span{transform:translateX(-3%);font-size:3.3cqw}
+figure:nth-child(9) span{transform:translate(-6%,-20%);font-size:3.2cqw}
+figure:nth-child(6) span{transform:translate(-2%,-15%);font-size:3.25cqw}
+figure:nth-child(5) span{transform:translate(-3%,10%);font-size:3.2cqw}
+figure:nth-child(10) span{transform:translateY(-18%)}
+.banner figure:is(:first-child,:nth-child(7),:nth-child(9)) .art{object-position:50% 26%}
+span img{height:1.26em}
+[hidden]{display:none!important}
+@media(max-width:720px){section{grid-template-columns:1fr}main{padding:12px}nav{font-size:14px}}
+.print nav,.print aside,.print header{display:none}
+.print section{gap:14px}
+.print figcaption{padding:8px 14px}
+.print b{font-size:18px}
+</style>
+<main>
+<header><h1>The trade</h1><a href="../marks/index.html">Compare the logos</a></header>
+<nav aria-label="Preview">
+<button aria-pressed="true">Full image</button><button aria-pressed="false">Banner crop</button>
+<select aria-label="Wordmark preview"><option value="">No logo</option><option value="../../../frontend/public/favicon.svg">A · Harvest</option><option value="../marks/builder.svg">B · Builder</option><option value="../marks/tile.svg">C · Builder tile</option></select>
+</nav>
+<section></section>
+</main>
+<script>
+const gallery=document.querySelector('section'),select=document.querySelector('select')
+const names=['King of bricks','Buried','Special delivery','The fortress','Heavy cargo','The window','Balancing act','The seesaw','One big brick','Counteroffer']
+names.forEach((name,i)=>{
+ const id=String(i+1).padStart(2,'0')
+ gallery.insertAdjacentHTML('beforeend','<figure><a href="'+id+'.png"><img class="art" alt="'+name+'" src="'+id+'.png"><span hidden><img alt="">COSTAN.IO</span></a><figcaption><b>'+id+' · '+name+'</b><aside><a href="'+id+'.png">PNG</a><a href="sources/'+id+'.kra">Krita</a></aside></figcaption></figure>')
+})
+const buttons=document.querySelectorAll('button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ gallery.classList.toggle('banner',i===1)
+ buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+})
+select.onchange=()=>document.querySelectorAll('span').forEach(item=>{
+ item.hidden=!select.value
+ if(select.value)item.querySelector('img').src=select.value
+})
+</script>
+</html>

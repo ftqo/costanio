@@ -122,15 +122,6 @@ img.hud-card-frame {
   color: var(--pb-navy);
 }
 
-/* Empty hand: one back, in the disabled grey, opaque. The fade is an inline
-   style. */
-.hud-fan[style*="opacity"] {
-  opacity: 1 !important;
-}
-.hud-fan[style*="opacity"] > i {
-  background: var(--pb-disabled);
-}
-
 /* An award this seat does not hold: muted print on the well, not a faded
    copy on nothing. */
 span[data-held="false"].rounded-md {
@@ -361,10 +352,6 @@ button[data-empty="true"] .hud-card-badge {
 .hud-root .hud-chip[data-hot="true"] > span,
 .hud-chip[data-hot="true"] > span:last-child {
   color: #ffffff;
-}
-.hud-chip[data-hot="true"] .hud-fan > i {
-  background: #ffffff;
-  box-shadow: 0 0 0 1px var(--pb-red);
 }
 
 /* ---------------------------------------------------------------------------

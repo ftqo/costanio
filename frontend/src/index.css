@@ -767,6 +767,21 @@
   border-color: var(--color-border);
   margin-inline: -14px;
 }
+/* An open navigation menu must clear the target prompt (40) and dock
+   (30), while blocking game dialogs (50) still take precedence. */
+.hud-layer:has(.hud-top-row [data-ui-menu]) {
+  z-index: 45;
+}
+.hud-top-row:has([data-ui-menu]) {
+  z-index: 40;
+}
+.hud-top-row [data-ui-menu] {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+}
+.hud-score-dot {
+  background: var(--pc);
+}
 .hud-root [data-ui-menu-trigger].border {
   border-width: 3px;
   box-shadow: none;
@@ -2024,37 +2039,6 @@
   /* The score: a numeral with its unit, no pill. */
   .hud-vp {
     color: var(--hud-ink);
-  }
-  /* The fan of card backs that stands for a hand's size. */
-  .hud-fan {
-    position: relative;
-    display: inline-block;
-    width: 18px;
-    height: 16px;
-    flex: none;
-  }
-  .hud-fan > i {
-    position: absolute;
-    left: 5px;
-    top: 1px;
-    width: 9px;
-    height: 13px;
-    border-radius: 2px;
-    background: var(--card-back);
-    box-shadow: 0 0 0 1px var(--card-back-rim);
-    transform-origin: 50% 100%;
-  }
-  .hud-fan > i:nth-child(1) {
-    transform: rotate(-20deg) translateX(-2px);
-  }
-  .hud-fan > i:nth-child(2) {
-    transform: rotate(-7deg);
-  }
-  .hud-fan > i:nth-child(3) {
-    transform: rotate(7deg);
-  }
-  .hud-fan > i:nth-child(4) {
-    transform: rotate(20deg) translateX(2px);
   }
   /* The one filled button in the HUD. */
   .hud-primary {
@@ -4211,9 +4195,6 @@
 }
 .hud-deck-band {
   box-shadow: none;
-}
-.hud-fan > i {
-  box-shadow: 0 0 0 1px var(--pb-edge);
 }
 /* Build tiles: the selected one changes fill, no ring. */
 .hud-tile::before {

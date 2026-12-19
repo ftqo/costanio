@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Little Wool" stroke-linejoin="round" stroke-linecap="round">
+  <title>Little Wool</title>
+  <path fill="none" d="M26 63L21 84M49 67L56 86M64 64L72 81" stroke="#122F4B" stroke-width="8"/>
+  <path fill="#FFFAE9" d="M19 43C8 27 24 15 36 21C43 6 63 9 67 24C83 20 90 39 80 49C88 66 68 77 56 70C50 84 30 81 27 70C7 75 1 52 19 43Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#122F4B" d="M60 37Q74 25 82 43L95 57Q100 72 83 74Q56 74 56 49Z" stroke="none" stroke-width="0"/>
+  <path fill="#122F4B" d="M64 41Q55 28 40 37Q44 52 62 49" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="76" cy="47" r="3.7" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <path fill="none" d="M87 63l2 -1" stroke="#FF7859" stroke-width="4"/>
+  <path fill="none" d="M18 53q-1 6 6 7" stroke="#FFBE45" stroke-width="4"/>
+</svg>

@@ -516,7 +516,7 @@ function ProgressTile({ card: id, playable = true }: { card: string; playable?: 
           role="img"
           aria-label={deck.aria}
           className="hud-deck-band"
-          style={{ background: deck.color }}
+          style={{ background: deck.band }}
         />
       )}
       <CardFace
@@ -577,7 +577,7 @@ function KnightsCardGroups() {
                 role="img"
                 aria-label={PROGRESS_DECK_LOOK[d].aria}
                 className="hud-deck-band"
-                style={{ background: PROGRESS_DECK_LOOK[d].color }}
+                style={{ background: PROGRESS_DECK_LOOK[d].band }}
               />
             </span>
           </State>

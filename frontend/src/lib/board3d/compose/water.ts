@@ -1,7 +1,7 @@
 // Bodies of water: a swamp's pools, a pasture's pond. A pool is a flat water
 // sheet with its bowl and a rim of moss, and it reads as a pool because the
 // ground meets it: tucked up to the rim at the edge and down under the water
-// inside. The hand-made tile shaped that ground for the pool's original spot.
+// inside. The source tile shaped that ground for the pool's original spot.
 //
 // So a water body moves rigid (re-draping vertex by vertex would warp the
 // level sheet), at a water level set from the ground it lands on, and its
@@ -15,7 +15,7 @@
 //          level sheet over sloping ground is cut along a contour).
 //   OPEN   more than a shore's width inside the water, the ground goes under
 //          the water line, so the water shows.
-//   FILL   where a pool left, the dip the hand-made ground had for it is
+//   FILL   where a pool left, the dip the source ground had for it is
 //          filled to the surrounding ground.
 //
 // A spot needing the ground moved more than MAX_CARVE (a steep slope) does not

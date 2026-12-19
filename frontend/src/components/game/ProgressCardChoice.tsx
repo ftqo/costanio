@@ -53,7 +53,7 @@ export function ProgressCardChoice({
             role="img"
             aria-label={deck.aria}
             className="hud-deck-band"
-            style={{ background: deck.color }}
+            style={{ background: deck.band }}
           />
         )}
         {/* Blank until the face loads: the name and effect are the button's

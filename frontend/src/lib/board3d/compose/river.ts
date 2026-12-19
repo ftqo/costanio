@@ -1,6 +1,6 @@
 // Compose a river channel into a base tile.
 //
-// The channel comes from a hand-made river tile (the template): its cut,
+// The channel comes from a source river tile (the template): its cut,
 // water, wet margin, mouth shingle and the stones and reeds along it. The
 // template's river is faceted (art/README.md, "The faceted re-cut"): its
 // channel is the ground's own 631-point lattice, lowered by distance from the
@@ -73,7 +73,7 @@ export const CHIP_APRON = 1.07;
 export const CHIP_APRON_Y = 0.247;
 /**
  * A river tile's face budget: `riverArt.test.ts`'s ceiling for every river
- * tile, hand-made or not (the headwaters are 4162-4216).
+ * tile, composed or not (the headwaters are 4162-4216).
  */
 export const RIVER_TRI_BUDGET = 4600;
 /** A base prop vertex this close to the channel drops its part. */

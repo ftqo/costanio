@@ -72,12 +72,9 @@ const BOARD_PACE = {
 export const ROBBER_TRAVEL: TravelSpec = { ...BOARD_PACE, arcMin: 0.85, arcMax: 1.8 };
 
 /**
- * The merchant: a stall 1.085 units tall drawn at 1.5, so 1.63 units, 0.72 of
- * the robber.
- *
- * Same pace, landing and distance-to-arc ratio, so an adjacent hop arcs to the
- * same height as the robber's. Only the two bounds are scaled by 0.72, since
- * at the extremes the arc tracks the piece's size rather than the distance.
+ * The merchant keeps the original travel arc after resizing the model.
+ * Its bounds are about 72% of the robber's. Adjacent hops share the same
+ * pace, landing and distance-to-arc ratio.
  */
 export const MERCHANT_TRAVEL: TravelSpec = { ...BOARD_PACE, arcMin: 0.62, arcMax: 1.3 };
 

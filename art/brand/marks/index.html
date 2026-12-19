@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costan.io · Logo studies</title>
+<style>
+@font-face{font-family:Fraunces;src:url('../../../frontend/public/fonts/fraunces-700.woff2')}
+@font-face{font-family:Sans;src:url('../../../frontend/public/fonts/dmsans-v2-latin.woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#edf6ff;color:#102d46;font:16px Sans,system-ui}
+main{max-width:1100px;margin:auto;padding:3vw}
+header,article{display:grid;grid-template-columns:20% 51% 19% 10%;align-items:center}
+header{color:#44627d;padding:0 3%;font-size:14px}
+article{background:white;border-radius:18px;padding:3%;margin:14px 0}
+b{display:flex;align-items:center;gap:.17em;font:clamp(18px,5.65vw,62px) Fraunces;letter-spacing:-.048em}
+b img{height:1.22em}
+small{display:flex;align-items:center;gap:15px}
+i{display:grid;place-items:center;background:#cfebff;width:72px;height:72px;border-radius:18px}
+i img{height:56px}
+@media(max-width:700px){header{display:none}article{grid-template-columns:1fr auto;row-gap:16px;padding:6%}b{font-size:8vw}b,small{grid-column:1}i{grid-column:2;grid-row:2}i img{height:40px}i{height:52px;width:52px}}
+</style>
+<main>
+<header><span>Logo study</span><span>Wordmark</span><span>32 · 24 · 16 px</span><span>App icon</span></header>
+</main>
+<script>
+for(const [name,file] of [['A · Harvest','../../../frontend/public/favicon.svg'],['B · Builder','builder.svg'],['C · Builder tile','tile.svg']]){
+const img=h=>'<img alt="" src="'+file+'" '+(h?'height="'+h+'"':'')+'>'
+document.querySelector('main').insertAdjacentHTML('beforeend','<article><span>'+name+'</span><b>'+img()+'COSTAN.IO</b><small>'+[32,24,16].map(img).join('')+'</small><i>'+img()+'</i></article>')
+}
+</script>
+</html>

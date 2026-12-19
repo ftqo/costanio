@@ -1917,7 +1917,7 @@ export function Game() {
    */
   const handTap = useTapOnly();
   /**
-   * The card the player is reading, on a screen that cannot hover. Holds the
+   * The card the player is reading in the enlarged preview. Holds the
    * resolved sheet, so the reason ladder and commit closure are computed once
    * with the tile's other facts. See components/game/CardSheet.
    */
@@ -2888,6 +2888,7 @@ export function Game() {
     read: () => {
       const el = railRef.current;
       if (!el || typeof ResizeObserver === "undefined") return SKIP;
+      if (squat) return quantiseFrac(topRowH / (window.innerHeight || 1));
       if (wideLayout) return 0;
       const h = window.innerHeight || 1;
       // Quantised like railFrac: this feeds the camera, and a raw float would
@@ -2896,16 +2897,15 @@ export function Game() {
     },
     write: setTopFrac,
     observe: railRef,
-    deps: [wideLayout, railEl],
+    deps: [wideLayout, railEl, squat, topRowH],
   });
 
   // The band a target prompt takes off the top of the board while one is up.
   //
   // The prompt is a pill 96px down, which at desktop size covers the board's
   // top row. It reports its element (see `promptSlot`), and while mounted its
-  // bottom edge counts as top chrome: the board recentres below it at the same
-  // zoom (a changed dead band never moves the camera; see Board3D) and returns
-  // when it closes.
+  // bottom edge counts as top chrome. In portrait Board3D fits an untouched
+  // camera to the remaining space.
   const [promptEl, setPromptEl] = React.useState<HTMLElement | null>(null);
   React.useEffect(() => {
     promptSlot.set = setPromptEl;
@@ -2914,31 +2914,7 @@ export function Game() {
     };
   }, []);
   const [promptFrac, setPromptFrac] = React.useState(0);
-  React.useLayoutEffect(() => {
-    if (!promptEl) {
-      setPromptFrac(0);
-      return;
-    }
-    // Only where the band is a small part of the screen. On a sideways phone
-    // reserving it as well as the dock would shrink the board too far, so the
-    // pill covering a top row is the smaller cost.
-    const measure = () => {
-      const frac = quantiseFrac(
-        promptEl.getBoundingClientRect().bottom / (window.innerHeight || 1),
-      );
-      const short = (window.innerHeight || 0) < SHORT_SCREEN_PX;
-      setPromptFrac(!short && frac <= PROMPT_RESERVE_MAX ? frac : 0);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    ro?.observe(promptEl);
-    return () => {
-      window.removeEventListener("resize", measure);
-      ro?.disconnect();
-    };
-  }, [promptEl]);
-
+  const [railOffset, setRailOffset] = React.useState(0);
   // Where a target prompt stands on a sideways phone: over the top of the seat
   // rail's column (see SQUAT_PROMPT), passed as CSS variables on the root.
   const [squatPromptBox, setSquatPromptBox] = React.useState<Record<string, string> | null>(null);
@@ -3082,6 +3058,31 @@ export function Game() {
     seatStripH,
     barbAcrossH,
   });
+  React.useLayoutEffect(() => {
+    if (!promptEl) {
+      setPromptFrac(0);
+      setRailOffset(0);
+      return;
+    }
+    // The landscape prompt shares the left rail, so it consumes column
+    // height. The portrait prompt occupies the top of the board instead.
+    const measure = () => {
+      setRailOffset(squat ? promptEl.offsetHeight + 8 : 0);
+      const frac = quantiseFrac(
+        promptEl.getBoundingClientRect().bottom / (window.innerHeight || 1),
+      );
+      setPromptFrac(squat ? 0 : Math.min(frac, 0.42));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    ro?.observe(promptEl);
+    return () => {
+      window.removeEventListener("resize", measure);
+      ro?.disconnect();
+    };
+  }, [promptEl, squat, topRowH, seatStripH, barbAcrossH]);
+
   // The same condition places a standing offer above the dock (`bottomRowH`);
   // on a sideways phone it hangs from the top row. See FLOATING_OFFER_POS.
   const floatBottom = promptTop === null || !(bottomRowH > 0) ? null : bottomRowH;
@@ -5525,7 +5526,6 @@ export function Game() {
   if (bankReachable && !bankAtTop && !yieldToTrade) {
     dockPanels.push({
       key: "table",
-      // Phosphor, like every other orb, so it looks the same on every platform.
       icon: <Bank weight="bold" size={16} />,
       title: t`Bank & table status`,
       anchorRef: bankAnchor,
@@ -5573,6 +5573,23 @@ export function Game() {
     });
   }
 
+  const tableInfo = (
+    <>
+      <span className="text-[12px] font-semibold">{rulesetLabel(view.config.ruleset)}</span>
+      {/* The target the reader is playing to, which may differ from
+                    the table's: the old boot adds one to its holder's threshold
+                    (the engine's WinThresholdDelta). Shown here, by the number
+                    it changes, not near the VP chips where it would read as a
+                    point. */}
+      <span className="hud-lab">
+        {iHoldBoot ? (
+          <Trans id="hud.targetWithBoot">to {bootTargetVp} (the old boot)</Trans>
+        ) : (
+          <Trans>to {targetVp}</Trans>
+        )}
+      </span>
+    </>
+  );
   const screen = (
     // The 3D scene owns the whole viewport and the chrome floats over it.
     // `fixed inset-0` lets the board run corner to corner; nothing below is in
@@ -5704,29 +5721,21 @@ export function Game() {
             <>
               {/* The hamburger is always here, so the nav is reachable from a
               game at every width; the wordmark joins it when there is room. */}
-              <HamburgerMenu />
+              <HamburgerMenu>
+                <div className="flex items-center gap-2 px-3 py-2 sm:hidden squat:flex">
+                  {tableInfo}
+                </div>
+              </HamburgerMenu>
               {/* The wordmark and ruleset chip are hidden below 720px so the
               turn pill gets the full row. Both pills spell out the GLASS
               material by hand (they are rounded-full) and omit
               `backdrop-blur-md`, as GLASS does; see HudLayer. */}
               <BrandPill className="hud-surf hidden min-[720px]:inline-block squat:hidden shrink-0 rounded-full px-3 sm:px-4 py-1.5 text-[14px] sm:text-[16px] font-extrabold tracking-[1px] [font-family:'Baloo_2',sans-serif]" />
-              <div className="hud-surf hidden sm:flex rounded-full px-3.5 py-1.5 items-center gap-2">
-                <span className="text-[12px] font-semibold">
-                  {rulesetLabel(view.config.ruleset)}
-                </span>
-                {/* The target the reader is playing to, which may differ from
-                    the table's: the old boot adds one to its holder's threshold
-                    (the engine's WinThresholdDelta). Shown here, by the number
-                    it changes, not near the VP chips where it would read as a
-                    point. */}
-                <span className="hud-lab">
-                  {iHoldBoot ? (
-                    <Trans id="hud.targetWithBoot">to {bootTargetVp} (the old boot)</Trans>
-                  ) : (
-                    <Trans>to {targetVp}</Trans>
-                  )}
-                </span>
-              </div>
+              {!squat && (
+                <div className="hud-surf hidden sm:flex rounded-full px-3.5 py-1.5 items-center gap-2">
+                  {tableInfo}
+                </div>
+              )}
               {/* Table-level actions live here rather than in the profile menu:
               these are one-tap things players look for. */}
               {resultsButton && (
@@ -6086,10 +6095,9 @@ export function Game() {
         <HudCluster
           ref={attachRail}
           at="top-left"
-          // `paddingTop: 0`: `topRowH` already includes the top row's bottom
-          // padding, so the cluster's own would double it. Inline so it beats
-          // INSET_PAD's arbitrary property regardless of rule order.
-          style={{ paddingTop: 0, ...(topRowH ? { top: topRowH } : null) }}
+          // Keep the cluster anchored to the header for prompt measurement.
+          // Only the roster within it moves down when the prompt opens.
+          style={{ paddingTop: railOffset, ...(topRowH ? { top: topRowH } : null) }}
         >
           <SeatRail
             /* The rail reads the live view itself per seat, so one player's
@@ -6108,7 +6116,7 @@ export function Game() {
                padding, so adding the rail's own would double it. The gap left
                is the row's top padding, as for every other cluster. */
             bottomInset={squat ? 0 : lgUp ? bottomRowH : undefined}
-            top={topRowH}
+            top={topRowH + railOffset}
           />
         </HudCluster>
 
@@ -7694,8 +7702,7 @@ export function Game() {
                                 </Tip>
                               );
                             })}
-                            {myKnights?.progress?.map((card, i, all) => {
-                              const stackProgress = all.length >= 3;
+                            {myKnights?.progress?.map((card, i) => {
                               // Pre-roll only Alchemist is legal; the rest need the
                               // roll (engine ErrMustRoll). A board-targeting card
                               // also needs the server to offer a target, or arming
@@ -7713,9 +7720,7 @@ export function Game() {
                               // "not your turn").
                               const reason = playable ? null : progressPlayableReason(card, view);
                               // Deck of origin, as a stripe along the card's top
-                              // edge in that deck's commodity colour (cloth / coin
-                              // / papyrus); nothing else on the card says whether
-                              // it came from Trade, Politics or Science.
+                              // edge, matching the Trade, Politics or Science fan.
                               const deck = progressDeckLook(card);
                               return (
                                 <Tip
@@ -7735,52 +7740,31 @@ export function Game() {
                                   <button
                                     type="button"
                                     {...handTap}
-                                    aria-disabled={!playable}
+                                    data-progress-card={card}
+                                    aria-haspopup="dialog"
                                     aria-label={((named: string) =>
                                       reason ? t`${named}, can't play: ${reason}` : named)(
                                       progressCardName(card),
                                     )}
-                                    onClick={
-                                      noHover
-                                        ? () =>
-                                            setCardSheet({
-                                              slot: playedCardSlot("progress", card),
-                                              title: progressCardName(card),
-                                              text: progressCardHint(card) ?? undefined,
-                                              note: reason,
-                                              action: {
-                                                label: t({
-                                                  message: "Play",
-                                                  context: "play this card now",
-                                                }),
-                                                onAct: () =>
-                                                  playProgress(card, progressInput(card)),
-                                              },
-                                              onClose: () => setCardSheet(null),
-                                            })
-                                        : playable
-                                          ? () => playProgress(card, progressInput(card))
-                                          : undefined
+                                    onClick={() =>
+                                      setCardSheet({
+                                        slot: playedCardSlot("progress", card),
+                                        title: progressCardName(card),
+                                        text: progressCardHint(card) ?? undefined,
+                                        note: reason,
+                                        action: playable
+                                          ? {
+                                              label: t({
+                                                message: "Play",
+                                                context: "play this card now",
+                                              }),
+                                              onAct: () => playProgress(card, progressInput(card)),
+                                            }
+                                          : undefined,
+                                        onClose: () => setCardSheet(null),
+                                      })
                                     }
-                                    className={cn(
-                                      // `isolate` keeps the deck band's z-index
-                                      // inside its card, so a stacked
-                                      // neighbour's band cannot draw over the
-                                      // lifted (z-index 5) card.
-                                      "hud-card-frame relative isolate overflow-hidden w-11 h-[64px] sm:w-[68px] sm:h-[96px] squat:w-11 squat:h-[64px] flex items-center justify-center text-center bg-panel text-[9px] sm:text-[10px] font-extrabold leading-[1.05] transition-transform",
-                                      playable ? "hud-lift cursor-pointer" : "cursor-default",
-                                      // A long progress hand stacks: from the
-                                      // third card on, each tucks under the one
-                                      // before, leaving its deck band and the
-                                      // left of its face showing, so five cards
-                                      // take the width of three. Pointer or
-                                      // focus lifts a card to the front
-                                      // (hud-lift). Not on a sideways phone,
-                                      // whose column wraps.
-                                      stackProgress &&
-                                        i > 0 &&
-                                        "-ml-[22px] sm:-ml-[28px] squat:ml-0",
-                                    )}
+                                    className="hud-card-frame relative isolate shrink-0 overflow-hidden w-11 h-[64px] sm:w-[68px] sm:h-[96px] squat:w-11 squat:h-[64px] flex items-center justify-center text-center bg-panel text-[9px] sm:text-[10px] font-extrabold leading-[1.05] transition-transform hud-lift cursor-pointer"
                                   >
                                     {/* The deck band sits above the face and is
                                   never greyed: an unplayable card still shows
@@ -7790,7 +7774,7 @@ export function Game() {
                                         role="img"
                                         aria-label={deck.aria}
                                         className="hud-deck-band"
-                                        style={{ background: deck.color }}
+                                        style={{ background: deck.band }}
                                       />
                                     )}
                                     {/* The baked face, blank until it loads; the
@@ -10427,14 +10411,6 @@ function resName(idx: number) {
   return RES_NAMES[idx];
 }
 
-/** The deepest a target prompt may reach, as a fraction of the screen, and still be framed around. */
-const PROMPT_RESERVE_MAX = 0.2;
-/**
- * Below this height (a phone held sideways) the prompt is never framed around;
- * it sits under the turn banner instead (`TargetPrompt`), and the board keeps
- * what the dock leaves it. Matches the `lg` shape arm.
- */
-const SHORT_SCREEN_PX = 600;
 /** The prompt's one button: compact on a desktop, 40px tall on a phone either way up. */
 const PROMPT_BUTTON = "h-7 px-3 text-[12px] max-sm:min-h-10 squat:min-h-10";
 /**

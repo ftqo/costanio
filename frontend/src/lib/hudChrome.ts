@@ -613,7 +613,7 @@ export const TRADE_PANEL_RAIL =
  * buttons. 44px from lg, where the rail is a tall column; 20px below, where the
  * rail is a row and height comes out of the board.
  *
- * Sized in CSS, not Phosphor's `size` prop: the prop writes width/height
+ * Sized in CSS, not the icon's `size` prop: the prop writes width/height
  * attributes, which a CSS rule overrides, so leave it off or the two disagree.
  */
 export const TRADE_RAIL_ICON = "size-5 lg:size-11";

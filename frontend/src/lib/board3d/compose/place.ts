@@ -172,7 +172,7 @@ export function latticeSnap(points: [number, number][]): (places: Place[]) => Pl
     for (const dx of [-1, 0, 1])
       for (const dz of [-1, 0, 1]) on.add(key(x + dx / 500, z + dz / 500));
   // Only a pool that is on the lattice where it was authored is held to it;
-  // a hand-drawn test pool moves exactly as its spot says.
+  // a test pool moves exactly as its spot says.
   const onLattice = (c: Cluster) => {
     let n = 0,
       hit = 0;

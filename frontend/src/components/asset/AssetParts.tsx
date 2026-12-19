@@ -73,12 +73,8 @@ export function ResIcon({
 }
 
 /**
- * A good's picture at icon size, by id (`rivercoin`, `gold`, `fish`...).
- *
- * A good whose render is baked into the pack draws that image, and nothing
- * while it loads. A good with no slot in the pack draws `fallback`, which for
- * it is the only art there is (the HUD glyph), not a stand-in. See
- * lib/resourceArt.
+ * Keep the existing HUD symbol visible while the illustration loads or if
+ * the asset pack lacks this good. A delayed image must not hide a currency.
  */
 export function GoodIcon({
   id,
@@ -93,7 +89,14 @@ export function GoodIcon({
 }) {
   const slot = goodIconSlot(id);
   if (!slot) return <>{fallback}</>;
-  return <ResIcon slot={slot} size={size} className={className ?? "object-contain"} />;
+  return (
+    <ResIcon
+      slot={slot}
+      size={size}
+      fallback={fallback}
+      className={className ?? "object-contain"}
+    />
+  );
 }
 
 // Card face. Nothing is drawn until the face has loaded; `fallback` is only for

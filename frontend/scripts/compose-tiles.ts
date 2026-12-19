@@ -1,4 +1,4 @@
-// Compose recipe-built tiles out of hand-authored components.
+// Compose recipe-built tiles out of source components.
 //
 //     make compose-tiles                              # write, then compress
 //     node scripts/compose-tiles.ts                   # write only (uncompressed)

@@ -120,18 +120,8 @@ const COMMON_MODELS = [
 ];
 
 /**
- * An alternative merchant stall that nothing draws.
- *
- * `trader.glb` is the funfair kiosk in use. `trader_v2.glb` is the same stall
- * rebuilt in the house style (`Trader2_merchant_*`, five materials, 1.095 tall,
- * level with a knight). It is in no `*_MODELS` list, so no board fetches it;
- * naming it here satisfies `loader.test.ts`'s check that every shipped model is
- * named in hand-written source.
- *
- * To use it, swap it for `trader.glb` in `COMMON_MODELS` and set
- * `MERCHANT_PREFIX` (`layers/knights.ts`) to `"Trader2_merchant"`. It follows
- * the same contract: base at y = 0, on a hex centre at `MODULE_SCALE.merchant`,
- * clear of the chip socket.
+ * Archived stall for comparison. V1 draws at 1.0, V2 was designed for 1.5.
+ * Tests check the chip clearance at both sizes. No board fetches V2.
  */
 export const TRADER_CANDIDATE = "trader_v2.glb";
 

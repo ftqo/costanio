@@ -411,15 +411,7 @@ function DevTile({
   );
 }
 
-function ProgressTile({
-  card: id,
-  playable = true,
-  tucked,
-}: {
-  card: string;
-  playable?: boolean;
-  tucked?: boolean;
-}) {
+function ProgressTile({ card: id, playable = true }: { card: string; playable?: boolean }) {
   const deck = progressDeckLook(id);
   return (
     <button
@@ -428,7 +420,7 @@ function ProgressTile({
       className={cn(
         PROGRESS_FRAME,
         playable ? "hud-lift cursor-pointer" : "cursor-default",
-        tucked && "-ml-[22px] sm:-ml-[28px] squat:ml-0",
+        "shrink-0",
       )}
     >
       {deck && (
@@ -436,7 +428,7 @@ function ProgressTile({
           role="img"
           aria-label={deck.aria}
           className="hud-deck-band"
-          style={{ background: deck.color }}
+          style={{ background: deck.band }}
         />
       )}
       <CardFace
@@ -536,12 +528,12 @@ function CardGroups() {
         <State label="can't play (grey face, band kept)">
           <ProgressTile card="warlord" playable={false} />
         </State>
-        <State label="stacked hand of 4 (each tucked under the last)">
+        <State label="four progress cards at full width">
           <span className="flex items-center">
             <ProgressTile card="alchemist" />
-            <ProgressTile card="spy" tucked />
-            <ProgressTile card="medicine" tucked />
-            <ProgressTile card="wedding" tucked playable={false} />
+            <ProgressTile card="spy" />
+            <ProgressTile card="medicine" />
+            <ProgressTile card="wedding" playable={false} />
           </span>
         </State>
       </Group>

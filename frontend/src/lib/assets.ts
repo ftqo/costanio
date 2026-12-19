@@ -117,6 +117,8 @@ export const SLOTS: SlotDef[] = [
 
 export type SlotId = (typeof SLOTS)[number]["id"];
 
+declare const __ART_VERSIONS__: Readonly<Record<string, string>>;
+
 const BY_ID = new Map(SLOTS.map((s) => [s.id, s]));
 export function slotDef(id: string): SlotDef | undefined {
   return BY_ID.get(id);
@@ -159,5 +161,8 @@ export function assetExt(slot: string): string | null {
  */
 export function assetURL(slot: string): string | null {
   const ext = assetExt(slot);
-  return ext ? `/assets/${slot}.${ext}` : null;
+  if (!ext) return null;
+  const file = `${slot}.${ext}`;
+  const version = __ART_VERSIONS__[file];
+  return `/assets/${file}${version ? "?v=" + version : ""}`;
 }

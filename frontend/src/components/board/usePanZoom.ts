@@ -36,6 +36,8 @@ interface Opts {
   // only, so primary-click stays free for placement/painting. The left mouse
   // button (0) never pans; listing 0 only enables single-contact touch/pen panning.
   panButtons?: number[];
+  // Explicit move tool in the map editor.
+  primaryPan?: boolean;
   // Map extent to keep framed. When set, pan is clamped so the transformed board
   // always covers the viewBox; when omitted, panning is unconstrained.
   bounds?: Bounds;
@@ -52,9 +54,8 @@ const ZOOM_STEP = 1.25;
 // and whole coastlines. Four ZOOM_STEPs out (1.25^-4 ≈ 0.41).
 export const BUILDER_MIN_ZOOM = 0.41;
 
-// Design mode opens one step out so harbors outside the land (which the viewBox
-// ignores) are on screen.
-export const BUILDER_DESIGN_ZOOM = 0.8;
+// Frame the starter island and its coast within the wider editing grid.
+export const BUILDER_DESIGN_ZOOM = 1.6;
 
 // panStarts reports whether a pointerdown should begin a pan-drag. The left
 // mouse button never pans; touch and pen pan with their primary contact
@@ -93,6 +94,7 @@ export function clampPan(
 export function usePanZoom({
   svgRef,
   panButtons = [1],
+  primaryPan = false,
   bounds,
   min = 1,
   max = 6,
@@ -177,11 +179,12 @@ export function usePanZoom({
 
   const onPointerDown = React.useCallback(
     (e: React.PointerEvent) => {
-      if (!panStarts(e.pointerType, e.button, panButtons)) return;
+      if (!(primaryPan && e.button === 0) && !panStarts(e.pointerType, e.button, panButtons))
+        return;
       drag.current = { id: e.pointerId, lastX: e.clientX, lastY: e.clientY };
       svgRef.current?.setPointerCapture(e.pointerId);
     },
-    [panButtons, svgRef],
+    [primaryPan, panButtons, svgRef],
   );
 
   const onPointerMove = React.useCallback(
@@ -215,7 +218,7 @@ export function usePanZoom({
     scale: cam.k,
     zoomIn: () => zoomCenter(ZOOM_STEP),
     zoomOut: () => zoomCenter(1 / ZOOM_STEP),
-    reset: () => setCam({ k: rest, x: 0, y: 0 }),
+    reset: React.useCallback(() => setCam({ k: rest, x: 0, y: 0 }), [rest]),
     bind: { onPointerDown, onPointerMove, onPointerUp: endDrag, onPointerCancel: endDrag },
   };
 }

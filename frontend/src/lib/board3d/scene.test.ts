@@ -2,7 +2,7 @@ import { test, expect, describe, it } from "vitest";
 import * as THREE from "three";
 import {
   reframeNeeded,
-  reopenForSideBand,
+  reopenForHud,
   ceilingMoved,
   CEILING_EPSILON,
   boardExtent,
@@ -2028,20 +2028,20 @@ describe("a flat view's breathing room sizes the fit and nothing else", () => {
 // The seat rail and the feed island land just after the board opens, so an
 // untouched camera is re-opened for them; otherwise at 1280x800 the coast sat
 // under both columns until "Reset view".
-describe("reopenForSideBand", () => {
+describe("reopenForHud", () => {
   const base = { viewerMoved: false, showcasing: false, at: 100, fit: 120 };
   it("re-opens an untouched camera whose fit moved", () => {
-    expect(reopenForSideBand(base)).toBe(true);
+    expect(reopenForHud(base)).toBe(true);
   });
   it("leaves a camera the viewer has zoomed or turned", () => {
-    expect(reopenForSideBand({ ...base, viewerMoved: true })).toBe(false);
+    expect(reopenForHud({ ...base, viewerMoved: true })).toBe(false);
   });
   it("leaves the showcase turn alone", () => {
-    expect(reopenForSideBand({ ...base, showcasing: true })).toBe(false);
+    expect(reopenForHud({ ...base, showcasing: true })).toBe(false);
   });
   it("does nothing when the camera is already at the fit", () => {
-    expect(reopenForSideBand({ ...base, at: 120.5 })).toBe(false);
-    expect(reopenForSideBand({ ...base, fit: 0 })).toBe(false);
+    expect(reopenForHud({ ...base, at: 120.5 })).toBe(false);
+    expect(reopenForHud({ ...base, fit: 0 })).toBe(false);
   });
 });
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costan.io · Three background sketches</title>
+<style>
+@font-face{font-family:Fraunces;src:url('../../../frontend/public/fonts/fraunces-700.woff2')}
+*{box-sizing:border-box}
+body{color:#112e4b;background:#f1f7fc;margin:0;font:16px system-ui,sans-serif}
+main{width:min(96%,1680px);margin:5vh auto}
+header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,strong{font-family:Fraunces,Georgia,serif}
+h1{font-size:clamp(24px,3vw,42px);margin:0}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw;margin:26px 0}
+figure{margin:0}
+img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.banner img{aspect-ratio:680/240}
+button{cursor:pointer;border:1px solid #bfd2e4;background:white;padding:10px 14px;border-radius:24px;font:inherit;color:inherit}
+button[aria-pressed=true]{background:#125abd;color:white;border-color:transparent}
+figcaption{padding:12px 3px}
+strong{font-size:21px}
+a{color:#125abd;text-underline-offset:4px}
+p{font-size:14px;color:#405d78}
+@media(max-width:950px){main{width:min(94%,680px)}section{grid-template-columns:1fr;gap:20px}}
+</style>
+<main>
+<header><h1>Background sketches</h1>
+<nav aria-label="Preview format">
+<button aria-pressed="true">Full image</button>
+<button aria-pressed="false">Banner crop</button>
+</nav></header>
+<section>
+<figure><a href="4.png"><img alt="An island with a tiny settlement" src="4.png"></a><figcaption><strong>4 · The island</strong><a href="4.kra">Krita file</a></figcaption></figure>
+<figure><a href="5.png"><img alt="Birds playing a board game" src="5.png"></a><figcaption><strong>5 · The meeting</strong><a href="5.kra">Krita file</a></figcaption></figure>
+<figure><a href="6.png"><img alt="A bird offering a brick" src="6.png"></a><figcaption><strong>6 · The trade</strong><a href="6.kra">Krita file</a></figcaption></figure>
+</section>
+<p>Open a sketch to see it at full size. The banner preview shows a center crop to check framing.</p>
+</main>
+<script>
+const choices=document.querySelectorAll("button");
+choices.forEach((button,i)=>button.onclick=()=>{
+ document.querySelector('section').classList.toggle('banner',i===1);
+ choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+});
+</script>
+</html>

@@ -67,12 +67,6 @@ export function GeneratePanel({
           <div className="text-[12px] font-semibold">
             <Trans>Desert in the middle</Trans>
           </div>
-          <div className="mt-0.5 text-[13px] leading-[1.4] text-muted">
-            <Trans>
-              One desert on the centre tile, like the standard board. Off, the roll puts the deserts
-              where it likes.
-            </Trans>
-          </div>
         </div>
         <div className="shrink-0 pt-0.5">
           <Switch
@@ -90,6 +84,7 @@ export function GeneratePanel({
             key={m}
             type="button"
             data-rollmode={m}
+            aria-pressed={rollMode === m}
             onClick={() => onRollModeChange(m)}
             className={`flex-1 border rounded-base px-3 py-1 text-[12px] font-semibold ${rollMode === m ? "border-transparent bg-selected text-selected-ink" : "border-line hover:bg-elev"}`}
           >
@@ -105,10 +100,7 @@ export function GeneratePanel({
       <SeedControls {...seeds} />
 
       <div className="text-[13px] text-muted leading-[1.45]">
-        <Trans>
-          Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand
-          somebody the exact board you have, use Share a code.
-        </Trans>
+        <Trans>Replaces resources, numbers and harbours. Water and gold stay in place.</Trans>
       </div>
     </div>
   );

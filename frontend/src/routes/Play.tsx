@@ -1,3 +1,4 @@
+import { assetURL } from "@/lib/assets";
 import * as React from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -45,7 +46,7 @@ export function Play() {
   // row tight; on sm+ the filters always show (the toggle button is hidden).
   const [showFilters, setShowFilters] = React.useState(false);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ["games"],
     queryFn: api.browse,
     refetchInterval: 4000,
@@ -70,7 +71,7 @@ export function Play() {
       return hostName(s).toLocaleLowerCase(loc).includes(search.toLocaleLowerCase(loc));
     });
 
-  // Creating and joining public tables is for registered Discord accounts.
+  // Creating and joining public tables is for registered accounts.
   // Guests and anonymous visitors may browse, but every action is gated (see
   // the nudge banner below).
   const registered = !!me && !me.guest;
@@ -133,11 +134,11 @@ export function Play() {
         <PageTitle
           icon={<UsersThree weight="bold" size={26} />}
           title={<Trans context="page title of the table browser">Play</Trans>}
-          subtitle={<Trans>Join a table, or start your own.</Trans>}
+          subtitle={registered ? <Trans>Join a table, or start your own.</Trans> : undefined}
         />
         {/* The controls get their own row rather than the title's `actions`
             slot, so the search field has room to grow. */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div data-browser="" className="flex items-center gap-2.5 flex-wrap">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -273,6 +274,7 @@ export function Play() {
               filled with ink when a count is picked. */}
           <div className="relative">
             <select
+              aria-label={t({ message: "Players", context: "filter by seat count" })}
               value={players ?? ""}
               onChange={(e) =>
                 setFilters({ players: e.target.value ? Number(e.target.value) : undefined })
@@ -323,15 +325,15 @@ export function Play() {
           <div className="bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3 flex items-center gap-3 flex-wrap text-[13px]">
             <span>
               <Trans>
-                Public tables are Discord-only. Log in to create or join one. Got an invite link?
-                You can join a private table without an account.
+                Log in to create or join a public table. You can join a private table with an invite
+                link without an account.
               </Trans>
             </span>
-            <a href="/auth/discord" className="ml-auto">
-              <Button size="sm" tone="discord">
-                <Trans>Log in with Discord</Trans>
-              </Button>
-            </a>
+            <Button asChild size="sm" className="ml-auto">
+              <Link to="/login">
+                <Trans>Log in</Trans>
+              </Link>
+            </Button>
           </div>
         )}
 
@@ -356,11 +358,27 @@ export function Play() {
             ))}
           </>
         )}
-        {!isLoading && games.length === 0 && (
-          // Plain text on the ground: no slot, no see-through well. The space
-          // it held is kept so the page does not jump when a table appears.
-          <div className="text-center text-[15px] font-semibold text-on-background py-10 rounded-card border border-transparent">
-            {anyFilter ? (
+        {isError && (
+          <div role="alert" className="flex items-center gap-2">
+            <Trans>Could not refresh tables.</Trans>
+            <Button size="sm" disabled={isFetching} onClick={() => void refetch()}>
+              <Trans>Retry</Trans>
+            </Button>
+          </div>
+        )}
+        {!isError && !isLoading && games.length === 0 && (
+          <div
+            data-empty-tables=""
+            className="text-center text-[15px] font-semibold text-on-background py-10 rounded-card border border-transparent"
+          >
+            <img src={assetURL("devcard_back") ?? undefined} alt="" width="94" height="125" />
+            {!registered ? (
+              anyFilter ? (
+                <Trans>No tables match these filters.</Trans>
+              ) : (
+                <Trans>No public tables right now.</Trans>
+              )
+            ) : anyFilter ? (
               <Trans>No tables match these filters. Start one!</Trans>
             ) : (
               <Trans>No public tables right now. Start one!</Trans>

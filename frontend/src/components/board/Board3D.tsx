@@ -53,7 +53,7 @@ import {
   dollyStep,
   cameraAtRest,
   reframeNeeded,
-  reopenForSideBand,
+  reopenForHud,
   cameraElevationDeg,
   showcaseSettle,
   showcaseSpin,
@@ -762,8 +762,8 @@ export const Board3D = React.memo(function Board3D({
   } | null>(null);
 
   // A changed dead band recentres the board without rebuilding the rig or
-  // moving the camera (see `resize`'s `keepDistance`), except a side band on an
-  // untouched camera (see `sidesMoved` in `reframe`).
+  // moving the camera (see `resize`'s `keepDistance`), except on an untouched
+  // camera when the board needs to fit a narrow frame or new side bands.
   const lastSides = React.useRef("");
   React.useEffect(() => {
     const sides = `${insetLeft.current},${insetRight.current}`;
@@ -2064,7 +2064,7 @@ export const Board3D = React.memo(function Board3D({
 
     /** Set on the first resize, once the host has been measured. */
     let framed = 0;
-    const reframe = (keepDistance = false, sidesMoved = false) => {
+    const reframe = (keepDistance = false, fitOpening = false) => {
       const want = standoff();
       if (!(want > 0)) return;
       const target = aim();
@@ -2081,27 +2081,20 @@ export const Board3D = React.memo(function Board3D({
        * Within 2%, since the fences and damping land slightly off.
        */
       const at = camera.position.distanceTo(target);
-      /**
-       * A side band that lands after the board opened, on an untouched camera,
-       * re-opens it at the exact fit.
-       *
-       * The side columns (seat rail; feed island and bank card) mount a beat
-       * apart, and a HUD change normally never moves the camera, which left
-       * the right coast under the event log. Top and bottom bands still only
-       * recentre at the same zoom, and a viewer who has zoomed or turned keeps
-       * their view.
-       */
+      // On an untouched camera, fit the measured HUD once it lands.
+      // Update the baseline so a resize cannot also scale this exact fit.
       if (
-        keepDistance &&
-        sidesMoved &&
-        reopenForSideBand({
+        fitOpening &&
+        reopenForHud({
           viewerMoved,
           showcasing: showcasing(),
           at,
           fit: opening(pose()),
         })
-      )
+      ) {
         openAt(target);
+        framed = want;
+      }
       /**
        * Flat only. In 3D the limit (`standoff`, the bounding circle) and the
        * opening (the exact fit at one bearing) differ by design, so "at the
@@ -3360,7 +3353,10 @@ export const Board3D = React.memo(function Board3D({
           settleCamera();
         }
       } else {
-        reframe(keepDistance, sidesMoved);
+        // In portrait the seats, prompt and dock land in stages, just
+        // like the side rails in landscape. Refit an untouched camera to
+        // the remaining height, including on rotation.
+        reframe(keepDistance, sidesMoved || (r.height > r.width && insetTop.current > 0));
       }
       // A turn in progress writes the camera every frame, so restart it to
       // re-solve for the new frame and glide there.

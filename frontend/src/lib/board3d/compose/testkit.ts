@@ -208,7 +208,7 @@ export function bar(
 }
 
 /**
- * A swamp pool as the hand-made tile builds one: a flat water sheet at `wl`
+ * A swamp pool as the source tile builds one: a flat water sheet at `wl`
  * over a mud bowl 5 cm deep that touches it, so the two are one loose part.
  */
 export function pool(name: string, cx: number, cz: number, wl: number, half = 0.3): Part {

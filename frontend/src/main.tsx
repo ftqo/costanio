@@ -21,6 +21,7 @@ import "./styles/pb-primitives.css";
 import "./styles/pb-hud.css";
 import "./styles/pb-modules.css";
 import "./styles/pb-site.css";
+import "./styles/archipelago.css";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },

@@ -1,6 +1,57 @@
 {
   "version": 1,
   "slots": {
+    "card_boot": {
+      "ext": "webp"
+    },
+    "card_brick": {
+      "ext": "webp"
+    },
+    "card_cloth": {
+      "ext": "webp"
+    },
+    "card_coin": {
+      "ext": "webp"
+    },
+    "card_fish": {
+      "ext": "webp"
+    },
+    "card_glass": {
+      "ext": "webp"
+    },
+    "card_gold": {
+      "ext": "webp"
+    },
+    "card_marble": {
+      "ext": "webp"
+    },
+    "card_ore": {
+      "ext": "webp"
+    },
+    "card_paper": {
+      "ext": "webp"
+    },
+    "card_rivercoin": {
+      "ext": "webp"
+    },
+    "card_sand": {
+      "ext": "webp"
+    },
+    "card_sheep": {
+      "ext": "webp"
+    },
+    "card_spice": {
+      "ext": "webp"
+    },
+    "card_tools": {
+      "ext": "webp"
+    },
+    "card_wheat": {
+      "ext": "webp"
+    },
+    "card_wood": {
+      "ext": "webp"
+    },
     "devcard_back": {
       "ext": "webp"
     },
@@ -28,6 +79,9 @@
       "ext": "webp",
       "untitled": true
     },
+    "icon_boot": {
+      "ext": "webp"
+    },
     "icon_brick": {
       "ext": "webp"
     },
@@ -37,13 +91,37 @@
     "icon_coin": {
       "ext": "webp"
     },
+    "icon_fish": {
+      "ext": "webp"
+    },
+    "icon_glass": {
+      "ext": "webp"
+    },
+    "icon_gold": {
+      "ext": "webp"
+    },
+    "icon_marble": {
+      "ext": "webp"
+    },
     "icon_ore": {
       "ext": "webp"
     },
     "icon_paper": {
       "ext": "webp"
     },
+    "icon_rivercoin": {
+      "ext": "webp"
+    },
+    "icon_sand": {
+      "ext": "webp"
+    },
     "icon_sheep": {
+      "ext": "webp"
+    },
+    "icon_spice": {
+      "ext": "webp"
+    },
+    "icon_tools": {
       "ext": "webp"
     },
     "icon_wheat": {

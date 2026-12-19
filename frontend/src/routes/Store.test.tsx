@@ -51,11 +51,17 @@ const h = vi.hoisted(() => {
     loadout,
     refetch: vi.fn(),
     supporter: false,
+    loggedOut: false,
+    failed: false,
+    pending: false,
   };
 });
 
 vi.mock("@/lib/auth", () => ({
-  useAuth: () => ({ me: { id: 1, name: "T", supporter: h.supporter }, refresh: vi.fn() }),
+  useAuth: () => ({
+    me: h.loggedOut ? null : { id: 1, name: "T", supporter: h.supporter },
+    refresh: vi.fn(),
+  }),
 }));
 vi.mock("@tanstack/react-router", () => ({
   Link: (p: { children?: React.ReactNode }) => React.createElement("a", null, p.children),
@@ -98,7 +104,12 @@ vi.mock("@tanstack/react-query", () => ({
           : queryKey[0] === "loadout"
             ? { loadout: h.loadout }
             : { colors: h.colors };
-    return { data, refetch: h.refetch, isLoading: false };
+    return {
+      data,
+      refetch: h.refetch,
+      isPending: h.pending,
+      isError: h.failed && queryKey[0] === "cosmetics",
+    };
   },
 }));
 
@@ -144,6 +155,7 @@ function click(el: Element) {
 
 describe("Store", () => {
   beforeEach(() => {
+    h.loggedOut = h.failed = h.pending = false;
     h.supporter = false;
     // jsdom ships no matchMedia, and the decoration cards render DecoratedName,
     // which asks about reduced motion. Reduced, so nothing animates in a test.
@@ -157,6 +169,40 @@ describe("Store", () => {
     h.items = [];
     h.colors = [];
     h.loadout = {};
+  });
+
+  it("invites visitors to log in without showing a balance or subscription pitch", () => {
+    h.loggedOut = true;
+    const { c, r } = mount(<Store />);
+    expect(c.textContent).toContain("Log in to browse");
+    expect(c.textContent).not.toContain("Balance");
+    expect(c.textContent).not.toContain("$4.99");
+    act(() => r.unmount());
+  });
+
+  it("waits for the balance before displaying it", () => {
+    h.pending = true;
+    const { c, r } = mount(<Store />);
+    expect(c.textContent).toContain("Loading store");
+    expect(c.textContent).not.toContain("Balance");
+    act(() => r.unmount());
+  });
+
+  it("offers recovery after a catalog error", async () => {
+    h.failed = true;
+    h.refetch.mockClear();
+    const { c, r } = mount(<Store />);
+    expect(c.querySelector('[role="alert"]')?.textContent).toContain("load the store");
+    await click(findExactButton(c, "Retry")!);
+    expect(h.refetch).toHaveBeenCalledTimes(4);
+    act(() => r.unmount());
+  });
+
+  it("distinguishes an empty catalog from a failed request", () => {
+    const { c, r } = mount(<Store />);
+    expect(c.textContent).toContain("No cosmetics are available");
+    expect(c.textContent).not.toContain("Retry");
+    act(() => r.unmount());
   });
 
   it("shows the balance", () => {

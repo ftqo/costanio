@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Harvest" stroke-linejoin="round" stroke-linecap="round">
+  <title>Harvest</title>
+  <path fill="#FFFAE9" d="M50 6L90 29V72L50 95L10 72V29Z" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="51" cy="44" r="17" fill="#FFBE45" stroke="#122F4B" stroke-width="4"/>
+  <path fill="#7AC49B" d="M10 48Q56 49 83 76L50 95L10 72Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FFBE45" d="M19 77Q50 49 90 49V72L50 95Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M40 88Q62 65 89 63" stroke="#122F4B" stroke-width="4"/>
+</svg>

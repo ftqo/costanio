@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Homestead" stroke-linejoin="round" stroke-linecap="round">
+  <title>Homestead</title>
+  <path fill="#7AC49B" d="M6 56L48 34L94 55L94 69L50 92L6 70Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#1766BD" d="M6 56L50 76L94 55V69L50 92L6 70Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M50 76V91" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FFFAE9" d="M28 57V35L49 16L74 36V57L51 67Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FFBE45" d="M51 67V42L74 36V57Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FF7859" d="M19 41L42 11L66 17L84 39L58 45L42 27L31 43Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M38 59V49" stroke="#122F4B" stroke-width="7"/>
+</svg>

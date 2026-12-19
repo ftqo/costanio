@@ -3,22 +3,73 @@
   "cardPx": 192,
   "smallPx": 128,
   "items": {
-    "wood": "shipped",
-    "brick": "shipped",
-    "sheep": "shipped",
-    "wheat": "shipped",
-    "ore": "shipped",
-    "cloth": "shipped",
-    "paper": "shipped",
-    "coin": "shipped",
-    "rivercoin": "shipped",
-    "gold": "shipped",
-    "fish": "shipped",
-    "boot": "shipped",
-    "spice": "shipped",
-    "marble": "shipped",
-    "glass": "shipped",
-    "sand": "shipped",
-    "tools": "shipped"
+    "wood": {
+      "card": "01",
+      "small": "01"
+    },
+    "brick": {
+      "card": "01",
+      "small": "01"
+    },
+    "sheep": {
+      "card": "01",
+      "small": "01"
+    },
+    "wheat": {
+      "card": "01",
+      "small": "01"
+    },
+    "ore": {
+      "card": "01",
+      "small": "01"
+    },
+    "cloth": {
+      "card": "01",
+      "small": "01"
+    },
+    "paper": {
+      "card": "01",
+      "small": "01"
+    },
+    "coin": {
+      "card": "01",
+      "small": "01"
+    },
+    "rivercoin": {
+      "card": "01",
+      "small": "01"
+    },
+    "gold": {
+      "card": "01",
+      "small": "01"
+    },
+    "fish": {
+      "card": "01",
+      "small": "01"
+    },
+    "boot": {
+      "card": "01",
+      "small": "01"
+    },
+    "spice": {
+      "card": "01",
+      "small": "01"
+    },
+    "marble": {
+      "card": "01",
+      "small": "01"
+    },
+    "glass": {
+      "card": "01",
+      "small": "01"
+    },
+    "sand": {
+      "card": "01",
+      "small": "01"
+    },
+    "tools": {
+      "card": "01",
+      "small": "01"
+    }
   }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Ram Curl" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ram Curl</title>
+  <path fill="#FFBE45" d="M53 12C81 8 95 35 86 59L71 75L45 59Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#122F4B" d="M45 25Q79 21 82 45L95 63L83 76L69 73L62 91L29 80L31 47Z" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="76" cy="50" r="3.4" fill="#FFFAE9" stroke="none" stroke-width="0"/>
+  <path fill="#FFFAE9" d="M66 36Q50 23 38 34C25 46 39 60 49 52Q54 47 49 42C67 42 70 68 49 78C23 90 1 65 7 40C12 12 55 -4 72 31Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M49 21C18 22 13 63 39 66Q49 67 54 59" stroke="#FF7859" stroke-width="5.6"/>
+</svg>

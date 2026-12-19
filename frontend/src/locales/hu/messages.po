@@ -2416,10 +2416,6 @@ msgstr "A <0>Kilépés és nézés</0> azonnal átadja a helyed egy botnak, de n
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>Az 5. szint végleges.</0> Az elvételhez szigorúan magasabb szint kell, 5 pedig a felső határ, így az 5. szintű birtokost soha nem lehet kimozdítani."
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "<0>Jelentkezz be Discorddal</0>, és nyiss saját asztalt, vagy csatlakozz egy priváthoz az alábbi kóddal."
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "A <0>Monopólium</0> akkor is szabályos kijátszás, ha egyetlen ellenfélnél sincs az adott nyersanyagból, és ilyenkor is elhasználja a körre járó kártyakijátszásodat."
@@ -3608,6 +3604,10 @@ msgstr "Érkezés egy piactérre"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "Ha olyan piactérre érkezel, amely <0>nem</0> fogadja a rakományodat, semmi sem történik, és a menet ettől még véget ér. A rossz piactérre menni egy kör elvesztegetése, és ez valódi hiba, amelyet egy játékos elkövethet."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "Nyilakkal mozoghatsz · Enter az alkalmazáshoz · Home középre állít"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "Püspök"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Fekete tűz"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "Az üres szárazföldet a Generálás tölti ki."
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "Az üres lapkákat az asztalnál sorsolják ki. Előbb használd a Generálást vagy az Előnézetet, hogy lásd és megtartsd a táblát."
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "Az üres mezők a játék kezdetén telnek meg."
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "Foglalt"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "Vászon"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "Vászonméret"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "Elfoglalva: szomszédos épületenként 2 aranyat ad, amikor a számát dobják"
@@ -4536,6 +4540,10 @@ msgstr "A csevegéshez <0>összekapcsolt Discord-fiók</0> kell. Két szoba van,
 msgid "Check this game against the seed we committed to"
 msgstr "Vesd össze ezt a játszmát azzal a maggal, amelyre elköteleztük magunkat"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "Térkép ellenőrzése…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "Másik hatszög választása"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Fájl kiválasztása"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "Válassz kikötőt, majd kattints egy partszakaszra. A kikötők áthelyezése módosíthatja a térkép egyensúlyát."
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4796,6 +4808,10 @@ msgstr "Szövet"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "Part"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "Part"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5065,6 +5081,10 @@ msgstr "A felvétel nem sikerült"
 msgid "Could not join that table."
 msgstr "Nem sikerült csatlakozni ahhoz az asztalhoz."
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "Nem sikerült betölteni a ranglistát."
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "A visszajátszást nem sikerült betölteni."
@@ -5072,6 +5092,10 @@ msgstr "A visszajátszást nem sikerült betölteni."
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "A visszajátszást nem sikerült megnyitni."
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "Nem sikerült frissíteni az asztalokat."
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "A helyfoglalás nem sikerült"
 msgid "Could not transfer host"
 msgstr "A házigazdai szerep átadása nem sikerült"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "A térképet nem sikerült ellenőrizni."
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "Nem sikerült a másolás"
@@ -5156,6 +5184,10 @@ msgstr "A korábbi játszmák nem tölthetők be."
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "Nem sikerült több játszmát betölteni."
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "Nem sikerült betölteni a boltot."
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "Diplomata: koppints egy kiemelt helyre, hogy oda helyezd át az utadat"
 msgid "Diplomat: your open road"
 msgstr "Diplomata: a saját nyitott utad"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "Elvetés"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "Eldobás: {discardNeed} ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "Előbb dobj el lapokat a kézlimitig."
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "Elveted a piszkozatot?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "A játszma minden lépésének letöltése JSON formátumban"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "Visszajátszás letöltése"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "Piszkozat visszaállítva"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "A piszkozat nem tárolható. Kilépés előtt mentsd a térképet."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "Húzással rajzolj szárazföldet. A vízzel törölhetsz, a Mozgatás eszközzel eltolhatod a táblát."
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "törlés"
 msgid "Error 404"
 msgstr "404-es hiba"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "Esc a mozgatás befejezéséhez"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "eseménykocka"
@@ -5990,10 +6047,6 @@ msgstr "Minden hajónak van egy <0>raktere</0>, és minden kikötőtelepülésne
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "Az itteni támogatói kozmetikumok mind a tiéd, és <0/> érkezik az egyenlegedre minden hónapban."
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "Minden lapka be van állítva. Fess át rajta, vagy sorsold újra a Generálással."
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Generálás"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "A Generálás már eleve az alakzatodhoz igazítva osztja ki a nyersanyagokat és a számokat. Ha átfested őket, ebből semmi sem marad meg, és egy rossznak tűnő tábla általában rossz alakú. Előbb próbálj szárazföldet hozzáadni vagy elvenni, majd újra generálni."
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "A Generálás már eleve lerakja a kikötőket az általad rajzolt part mentén. Ha kézzel mozgatod őket, ebből az egyensúlyból semmi sem marad meg, és egy rossznak tűnő part általában rossz alakú. Előbb próbáld átformálni a partvonalat, majd újra generálni."
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "Új tábla készüljön az előnézethez?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "Sok előzmény betöltése zajlik. Próbáld újra hamarosan."
 msgid "Loading leaderboard…"
 msgstr "Ranglista betöltése…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "Bolt betöltése…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "Asztal betöltése…"
@@ -7837,6 +7890,10 @@ msgstr "Bejelentkezés | Costanio"
 msgid "Log in for ranked"
 msgstr "Jelentkezz be a rangsorolt játékhoz"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "Jelentkezz be, hogy megnézhesd a játékosok színeit, a figurakészleteket, a rablókat és a névdíszeket."
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "Jelentkezz be térképek készítéséhez"
@@ -7846,6 +7903,10 @@ msgstr "Jelentkezz be térképek készítéséhez"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "Jelentkezz be, hogy asztalt hozhass létre"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "Nyilvános asztal létrehozásához vagy a csatlakozáshoz jelentkezz be. Meghívólinkkel fiók nélkül is csatlakozhatsz privát asztalhoz."
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "Jelentkezz be, hogy lásd a lejátszott játszmáidat."
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "Jelentkezz be a profilod megtekintéséhez"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Bejelentkezés Discorddal"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "Térképszerkesztő →"
 msgid "Map Builder | Costanio"
 msgstr "Térképszerkesztő | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "Térképszerkesztő"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "Térkép neve"
@@ -8026,6 +8087,10 @@ msgstr "Térkép neve"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "A part térképe"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "Ellenőrizetlen térkép"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "Játszani fiók nélkül is lehet: nyiss egy asztalt vagy kövess egy me
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Nincs falazható város. A városfal olyan városra kerül, amely már a tiéd, és mindegyikre csak egy fal jut."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "Nincs part"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Még nincs érméd. Építkezz a folyó mentén, vagy adj el a készletnek."
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "Jelenleg nincsenek elérhető díszítőelemek."
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "Nincs fizetős előny, a kozmetikumok soha nem nyúlnak a játékmenetbe
 msgid "camel.bid.prefer.none"
 msgstr "Nincs preferencia"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "Jelenleg nincs nyilvános asztal."
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "Most nincs nyilvános asztal. Nyiss egyet!"
@@ -8684,6 +8761,10 @@ msgstr "Hajó sem mozoghat rájuk vagy róluk"
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "Nincs asztal ezzel a kóddal."
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "Egyik asztal sem felel meg a szűrőknek."
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "Egy véletlen lap egy általad megnevezett játékostól."
 msgid "raiders.steal.rule"
 msgstr "Egy véletlen lap. Semmi sem mozdul, és egyetlen hatszög sem zárul el: ebben a forgatókönyvben nincs rabló."
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "Egy sivatag a középső lapkán, mint a szokásos táblán. Kikapcsolva a sorsolás oda teszi a sivatagokat, ahová akarja."
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "Egy asztal magját csak az hozhatja nyilvánosságra, aki ott ült, így
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Csak a parti szegély kerülhet valaha veszélybe. A várnak, a sivatagnak és (a Halászok mellett) a tónak nincs egyetlen száma sem, és sosem foglalhatók el, ahogy egyetlen belső hatszög sem."
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "Csak a térképet megváltoztató kiegészítők szerepelnek itt; megjelennek az előnézetben, és be vannak kapcsolva a megnyitott asztalnál. A Szigetek be- vagy kikapcsolása lecseréli a táblát az adott mód alapértelmezett térképére. A Lovagokat és a többit az előszobában választod ki."
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "Áttekintés"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "Fess <0>Szárazföldet</0>, hogy lapkákat adj hozzá, és <1>Vizet</1>, hogy töröld őket. Az üres szárazföldet a Generálás tölti ki; ha a víz külön szigetekre bontja a szárazföldet, <2>Szigetek</2> térkép lesz belőle."
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "Fess legalább 3 szárazföldi lapkát"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "Fess fel nyersanyagokat és számokat, vagy húzással cseréld fel őket. A kézi módosítások hatással lehetnek az egyensúlyra."
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "Rajzold meg a szigetet, majd készíts táblát vagy szerkeszd a mezőket egyenként."
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "Az előszoba által elutasított párosítások"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "Mozgatás"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "Válassz Szigetek térképet"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "Válassz másik visszajátszást"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "Válassz kiegészítőket, fess alakzatot, generálj táblát, aztán játssz vele, vagy oszd meg."
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "Nyilvános"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "A nyilvános asztalok csak Discorddal érhetők el. Jelentkezz be, hogy létrehozz vagy csatlakozz egyhez. Van meghívólinked? Fiók nélkül is csatlakozhatsz privát asztalhoz."
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "Mindenki számára nyilvános"
@@ -10428,6 +10501,10 @@ msgstr "Távolíts el búzát"
 msgid "card.remove.wood"
 msgstr "Távolíts el fát"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "Lecserélés"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "Teherhajó cseréje"
 msgid "Replace ship {0}"
 msgstr "{0}. hajó cseréje"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "Lecseréled ezt a térképet?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "A pótlovag ereje"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "Lecseréli a nyersanyagokat, számokat és kikötőket. A víz és az arany a helyén marad."
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Visszaállítás"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "Visszaállítás üres térképre"
+msgid "Reset to default map"
+msgstr "Alaptérkép visszaállítása"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "Eredmény"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Eredmények"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "Újra"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "Dobás: <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "Dobás: <0>{total}</0><1>, ez a rabló</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "Nyersanyagokat, számokat és kikötőket sorsol az alakzatra; a víz és az arany marad. Ha valakinek pontosan a te tábládat szeretnéd átadni, használd a Kód megosztása lehetőséget."
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "Mag: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "Ezt a színt kapja a helyed az új asztaloknál. Játékonként továbbra is megváltoztathatod. További színek a <0>boltban</0>."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "Válaszd ki a második mezőt"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "Játszma részleteinek megjelenítése"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Több részlet a játékosokról"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "Az utolsó elérhető ranglista látható."
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "Váltás sötét módra"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "Váltás világos módra"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "A Szigetek mód váltásakor a tábla lecserélődik. A többi szabályt az előszobában választhatod ki."
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "Ennek a térképnek nincs főszigete, így bármelyik sziget megengedett
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Ezen a térképen csak egy kikötő van, a Kikötőmester kártyájának elnyeréséhez viszont legalább 2 kikötő kell. A játék nem indul el. Válassz másik térképet, vagy kapcsold ki a Kikötőmestert."
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "Néhány mező hiányos. A generálás lecseréli a nyersanyagokat, számokat és kikötőket. Az előnézet bezárása után ez visszavonható."
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "Azt figyeli, aki elöl jár, és oda teszi a rablót, ahol fáj."
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Nézők:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "Víz"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "A köröd nem érhet véget, amíg egy lovas, amely elhagyhatná a vára
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "A köröd lépésről lépésre"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "A nem mentett módosítások elvesznek."
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

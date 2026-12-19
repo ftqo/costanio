@@ -66,6 +66,7 @@ export function useBoardHistory(initial: () => Board) {
   }, [endStroke]);
   return {
     board: history.board,
+    previous: history.past.at(-1),
     setBoard,
     reset,
     undo,

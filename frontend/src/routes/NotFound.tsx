@@ -11,7 +11,7 @@ export function NotFound() {
   return (
     <Screen>
       <SiteHeader compact />
-      <div className="flex justify-center px-4 py-16 max-[520px]:py-10">
+      <main className="flex justify-center px-4 py-16 max-[520px]:py-10">
         <Card className="w-full max-w-115 px-7 py-7 flex flex-col gap-3 max-[520px]:px-5">
           <div className="text-[11px] font-semibold text-muted">
             <Trans>Error 404</Trans>
@@ -38,7 +38,7 @@ export function NotFound() {
             </Button>
           </div>
         </Card>
-      </div>
+      </main>
     </Screen>
   );
 }

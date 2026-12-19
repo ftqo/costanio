@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Outpost" stroke-linejoin="round" stroke-linecap="round">
+  <title>Outpost</title>
+  <path fill="none" d="M49 12V48" stroke="#122F4B" stroke-width="5"/>
+  <path fill="#FF7859" d="M50 9L85 17L50 29Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FFBE45" d="M16 36H29V47H42V36H56V47H70V36H84V54L76 62L81 88H19L24 62L16 54Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#122F4B" d="M39 89V75C39 59 61 59 61 75V89Z" stroke="none" stroke-width="0"/>
+  <path fill="none" d="M27 59H49" stroke="#122F4B" stroke-width="4"/>
+</svg>

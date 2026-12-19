@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — The Skipper" stroke-linejoin="round" stroke-linecap="round">
+  <title>The Skipper</title>
+  <path fill="#FFBE45" d="M12 59Q29 68 42 55L40 42Q37 16 61 17Q81 18 80 40L75 52C89 79 65 91 44 89Q17 88 8 66Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FF7859" d="M74 39L96 46Q91 56 72 52Z" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="67" cy="38" r="3.6" fill="#122F4B" stroke="none" stroke-width="0"/>
+  <path fill="#FFFAE9" d="M37 32L33 19Q50 5 72 13L83 24Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#1766BD" d="M38 28L80 22L89 28L40 35Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FF7859" d="M39 51L77 56L70 65L43 60L27 49Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M27 72Q43 85 57 70" stroke="#122F4B" stroke-width="4"/>
+</svg>

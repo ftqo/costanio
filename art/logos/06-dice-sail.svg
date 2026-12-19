@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Costan.io — Dice Sail" stroke-linejoin="round" stroke-linecap="round">
+  <title>Dice Sail</title>
+  <path fill="#FFFAE9" d="M46 9L10 60L46 56Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="#FF7859" d="M55 16Q82 30 88 59L55 55Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M50 12V66" stroke="#122F4B" stroke-width="4.6"/>
+  <circle cx="35" cy="43" r="3.7" fill="#122F4B" stroke="none" stroke-width="0"/>
+  <circle cx="64" cy="35" r="3.4" fill="#122F4B" stroke="none" stroke-width="0"/>
+  <circle cx="76" cy="48" r="3.4" fill="#122F4B" stroke="none" stroke-width="0"/>
+  <path fill="#1766BD" d="M6 67Q48 60 94 67L79 86H23Z" stroke="#122F4B" stroke-width="4.6"/>
+  <path fill="none" d="M13 90Q23 82 34 88T54 88T74 88Q81 92 89 87" stroke="#122F4B" stroke-width="5"/>
+</svg>

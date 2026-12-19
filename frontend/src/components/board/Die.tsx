@@ -37,6 +37,7 @@ export function Die({
     <div
       // One message per die rather than a "red " prefix, since word order
       // differs between languages.
+      role="img"
       aria-label={red ? t`red die: ${n}` : t`die: ${n}`}
       className={cn("grid grid-cols-3 grid-rows-3")}
       // A dock die is a piece; the log's inline die is print (index.css).
@@ -98,6 +99,7 @@ export function EventDie({ face, size = 36 }: { face: string; size?: number }) {
   return (
     <div
       title={face ? t`event: ${name}` : t`event die`}
+      role="img"
       aria-label={face ? t`event die: ${name}` : t`event die: unrolled`}
       className="hud-event-die"
       data-face={face || undefined}

@@ -1,13 +1,5 @@
-// The two merchant stalls, measured off the shipped files.
-//
-// `trader.glb` ships and draws; `trader_v2.glb` is a rebuild in the house
-// style, exported for side-by-side review and wired to nothing (see
-// `TRADER_CANDIDATE` in loader.ts). One goes when somebody picks.
-//
-// Of the pair: are they two separate pieces, with no export swallowing the
-// other's parts. Of the candidate: does it meet the shipped stall's contract
-// (base at zero, standing on a hex centre at `MODULE_SCALE.merchant`, clear of
-// the number chip's socket).
+// Check the active V1 stall and the archived V2 comparison at their own
+// scales. Both need a level base, distinct node prefixes and chip clearance.
 //
 // Read straight from the GLB, as `scenarioArt.test.ts` and `cargoArt.test.ts` do,
 // since the loader needs WebGL.
@@ -25,6 +17,7 @@ const MODELS = PLAIN_MODELS;
 
 const SHIPPED = "trader.glb";
 const CANDIDATE = "trader_v2.glb";
+const REVIEW_SCALE = 1.5;
 const CANDIDATE_PREFIX = "Trader2_merchant";
 
 // The number chip's mount and keep-clear disc, from
@@ -159,38 +152,22 @@ test("the candidate stands on y = 0, the plane a hex-centre piece starts at", ()
   expect(span(CANDIDATE, CANDIDATE_PREFIX).lo[1]).toBeCloseTo(0, 4);
 });
 
-test("the candidate is a stall at a knight's height, not a landmark", () => {
-  // The shipped stall draws 1.63 tall at `MODULE_SCALE.merchant`: half again a
-  // drawn knight (0.55 x 2.0 = 1.10) and four fifths of a city, for a neutral
-  // marker. The candidate is 1.095, level with a knight. Banded rather than
-  // pinned.
-  const drawn = (file: string, prefix: string) => {
-    const { lo, hi } = span(file, prefix);
-    return (hi[1] - lo[1]) * MODULE_SCALE.merchant;
-  };
-  expect(drawn(SHIPPED, MERCHANT_PREFIX)).toBeGreaterThan(1.5);
-  expect(drawn(CANDIDATE, CANDIDATE_PREFIX)).toBeGreaterThan(0.95);
-  expect(drawn(CANDIDATE, CANDIDATE_PREFIX)).toBeLessThan(1.25);
+test("the merchant is level with a drawn knight", () => {
+  const { lo, hi } = span(SHIPPED, MERCHANT_PREFIX);
+  expect((hi[1] - lo[1]) * MODULE_SCALE.merchant).toBeCloseTo(1.085, 2);
+  const candidate = span(CANDIDATE, CANDIDATE_PREFIX);
+  expect((candidate.hi[1] - candidate.lo[1]) * REVIEW_SCALE).toBeCloseTo(1.095, 2);
 });
 
-test("the candidate keeps clear of the number chip on the hex it stands on", () => {
-  // A merchant is placed at `hexToWorld(hex)` (`planMerchant`), and that hex's
-  // chip mounts 1.5 away with a 1.05 keep-clear. Art under a chip is an
-  // occlusion no camera angle fixes.
-  //
-  // Per vertex, since the box's nearest corner is not the piece's nearest point
-  // and that difference is most of the margin. glTF is Y-up: the blend's +y is
-  // -z.
-  const s = MODULE_SCALE.merchant;
-  const nearest = (file: string, prefix: string) =>
-    Math.min(
-      ...points(file, prefix).map((v) => Math.hypot(v[0] * s - CHIP_AT[0], -v[2] * s - CHIP_AT[1])),
-    );
-  expect(nearest(CANDIDATE, CANDIDATE_PREFIX)).toBeGreaterThan(CHIP_KEEP_CLEAR);
-
-  // Contrast: the shipped stall does not clear it, so scaling the original
-  // down would not be enough.
-  expect(nearest(SHIPPED, MERCHANT_PREFIX)).toBeLessThan(CHIP_KEEP_CLEAR);
+test("both stalls clear the chip at their respective drawing scales", () => {
+  for (const [file, prefix, scale] of [
+    [SHIPPED, MERCHANT_PREFIX, MODULE_SCALE.merchant],
+    [CANDIDATE, CANDIDATE_PREFIX, REVIEW_SCALE],
+  ] as const) {
+    // The entire mesh stays on the centre side of the chip's tangent.
+    const north = Math.max(...points(file, prefix).map((v) => -v[2] * scale));
+    expect(CHIP_AT[1] - north, file).toBeGreaterThan(CHIP_KEEP_CLEAR);
+  }
 });
 
 test("the candidate is five warm values and no seat slot", () => {

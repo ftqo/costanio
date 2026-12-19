@@ -675,7 +675,7 @@ export function PlayerCard({
           {knights && show.extras && (
             <Stat
               className={COUNTER}
-              icon={<Icons.devCard />}
+              icon={<Icons.progress />}
               value={knights.progressCount}
               title={t`Progress cards`}
               hint={t`Trade / politics / science cards held. Hand limit 4.`}

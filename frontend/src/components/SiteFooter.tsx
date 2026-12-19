@@ -17,7 +17,8 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
     // `--game-dock-h`: extra bottom padding so the floating rejoin dock can
     // scroll clear of the footer.
     // A hairline and quiet text on the page ground, no slab.
-    <div
+    <footer
+      data-site-footer=""
       className={cn(
         // Quiet text on the page ground, no slab and no hairline: the rule is
         // gone under Punchboard, so both variants draw the same transparent
@@ -31,9 +32,11 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
       <div className="flex flex-row flex-wrap items-center gap-x-4 sm:gap-x-5.5 gap-y-1">
         <Link
           to="/"
+          data-brand-lockup=""
           className="font-wordmark text-[15px] leading-none tracking-[1px] text-on-background select-none"
         >
-          COSTAN.IO
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          <span>COSTAN.IO</span>
         </Link>
         <a
           href={DISCORD_INVITE_URL}
@@ -56,6 +59,6 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
       <div className="text-[12px] text-on-background-muted">
         <Trans>Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee.</Trans>
       </div>
-    </div>
+    </footer>
   );
 }

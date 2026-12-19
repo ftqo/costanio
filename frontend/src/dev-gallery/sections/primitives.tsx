@@ -6,6 +6,7 @@
 // inside an iframe of this same gallery (`?section=primitives&iso=<name>`),
 // where it opens for real, scrim included, against a small viewport of its
 // own. The iframe mirrors the parent's theme class.
+import { assetURL } from "@/lib/assets";
 import * as React from "react";
 import { Button, buttonLook } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/iconButton";
@@ -579,7 +580,9 @@ function BadgeSpecimen({
           : undefined
       }
     >
-      {tone === "resource" && <img src="/assets/icon_brick.webp" alt="" width={14} height={14} />}
+      {tone === "resource" && (
+        <img src={assetURL("icon_brick") ?? undefined} alt="" width={14} height={14} />
+      )}
       {BADGE_COPY[tone]}
     </Badge>
   );

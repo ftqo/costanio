@@ -1022,7 +1022,10 @@ export function Lobby() {
     // port; the page scrolls instead. `overflow-x-clip` rather than `hidden`
     // there, since `hidden` would make this a scroll container and break the
     // sticky Start row.
-    <div className="min-h-full lg:h-full squat:h-auto w-full bg-background text-on-background overflow-x-hidden squat:overflow-x-clip! flex flex-col select-none">
+    <div
+      data-site-screen=""
+      className="min-h-full lg:h-full squat:h-auto w-full bg-background text-on-background overflow-x-hidden squat:overflow-x-clip! flex flex-col select-none"
+    >
       <div className="w-full flex-1 min-h-0 flex flex-col gap-3 pb-3.5">
         <LobbyHeader
           host={host}

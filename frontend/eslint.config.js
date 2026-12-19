@@ -64,26 +64,6 @@ export default tseslint.config(
       // instead of a hot swap.
       "react-refresh/only-export-components": "off",
 
-      // The phosphor barrel, banned everywhere but src/lib/icons.ts. Vite's dev
-      // server pre-bundles all ~1500 icons into a 6 MB chunk every page waits
-      // on. Production tree-shakes it, so only dev would notice.
-      //
-      // Type imports are erased, so `import type { Icon }` is allowed (see
-      // components/game/hudIcons).
-      "@typescript-eslint/no-restricted-imports": [
-        "error",
-        {
-          paths: [
-            {
-              name: "@phosphor-icons/react",
-              message:
-                "Import icons from @/lib/icons instead: the barrel pulls ~1500 icons (6MB) into the dev server's module graph. Add the icon there if it is missing.",
-              allowTypeImports: true,
-            },
-          ],
-        },
-      ],
-
       // `exhaustive-deps` stays an error: a missing dep is a stale-closure bug.
       // Each intentional omission carries an eslint-disable-next-line saying
       // which value is left out and why.
@@ -251,11 +231,6 @@ export default tseslint.config(
       "shadcn/no-unknown-classes": "off",
       "shadcn/require-static-classes": "off",
     },
-  },
-  {
-    // The one module allowed the deep icon paths; it curates them.
-    files: ["src/lib/icons.ts"],
-    rules: { "@typescript-eslint/no-restricted-imports": "off" },
   },
   // Config and tooling files run in Node and are not part of the app program.
   {

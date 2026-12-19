@@ -1,36 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Costan.io">
-  <title>Costan.io</title>
-  <!-- Sheep on the site's sea blue (the "sea" token, #1159c1). The ground is
-       needed: the wool is #f3f1eb, so without it the sheep would be white on
-       white against a light browser chrome. Every colour
-       is the board's own, out of frontend/public/models/palette.json; the outline
-       is the "border" token, #131722. -->
-  <rect width="64" height="64" rx="14" fill="#1159c1"/>
-
-  <!-- The wool is drawn twice: once stroked, to lay down the union outline, then
-       again unstroked on top to wipe the strokes where the circles overlap. The
-       stroke is centred, so half of the 8 survives as a 4 unit outer keyline.
-       Five separately stroked circles read as fluff at 64px and as noise at 16. -->
-  <g fill="#f3f1eb" stroke="#131722" stroke-width="8">
-    <circle cx="32" cy="23" r="14"/>
-    <circle cx="17.5" cy="31" r="12.5"/>
-    <circle cx="46.5" cy="31" r="12.5"/>
-    <circle cx="21" cy="42" r="11"/>
-    <circle cx="43" cy="42" r="11"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 104" width="96" height="104" role="img" aria-label="Costan.io">
+  <title>Costan.io — Harvest</title>
+  <defs>
+    <clipPath id="field">
+      <path d="M43 6Q48 3 53 6L86 25Q91 28 91 34V70Q91 76 86 79L53 98Q48 101 43 98L10 79Q5 76 5 70V34Q5 28 10 25Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#field)">
+    <path fill="#fff4d5" d="M0 0H96V104H0Z"/>
+    <circle cx="49" cy="45" r="19" fill="#ef6740"/>
+    <path fill="#277967" d="M0 44Q25 46 50 62L77 76L42 104H0Z"/>
+    <path fill="#104d47" d="M0 56Q21 57 49 78L28 96H0Z"/>
+    <path fill="#ffbf42" d="M6 91Q40 48 96 42V104H6Z"/>
+    <path fill="#d98124" d="M34 100Q53 72 98 62V104H34Z"/>
+    <path fill="#fff4d5" d="M2 79Q18 65 38 59Q20 49 1 46V41Q25 43 45 56Q68 45 94 42V46Q41 56 17 88Z"/>
+    <path fill="#fff4d5" d="M32 94Q56 68 93 60V63Q58 74 43 100Z"/>
   </g>
-  <g fill="#f3f1eb">
-    <circle cx="32" cy="23" r="14"/>
-    <circle cx="17.5" cy="31" r="12.5"/>
-    <circle cx="46.5" cy="31" r="12.5"/>
-    <circle cx="21" cy="42" r="11"/>
-    <circle cx="43" cy="42" r="11"/>
-  </g>
-
-  <!-- Face hangs below the wool so the silhouette still reads as a sheep at 16px,
-       where the eyes are barely a pixel each. #857d7b is the sheep's own dark. -->
-  <ellipse cx="32" cy="45" rx="12.5" ry="13" fill="#857d7b" stroke="#131722" stroke-width="4"/>
-  <g fill="#131722">
-    <circle cx="26.5" cy="43" r="3.4"/>
-    <circle cx="37.5" cy="43" r="3.4"/>
-  </g>
+  <path d="M43 6Q48 3 53 6L86 25Q91 28 91 34V70Q91 76 86 79L53 98Q48 101 43 98L10 79Q5 76 5 70V34Q5 28 10 25Z" fill="none" stroke="#102d46" stroke-width="5"/>
 </svg>
