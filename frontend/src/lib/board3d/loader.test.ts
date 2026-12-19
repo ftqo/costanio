@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { modelUrl } from "./modelUrl";
 import { test, expect } from "vitest";
 import * as THREE from "three";
 import { readFileSync, existsSync } from "node:fs";
@@ -18,6 +20,23 @@ import type { BoardTile, FullView, RiverShape } from "@/lib/types";
 import { readdirSync } from "node:fs";
 
 const MODELS = join(__dirname, "..", "..", "..", "public", "models");
+
+test("port artwork URLs track shipped bytes without invalidating unrelated models", () => {
+  for (const file of [
+    "docks.glb",
+    "tiles/sea_port.glb",
+    "signs.glb",
+    "harbors.glb",
+    "palette.json",
+  ]) {
+    const version = createHash("sha256")
+      .update(readFileSync(join(MODELS, file)))
+      .digest("hex")
+      .slice(0, 16);
+    expect(modelUrl(file)).toBe(`/models/${file}?v=${version}`);
+  }
+  expect(modelUrl("pieces.glb")).toBe("/models/pieces.glb");
+});
 
 /** Every .glb under public/models, whether or not the board asks for it. */
 const ALL_SHIPPED = (function walk(dir: string, prefix = ""): string[] {

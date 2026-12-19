@@ -1,3 +1,4 @@
+import { DISCARD_PANEL } from "@/lib/hudChrome";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -1218,7 +1219,7 @@ describe("hand-lane hints and the discard box", () => {
   // name no input device.
   it("no lane hint starts lowercase or says tap", () => {
     expect(src).not.toMatch(/<Trans>tap /);
-    expect(src).toContain("<Trans>Choose cards from your hand below.</Trans>");
+    expect(src).toContain("<Trans>Choose cards from your hand.</Trans>");
   });
 
   // A content-sized discard box grows as cards are picked, sliding the row
@@ -1227,7 +1228,9 @@ describe("hand-lane hints and the discard box", () => {
     const at = src.indexOf("Discard box: opens above the hand");
     expect(at).toBeGreaterThan(0);
     const box = src.slice(at, at + 1600);
-    expect(box).toMatch(/w-\[26rem\] max-w-\[calc\(100vw/);
+    expect(box).toContain("className={DISCARD_PANEL}");
+    expect(DISCARD_PANEL).toContain("var(--trade-lift");
+    expect(DISCARD_PANEL).toMatch(/w-\[26rem\] max-w-\[calc\(100vw/);
   });
 });
 

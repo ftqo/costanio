@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 victory points, for being among the players with the fewest coins. It goes the moment somebody else is lower."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…or build a counter-offer from your hand below"
+msgid "…or build a counter-offer from your hand"
+msgstr "…or build a counter-offer from your hand"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "Choose cards above to ask for."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Choose cards from your hand below."
+msgid "Choose cards from your hand."
+msgstr "Choose cards from your hand."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "Couldn't download the replay."
 msgid "Couldn't generate"
 msgstr "Couldn't generate"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Couldn't cancel the ranked search. Try again."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Couldn't join the ranked queue."
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "Counter"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Counter-offer sent. Change it from your hand below, or answer above."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Counter-offer sent. Change it from your hand, or answer above."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

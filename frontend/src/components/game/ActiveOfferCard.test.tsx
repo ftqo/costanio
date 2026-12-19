@@ -289,3 +289,15 @@ it("displays currency and commodities together in an API offer", () => {
     host.querySelector('[title="1 Cloth"]') ?? host.textContent?.includes("Cloth"),
   ).toBeTruthy();
 });
+
+it("keeps the original trade terms inside the counter builder until it closes", () => {
+  const counterSummary = document.createElement("div");
+  render(card({ viewer: 0, counterSummary }));
+  expect(host.querySelector("[data-offer-answer]")).toBeNull();
+  expect(counterSummary.textContent).toContain("Bo offers a trade");
+  expect(counterSummary.textContent).toContain("×2");
+  expect(counterSummary.textContent).toContain("×1");
+  render(card({ viewer: 0 }));
+  expect(counterSummary.textContent).toBe("");
+  expect(host.querySelectorAll("[data-offer-answer]")).toHaveLength(2);
+});

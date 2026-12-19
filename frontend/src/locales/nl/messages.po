@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 overwinningspunten, omdat je bij de spelers met de minste munten hoort. De tegel verdwijnt zodra iemand anders lager staat."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…of stel hieronder een tegenbod samen uit je hand"
+msgid "…or build a counter-offer from your hand"
+msgstr "…of stel een tegenbod samen uit je hand"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "Kies hierboven de kaarten die je wilt vragen."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Kies hieronder kaarten uit je hand."
+msgid "Choose cards from your hand."
+msgstr "Kies kaarten uit je hand."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "De herhaling kon niet worden gedownload."
 msgid "Couldn't generate"
 msgstr "Genereren mislukt"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Het zoeken naar een competitieve wedstrijd kon niet worden geannuleerd. Probeer het opnieuw."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Kon niet deelnemen aan de competitieve wachtrij."
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "Tegenbod"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Tegenbod verstuurd. Pas het hieronder aan met je hand, of antwoord hierboven."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Tegenbod verstuurd. Pas het aan met je hand, of antwoord hierboven."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

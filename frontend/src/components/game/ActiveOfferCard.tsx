@@ -6,6 +6,7 @@ import {
   type CurrencyKey,
 } from "@/lib/scenarioCurrency";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "@/lib/utils";
 import { formatList } from "@/lib/intl";
@@ -70,6 +71,7 @@ function HandChips({
  * so the opponent picker can be rendered and clicked in a test.
  */
 export function ActiveOfferCard({
+  counterSummary,
   offer,
   viewer,
   recipients,
@@ -81,6 +83,8 @@ export function ActiveOfferCard({
   onExecute,
   onCancel,
 }: {
+  /** While editing a counter, show only the terms and timer inside the builder. */
+  counterSummary?: HTMLDivElement | null;
   offer: {
     by: number;
     give: number[];
@@ -155,17 +159,9 @@ export function ActiveOfferCard({
   const peakMs = React.useRef(0);
   if (deadlineMs != null && deadlineMs > peakMs.current) peakMs.current = deadlineMs;
   const pct = peakMs.current > 0 ? Math.min(100, (remaining / peakMs.current) * 100) : 100;
-  return (
-    <div
-      className={cn(
-        FLOATING_PROMPT,
-        // Above the dock, measured; hung from the top row on a sideways
-        // phone. See FLOATING_OFFER_POS.
-        FLOATING_OFFER_POS,
-        "rounded-2xl p-3 flex flex-col gap-2",
-      )}
-    >
-      <div className="flex items-center justify-center gap-2 text-[12px] font-extrabold">
+  const terms = (
+    <>
+      <div className="flex items-center justify-center gap-2 text-xs font-extrabold">
         <span>
           {isMine ? <Trans>Your offer</Trans> : <Trans>{seatName(offer.by)} offers a trade</Trans>}
         </span>
@@ -191,7 +187,7 @@ export function ActiveOfferCard({
           />
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-center text-[12px]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-center text-xs">
         <span className="text-muted">
           <Trans context="what the offering seat puts in">gives</Trans>
         </span>{" "}
@@ -202,8 +198,27 @@ export function ActiveOfferCard({
         </span>{" "}
         <HandChips hand={offer.want} coms={offer.want_com} />
       </div>
+    </>
+  );
+  // Keep this component mounted across opening/closing the editor. Otherwise
+  // each toggle restarts the countdown from the last server snapshot.
+  if (counterSummary)
+    return createPortal(
+      <div className="hud-chip flex flex-col gap-1 px-2 py-1.5">{terms}</div>,
+      counterSummary,
+    );
+  return (
+    <div
+      className={cn(
+        FLOATING_PROMPT,
+        FLOATING_OFFER_POS,
+        "rounded-2xl p-3 flex flex-col gap-2 [&>*:not(:last-child)]:shrink-0",
+        isMine && counters.length > 0 && "w-[26rem] squat:w-[min(26rem,49vw)]",
+      )}
+    >
+      {terms}
       {watching ? null : isMine ? (
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex min-h-0 flex-col items-center gap-1.5 [&>span]:shrink-0 [&>button]:shrink-0">
           {/* Closing the deal picks an opponent, drawn like every other seat
               picker (robber steal, Deserter, Spy, Master Merchant): a
               settlement in the seat's colour with the name under it. The verb
@@ -213,42 +228,48 @@ export function ActiveOfferCard({
               <Trans>Tap a player to close the deal</Trans>
             </span>
           )}
-          <SeatChoiceRow>
-            {accepted.map((s) => (
-              <SeatChoice
-                key={s}
-                seat={s}
-                name={seatName(s)}
-                color={colorOf(s)}
-                // What they agreed to, so an acceptance and a counter differ
-                // by their detail line.
-                detail={<Trans context="this seat accepted the offer unchanged">as offered</Trans>}
-                title={t`Trade with ${seatName(s)} on your terms`}
-                onSelect={onExecute}
-              />
-            ))}
-            {counters.map((c) => (
-              <SeatChoice
-                key={`c${c.by}`}
-                seat={c.by}
-                name={seatName(c.by)}
-                color={colorOf(c.by)}
-                // A counter is a different trade, so the tile shows its terms.
-                detail={
-                  // Wraps: a counter names both sides, wider than the tile on
-                  // a phone.
-                  <span className="flex flex-wrap items-center justify-center gap-1">
-                    <Trans context="what the countering seat puts in">gives</Trans>{" "}
-                    <HandChips hand={c.give} coms={c.give_com} size={14} />{" "}
-                    <Trans context="what the countering seat asks for">wants</Trans>{" "}
-                    <HandChips hand={c.want} coms={c.want_com} size={14} />
-                  </span>
-                }
-                title={t`Trade with ${seatName(c.by)} on their counter-offer`}
-                onSelect={onExecute}
-              />
-            ))}
-          </SeatChoiceRow>
+          {(accepted.length > 0 || counters.length > 0) && (
+            <div className="overflow-y-auto overscroll-contain w-full min-h-0">
+              <SeatChoiceRow>
+                {accepted.map((s) => (
+                  <SeatChoice
+                    key={s}
+                    seat={s}
+                    name={seatName(s)}
+                    color={colorOf(s)}
+                    // What they agreed to, so an acceptance and a counter differ
+                    // by their detail line.
+                    detail={
+                      <Trans context="this seat accepted the offer unchanged">as offered</Trans>
+                    }
+                    title={t`Trade with ${seatName(s)} on your terms`}
+                    onSelect={onExecute}
+                  />
+                ))}
+                {counters.map((c) => (
+                  <SeatChoice
+                    key={`c${c.by}`}
+                    seat={c.by}
+                    name={seatName(c.by)}
+                    color={colorOf(c.by)}
+                    // A counter is a different trade, so the tile shows its terms.
+                    detail={
+                      // Wraps: a counter names both sides, wider than the tile on
+                      // a phone.
+                      <span className="flex flex-wrap items-center justify-center gap-1">
+                        <Trans context="what the countering seat puts in">gives</Trans>{" "}
+                        <HandChips hand={c.give} coms={c.give_com} size={14} />{" "}
+                        <Trans context="what the countering seat asks for">wants</Trans>{" "}
+                        <HandChips hand={c.want} coms={c.want_com} size={14} />
+                      </span>
+                    }
+                    title={t`Trade with ${seatName(c.by)} on their counter-offer`}
+                    onSelect={onExecute}
+                  />
+                ))}
+              </SeatChoiceRow>
+            </div>
+          )}
           {allDeclined ? (
             <span className="text-[11px] font-bold" role="status">
               <Trans>Everyone declined.</Trans>
@@ -316,11 +337,11 @@ export function ActiveOfferCard({
           </div>
           <span className="text-[10px] text-muted">
             {iCountered ? (
-              <Trans>Counter-offer sent. Change it from your hand below, or answer above.</Trans>
+              <Trans>Counter-offer sent. Change it from your hand, or answer above.</Trans>
             ) : iResponded ? (
               <Trans>Press your answer again to take it back.</Trans>
             ) : (
-              <Trans>…or build a counter-offer from your hand below</Trans>
+              <Trans>…or build a counter-offer from your hand</Trans>
             )}
           </span>
         </div>

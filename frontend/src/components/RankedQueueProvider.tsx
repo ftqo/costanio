@@ -38,8 +38,13 @@ export function RankedQueueProvider({ children }: { children: React.ReactNode })
   const matchGame = useGameSocket((s) => s.matchGame);
   const toast = useToast();
   const [queue, setQueue] = React.useState<string | null>(null);
+  const [cancelState, setCancelState] = React.useState<"idle" | "pending" | "failed">("idle");
   const [pool, setPool] = React.useState(0);
   const [secs, setSecs] = React.useState(0);
+
+  // A search can end without `cancel` succeeding (matched, or dequeued by the
+  // server), so an old cancel failure must not carry over to the next one.
+  React.useEffect(() => setCancelState("idle"), [queue]);
 
   // Restore an in-progress search from the server on load, so the toast
   // survives a reload. Registered users only; the endpoint 401s guests.
@@ -100,6 +105,7 @@ export function RankedQueueProvider({ children }: { children: React.ReactNode })
       setPool(0);
       try {
         await api.rankedJoin(q);
+        setCancelState("idle");
         setQueue(q);
       } catch {
         toast.error(t`Couldn't join the ranked queue.`);
@@ -109,13 +115,18 @@ export function RankedQueueProvider({ children }: { children: React.ReactNode })
   );
 
   const cancel = React.useCallback(async () => {
-    setQueue(null);
+    if (!queue || cancelState === "pending") return;
+    // Keep polling until the leave is confirmed. A dropped response may
+    // mean the server processed it, or the player may still be matched.
+    setCancelState("pending");
     try {
       await api.rankedLeave();
+      setQueue(null);
+      setCancelState("idle");
     } catch {
-      // best-effort: the toast is already gone
+      setCancelState("failed");
     }
-  }, []);
+  }, [queue, cancelState]);
 
   const value = React.useMemo<RankedQueueApi>(
     () => ({ queue, joinRanked, cancel }),
@@ -130,6 +141,7 @@ export function RankedQueueProvider({ children }: { children: React.ReactNode })
           queue={queue}
           pool={pool}
           secs={secs}
+          cancelState={cancelState}
           onCancel={() => {
             void cancel();
           }}
@@ -157,11 +169,13 @@ function RankedQueueToast({
   queue,
   pool,
   secs,
+  cancelState,
   onCancel,
 }: {
   queue: string;
   pool: number;
   secs: number;
+  cancelState: "idle" | "pending" | "failed";
   onCancel: () => void;
 }) {
   const { i18n } = useLingui();
@@ -179,7 +193,18 @@ function RankedQueueToast({
           {label} · {elapsed} · {pool} in queue
         </Trans>
       </div>
-      <Button tone="danger" size="sm" className="mt-3 w-full" onClick={onCancel}>
+      {cancelState === "failed" && (
+        <p role="alert" className="mt-2 text-sm text-red-ink">
+          <Trans>Couldn't cancel the ranked search. Try again.</Trans>
+        </p>
+      )}
+      <Button
+        disabled={cancelState === "pending"}
+        tone="danger"
+        size="sm"
+        className="mt-3 w-full"
+        onClick={onCancel}
+      >
         <Trans context="stop searching for a ranked match">Cancel</Trans>
       </Button>
     </div>

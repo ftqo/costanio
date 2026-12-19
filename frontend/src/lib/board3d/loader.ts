@@ -9,6 +9,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { TILES, RESOURCE_FALLBACK } from "./manifest.generated";
 import { applyPalette, loadPalette, type Palette } from "./palette";
+import { modelUrl } from "./modelUrl";
 import { dressOcean } from "./ocean";
 import { RIVER_BOARD_TILES, RIVER_MODULE_TILES, riverTileFiles } from "./layers/rivers";
 import { TRADE_TILES, tradeTileFiles } from "./layers/wagons";
@@ -18,8 +19,6 @@ export interface LoadedAsset {
   scene: THREE.Group;
   byMaterial: Map<string, THREE.Mesh[]>;
 }
-
-const MODELS_BASE = "/models/";
 
 /**
  * A GLTFLoader with the meshopt decoder registered.
@@ -74,7 +73,7 @@ export function loadAsset(file: string, palette: Palette): Promise<LoadedAsset> 
 
   const job = new Promise<LoadedAsset>((resolve, reject) => {
     newGLTFLoader().load(
-      MODELS_BASE + file,
+      modelUrl(file),
       (gltf) => {
         const byMaterial = new Map<string, THREE.Mesh[]>();
         gltf.scene.traverse((node) => {

@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "最も硬貨が少ないプレイヤーの1人であるため、勝利点-2です。自分より硬貨が少ないプレイヤーが現れた時点で外れます。"
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…または下の手札から逆提案を作成"
+msgid "…or build a counter-offer from your hand"
+msgstr "…または手札から逆提案を作成"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "求めるカードを上で選んでください。"
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "下の手札からカードを選んでください。"
+msgid "Choose cards from your hand."
+msgstr "手札からカードを選んでください。"
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "リプレイをダウンロードできませんでした。"
 msgid "Couldn't generate"
 msgstr "生成できませんでした"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "ランク戦の検索をキャンセルできませんでした。もう一度お試しください。"
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "ランク戦の待機列に参加できませんでした。"
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "逆提案"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "逆提案を送りました。下の手札から内容を変えるか、上で回答してください。"
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "逆提案を送りました。手札から内容を変えるか、上で回答してください。"
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

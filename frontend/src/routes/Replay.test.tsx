@@ -228,7 +228,8 @@ describe("the replay page", () => {
     await render();
 
     const input = host!.querySelector("input[type=file]") as HTMLInputElement;
-    const file = new File([JSON.stringify({ game: "g9", events: [{ seq: 0 }] })], "mine.json", {
+    const text = '{"game":"g9","events":[{"seq":0,"data":{"seed":15514741754378068195}}]}';
+    const file = new File([text], "mine.json", {
       type: "application/json",
     });
     Object.defineProperty(input, "files", { value: [file] });
@@ -242,7 +243,7 @@ describe("the replay page", () => {
     });
 
     expect(h.ensureSession).toHaveBeenCalled();
-    expect(h.foldReplay).toHaveBeenCalledWith({ game: "g9", events: [{ seq: 0 }] });
+    expect(h.foldReplay).toHaveBeenCalledWith(text);
     const player = host!.querySelector("[data-testid=player]");
     expect(player).not.toBeNull();
     expect(player!.getAttribute("data-frames")).toBe("5");

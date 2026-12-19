@@ -345,3 +345,22 @@ describe("merge label", () => {
     expect(rows()[0].textContent).not.toContain("Continues");
   });
 });
+
+it("previews touch choices before committing a shared edge", () => {
+  const paths = [
+    { caravan: 0, e: SHARED },
+    { caravan: 2, e: SHARED },
+  ];
+  const sent = render(paths);
+  for (const row of rows()) {
+    act(() =>
+      row.dispatchEvent(new PointerEvent("click", { bubbles: true, pointerType: "touch" })),
+    );
+    expect(sent).toEqual([]);
+    expect(document.querySelector("[data-camel-lit]")?.getAttribute("data-camel-candidate")).toBe(
+      row.dataset.camelPath,
+    );
+  }
+  act(() => document.querySelector<HTMLButtonElement>("[data-camel-confirm]")!.click());
+  expect(sent).toEqual([paths[1]]);
+});

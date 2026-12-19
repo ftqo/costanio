@@ -533,8 +533,9 @@ export const PROMPT_TOP =
 export const FLOATING_OFFER_POS = [
   "left-1/2 -translate-x-1/2 max-w-[94vw]",
   "bottom-[var(--hud-float-bottom,0.75rem)] sm:bottom-[var(--hud-float-bottom,176px)]",
+  "max-h-[calc(100dvh-var(--hud-top-row,3.75rem)-var(--hud-float-bottom,0.75rem))] sm:max-h-[calc(100dvh-var(--hud-top-row,3.75rem)-var(--hud-float-bottom,176px))] overflow-y-auto",
   "squat:bottom-auto! squat:top-[var(--hud-top-row,3.75rem)]",
-  "squat:max-h-[calc(100dvh-var(--hud-top-row,3.75rem)-0.75rem)] squat:overflow-y-auto",
+  "squat:max-h-[calc(100dvh-var(--hud-top-row,3.75rem)-0.75rem)]!",
 ].join(" ");
 
 /**
@@ -587,7 +588,17 @@ export function tradePanelLift(shelfOffsetTop: number, stacked: boolean): number
   return stacked ? Math.max(0, Math.round(shelfOffsetTop)) : 0;
 }
 
+// Both baskets use the measured height above the dock. On a sideways
+// phone they open next to the dock and share its height instead.
+const BASKET_HEIGHT = "max-h-[var(--basket-max-h,none)] squat:max-h-full";
+
+export const DISCARD_PANEL = [
+  BASKET_HEIGHT,
+  "hud-surf-solid absolute left-0 bottom-full mb-[calc(0.5rem+var(--trade-lift,0px))] overflow-y-auto z-10 w-[26rem] max-w-[calc(100vw-var(--hud-inset,0.5rem)*2)] rounded-[14px] p-2.5 squat:top-0 squat:bottom-auto squat:left-auto squat:right-full squat:mb-0 squat:mr-2 squat:w-[min(22rem,56vw)] squat:max-w-none",
+].join(" ");
+
 export const TRADE_PANEL_WRAP = [
+  BASKET_HEIGHT,
   // `--trade-lift` is `tradePanelLift`, set on the shelf by the game screen.
   "absolute left-0 right-0 bottom-full mb-[calc(0.5rem+var(--trade-lift,0px))] z-30 flex items-stretch gap-2 pointer-events-none",
   // From lg the builder opens over your own seat panel (pinned above the
@@ -597,12 +608,12 @@ export const TRADE_PANEL_WRAP = [
   // Sideways phone: beside the dock column, trays and rail side by side since
   // there is no height for a stacked rail. The trays give up width instead.
   "squat:top-0 squat:bottom-auto squat:left-auto squat:right-full squat:mb-0 squat:mr-2",
-  "squat:w-[min(28rem,62vw)] squat:max-h-full",
+  "squat:w-[min(28rem,62vw)]",
 ].join(" ");
 
 /** The trays. Its natural width from `lg`; the wrapper's below that. */
 export const TRADE_PANEL_BUILDER =
-  "hud-surf-solid min-w-0 lg:w-max lg:shrink-0 squat:w-auto squat:shrink squat:flex-1 flex flex-col gap-1.5 rounded-[14px] p-2.5 pointer-events-auto";
+  "hud-surf-solid min-w-0 min-h-0 overflow-y-auto overscroll-contain [&>*]:shrink-0 lg:w-max lg:shrink-0 squat:w-auto squat:shrink squat:flex-1 flex flex-col gap-1.5 rounded-[14px] p-2.5 pointer-events-auto";
 
 /** Bank / Offer / Cancel: a column beside the trays from `lg`, a row under them below it. */
 export const TRADE_PANEL_RAIL =

@@ -152,7 +152,8 @@ function BuilderSession() {
   // The expansions the table will play, chosen here so the preview shows their
   // layers and Play opens a lobby with them on. Islands is the one that also
   // changes the board (see `switchIslands`).
-  const [exp, setExp] = React.useState<Expansions>(() => parseExpansions("base"));
+  const [options, setOptions] = React.useState<Expansions>(() => parseExpansions("base"));
+  const exp = { ...options, islands: history.islands };
   const [expOpen, setExpOpen] = React.useState(true);
 
   const built = board;
@@ -244,7 +245,12 @@ function BuilderSession() {
       if (dirty)
         sessionStorage.setItem(
           draftKey,
-          JSON.stringify({ snapshot, previous: history.previous, source }),
+          JSON.stringify({
+            snapshot,
+            previous: history.previous,
+            previousIslands: history.previousIslands,
+            source,
+          }),
         );
       else if (source) sessionStorage.setItem(draftKey, JSON.stringify({ source }));
       else sessionStorage.removeItem(draftKey);
@@ -252,7 +258,7 @@ function BuilderSession() {
     } catch {
       setStorageFailed(true);
     }
-  }, [draftKey, snapshot, dirty, inStroke, history.previous, source]);
+  }, [draftKey, snapshot, dirty, inStroke, history.previous, history.previousIslands, source]);
 
   async function discardDraft() {
     if (
@@ -275,9 +281,9 @@ function BuilderSession() {
       board: src?.cfg.board ?? initial.current.board,
       exp: parseExpansions(src?.cfg.ruleset ?? "base"),
     };
-    history.reset(original.board);
+    history.reset(original.board, original.exp.islands);
     setName(original.name);
-    setExp(original.exp);
+    setOptions(original.exp);
     setSeed(original.seed);
     setPortSeed(original.portSeed);
     setRollMode(original.rollMode);
@@ -313,9 +319,10 @@ function BuilderSession() {
       try {
         const stored = sessionStorage.getItem(key);
         if (!stored) return;
-        const { snapshot, previous, source } = JSON.parse(stored) as {
+        const { snapshot, previous, previousIslands, source } = JSON.parse(stored) as {
           snapshot?: string;
           previous?: Board;
+          previousIslands?: boolean;
           source?: BuilderSource;
         };
         if (source) resetToSource(source);
@@ -329,12 +336,12 @@ function BuilderSession() {
         )
           return;
         if (previous) {
-          history.reset(previous);
-          setBoard(draft.board);
-        } else history.reset(draft.board);
+          history.reset(previous, previousIslands ?? draft.exp.islands);
+          setBoard(draft.board, draft.exp.islands);
+        } else history.reset(draft.board, draft.exp.islands);
 
         setName(draft.name);
-        setExp(draft.exp);
+        setOptions(draft.exp);
         setSeed(draft.seed);
         setPortSeed(draft.portSeed);
         setRollMode(draft.rollMode);
@@ -346,7 +353,7 @@ function BuilderSession() {
       return;
     }
     if (b) {
-      history.reset(b);
+      history.reset(b, parseExpansions(src?.cfg.ruleset ?? "base").islands);
       setNotice(
         src
           ? t`Loaded the lobby's current map. Tweak it, then apply it back.`
@@ -500,7 +507,7 @@ function BuilderSession() {
   function installDefault(islands: boolean) {
     const b = defaultBoardFor(islands);
     pristine.current = JSON.stringify(b);
-    setBoard(b);
+    setBoard(b, islands);
     setNotice(null);
   }
 
@@ -521,7 +528,6 @@ function BuilderSession() {
       });
       if (!ok) return;
     }
-    setExp((e) => ({ ...e, islands: on }));
     installDefault(on);
   }
 
@@ -594,7 +600,7 @@ function BuilderSession() {
   }
 
   async function play() {
-    if (!valid) return;
+    if (!valid || me?.guest) return;
     // Returning to the lobby we came from isn't abandoning it, so only the
     // create-new path needs the abandon warning.
     if (!source && !(await guard())) return;
@@ -841,17 +847,26 @@ function BuilderSession() {
               <Trans>Preview in 3D</Trans>
             </Button>
 
-            {/* The one filled action on the page: what the map is for. */}
-            <Button
-              size="lg"
-              className="w-full"
-              disabled={busy || !valid}
-              onClick={() => {
-                void play();
-              }}
-            >
-              {playLabel}
-            </Button>
+            {me.guest ? (
+              !inActivityMode() && (
+                <Button asChild size="lg" className="w-full">
+                  <Link to="/login">
+                    <Trans>Log in to create a table</Trans>
+                  </Link>
+                </Button>
+              )
+            ) : (
+              <Button
+                size="lg"
+                className="w-full"
+                disabled={busy || !valid}
+                onClick={() => {
+                  void play();
+                }}
+              >
+                {playLabel}
+              </Button>
+            )}
 
             {/* expansions */}
             <div
@@ -887,7 +902,7 @@ function BuilderSession() {
                     coreHeading={false}
                     onToggle={(key, on) => {
                       if (key === "islands") void switchIslands(!on);
-                      else setExp((e) => ({ ...e, [key]: !on }));
+                      else setOptions((e) => ({ ...e, [key]: !on }));
                     }}
                   />
                   <div className="text-[13px] text-muted leading-[1.45]">

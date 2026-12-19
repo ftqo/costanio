@@ -49,6 +49,10 @@ export function CamelPlacePanel({
       ? camelPathKey(named)
       : null;
   const [lit, setLit] = React.useState<string | null>(namedKey);
+  // A touch screen has no hover preview. Keep the tapped edge lit until
+  // the player confirms it, even when they scroll back to the map.
+  const [preview, setPreview] = React.useState<string | null>(null);
+  const selected = paths.find((p) => camelPathKey(p) === preview);
   // Hover and focus move the light; leaving a row puts it back on the bid.
   const unlight = (key: string) => setLit((k) => (k === key ? namedKey : k));
   // One placement per camel, enforced locally: rows stay live until the
@@ -60,6 +64,11 @@ export function CamelPlacePanel({
     setSent(true);
     onPlace(path);
   };
+  const title = t({
+    id: "camel.place.title",
+    message: "Place the camel",
+    context: "title of the placement picker (Caravans)",
+  });
   const { placed, supply } = camelsPlaced(ext);
   // Why this seat is placing. `pickPlacer` has four outcomes and only one is a
   // win: a tie and a round nobody bid in both fall to the finisher through the
@@ -83,23 +92,30 @@ export function CamelPlacePanel({
 
   return (
     <Overlay
-      title={t({
-        id: "camel.place.title",
-        message: "Place the camel",
-        context: "title of the placement picker (Caravans)",
-      })}
+      title={title}
       onCancel={onClose}
-      // The deadline stays in view while the rows scroll (it fell below the fold
-      // at 1280x800). The rows are the answer, so no button is pinned with it.
+      // Keep the deadline and touch confirmation above the fold.
       footer={
         <>
           {/* As in the camel vote: the sentence says what the timeout does, the
               DecisionClock under it how long is left. */}
-          <p className="hudx-note max-w-80 text-center">
-            <Trans id="camel.place.clock">
-              This choice is on a clock. If it runs out, the camel is placed for you.
-            </Trans>
-          </p>
+          {selected ? (
+            <button
+              type="button"
+              data-camel-confirm
+              className="hud-primary hudx-btn"
+              disabled={sent}
+              onClick={() => place(selected)}
+            >
+              {title}
+            </button>
+          ) : (
+            <p className="hudx-note max-w-80 text-center">
+              <Trans id="camel.place.clock">
+                This choice is on a clock. If it runs out, the camel is placed for you.
+              </Trans>
+            </p>
+          )}
           <div className="w-full max-w-80">
             <DecisionClock />
           </div>
@@ -144,7 +160,7 @@ export function CamelPlacePanel({
           board={board}
           ext={ext}
           candidates={paths}
-          highlight={lit}
+          highlight={preview ?? lit}
           buildings={buildings}
           colorOf={colorOf}
           className="w-70 h-45 max-w-full shrink-0 self-center"
@@ -186,10 +202,21 @@ export function CamelPlacePanel({
                 // initialFocus): the one row the player already chose.
                 data-initial-focus={key === namedKey ? "" : undefined}
                 disabled={sent}
-                onClick={() => place(p)}
+                onClick={(e) => {
+                  const pointer = (e.nativeEvent as PointerEvent).pointerType;
+                  const coarse = window.matchMedia?.("(pointer: coarse)").matches;
+                  if (!preview && !coarse && pointer !== "touch" && pointer !== "pen")
+                    return place(p);
+                  setPreview(key);
+                  e.currentTarget
+                    .closest("[data-camel-place-body]")
+                    ?.querySelector("svg")
+                    ?.scrollIntoView?.({ block: "center" });
+                }}
+                aria-pressed={preview ? preview === key : undefined}
                 // A raised row with a rim, lit by the focus-ring colour; the
                 // caravan's colour is the dot, matching its line on the map.
-                data-lit={lit === key ? "true" : undefined}
+                data-lit={(preview ?? lit) === key ? "true" : undefined}
                 className={cn(
                   "hudx-cell flex-row items-center justify-start gap-2.5 px-3 py-2.5 text-left",
                 )}

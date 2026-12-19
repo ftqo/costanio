@@ -416,3 +416,14 @@ describe("sticky footer", () => {
     expect(body.firstElementChild!.tagName.toLowerCase()).toBe("svg");
   });
 });
+
+it("transfers focus when the selected stepper reaches either limit", () => {
+  render({ hand: hand(1, 0) });
+  const plus = q('[data-camel-bid-plus="3"]')!;
+  const minus = q('[data-camel-bid-minus="3"]')!;
+  plus.focus();
+  act(() => plus.click());
+  expect(document.activeElement).toBe(minus);
+  act(() => minus.click());
+  expect(document.activeElement).toBe(plus);
+});

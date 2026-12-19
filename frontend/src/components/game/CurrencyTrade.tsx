@@ -53,7 +53,7 @@ export function CurrencyTrade({
           </span>
           {/* The two sides stay together: on a phone they drop under the
               purse as one line. */}
-          <span className="flex items-center gap-3 max-sm:w-full max-sm:justify-between">
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 max-sm:w-full max-sm:justify-between">
             {(["give", "want"] as const).map((side) => {
               const amounts = side === "give" ? give : want,
                 set = side === "give" ? onGive : onWant,

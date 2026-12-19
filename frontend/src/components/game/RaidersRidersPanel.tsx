@@ -115,11 +115,10 @@ export function RaidersRidersPanel({
                 disabled={stuck}
                 onClick={() => !stuck && onChoose(m.from)}
                 data-owed={m.must_leave ? "" : undefined}
-                className="modp-card"
-                style={{ flexDirection: "row", alignItems: "center" }}
+                className="modp-card flex-row items-center flex-wrap"
               >
                 <Glyph name="rider" size={18} className="text-[var(--hud-muted)]" />
-                <span className="flex flex-col gap-0.5 modp-grow">
+                <span className="flex flex-col gap-0.5 flex-auto basis-28">
                   <span className="font-semibold leading-tight">
                     {/* Numbered from 1 for a reader: riders are identical, and
                       only their path tells them apart. */}
@@ -138,7 +137,7 @@ export function RaidersRidersPanel({
                     </span>
                   )}
                 </span>
-                <span className="flex flex-col items-end gap-1 shrink-0 font-num tabular-nums">
+                <span className="flex flex-col items-end ml-auto max-w-full gap-1 text-right font-num tabular-nums">
                   <span className="hud-chip modp-chip">
                     {/* How many places it can end on, not how far it goes ("25
                       paths" read as moving twenty-five against a rule of three). */}

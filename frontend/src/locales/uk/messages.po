@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 переможні очки за місце серед гравців із найменшою кількістю монет. Штраф зникає, щойно в когось іншого монет стане менше."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…або склади зустрічну пропозицію з руки нижче"
+msgid "…or build a counter-offer from your hand"
+msgstr "…або склади зустрічну пропозицію з руки"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4586,8 +4586,8 @@ msgstr "Вибери вище карти, які хочеш попросити."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Вибери нижче карти зі своєї руки."
+msgid "Choose cards from your hand."
+msgstr "Вибери карти зі своєї руки."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5172,6 +5172,10 @@ msgstr "Не вдалося завантажити повтор."
 msgid "Couldn't generate"
 msgstr "Не вдалося згенерувати"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Не вдалося скасувати пошук рейтингової гри. Спробуй ще раз."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Не вдалося стати в рейтингову чергу."
@@ -5228,8 +5232,8 @@ msgid "Counter"
 msgstr "Зустрічна пропозиція"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Зустрічну пропозицію надіслано. Зміни її з руки нижче або дай відповідь вище."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Зустрічну пропозицію надіслано. Зміни її з руки або дай відповідь вище."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

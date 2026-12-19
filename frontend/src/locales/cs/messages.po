@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 vítězné body pro hráče, který patří mezi ty s nejmenším počtem mincí. Postih zmizí, jakmile bude mít někdo jiný méně."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…nebo si dole z ruky poskládej protinabídku"
+msgid "…or build a counter-offer from your hand"
+msgstr "…nebo si z ruky poskládej protinabídku"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4863,8 +4863,8 @@ msgstr "Nahoře vyber karty, o které chceš požádat."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Dole vyber karty ze své ruky."
+msgid "Choose cards from your hand."
+msgstr "Vyber karty ze své ruky."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5473,6 +5473,10 @@ msgstr "Záznam se nepodařilo stáhnout."
 msgid "Couldn't generate"
 msgstr "Nepodařilo se vygenerovat"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Hledání hodnocené hry se nepodařilo zrušit. Zkus to znovu."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Nepodařilo se připojit do hodnocené fronty."
@@ -5530,8 +5534,8 @@ msgstr "Protinabídka"
 
 # NOTE: GENDER: "odeslána" is a short passive participle, which glossary §1 forbids for people; it agrees here with "protinabídka" (f), a thing, so it is safe. Recorded because the shape is the forbidden one.
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Protinabídka odeslána. Uprav ji dole ve své ruce, nebo odpověz nahoře."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Protinabídka odeslána. Uprav ji ve své ruce, nebo odpověz nahoře."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

@@ -717,6 +717,24 @@ describe("MapBuilder islands switch", () => {
     act(() => r.unmount());
   });
 
+  it("undoes and redoes an Islands switch with its map, including after draft restoration", async () => {
+    sessionStorage.clear();
+    const first = mount(<MapBuilder />);
+    const blank = landHexes(first.c);
+    await toggleIslands(first.c);
+    act(() => first.r.unmount());
+    const { c, r } = mount(<MapBuilder />);
+    expect(islandsSwitch(c).getAttribute("aria-checked")).toBe("true");
+    await clickButton(c, "Undo");
+    expect(landHexes(c)).toBe(blank);
+    expect(islandsSwitch(c).getAttribute("aria-checked")).toBe("false");
+    await clickButton(c, "Redo");
+    expect(landHexes(c)).toBeGreaterThan(blank);
+    expect(islandsSwitch(c).getAttribute("aria-checked")).toBe("true");
+    act(() => r.unmount());
+    sessionStorage.clear();
+  });
+
   it("puts gold on the palette only while Islands is on", async () => {
     const { c, r } = mount(<MapBuilder />);
     await openTiles(c);

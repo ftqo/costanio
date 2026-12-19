@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 विजय अंक, क्योंकि आप सबसे कम सिक्कों वाले खिलाड़ियों में हैं। जैसे ही किसी और के सिक्के आपसे कम होते हैं, यह हट जाता है।"
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…या नीचे अपने हाथ से जवाबी प्रस्ताव बनाएँ"
+msgid "…or build a counter-offer from your hand"
+msgstr "…या अपने हाथ से जवाबी प्रस्ताव बनाएँ"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "माँगने के लिए ऊपर कार्ड चुन�
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "नीचे अपने हाथ से कार्ड चुनें।"
+msgid "Choose cards from your hand."
+msgstr "अपने हाथ से कार्ड चुनें।"
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "रीप्ले डाउनलोड नहीं हो सका�
 msgid "Couldn't generate"
 msgstr "जनरेट नहीं हो सका"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "रैंक्ड मैच की खोज रद्द नहीं हो सकी। फिर से कोशिश करें।"
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "रैंक्ड कतार में शामिल नहीं हुआ जा सका।"
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "जवाबी प्रस्ताव"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "जवाबी प्रस्ताव भेज दिया गया। नीचे अपने हाथ से इसे बदलें, या ऊपर जवाब दें।"
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "जवाबी प्रस्ताव भेज दिया गया। अपने हाथ से इसे बदलें, या ऊपर जवाब दें।"
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

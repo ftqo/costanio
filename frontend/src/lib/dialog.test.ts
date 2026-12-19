@@ -112,3 +112,21 @@ describe("nextFocus", () => {
     expect(nextFocus(xs, xs[0], true)).toBe(xs[0]);
   });
 });
+
+it("tracks SVG controls through forward and reverse Tab", () => {
+  const root = mount(
+    '<button>Close</button><svg><circle tabindex="0"/><circle tabindex="0"/></svg>',
+  );
+  const stops = focusableIn(root);
+  expect(nextFocus(stops, stops[1], false)).toBe(stops[2]);
+  expect(nextFocus(stops, stops[2], true)).toBe(stops[1]);
+});
+
+it("keeps disclosure summaries in the tab order and skips their collapsed content", () => {
+  const root = mount(
+    '<details><summary id="help">Help</summary><button id="more">More</button></details>',
+  );
+  expect(focusableIn(root).map((el) => el.id)).toEqual(["help"]);
+  root.querySelector("details")!.open = true;
+  expect(focusableIn(root).map((el) => el.id)).toEqual(["help", "more"]);
+});

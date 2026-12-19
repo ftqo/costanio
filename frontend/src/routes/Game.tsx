@@ -142,6 +142,7 @@ import {
   dockYieldsToTrade,
   HOTBAR_TILE,
   TRADE_PANEL_WRAP,
+  DISCARD_PANEL,
   TRADE_PANEL_BUILDER,
   TRADE_PANEL_RAIL,
   TRADE_RAIL_ICON,
@@ -2021,10 +2022,12 @@ export function Game() {
     kind: ProgressKind;
   } | null>(null);
   const [tradingHouse, setTradingHouse] = React.useState(false); // Knights Trade-L3 commodity trade
+  const [counterSummary, setCounterSummary] = React.useState<HTMLDivElement | null>(null);
   const [tradeOpen, setTradeOpen] = React.useState(false); // trade panel toggle
   const [inventorA, setInventorA] = React.useState<Hex | null>(null); // Inventor: first token hex
   const [masterMerchant, setMasterMerchant] = React.useState(false); // Master Merchant flow
   const [votedRematch, setVotedRematch] = React.useState(false); // local mirror of this client's rematch vote
+  const resultsTrigger = React.useRef<HTMLButtonElement>(null);
   const [summaryOpen, setSummaryOpen] = React.useState(true); // post-game summary overlay visibility
   const [resetConfirm, setResetConfirm] = React.useState(false); // host "reset to lobby" confirm overlay
   const [leaveOpen, setLeaveOpen] = React.useState(false); // "leave game" confirm dialog visibility
@@ -3107,7 +3110,7 @@ export function Game() {
   // The same condition places a standing offer above the dock (`bottomRowH`);
   // on a sideways phone it hangs from the top row. See FLOATING_OFFER_POS.
   const floatBottom = promptTop === null || !(bottomRowH > 0) ? null : bottomRowH;
-  const topRowVar = squat && topRowH > 0 ? topRowH : null;
+  const topRowVar = topRowH > 0 ? topRowH : null;
   const promptVars = React.useMemo<React.CSSProperties | undefined>(() => {
     if (!squatPromptBox && promptTop === null && topRowVar === null) return undefined;
     return {
@@ -5041,6 +5044,11 @@ export function Game() {
   // you can counter a standing offer; discard always preempts it.
   const tradePanelOpen = tradeOpen && !needDiscard && (canBuild || canCounter);
 
+  // Trade and discard share the space between the dock and header.
+  // A sideways phone has its own height cap beside the dock column.
+  const basketMaxH =
+    !squat && viewportH > 0 ? dockPanelMaxH(viewportH, topRowH, bottomRowH) : undefined;
+
   // Endgame data (only used when `finished`); see the endgame overlay below.
   const pgWinner = sock.postgame?.winner ?? sock.winner ?? -1;
   const pgRows = sock.postgame?.scoreboard ?? [];
@@ -5763,6 +5771,7 @@ export function Game() {
                 <Button
                   size="sm"
                   className="shrink-0 bg-yellow"
+                  ref={resultsTrigger}
                   onClick={() => setSummaryOpen(true)}
                 >
                   <Trans>Results</Trans>
@@ -6246,6 +6255,7 @@ export function Game() {
                 )}
                 style={
                   {
+                    "--basket-max-h": basketMaxH === undefined ? undefined : `${basketMaxH}px`,
                     "--trade-lift": `${tradePanelLift(shelfOffset, !lgUp && !squat)}px`,
                   } as React.CSSProperties
                 }
@@ -6255,7 +6265,7 @@ export function Game() {
                   // A fixed width so the row being tapped does not shift as
                   // cards are picked. From lg it covers your own seat panel; on
                   // a sideways phone it opens beside the dock.
-                  <div className="hud-surf-solid absolute left-0 bottom-full mb-2 z-10 w-[26rem] max-w-[calc(100vw-var(--hud-inset,0.5rem)*2)] rounded-[14px] p-2.5 squat:top-0 squat:bottom-auto squat:left-auto squat:right-full squat:mb-0 squat:mr-2 squat:w-[min(22rem,56vw)] squat:max-w-none squat:max-h-full squat:overflow-y-auto">
+                  <div className={DISCARD_PANEL}>
                     <div className="flex flex-col gap-2">
                       {/* One line: the task and its count, red while short. */}
                       <span
@@ -6277,7 +6287,7 @@ export function Game() {
                       >
                         {discardSum === 0 ? (
                           <span className="px-1 text-[12px] text-muted">
-                            <Trans>Choose cards from your hand below.</Trans>
+                            <Trans>Choose cards from your hand.</Trans>
                           </span>
                         ) : (
                           <div className="flex gap-1.5 flex-wrap">
@@ -6338,6 +6348,7 @@ export function Game() {
                   // width. The class strings live in lib/hudChrome.
                   <div className={TRADE_PANEL_WRAP}>
                     <div className={TRADE_PANEL_BUILDER}>
+                      {canCounter && <div ref={setCounterSummary} />}
                       <CurrencyTrade
                         currencies={currencies}
                         give={currencyGive}
@@ -6448,7 +6459,7 @@ export function Game() {
                           </span>
                           {tradeSum + comGiveSum === 0 ? (
                             <span className="text-[11px] font-semibold text-muted">
-                              <Trans>Choose cards from your hand below.</Trans>
+                              <Trans>Choose cards from your hand.</Trans>
                             </span>
                           ) : (
                             <ScrollFade
@@ -8805,6 +8816,7 @@ export function Game() {
       {view.active_offer && (
         <HeldActions>
           <ActiveOfferCard
+            counterSummary={tradePanelOpen && canCounter ? counterSummary : null}
             offer={view.active_offer}
             viewer={actorSeat}
             recipients={view.players.map((_, i) => i)}
@@ -9621,22 +9633,19 @@ export function Game() {
       {/* Endgame: a solid overlay over the play area and hotbar (which stay
           rendered behind it from the final board view). Dismissible so the
           final board can be seen and screenshotted. */}
-      {finished &&
-        (summaryOpen ? (
-          <div className="hud-root hud-dim fixed inset-0 z-50 flex items-start justify-center p-3 overflow-y-auto">
-            {/* Marked as a modal so a screen reader does not announce the board
-                behind it. */}
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="postgame-title"
-              className="hud-dialog my-6 w-full max-w-[840px] rounded-[20px] p-6 max-sm:px-3 flex flex-col items-center gap-5"
-            >
+      {finished && (
+        <Dialog open={summaryOpen} onOpenChange={setSummaryOpen}>
+          <DialogContent
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              resultsTrigger.current?.focus();
+            }}
+            className="w-[calc(100%-24px)] max-w-[840px] max-h-[calc(100dvh-48px)] p-6 max-sm:px-3"
+          >
+            <div className="hud-root flex flex-col items-center gap-5">
               <div className="flex flex-col items-center gap-1">
-                <div
-                  id="postgame-title"
-                  className="font-display text-[26px] font-heavy text-center text-foreground"
-                >
+                <DialogTitle size="xl" className="text-center wrap-anywhere">
                   {/* No winner is a draw (agreed, or a claim with nobody ahead),
                       so say so rather than show an uncrowned scoreboard. */}
                   {pgWinner >= 0 ? (
@@ -9644,7 +9653,7 @@ export function Game() {
                   ) : (
                     <Trans context="the game ended level">It's a draw</Trans>
                   )}
-                </div>
+                </DialogTitle>
                 {/* How long it took, in rolls rather than turns (turns scale
                     with table size). The sum of the histogram below, so the two
                     agree; hidden if the game ended before anyone rolled. */}
@@ -9765,8 +9774,9 @@ export function Game() {
                 )}
               </div>
             </div>
-          </div>
-        ) : null)}
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
   // The hold on the game's own controls while the board loads; see

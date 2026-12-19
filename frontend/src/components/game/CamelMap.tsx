@@ -201,26 +201,31 @@ export function CamelMap({
         );
       })}
 
-      {candidates.map((c) => {
-        const [a, b] = edgeEnds(c.e, S);
-        const on = highlight === camelPathKey(c);
-        return (
-          <line
-            key={camelPathKey(c)}
-            data-camel-candidate={camelPathKey(c)}
-            data-camel-lit={on ? "" : undefined}
-            x1={a.x}
-            y1={a.y}
-            x2={b.x}
-            y2={b.y}
-            stroke={caravanColor(c.caravan)}
-            strokeWidth={on ? 3.2 : 1.8}
-            strokeDasharray={on ? undefined : "1.5 1.5"}
-            strokeLinecap="round"
-            opacity={on ? 1 : 0.75}
-          />
-        );
-      })}
+      {/* Paint the highlighted edge last when multiple caravans share it. */}
+      {[...candidates]
+        .sort(
+          (a, b) => Number(camelPathKey(a) === highlight) - Number(camelPathKey(b) === highlight),
+        )
+        .map((c) => {
+          const [a, b] = edgeEnds(c.e, S);
+          const on = highlight === camelPathKey(c);
+          return (
+            <line
+              key={camelPathKey(c)}
+              data-camel-candidate={camelPathKey(c)}
+              data-camel-lit={on ? "" : undefined}
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+              stroke={caravanColor(c.caravan)}
+              strokeWidth={on ? 3.2 : 1.8}
+              strokeDasharray={on ? undefined : "1.5 1.5"}
+              strokeLinecap="round"
+              opacity={on ? 1 : 0.75}
+            />
+          );
+        })}
     </svg>
   );
 }

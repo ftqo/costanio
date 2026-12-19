@@ -2104,9 +2104,7 @@ function ClassGroups() {
               className="hud-lane flex min-h-[60px] w-[300px] items-center gap-2 px-2 py-1.5"
               data-empty="true"
             >
-              <span className="px-1 text-[12px] text-muted">
-                Choose cards from your hand below.
-              </span>
+              <span className="px-1 text-[12px] text-muted">Choose cards from your hand.</span>
             </div>
           </div>
         </State>

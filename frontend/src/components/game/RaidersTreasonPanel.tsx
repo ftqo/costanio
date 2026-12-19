@@ -18,9 +18,8 @@ import { hexLabel } from "@/lib/boardInfo";
  * shortfall when fewer than two stand on the coast. So a move is `{from?, to}`,
  * and the supply is offered as a source when the engine's list is short.
  *
- * Legality is left to the engine (`validateTreason`: distinct sources, distinct
- * destinations, no destination that is also a source); this only enforces the
- * shape, `count` moves each with a destination.
+ * A hex can appear in both lists from the server. Once used, it cannot
+ * appear again in either role, even as the other half of the same move.
  */
 export function RaidersTreasonPanel({
   board,
@@ -55,26 +54,35 @@ export function RaidersTreasonPanel({
   const [sent, setSent] = React.useState(false);
 
   const done = moves.length >= count;
-  const usedFrom = new Set(moves.filter((m) => m.from).map((m) => hexKey(m.from!)));
-  const usedTo = new Set(moves.map((m) => hexKey(m.to)));
+  const chosenFrom = moves.flatMap((m) => (m.from ? [m.from] : []));
+  if (pendingFrom) chosenFrom.push(pendingFrom);
+  const chosenTo = moves.map((m) => m.to);
+  const used = new Set([...chosenFrom, ...chosenTo].map(hexKey));
+  const free = (h: Hex) => !used.has(hexKey(h));
+  const availableFrom = sources.filter(free);
+  const availableTo = destinations.filter(free);
+  const supplyOffered = moves.length >= sources.length;
+  const choosingTo = !!pendingFrom || supplyOffered;
 
-  // The supply is a source only for the shortfall and while it has raiders.
-  // Offered as a button, not a hex: it is the absence of a `from`.
-  const onBoard = sources.length;
-  const supplyOffered = moves.length + (pendingFrom ? 1 : 0) >= onBoard;
+  // Leave enough distinct hexes for the remaining moves. In particular,
+  // don't spend the only remaining source as the first destination.
+  const remainingFrom = Math.min(count, sources.length) - chosenFrom.length;
+  const remainingTo = count - chosenTo.length;
+  const starts = availableFrom.filter(
+    (h) => availableTo.filter((t) => hexKey(t) !== hexKey(h)).length >= remainingTo,
+  );
+  const ends = availableTo.filter(
+    (h) => availableFrom.filter((f) => hexKey(f) !== hexKey(h)).length >= remainingFrom,
+  );
+  const canPick = (hex: Hex) =>
+    !done && (choosingTo ? ends : starts).some((h) => hexKey(h) === hexKey(hex));
 
   const pick = (hex: Hex) => {
-    const k = hexKey(hex);
-    const isSource = sources.some((h) => hexKey(h) === k);
-    const isDest = destinations.some((h) => hexKey(h) === k);
-    if (done) return;
-    // A destination first, when a source (or the supply) is already chosen.
-    if (isDest && (pendingFrom || supplyOffered) && !usedTo.has(k)) {
+    if (!canPick(hex)) return;
+    if (choosingTo) {
       setMoves([...moves, pendingFrom ? { from: pendingFrom, to: hex } : { to: hex }]);
       setPendingFrom(null);
-      return;
-    }
-    if (isSource && !usedFrom.has(k)) setPendingFrom(hex);
+    } else setPendingFrom(hex);
   };
 
   // What a tap on each hex would do right now, mirroring `pick`, for screen
@@ -82,27 +90,19 @@ export function RaidersTreasonPanel({
   const pickLabel = (hex: Hex) => {
     const k = hexKey(hex);
     const name = hexLabel(board.tiles.find((tile) => hexKey(tile.hex) === k));
-    const isSource = sources.some((h) => hexKey(h) === k);
-    const isDest = destinations.some((h) => hexKey(h) === k);
-    if (!done && isDest && (pendingFrom || supplyOffered) && !usedTo.has(k))
+    if (!canPick(hex)) return name;
+    if (choosingTo)
       return t({
         id: "raiders.treason.pickToLabel",
         message: `Move the raider to ${name}`,
         context: "Treason planner: choose this hex as a destination",
       });
-    if (!done && isSource && !usedFrom.has(k))
-      return t({
-        id: "raiders.treason.pickFromLabel",
-        message: `Take a raider from ${name}`,
-        context: "Treason planner: choose this hex as a source",
-      });
-    return name;
+    return t({
+      id: "raiders.treason.pickFromLabel",
+      message: `Take a raider from ${name}`,
+      context: "Treason planner: choose this hex as a source",
+    });
   };
-
-  const chosen = [
-    ...moves.flatMap((m) => (m.from ? [m.from, m.to] : [m.to])),
-    ...(pendingFrom ? [pendingFrom] : []),
-  ];
 
   return (
     <Overlay
@@ -126,9 +126,9 @@ export function RaidersTreasonPanel({
       <RaidersMap
         board={board}
         ext={ext}
-        sources={sources.filter((h) => !usedFrom.has(hexKey(h)))}
-        destinations={destinations.filter((h) => !usedTo.has(hexKey(h)))}
-        chosen={chosen}
+        sources={[...chosenFrom, ...(!done && !choosingTo ? starts : [])]}
+        destinations={[...chosenTo, ...(!done && choosingTo ? ends : [])]}
+        chosen={[...chosenFrom, ...chosenTo]}
         onPick={pick}
         pickLabel={pickLabel}
         // Full panel width so the pick circles (which scale with the map) are a
@@ -206,6 +206,7 @@ export function RaidersTreasonPanel({
           disabled={moves.length === 0 && !pendingFrom}
           data-raiders-treason-undo
           onClick={() => {
+            setSent(false);
             if (pendingFrom) {
               setPendingFrom(null);
               return;

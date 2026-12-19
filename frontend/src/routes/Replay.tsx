@@ -207,8 +207,12 @@ function Chooser({
     try {
       const text = await f.text();
       const parsed: unknown = JSON.parse(text);
-      const body = parsed as { game?: string; events?: unknown[] };
-      if (!Array.isArray(body.events)) {
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        !("events" in parsed) ||
+        !Array.isArray(parsed.events)
+      ) {
         setErr(t`That file is not a replay.`);
         return;
       }
@@ -217,7 +221,7 @@ function Chooser({
       // gets a guest one here, as other protected actions do. A file that is
       // not a replay is refused above without one.
       await ensureSession();
-      const source = await api.foldReplay({ game: body.game, events: body.events });
+      const source = await api.foldReplay(text);
       onOpened(source, f.name);
     } catch (e) {
       setErr(

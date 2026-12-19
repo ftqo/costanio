@@ -45,7 +45,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { api, isFatalApiError, retryUnlessFatal, retryBackoffMs } from "@/lib/api";
-import { apiErrorText } from "@/lib/errorCopy";
+import { apiErrorText, mapIssueText } from "@/lib/errorCopy";
 import { rulesetCaps } from "@/lib/caps";
 import { useAuth } from "@/lib/auth";
 import { useAbandonGuard } from "@/components/AbandonGuard";
@@ -621,6 +621,7 @@ export function Lobby() {
   const recDiscard = recommendedDiscardLimit(cfg.players);
   // Plain computation (not useMemo): this code runs only after the early-return
   // loading guards above, so a hook here would change hook order between renders.
+  const automaticMap = dealsItsOwnMap(ruleset);
   const selectedMap = matchGalleryMap(cfg.board);
   const recMap = recommendedMap(cfg.players, ruleset, cfg.board);
   // Only nudge toward a different map when the host is on a standard/island map
@@ -1203,7 +1204,7 @@ export function Lobby() {
           {/* right: settings + map picker, with start pinned to the bottom */}
           <div className="flex flex-col gap-3 min-h-0">
             <div className="flex flex-col gap-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1 squat:overflow-visible squat:flex-none">
-              {mapPickerOpen ? (
+              {mapPickerOpen && !automaticMap ? (
                 /* map picker; takes over the whole settings area */
                 <div className="bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3.5 flex flex-col gap-3 shrink-0">
                   <div className="flex items-center gap-2">
@@ -1392,25 +1393,33 @@ export function Lobby() {
                       band at the bottom rather than being cut by it. */}
                   <ScrollFade className="flex flex-col gap-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:-mr-2 lg:pr-2 lg:pb-4 squat:overflow-visible squat:flex-none">
                     <div className="flex flex-col gap-1">
-                      <SettingRow label={<Trans context="the board a table plays on">Map</Trans>}>
-                        <button
-                          onClick={() => setMapPickerOpen(true)}
-                          title={t`Choose map`}
-                          className="group flex items-center gap-2 cursor-pointer"
-                        >
-                          <span className="text-[13px] font-semibold text-foreground group-hover:text-blue-ink">
-                            {selectedMap?.name ?? t`Custom map`}
-                          </span>
-                          <div className="w-10 h-7.5 rounded-md overflow-hidden ring-1 ring-line bg-ocean shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-blue">
-                            {cfg.board ? (
-                              <MapPreview board={cfg.board} className="w-full h-full" />
-                            ) : (
-                              <div className="w-full h-full" />
-                            )}
-                          </div>
-                        </button>
-                      </SettingRow>
-                      {showMapRec && recMap && (
+                      {automaticMap ? (
+                        <p className="text-sm text-muted">
+                          {mapIssueText("module_refuses_map", {
+                            module: exp.explorers ? "explorers" : "",
+                          })}
+                        </p>
+                      ) : (
+                        <SettingRow label={<Trans context="the board a table plays on">Map</Trans>}>
+                          <button
+                            onClick={() => setMapPickerOpen(true)}
+                            title={t`Choose map`}
+                            className="group flex items-center gap-2 cursor-pointer"
+                          >
+                            <span className="text-[13px] font-semibold text-foreground group-hover:text-blue-ink">
+                              {selectedMap?.name ?? t`Custom map`}
+                            </span>
+                            <div className="w-10 h-7.5 rounded-md overflow-hidden ring-1 ring-line bg-ocean shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-blue">
+                              {cfg.board ? (
+                                <MapPreview board={cfg.board} className="w-full h-full" />
+                              ) : (
+                                <div className="w-full h-full" />
+                              )}
+                            </div>
+                          </button>
+                        </SettingRow>
+                      )}
+                      {!automaticMap && showMapRec && recMap && (
                         <RecHint
                           label={<Trans>recommended: {recMapName}</Trans>}
                           onUse={

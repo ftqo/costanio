@@ -27,6 +27,22 @@ function BidStepper({
   // The resource goes in each button's name, so a screen reader can tell the
   // two steppers apart.
   const name = res.name;
+  const minus = React.useRef<HTMLButtonElement>(null);
+  const plus = React.useRef<HTMLButtonElement>(null);
+  const restore = React.useRef<HTMLButtonElement | null>(null);
+  // At a limit, the pressed stepper becomes disabled and the other may
+  // only just have become enabled. Transfer keyboard focus after the render.
+  React.useLayoutEffect(() => {
+    restore.current?.focus();
+    restore.current = null;
+  }, [value]);
+  function step(button: HTMLButtonElement, delta: number) {
+    const next = value + delta;
+    if (button.ownerDocument.activeElement === button) {
+      restore.current = next === held ? minus.current : next === 0 ? plus.current : null;
+    }
+    onChange(next);
+  }
   return (
     <div className="hudx-line" data-camel-bid-row={idx} role="group" aria-label={name}>
       <ResIcon slot={resIconSlot(idx)} size={22} className="hud-ic shrink-0 object-contain" />
@@ -42,7 +58,8 @@ function BidStepper({
           aria-label={t({ id: "camel.bid.less", message: `Bid one less ${name}` })}
           data-camel-bid-minus={idx}
           disabled={value <= 0}
-          onClick={() => onChange(value - 1)}
+          ref={minus}
+          onClick={(e) => step(e.currentTarget, -1)}
         >
           {"−"}
         </button>
@@ -64,7 +81,8 @@ function BidStepper({
           aria-label={t({ id: "camel.bid.more", message: `Bid one more ${name}` })}
           data-camel-bid-plus={idx}
           disabled={value >= held}
-          onClick={() => onChange(value + 1)}
+          ref={plus}
+          onClick={(e) => step(e.currentTarget, 1)}
         >
           {"+"}
         </button>

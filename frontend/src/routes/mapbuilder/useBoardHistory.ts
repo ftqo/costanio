@@ -1,7 +1,16 @@
 import * as React from "react";
 import type { Board } from "@/lib/types";
 
-type History = { past: Board[]; board: Board; future: Board[]; stroke: boolean; recorded: boolean };
+// Switching Islands installs a different board. Undo both parts of that
+// edit together, leaving the independent scenario switches untouched.
+type Snapshot = { board: Board; islands: boolean };
+type History = {
+  past: Snapshot[];
+  current: Snapshot;
+  future: Snapshot[];
+  stroke: boolean;
+  recorded: boolean;
+};
 const LIMIT = 100;
 
 /** Immutable board snapshots, with a whole brush stroke counted as one edit. */
@@ -10,7 +19,7 @@ export function useBoardHistory(initial: () => Board) {
     stroke: false,
     recorded: false,
     past: [],
-    board: initial(),
+    current: { board: initial(), islands: false },
     future: [],
   }));
   const beginStroke = React.useCallback(() => {
@@ -19,22 +28,33 @@ export function useBoardHistory(initial: () => Board) {
   const endStroke = React.useCallback(() => {
     setHistory((h) => ({ ...h, stroke: false, recorded: false }));
   }, []);
-  const setBoard = React.useCallback((board: Board) => {
+  const setBoard = React.useCallback((board: Board, islands?: boolean) => {
     setHistory((h) => {
-      if (JSON.stringify(h.board) === JSON.stringify(board)) return h;
+      const current = { board, islands: islands ?? h.current.islands };
+      if (
+        current.islands === h.current.islands &&
+        JSON.stringify(h.current.board) === JSON.stringify(board)
+      )
+        return h;
       return {
         ...h,
-        past: !h.stroke || !h.recorded ? [...h.past, h.board].slice(-LIMIT) : h.past,
-        board,
+        past: !h.stroke || !h.recorded ? [...h.past, h.current].slice(-LIMIT) : h.past,
+        current,
         future: [],
         recorded: true,
       };
     });
   }, []);
   const reset = React.useCallback(
-    (board: Board) => {
+    (board: Board, islands = false) => {
       endStroke();
-      setHistory({ past: [], board, future: [], stroke: false, recorded: false });
+      setHistory({
+        past: [],
+        current: { board, islands },
+        future: [],
+        stroke: false,
+        recorded: false,
+      });
     },
     [endStroke],
   );
@@ -45,8 +65,8 @@ export function useBoardHistory(initial: () => Board) {
         ? {
             ...h,
             past: h.past.slice(0, -1),
-            board: h.past[h.past.length - 1],
-            future: [h.board, ...h.future],
+            current: h.past[h.past.length - 1],
+            future: [h.current, ...h.future],
           }
         : h,
     );
@@ -57,16 +77,17 @@ export function useBoardHistory(initial: () => Board) {
       h.future.length
         ? {
             ...h,
-            past: [...h.past, h.board],
-            board: h.future[0],
+            past: [...h.past, h.current],
+            current: h.future[0],
             future: h.future.slice(1),
           }
         : h,
     );
   }, [endStroke]);
   return {
-    board: history.board,
-    previous: history.past.at(-1),
+    ...history.current,
+    previous: history.past.at(-1)?.board,
+    previousIslands: history.past.at(-1)?.islands,
     setBoard,
     reset,
     undo,

@@ -86,6 +86,7 @@ export function LanguagePicker({
   return (
     <div
       ref={rootRef}
+      data-language-picker=""
       className={cn("relative shrink-0", className)}
       // Escape closes from anywhere inside, including the trigger. Tabbing out
       // of the panel closes it too.

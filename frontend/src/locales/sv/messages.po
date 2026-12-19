@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 segerpoäng, för att du hör till spelarna med minst mynt. Avdraget försvinner så fort någon annan har färre."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…eller bygg ett motbud från din hand nedan"
+msgid "…or build a counter-offer from your hand"
+msgstr "…eller bygg ett motbud från din hand"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "Välj ovan vilka kort du vill be om."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Välj kort från din hand nedan."
+msgid "Choose cards from your hand."
+msgstr "Välj kort från din hand."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "Kunde inte ladda ner reprisen."
 msgid "Couldn't generate"
 msgstr "Kunde inte generera"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Det gick inte att avbryta sökningen efter en rankad match. Försök igen."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Kunde inte gå med i den rankade kön."
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "Motbud"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Motbud skickat. Ändra det från din hand nedan, eller svara ovan."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Motbud skickat. Ändra det från din hand, eller svara ovan."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

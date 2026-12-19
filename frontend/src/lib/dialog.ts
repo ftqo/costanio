@@ -20,12 +20,15 @@ export const FOCUSABLE_SELECTOR = [
   "input:not([disabled])",
   "select:not([disabled])",
   "textarea:not([disabled])",
+  "summary",
   "iframe",
   "audio[controls]",
   "video[controls]",
   "[contenteditable]:not([contenteditable='false'])",
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
+
+type FocusTarget = HTMLElement | SVGElement;
 
 /**
  * Whether an element can currently take focus.
@@ -37,15 +40,24 @@ export const FOCUSABLE_SELECTOR = [
  *
  * jsdom has no `offsetParent` or layout, so visibility uses computed style.
  */
-export function isFocusable(el: HTMLElement): boolean {
+export function isFocusable(el: FocusTarget): boolean {
   if (el.hasAttribute("disabled")) return false;
+  if (el.matches("summary") && !el.matches("details > summary:first-of-type")) return false;
   // Disabled through an ancestor (a held decision; see CommandHold). The
   // browser will not focus it, so a trap that picked it would stick.
   if (el.matches("button, input, select, textarea") && el.closest("fieldset[disabled]")) {
     return false;
   }
   if (el.getAttribute("aria-hidden") === "true") return false;
-  if (el.hidden) return false;
+  if (el.hasAttribute("hidden") || el.getAttribute("tabindex") === "-1") return false;
+  // A closed disclosure exposes only its first summary (including descendants).
+  for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+    if (
+      parent.matches("details:not([open])") &&
+      !parent.querySelector(":scope > summary")?.contains(el)
+    )
+      return false;
+  }
   const win = el.ownerDocument?.defaultView;
   if (win) {
     const st = win.getComputedStyle(el);
@@ -55,9 +67,9 @@ export function isFocusable(el: HTMLElement): boolean {
 }
 
 /** Every focusable descendant of `root`, in tab order. */
-export function focusableIn(root: HTMLElement | null | undefined): HTMLElement[] {
+export function focusableIn(root: HTMLElement | null | undefined): FocusTarget[] {
   if (!root) return [];
-  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isFocusable);
+  return Array.from(root.querySelectorAll<FocusTarget>(FOCUSABLE_SELECTOR)).filter(isFocusable);
 }
 
 /**
@@ -66,7 +78,7 @@ export function focusableIn(root: HTMLElement | null | undefined): HTMLElement[]
  * (`tabIndex={-1}`) when there are no controls, so focus never stays on the
  * page underneath.
  */
-export function initialFocus(root: HTMLElement | null | undefined): HTMLElement | null {
+export function initialFocus(root: HTMLElement | null | undefined): FocusTarget | null {
   if (!root) return null;
   // A dialog can mark a preferred control: the camel placement opens on the row
   // its winner named in their bid.
@@ -83,12 +95,12 @@ export function initialFocus(root: HTMLElement | null | undefined): HTMLElement 
  * Shift+Tab to the last, pulling focus back in.
  */
 export function nextFocus(
-  items: HTMLElement[],
+  items: FocusTarget[],
   current: Element | null,
   shift: boolean,
-): HTMLElement | null {
+): FocusTarget | null {
   if (items.length === 0) return null;
-  const i = current instanceof HTMLElement ? items.indexOf(current) : -1;
+  const i = items.findIndex((item) => item === current);
   if (i < 0) return shift ? items[items.length - 1] : items[0];
   const n = items.length;
   return items[(i + (shift ? -1 : 1) + n) % n];

@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 punkty zwycięstwa za to, że gracz jest wśród tych z najmniejszą liczbą monet. Kara znika, gdy tylko ktoś inny będzie miał mniej."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…albo złóż kontrofertę z kart na swojej ręce poniżej"
+msgid "…or build a counter-offer from your hand"
+msgstr "…albo złóż kontrofertę z kart na swojej ręce"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4583,8 +4583,8 @@ msgstr "Wybierz powyżej karty, o które chcesz poprosić."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Wybierz poniżej karty ze swojej ręki."
+msgid "Choose cards from your hand."
+msgstr "Wybierz karty ze swojej ręki."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5169,6 +5169,10 @@ msgstr "Nie udało się pobrać powtórki."
 msgid "Couldn't generate"
 msgstr "Nie udało się wygenerować"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Nie udało się anulować wyszukiwania gry rankingowej. Spróbuj ponownie."
+
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
 msgstr "Nie udało się dołączyć do kolejki rankingowej."
@@ -5225,8 +5229,8 @@ msgid "Counter"
 msgstr "Kontroferta"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Kontroferta wysłana. Zmień ją kartami z ręki poniżej albo odpowiedz powyżej."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Kontroferta wysłana. Zmień ją kartami z ręki albo odpowiedz powyżej."
 
 #: src/components/game/PlayerCard.tsx:700
 msgid "Counts toward Largest Army."

@@ -196,3 +196,30 @@ describe("keyboard map control", () => {
     ]);
   });
 });
+
+it("reserves each hex for one role, preserves the plan and permits corrections", () => {
+  const plans: TreasonMove[][] = [];
+  render({ destinations: [A, B, C, D], onPlan: (plan) => plans.push(plan) });
+  const tap = (h: Hex) =>
+    act(() => pick(h).dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  tap(A);
+  tap(A);
+  expect(step()).toContain("where that raider goes");
+  expect(pick(B)).toBeNull(); // the only remaining source
+  tap(C);
+  expect(pick(C).hasAttribute("data-raiders-picked")).toBe(true);
+  expect(pick(C).getAttribute("data-raiders-pick-kind")).toBe("to");
+  tap(B);
+  tap(D);
+  act(() => send().click());
+  expect(plans).toEqual([
+    [
+      { from: A, to: C },
+      { from: B, to: D },
+    ],
+  ]);
+  act(() => undo().click());
+  tap(B);
+  tap(D);
+  expect(send().disabled).toBe(false);
+});

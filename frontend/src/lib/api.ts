@@ -63,6 +63,10 @@ export function retryBackoffMs(count: number): number {
 }
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
+  return sendJson<T>(method, path, JSON.stringify(body));
+}
+
+async function sendJson<T>(method: string, path: string, body?: string): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const bearer = getBearer();
@@ -71,7 +75,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
     method,
     credentials: "include", // session cookie (same-origin via Vite proxy / prod)
     headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body,
   });
   if (res.status === 204) return undefined as T;
   const text = await res.text();
@@ -171,8 +175,8 @@ export const api = {
       "GET",
       `/api/games/${id}/frames${invite ? `?inv=${encodeURIComponent(invite)}` : ""}`,
     ),
-  foldReplay: (file: { game?: string; events: unknown[] }) =>
-    req<ReplaySource>("POST", "/api/replay/frames", file),
+  // Upload the original JSON. Re-encoding parsed events rounds uint64 seeds.
+  foldReplay: (text: string) => sendJson<ReplaySource>("POST", "/api/replay/frames", text),
   // The finished log as raw text, for the fairness verifier. Not `req`,
   // because JSON.parse turns the uint64 seed into a double and the commitment
   // check would fail. The verifier reads the digits from the text (see

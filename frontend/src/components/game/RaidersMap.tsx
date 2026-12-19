@@ -151,6 +151,7 @@ export function RaidersMap({
             tabIndex={onPick ? 0 : undefined}
             aria-label={onPick ? label : undefined}
             aria-pressed={onPick ? picked : undefined}
+            aria-disabled={picked || undefined}
             onKeyDown={
               onPick
                 ? (e) => {
@@ -174,7 +175,7 @@ export function RaidersMap({
             stroke={picked ? "var(--hud-primary)" : "var(--color-ink)"}
             strokeWidth={picked ? 2 : 1}
             strokeDasharray={isSource ? undefined : "2 2"}
-            style={onPick ? { cursor: "pointer" } : undefined}
+            style={onPick && !picked ? { cursor: "pointer" } : undefined}
             onClick={onPick ? () => onPick(tile.hex) : undefined}
           >
             {onPick && <title>{label}</title>}

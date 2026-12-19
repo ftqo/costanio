@@ -1,6 +1,7 @@
 // palette.json overrides glTF material factors at load, so restyling is a
 // diffable file plus a page reload rather than a Blender round-trip. The
 // exporter writes it once and never clobbers hand edits.
+import { modelUrl } from "./modelUrl";
 import * as THREE from "three";
 
 export interface PaletteEntry {
@@ -94,7 +95,7 @@ export function applyPalette(material: THREE.MeshStandardMaterial, palette: Pale
  */
 const palettes = new Map<string, Promise<Palette>>();
 
-export async function loadPalette(url = "/models/palette.json"): Promise<Palette> {
+export async function loadPalette(url = modelUrl("palette.json")): Promise<Palette> {
   const hit = palettes.get(url);
   if (hit) return hit;
   const job = (async () => {

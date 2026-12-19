@@ -92,12 +92,6 @@ const SOURCE: ReplaySource = {
   ],
 };
 
-// jsdom has no layout, so the feed's follow-the-playhead scroll is stubbed
-// here rather than guarded in the component.
-if (!Element.prototype.scrollIntoView) {
-  Element.prototype.scrollIntoView = function scrollIntoView() {};
-}
-
 let host: HTMLDivElement;
 let root: Root;
 
@@ -128,6 +122,20 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+});
+
+it("leaves Space to the focused button", () => {
+  mount();
+  const button = host.querySelector<HTMLButtonElement>(
+    'button[aria-label="Step forward one move"]',
+  )!;
+  button.focus();
+  const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
+  act(() => {
+    button.dispatchEvent(space);
+  });
+  expect(space.defaultPrevented).toBe(false);
+  expect(host.querySelector('[aria-label="Play the replay"]')).not.toBeNull();
 });
 
 describe("hand reveal", () => {

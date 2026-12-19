@@ -121,6 +121,18 @@ export function Overlay({
     >
       <div
         ref={panel}
+        // A sticky footer hides the end of the scrollport from native Tab
+        // scrolling. Reveal focused controls above it, including under root zoom.
+        onFocus={(e) => {
+          const dialog = e.currentTarget;
+          const foot = dialog.querySelector<HTMLElement>("[data-overlay-footer]");
+          if (!foot || e.target === dialog || foot.contains(e.target)) return;
+          const overlap =
+            e.target.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
+          const height = dialog.getBoundingClientRect().height;
+          if (overlap > 0 && height)
+            dialog.scrollTop += Math.ceil((overlap * dialog.offsetHeight) / height) + 4;
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

@@ -16,6 +16,8 @@ import { Pill } from "@/components/ui/pill";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { api } from "@/lib/api";
+import { apiErrorText } from "@/lib/errorCopy";
+import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/lib/auth";
 import { currentLocale } from "@/lib/i18n";
 import { useAbandonGuard } from "@/components/AbandonGuard";
@@ -38,6 +40,7 @@ export function Play() {
   const { joinRanked } = useRankedQueue();
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const toast = useToast();
   const guard = useAbandonGuard();
   const { exp, players, open } = useSearch({ strict: false });
   const [search, setSearch] = React.useState("");
@@ -55,13 +58,15 @@ export function Play() {
   const selectedExp = exp ? exp.split(",").filter(Boolean) : [];
   const anyFilter = selectedExp.length > 0 || !!players || !!open;
 
+  const filtered = anyFilter || search.length > 0;
   const games = (data?.games ?? [])
     .filter((s) => {
       const parts = new Set((s.game.ruleset || "base").split("+"));
       return selectedExp.every((m) => parts.has(m)); // table includes every chosen expansion
     })
     .filter((s) => (players ? s.game.config.players === players : true))
-    .filter((s) => (open ? s.seats.length < s.game.config.players : true))
+    // A spectating host may leave zero seats. Go serializes that slice as null.
+    .filter((s) => !open || (s.seats?.length ?? 0) < s.game.config.players)
     // Folded in the active locale, not with locale-invariant `toLowerCase`:
     // Turkish folds `I` to `ı` and `İ` to `i`, so typing `ışıl` must match a
     // host named IŞIL. Both sides use the reader's fold via `currentLocale()`.
@@ -110,6 +115,8 @@ export function Play() {
       const s = await api.createGame(defaultConfig(), true);
       void qc.invalidateQueries({ queryKey: ["games"] });
       void navigate({ to: "/lobby", search: { g: s.game.id } });
+    } catch (error) {
+      toast.error(apiErrorText(error, t`Could not start a game`));
     } finally {
       setBusy(false);
     }
@@ -140,6 +147,7 @@ export function Play() {
             slot, so the search field has room to grow. */}
         <div data-browser="" className="flex items-center gap-2.5 flex-wrap">
           <input
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t`Search tables…`}
@@ -373,12 +381,12 @@ export function Play() {
           >
             <img src={assetURL("devcard_back") ?? undefined} alt="" width="94" height="125" />
             {!registered ? (
-              anyFilter ? (
+              filtered ? (
                 <Trans>No tables match these filters.</Trans>
               ) : (
                 <Trans>No public tables right now.</Trans>
               )
-            ) : anyFilter ? (
+            ) : filtered ? (
               <Trans>No tables match these filters. Start one!</Trans>
             ) : (
               <Trans>No public tables right now. Start one!</Trans>
@@ -408,7 +416,9 @@ function hostName(s: Summary): string {
 function TableRow({ s, onJoin, disabled }: { s: Summary; onJoin: () => void; disabled?: boolean }) {
   const { t } = useLingui();
   const tags = rulesetTags(s.game.ruleset);
-  const seated = s.seats.length;
+  const seats = s.seats ?? [];
+  const hostSeat = seats.find((seat) => seat.user_id === s.game.created_by);
+  const seated = seats.length;
   const max = s.game.config.players;
   const full = seated >= max;
   const host = hostName(s);
@@ -422,9 +432,9 @@ function TableRow({ s, onJoin, disabled }: { s: Summary; onJoin: () => void; dis
       )}
     >
       <Avatar
-        color={avatarColor(s.seats[0]?.user_id ?? 0)}
-        src={s.seats[0]?.avatar || undefined}
-        name={s.seats[0]?.user_name}
+        color={avatarColor(s.game.created_by)}
+        src={hostSeat?.avatar || undefined}
+        name={host}
         size={38}
       />
       <div className="flex-1">
@@ -441,7 +451,7 @@ function TableRow({ s, onJoin, disabled }: { s: Summary; onJoin: () => void; dis
       </div>
       {/* `uppercase` in CSS, not in the source text: kana have no upper case and
           index.css turns this off for CJK. */}
-      <div className="flex gap-1">
+      <div className="flex flex-wrap gap-1 max-w-full">
         {tags.map((tag) => (
           <Badge
             key={tag.label}

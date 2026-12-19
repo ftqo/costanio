@@ -160,7 +160,10 @@ export function ReplayPlayer({
       // Not while the viewer is typing in a field.
       const el = document.activeElement;
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
+      if (e.defaultPrevented || el?.closest('[contenteditable="true"]')) return;
       if (e.key === " ") {
+        // Space activates the focused control, including Close and seat chips.
+        if (el?.closest("button, a, select, [role=button]")) return;
         e.preventDefault();
         dispatch({ t: "toggle" });
       } else if (e.key === "ArrowRight") {
@@ -199,7 +202,7 @@ export function ReplayPlayer({
 
   return (
     <div className={cn("fixed inset-0 flex bg-background", columns ? "flex-row" : "flex-col")}>
-      <div className={columns ? "flex-1 relative" : "relative flex-1 min-h-[46vh]"}>
+      <div className={columns ? "flex-1 relative" : "relative flex-1 min-h-0"}>
         <Board3D
           view={frame.view}
           mode="none"
@@ -227,13 +230,17 @@ export function ReplayPlayer({
         className={cn(
           // A board screen, so the column uses the HUD's material (solid panel,
           // hairline rows, amber primary) rather than a site card.
-          "hud-root shrink-0 flex flex-col bg-(--hud-fill-solid) shadow-(--hud-shadow) z-[1]",
-          columns ? "w-90 border-l border-(--hud-rim)" : "border-t border-(--hud-rim) max-h-[54vh]",
+          "hud-root shrink-0 flex flex-col overflow-y-auto bg-(--hud-fill-solid) shadow-(--hud-shadow) z-[1]",
+          columns
+            ? "w-90 border-l border-(--hud-rim)"
+            : "border-t border-(--hud-rim) max-h-[max(54dvh,min(350px,62dvh))]",
         )}
       >
-        <div className="px-4 py-3.5 border-b border-line">{title}</div>
+        <div className="shrink-0 px-4 py-3.5 [@media(max-height:700px)]:py-1.5 border-b border-line">
+          {title}
+        </div>
 
-        <div className="px-4 py-3.5 border-b border-line flex flex-col gap-3">
+        <div className="shrink-0 px-4 py-3.5 border-b border-line flex flex-col gap-3 [@media(max-height:700px)]:py-1.5 [@media(max-height:700px)]:gap-1">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -278,20 +285,22 @@ export function ReplayPlayer({
               <ThemeToggle />
               <SoundToggle on={settings.sounds} onChange={settings.toggleSounds} />
             </span>
-            <span className="font-num text-[11px] text-muted tabular-nums">
+          </div>
+
+          <div className="flex items-center gap-2">
+            <input
+              type="range"
+              min={bounds.first}
+              max={bounds.last}
+              value={index}
+              onChange={(e) => dispatch({ t: "seek", to: Number(e.target.value) })}
+              className="min-w-0 flex-1 h-6 accent-(--hud-primary)"
+              aria-label={t`Move through the game`}
+            />
+            <span className="whitespace-nowrap font-num text-[11px] text-muted tabular-nums">
               {formatNumber(index - bounds.first + 1)} / {formatNumber(total)}
             </span>
           </div>
-
-          <input
-            type="range"
-            min={bounds.first}
-            max={bounds.last}
-            value={index}
-            onChange={(e) => dispatch({ t: "seek", to: Number(e.target.value) })}
-            className="w-full h-6 accent-(--hud-primary)"
-            aria-label={t`Move through the game`}
-          />
 
           <div className="flex items-center gap-2 text-[12px] font-semibold flex-wrap">
             <span className="hud-lab">
@@ -356,11 +365,12 @@ function ReplayFeed({
   islands: boolean;
   onSeek: (to: number) => void;
 }) {
-  const hereRef = React.useRef<HTMLButtonElement | null>(null);
-  // Follow the playhead within the feed only: `block: "nearest"` scrolls the
-  // pane, not the page, which in the bands layout would drag the board away.
-  React.useEffect(() => {
-    hereRef.current?.scrollIntoView({ block: "nearest" });
+  const feedRef = React.useRef<HTMLDivElement>(null);
+  // Anchor the single list at the bottom with column-reverse. Its own rows
+  // stay in reading order. Zero follows the playhead even when the panel
+  // resizes, and only a new frame resets a manual scroll into the history.
+  React.useLayoutEffect(() => {
+    if (feedRef.current) feedRef.current.scrollTop = 0;
   }, [index]);
 
   // Only what has been played, no spoilers.
@@ -377,7 +387,6 @@ function ReplayFeed({
     rows.push(
       <button
         key={f.seq}
-        ref={i === index ? hereRef : undefined}
         onClick={() => onSeek(i)}
         className={cn(
           "w-full text-left px-4 py-1.5 text-[12.5px] border-b border-line cursor-pointer",
@@ -391,14 +400,16 @@ function ReplayFeed({
     );
   }
   return (
-    <div className="flex-1 overflow-auto min-h-0">
-      {rows.length === 0 ? (
-        <div className="px-4 py-3 text-[13px] text-muted">
-          <Trans>The game starts here. Press play.</Trans>
-        </div>
-      ) : (
-        rows
-      )}
+    <div ref={feedRef} className="flex flex-col-reverse flex-1 overflow-auto min-h-12">
+      <div className="shrink-0 min-h-full">
+        {rows.length === 0 ? (
+          <div className="px-4 py-3 text-[13px] text-muted">
+            <Trans>The game starts here. Press play.</Trans>
+          </div>
+        ) : (
+          rows
+        )}
+      </div>
     </div>
   );
 }
@@ -512,7 +523,7 @@ function HandPanel({
     : 0;
 
   return (
-    <div className="px-4 py-3 border-b border-line flex flex-col gap-2">
+    <div className="shrink-0 px-4 py-3 [@media(max-height:700px)]:py-1.5 border-b border-line flex flex-col gap-2">
       <div className="flex items-center gap-1.5 flex-wrap">
         {players.map((p, seat) => (
           <button
@@ -521,7 +532,7 @@ function HandPanel({
             onClick={() => onOpen(open === seat ? null : seat)}
             aria-pressed={open === seat}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg pl-2 pr-2.5 py-1 text-[12px] font-semibold max-w-[46%] cursor-pointer",
+              "flex items-center gap-1 rounded-lg px-1.5 py-1 text-[12px] font-semibold max-w-[46%] cursor-pointer",
               open === seat
                 ? "bg-(--hud-raised) text-foreground shadow-[inset_0_0_0_1px_var(--hud-edge)]"
                 : "bg-(--hud-well) text-muted hover:text-foreground",

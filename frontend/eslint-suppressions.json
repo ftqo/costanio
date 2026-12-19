@@ -190,7 +190,7 @@
       "count": 1
     },
     "shadcn/no-inline-styles": {
-      "count": 5
+      "count": 4
     }
   },
   "src/components/game/FishSpendPanel.tsx": {
@@ -277,9 +277,6 @@
   "src/components/game/RaidersRidersPanel.tsx": {
     "shadcn/no-arbitrary-values": {
       "count": 1
-    },
-    "shadcn/no-inline-styles": {
-      "count": 2
     }
   },
   "src/components/game/RaidersTreasonPanel.tsx": {
@@ -442,7 +439,7 @@
   },
   "src/components/replay/ReplayPlayer.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 11
+      "count": 10
     }
   },
   "src/components/ui/avatar.tsx": {
@@ -529,7 +526,7 @@
   },
   "src/routes/Game.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 162
+      "count": 158
     },
     "shadcn/no-inline-styles": {
       "count": 30

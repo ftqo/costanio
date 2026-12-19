@@ -133,7 +133,7 @@ export function ExplorersPanel({
             fleet can be opened (the roll pays it); Action and Movement are the
             two this panel moves between, and Movement can't go back. */}
         <div className="modp-row" data-explorers-phase={movement ? "movement" : "action"}>
-          <span className="modp-phase modp-grow" aria-hidden>
+          <span className="modp-phase grow flex-wrap" aria-hidden>
             <span data-done="">
               <Trans>Production</Trans>
             </span>
@@ -332,13 +332,13 @@ function ShipRow({
   const h = ship.hold ?? {};
   return (
     <div data-explorers-ship={ship.id} className="modp-card">
-      <div className="modp-row" style={{ flexWrap: "nowrap" }}>
+      <div className="modp-row">
         <Glyph name="cship" size={18} className="text-(--hud-muted)" />
         <span className="font-semibold font-num tabular-nums whitespace-nowrap">
           {/* Numbered within the seat's own fleet; the id is global. */}
           <Trans>Ship {n}</Trans>
         </span>
-        <span className="modp-grow">
+        <span className="grow shrink-0">
           <CargoSlots cargo={h} />
           <span className="sr-only">
             <ShipHold ship={ship} />

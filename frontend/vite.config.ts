@@ -123,21 +123,37 @@ const catalogPreload = (): Plugin => {
 
 // Public art keeps stable filenames for the Krita export pipeline. Version
 // each immutable URL independently so rebaking one card only evicts that card.
-const artDir = path.resolve(__dirname, "public/assets");
-const artVersions = Object.fromEntries(
-  readdirSync(artDir)
-    .filter((file) => file.endsWith(".webp"))
-    .map((file) => [
+function contentVersions(directory: string, files: string[]) {
+  return Object.fromEntries(
+    files.map((file) => [
       file,
       createHash("sha256")
-        .update(readFileSync(path.join(artDir, file)))
+        .update(readFileSync(path.resolve(__dirname, "public", directory, file)))
         .digest("hex")
         .slice(0, 16),
     ]),
+  );
+}
+
+const artVersions = contentVersions(
+  "assets",
+  readdirSync(path.resolve(__dirname, "public/assets")).filter((file) => file.endsWith(".webp")),
 );
+// Ports combine the sea tile, cargo, ratio signs and palette. Explorers
+// harbours use a separate model. Keep the exporter filenames stable.
+const portVersions = contentVersions("models", [
+  "tiles/sea_port.glb",
+  "docks.glb",
+  "signs.glb",
+  "harbors.glb",
+  "palette.json",
+]);
 
 export default defineConfig({
-  define: { __ART_VERSIONS__: JSON.stringify(artVersions) },
+  define: {
+    __ART_VERSIONS__: JSON.stringify(artVersions),
+    __PORT_VERSIONS__: JSON.stringify(portVersions),
+  },
   plugins: [
     verifierDownload(),
     catalogPreload(),

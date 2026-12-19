@@ -18,8 +18,8 @@ msgid "-2 victory points, for being among the players with the fewest coins. It 
 msgstr "-2 points de victoire, pour faire partie des joueurs qui ont le moins de pièces. Ce malus disparaît dès que quelqu’un d’autre en a moins."
 
 #: src/components/game/ActiveOfferCard.tsx:323
-msgid "…or build a counter-offer from your hand below"
-msgstr "…ou composez une contre-offre à partir de votre main ci-dessous"
+msgid "…or build a counter-offer from your hand"
+msgstr "…ou composez une contre-offre à partir de votre main"
 
 #: src/routes/Lobby.tsx:1924
 msgid "· need {MIN_PLAYERS} to start"
@@ -4713,8 +4713,8 @@ msgstr "Choisissez ci-dessus les cartes à demander."
 
 #: src/routes/Game.tsx:6251
 #: src/routes/Game.tsx:6422
-msgid "Choose cards from your hand below."
-msgstr "Choisissez ci-dessous des cartes de votre main."
+msgid "Choose cards from your hand."
+msgstr "Choisissez des cartes de votre main."
 
 #: src/routes/Lobby.tsx:1395
 msgid "Choose map"
@@ -5314,6 +5314,10 @@ msgstr "Impossible de télécharger le replay."
 msgid "Couldn't generate"
 msgstr "Génération impossible"
 
+#: src/components/RankedQueueProvider.tsx:188
+msgid "Couldn't cancel the ranked search. Try again."
+msgstr "Impossible d’annuler la recherche de partie classée. Réessayez."
+
 # NOTE: TERM: «file classée» for the ranked queue; «file d'attente classée» is fuller but long
 #: src/components/RankedQueueProvider.tsx:105
 msgid "Couldn't join the ranked queue."
@@ -5371,8 +5375,8 @@ msgid "Counter"
 msgstr "Contre-offre"
 
 #: src/components/game/ActiveOfferCard.tsx:319
-msgid "Counter-offer sent. Change it from your hand below, or answer above."
-msgstr "Contre-offre envoyée. Modifiez-la depuis votre main ci-dessous, ou répondez ci-dessus."
+msgid "Counter-offer sent. Change it from your hand, or answer above."
+msgstr "Contre-offre envoyée. Modifiez-la depuis votre main, ou répondez ci-dessus."
 
 # NOTE: TERM: award name in sentence case per glossary
 #: src/components/game/PlayerCard.tsx:700

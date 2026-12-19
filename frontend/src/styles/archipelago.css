@@ -596,6 +596,23 @@
   position: relative;
   z-index: 3;
 }
+/* Open menus must clear sticky page controls, including the rules chapters. */
+[data-site-masthead]:has([aria-expanded="true"]) {
+  z-index: 20;
+}
+[data-site-masthead] [data-ui-menu] {
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+}
+@media (max-width: 420px) {
+  /* Anchor the list to the entire account group on narrow phones. */
+  [data-site-masthead] > .ml-auto {
+    position: relative;
+  }
+  [data-site-masthead] [data-language-picker] {
+    position: static;
+  }
+}
 [data-island-home] [data-invite-code] input:focus-visible {
   outline: none;
 }

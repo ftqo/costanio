@@ -34,7 +34,7 @@ export function PageTitle({
           {icon}
         </span>
       )}
-      <h1 className="font-display text-[26px] font-heavy leading-tight tracking-[-0.01em] text-on-background">
+      <h1 className="min-w-0 hyphens-auto wrap-anywhere font-display text-[26px] font-heavy leading-tight tracking-[-0.01em] text-on-background">
         {title}
       </h1>
       {subtitle && (

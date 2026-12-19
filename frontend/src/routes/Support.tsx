@@ -91,7 +91,7 @@ export function Support() {
           title={<Trans>Ways to support</Trans>}
           blurb={<Trans>All optional. Pick whatever fits, or just keep playing.</Trans>}
         >
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-2.5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-2.5">
             <SupportCard
               title={<Trans context="Ko-fi subscription tier">Supporter ($4.99/mo on Ko-fi)</Trans>}
               body={
@@ -128,7 +128,7 @@ export function Support() {
             <Trans>All cosmetic, all optional. Manage everything in your account settings.</Trans>
           }
         >
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-2.5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-2.5">
             <Perk
               title={<Trans>The full 64-color palette</Trans>}
               body={<Trans>vs. the 10 free presets, for your seat color.</Trans>}
