@@ -75,11 +75,10 @@
       name="description"
       content="Free online settlement and trading game. Play 2 to 10 players in your browser with the Knights and Islands expansions, or practice against bots. No download."
     />
-    <meta name="theme-color" content="#1159c1" />
+    <meta name="theme-color" content="#dcefff" />
     <!-- Favicons. Browsers prefer the SVG; the .ico (16/32/48) is for engines
          that request /favicon.ico blind, and the touch icon is square because
-         iOS masks the corners. The sheep sits on a sea tile so the near-white
-         wool shows on light browser chrome. -->
+         iOS masks the corners. The Harvest mark is also used beside the wordmark. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -90,9 +89,7 @@
          2. Every SPA route serves this same index.html (see public/_redirects),
             so a shared /game/<id> link unfurls as the homepage.
 
-         og:image is the animated GIF, which Discord plays inline; twitter:image
-         is the static 1200x630 plate, because X freezes a GIF at frame one and
-         prefers twitter:image. og:-only readers show the GIF's first frame. -->
+         Link previews show the Harvest mark and wordmark. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Costan.io" />
     <meta property="og:url" content="https://costan.io/" />
@@ -101,11 +98,11 @@
       property="og:description"
       content="Trade, build, and settle in your browser. 2 to 10 players, the Knights and Islands expansions, bots to practice against, and nothing to download."
     />
-    <meta property="og:image" content="https://costan.io/og-image.gif" />
-    <meta property="og:image:type" content="image/gif" />
-    <meta property="og:image:width" content="833" />
-    <meta property="og:image:height" content="509" />
-    <meta property="og:image:alt" content="A game in progress: the robber sits on a pasture hex, ringed by roads and settlements." />
+    <meta property="og:image" content="https://costan.io/og-image.png?v=costan-1" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A yellow bird in a hard hat offers a brick. Handwritten text reads “pls play costan with me”." />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Costan.io | Free Online Settlement and Trading Game" />
@@ -113,15 +110,13 @@
       name="twitter:description"
       content="Trade, build, and settle in your browser. 2 to 10 players, the Knights and Islands expansions, bots to practice against, and nothing to download."
     />
-    <meta name="twitter:image" content="https://costan.io/og-image.png" />
-    <meta name="twitter:image:alt" content="The Costan.io sheep beside the wordmark, over a hex board pattern." />
+    <meta name="twitter:image" content="https://costan.io/og-image.png?v=costan-1" />
+    <meta name="twitter:image:alt" content="A yellow bird in a hard hat offers a brick. Handwritten text reads “pls play costan with me”." />
     <!-- Fonts are self-hosted (see @font-face in src/index.css) because the
          Discord Activity's CSP blocks external origins. Preload the latin
-         subsets of the text face (DM Sans), display face (Archivo Black) and
-         wordmark (Bowlby One); other subsets load by unicode-range. -->
+         subsets of the text face (DM Sans), and the Fraunces wordmark. -->
     <link rel="preload" href="/fonts/dmsans-v2-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/archivoblack-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bowlbyone-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

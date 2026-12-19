@@ -20,6 +20,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@/components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("@/components/asset/AssetParts", () => ({
+  GoodIcon: () => null,
   ResIcon: () => null,
   CardFace: () => null,
 }));

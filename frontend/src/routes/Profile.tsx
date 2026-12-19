@@ -258,16 +258,16 @@ export function Profile() {
     return (
       <Screen>
         <SiteHeader active="profile" compact />
-        <div className="text-center py-20">
-          <div className="font-display text-[20px] font-heavy mb-4">
+        <main className="text-center py-20">
+          <h1 className="font-display text-[20px] font-heavy mb-4">
             <Trans>Log in to see your profile</Trans>
-          </div>
+          </h1>
           <Button asChild tone="discord">
             <Link to="/login">
               <Trans>Log in</Trans>
             </Link>
           </Button>
-        </div>
+        </main>
       </Screen>
     );
   }

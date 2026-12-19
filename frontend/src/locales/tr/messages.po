@@ -2425,10 +2425,6 @@ msgstr "<0>Ayrıl ve izle</0> koltuğunu hemen bir bota devreder ve seni izleyic
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>Seviye 5 kalıcıdır.</0> Çalmak için kesinlikle daha yüksek bir seviye gerekir ve 5 tavandır, bu yüzden seviye 5'teki biri asla yerinden edilemez."
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "Bir masa kurmak için <0>Discord ile giriş yap</0>, ya da aşağıdan kodla özel bir masaya katıl."
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "<0>Tekel</0>, o kaynaktan hiçbirinde bulunmayan rakiplere karşı da geçerli bir hamledir ve o sıra için kartını yine harcar."
@@ -3618,6 +3614,10 @@ msgstr "Bir meydana varmak"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "Yükünü <0>almayan</0> bir meydana varmak hiçbir şey yapmaz ve yine de yolculuğu bitirir. Yanlış meydana gitmek bir sırayı boşa harcar ve bu, bir oyuncunun yapabileceği gerçek bir hatadır."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "Oklarla ilerle · Enter ile uygula · Home ile merkeze dön"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3900,19 +3900,19 @@ msgstr "Piskopos"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Siyah Ateş"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "Boş karaları Üret doldurur."
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "Boş karolar masada rastgele belirlenir. Tahtayı görüp saklamak için önce Üret ya da Önizle'yi kullan."
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "Boş karolar oyun başlarken doldurulur."
 
 # NOTE: deliberately blank: the word this catalogue already uses in the manual's `Relaxed 120s, Normal 60s, or Blitz 30s.` sentence is `Blitz`, byte-identical to the message id, which catalog.test.ts forbids as a msgstr. An empty msgstr falls back to exactly this string. Its sibling `Relaxed` is translated (`Rahat`).
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "Engelli"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4367,6 +4367,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "Tuval"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "Tuval boyutu"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "Ele geçirildi: sayısı gelince komşu her bina için 2 altın öder"
@@ -4549,6 +4553,10 @@ msgstr "Sohbet için <0>bağlı bir Discord hesabı</0> gerekir. İki oda vardı
 msgid "Check this game against the seed we committed to"
 msgstr "Bu oyunu, baştan bağlandığımız tohuma karşı kontrol et"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "Harita kontrol ediliyor…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4568,6 +4576,10 @@ msgstr "Başka bir altıgen seç"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Bir dosya seç"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "Bir liman seçip kıyı kenarına tıkla. Limanları taşımak haritanın dengesini etkileyebilir."
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4809,6 +4821,10 @@ msgstr "Kumaş"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "Kıyı"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "Kıyı"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5078,6 +5094,10 @@ msgstr "Bu kuşanılamadı"
 msgid "Could not join that table."
 msgstr "Bu masaya katılınamadı."
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "Sıralama yüklenemedi."
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "O tekrar kaydı yüklenemedi."
@@ -5085,6 +5105,10 @@ msgstr "O tekrar kaydı yüklenemedi."
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "O tekrar kaydı açılamadı."
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "Masalar yenilenemedi."
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5138,6 +5162,10 @@ msgstr "Koltuğa oturulamadı"
 msgid "Could not transfer host"
 msgstr "Host devredilemedi"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "Harita kontrol edilemedi."
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "Kopyalanamadı"
@@ -5169,6 +5197,10 @@ msgstr "Maç geçmişi yüklenemedi."
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "Daha fazla maç yüklenemedi."
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "Mağaza yüklenemedi."
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5477,6 +5509,11 @@ msgstr "Diplomat: yolunu oraya taşımak için vurgulanan bir yere dokun"
 msgid "Diplomat: your open road"
 msgstr "Diplomat: açık yolun"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "Sil"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5506,6 +5543,10 @@ msgstr "{discardNeed} kart at ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "Önce el sınırına kadar kart at."
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "Taslak silinsin mi?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5579,6 +5620,18 @@ msgstr "Bu oyunun her hamlesini JSON olarak indir"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "Tekrar kaydını indir"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "Taslak geri yüklendi"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "Taslak kaydedilemiyor. Ayrılmadan önce haritayı kaydet."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "Kara çizmek için sürükle. Silmek için Su, tahtayı hareket ettirmek için Kaydır seçeneğini kullan."
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5861,6 +5914,10 @@ msgstr "sil"
 msgid "Error 404"
 msgstr "Hata 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "Kaydırma modundan çıkmak için Esc"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "olay zarı"
@@ -6004,10 +6061,6 @@ msgstr "Her geminin bir <0>ambarı</0>, her liman yerleşiminin de aynı büyük
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "Buradaki bütün destekçi süslemeleri senin ve her ay bakiyene <0/> düşüyor."
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "Her karo belirlendi. Üzerine boya ya da yeniden belirlemek için Üret'i kullan."
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6510,13 +6563,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Üret"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "Üret, kaynakları ve sayıları zaten çizdiğin şekle göre dengeli dağıtır. Üzerlerine boyamak bunların hiçbirini korumaz ve yanlış hissettiren bir tahta genellikle yanlış şekildedir. Önce kara ekleyip çıkararak yeniden üretmeyi dene."
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "Üret, limanları zaten çizdiğin kıyı boyunca yerleştirir. Onları elle taşımak bu dengenin hiçbirini korumaz ve yanlış hissettiren bir kıyı genellikle yanlış şekildedir. Önce kıyı şeridini yeniden şekillendirip yeniden üretmeyi dene."
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "Önizleme için yeni tahta oluşturulsun mu?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7791,6 +7840,10 @@ msgstr "Çok fazla geçmiş yükleniyor. Birazdan tekrar dene."
 msgid "Loading leaderboard…"
 msgstr "Sıralama yükleniyor…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "Mağaza yükleniyor…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "Masa yükleniyor…"
@@ -7851,6 +7904,10 @@ msgstr "Giriş Yap | Costanio"
 msgid "Log in for ranked"
 msgstr "Dereceli için giriş yap"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "Oyuncu renklerini, taş setlerini, haydutları ve isim süslerini görmek için giriş yap."
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "Harita yapmak için giriş yap"
@@ -7860,6 +7917,10 @@ msgstr "Harita yapmak için giriş yap"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "Masa kurmak için giriş yap"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "Herkese açık masa oluşturmak veya birine katılmak için giriş yap. Davet bağlantısıyla özel bir masaya hesap açmadan katılabilirsin."
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7872,10 +7933,6 @@ msgstr "Oynadığın oyunları görmek için giriş yap."
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "Profilini görmek için giriş yap"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Discord ile giriş yap"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8031,6 +8088,10 @@ msgstr "Harita düzenleyici →"
 msgid "Map Builder | Costanio"
 msgstr "Harita Düzenleyici | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "Harita düzenleyici"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "Harita adı"
@@ -8040,6 +8101,10 @@ msgstr "Harita adı"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Kıyı haritası"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "Harita kontrol edilmedi"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8554,9 +8619,17 @@ msgstr "Oynamak için hesap gerekmez, sadece bir masa aç ya da bir davet bağla
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Sur çevrilecek şehir yok. Sur, zaten sahip olduğun bir şehre kurulur ve her şehir yalnızca bir tane alır."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "Kıyı yok"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Henüz sikke yok. Nehir boyunca inşa et ya da stoğa sat."
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "Şu anda kozmetik ürün yok."
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8659,6 +8732,10 @@ msgstr "Paraya dayalı avantaj yok, kozmetikler oyuna hiç dokunmaz"
 msgid "camel.bid.prefer.none"
 msgstr "Tercih yok"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "Şu anda herkese açık masa yok."
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "Şu anda herkese açık masa yok. Bir tane başlat!"
@@ -8698,6 +8775,10 @@ msgstr "Hiçbir gemi de onlara gidemez ya da onlardan ayrılamaz"
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "Bu koda sahip bir masa yok."
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "Bu filtrelere uyan masa yok."
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9090,10 +9171,6 @@ msgstr "Adını verdiğin bir oyuncudan rastgele bir kart."
 msgid "raiders.steal.rule"
 msgstr "Rastgele tek bir kart. Hiçbir şey taşınmaz ve hiçbir altıgen engellenmez: bu senaryoda haydut yoktur."
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "Standart tahtadaki gibi orta karoda tek çöl. Kapalıyken dağıtım çölleri istediği yere koyar."
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9176,10 +9253,6 @@ msgstr "Bir masanın tohumunu ancak orada oturmuş biri açıklayabilir, bu yüz
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Yalnızca kıyı şeridi risk altındadır. Hisar, çöl ve (Balıkçılar ile birlikte) göl tek bir sayı taşımaz ve asla fethedilemez; hiçbir iç altıgen de fethedilemez."
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "Burada yalnızca haritayı değiştiren genişlemeler var; önizlemede görünürler ve açtığın masada etkinleştirilirler. Adalar'ı açıp kapatmak tahtayı o modun varsayılan haritasıyla değiştirir. Şövalyeler ve diğerleri lobide seçilir."
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9300,13 +9373,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "Genel bakış"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "Karo eklemek için <0>Kara</0>, silmek için <1>Su</1> boya. Boş karaları Üret doldurur; karayı ayrı adalara bölen su haritayı bir <2>Adalar</2> haritası yapar."
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "En az 3 kara karosu boya"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "Kaynakları ve sayıları boya veya yer değiştirmek için sürükle. Elle yapılan değişiklikler dengeyi etkileyebilir."
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "Adayı çiz, ardından tahtayı oluştur veya karoları tek tek düzenle."
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9321,6 +9398,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "Lobinin reddettiği ikililer"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "Kaydır"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9471,10 +9552,6 @@ msgstr "Bir Adalar haritası seç"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "Başka bir tekrar kaydı seç"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "Genişlemeleri seç, bir şekil boya, bir tahta üret, sonra onu oyna ya da paylaş."
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10028,10 +10105,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "Herkese açık"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "Herkese açık masalar yalnızca Discord'a özel. Bir tane kurmak ya da birine katılmak için giriş yap. Davet bağlantın mı var? Özel bir masaya hesap açmadan katılabilirsin."
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "Herkese açık"
@@ -10445,6 +10518,10 @@ msgstr "Buğday kaldır"
 msgid "card.remove.wood"
 msgstr "Odun kaldır"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "Değiştir"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10459,9 +10536,17 @@ msgstr "Bir yük gemisini değiştir"
 msgid "Replace ship {0}"
 msgstr "{0}. gemiyi değiştir"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "Bu harita değiştirilsin mi?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Yeni şövalyenin gücü"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "Kaynakları, sayıları ve limanları değiştirir. Su ve altın yerinde kalır."
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10553,10 +10638,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "Boş haritaya sıfırla"
+msgid "Reset to default map"
+msgstr "Varsayılan haritaya dön"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10620,6 +10705,14 @@ msgstr "Sonuç"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Sonuçlar"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "Tekrar dene"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10848,10 +10941,6 @@ msgstr "Atış: <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "Atış: <0>{total}</0><1>, yani haydut</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "Kaynakları, sayıları ve limanları şeklin üzerine dağıtır; su ve altın kalır. Birine elindeki tahtanın aynısını vermek için Kod paylaş'ı kullan."
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11099,6 +11188,10 @@ msgstr "Tohum: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "Yeni masalarda koltuğunun başlangıç rengi olur. Her oyunda yine de değiştirebilirsin. Daha fazla renk <0>mağazada</0>."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "İkinci karoyu seç"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11494,6 +11587,10 @@ msgstr "Maç ayrıntılarını göster"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Her oyuncu hakkında daha çok göster"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "Son alınan sıralama gösteriliyor."
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12086,6 +12183,10 @@ msgstr "Koyu moda geç"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "Açık moda geç"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "Adalar modunu değiştirmek tahtayı yeniler. Diğer kuralları lobide seç."
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13807,6 +13908,10 @@ msgstr "Bu haritada ana ada yok, bu yüzden her adaya izin verilir"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Bu haritada yalnızca bir liman var ve Liman Reisi kartının kazanılabilmesi için en az 2 liman gerekir. Oyun başlamaz. Başka bir harita seç ya da Liman Reisi'ni kapat."
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "Bazı karolar eksik. Yeni tahta oluşturmak kaynakları, sayıları ve limanları değiştirir. Önizlemeyi kapattıktan sonra bunu geri alabilirsin."
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14852,6 +14957,10 @@ msgstr "Öndekini izler ve haydudu acısını hissettireceği yere koyar."
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "İzleyenler:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "Su"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16215,6 +16324,11 @@ msgstr "Hisardan çıkabilecek bir atlı hâlâ orada dururken sıran bitemez."
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "Adım adım senin sıran"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "Kaydedilmemiş değişiklikler kaybolacak."
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

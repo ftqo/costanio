@@ -26,13 +26,13 @@ export interface PlaceOpts {
 export interface Placement {
   left: number;
   top: number;
-  placement: "above" | "below";
+  placement: "above" | "below" | "left" | "right";
 }
 
 /**
  * Position a tip of size `tip` against trigger `anchor`, kept inside `viewport`.
  *
- * Prefers above the trigger and flips below without headroom. Horizontally it
+ * Prefers above, then below, then beside a tall preview's trigger. Horizontally it
  * centres on the trigger, then clamps so the tip never crosses a viewport edge
  * (left-panel hints would otherwise slide off screen).
  */
@@ -47,6 +47,18 @@ export function placeTooltip(
 
   // Vertical: above if it fits with headroom, else below.
   const fitsAbove = anchor.top - gap - tip.height >= margin;
+  if (!fitsAbove && anchor.bottom + gap + tip.height > viewport.height - margin) {
+    const right = anchor.right + gap;
+    const left = anchor.left - gap - tip.width;
+    const top = clamp(
+      anchor.top + (anchor.height - tip.height) / 2,
+      margin,
+      viewport.height - margin - tip.height,
+    );
+    if (right + tip.width <= viewport.width - margin)
+      return { left: right, top, placement: "right" };
+    if (left >= margin) return { left, top, placement: "left" };
+  }
   const placement: "above" | "below" = fitsAbove ? "above" : "below";
   const rawTop = fitsAbove ? anchor.top - gap - tip.height : anchor.bottom + gap;
   const top = clamp(rawTop, margin, viewport.height - margin - tip.height);

@@ -249,7 +249,7 @@ test("the axe and the cloak hang on opposite sides of the body", () => {
 });
 
 test("authored envelope matches the pinned size", () => {
-  // The figure is modelled by hand in Blender (see `art/README.md`), so these
+  // The figure is edited in its blend (see `art/README.md`), so these
   // are measured off the export and nothing else checks them.
   //
   // glTF y-up: the blend's (x, y, z) is (x, z, -y).

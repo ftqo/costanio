@@ -521,11 +521,8 @@ export function progressDeckCards(deck: ProgressDeck): ProgressCardId[] {
   );
 }
 
-/**
- * How a deck presents itself. The colour is the commodity its improvement track
- * spends (Trade: Cloth, Politics: Coin, Science: Paper), so it reuses colours
- * the player already knows.
- */
+// Trade uses the wheat-gold paper of the printed fan. The other two decks
+// retain the blue and green of their improvement tracks.
 const DECK_LABEL: Record<ProgressDeck, MessageDescriptor> = {
   trade: msg({ message: "Trade", context: "progress card deck" }),
   politics: msg({ message: "Politics", context: "progress card deck" }),
@@ -546,27 +543,30 @@ const DECK_ARIA: Record<ProgressDeck, MessageDescriptor> = {
   science: msg({ id: "deck.aria.science", message: "Science deck" }),
 };
 
-export const PROGRESS_DECK_LOOK: Record<
-  ProgressDeck,
-  { label: string; aria: string; color: string }
-> = {
-  trade: deckLook("trade", "var(--color-cloth)"),
+type DeckLook = { label: string; aria: string; color: string; band: string };
+
+export const PROGRESS_DECK_LOOK: Record<ProgressDeck, DeckLook> = {
+  trade: deckLook("trade", "var(--fan-wheat)"),
   politics: deckLook("politics", "var(--color-coin)"),
   science: deckLook("science", "var(--color-papyrus)"),
 };
 
 /** Same live-getter trick as `rendered`, for the same reason. */
-function deckLook(
-  deck: ProgressDeck,
-  color: string,
-): { label: string; aria: string; color: string } {
+function deckLook(deck: ProgressDeck, color: string): DeckLook {
   return Object.defineProperties(
-    { color },
+    {
+      color,
+      // Repeat the fan's dots on the stripe. Keep a solid color for small swatches.
+      band:
+        deck === "trade"
+          ? `radial-gradient(circle, var(--fan-ink) 1px, transparent 1.5px) 0 center / 7px 100% repeat-x ${color}`
+          : color,
+    },
     {
       label: { get: () => i18n._(DECK_LABEL[deck]), enumerable: true },
       aria: { get: () => i18n._(DECK_ARIA[deck]), enumerable: true },
     },
-  ) as { label: string; aria: string; color: string };
+  ) as DeckLook;
 }
 
 /**
@@ -606,9 +606,7 @@ export function progressCardDeck(card: string): ProgressDeck | undefined {
 }
 
 /** The deck mark's colour and label, or undefined for an unknown id. */
-export function progressDeckLook(
-  card: string,
-): { label: string; aria: string; color: string } | undefined {
+export function progressDeckLook(card: string): DeckLook | undefined {
   const deck = progressCardDeck(card);
   return deck ? PROGRESS_DECK_LOOK[deck] : undefined;
 }

@@ -24,7 +24,10 @@ export function PageTitle({
 }) {
   return (
     // scroll-mt-4 so an in-page anchor does not tuck the title under the top edge.
-    <div className={cn("scroll-mt-4 flex items-center gap-3.5 flex-wrap", className)}>
+    <div
+      data-page-heading=""
+      className={cn("scroll-mt-4 flex items-center gap-3.5 flex-wrap", className)}
+    >
       {/* The icon is decorative and hidden from screen readers. */}
       {icon && (
         <span aria-hidden className="shrink-0 flex items-center text-on-background">

@@ -124,8 +124,10 @@ export function Tip({
   className,
   tapToOpen,
   focusable,
+  preview,
 }: {
   title: React.ReactNode;
+  preview?: React.ReactNode;
   note?: React.ReactNode;
   hint?: React.ReactNode;
   children: React.ReactElement;
@@ -228,7 +230,7 @@ export function Tip({
     if (explaining) answerGiven();
   }, [sticky, hide, show, explaining]);
 
-  const { handlers, pressing } = useLongPress(openSticky, { enabled: noHover });
+  const { handlers, pressing } = useLongPress(openSticky, { enabled: noHover || !!preview });
 
   /**
    * When a pointer last went down on this trigger, so the focus handler can tell
@@ -283,11 +285,22 @@ export function Tip({
     };
   }, [open]);
 
-  // The three dismissals a sticky tip needs. Capture phase on the press, so the
-  // tip closes before whatever is underneath acts on the same gesture; `scroll`
-  // is captured too, since it doesn't bubble out of an inner scroller.
+  // Capture outside presses before the next control acts. Tab can scroll a
+  // focused card into view, so keep the keyboard preview anchored through it.
+  const showingCard = open && !!preview;
   React.useEffect(() => {
-    if (!sticky) return;
+    if (!sticky && !showingCard) return;
+    const onScroll = (e: Event) => {
+      if (e.target instanceof Node && tipRef.current?.contains(e.target)) return;
+      if (!sticky && ref.current?.contains(document.activeElement)) {
+        const box = triggerBox(ref.current);
+        if (box && box.bottom > 0 && box.top < layoutViewport(zoomFactor()).height) {
+          setAnchor(box);
+          return;
+        }
+      }
+      hide();
+    };
     const onDown = (e: Event) => {
       const t = e.target as Node | null;
       if (t && (ref.current?.contains(t) || tipRef.current?.contains(t))) return;
@@ -298,13 +311,13 @@ export function Tip({
     };
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", hide, true);
+    window.addEventListener("scroll", onScroll, true);
     return () => {
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("scroll", onScroll, true);
     };
-  }, [sticky, hide]);
+  }, [sticky, hide, showingCard]);
 
   const childProps = children.props as {
     className?: string;
@@ -388,7 +401,11 @@ export function Tip({
     onClickCapture: handlers.onClickCapture,
     // Hover events only where hover is real; on a coarse pointer they fire once
     // on touchdown and never leave.
-    onPointerEnter: noHover ? undefined : hoverIn,
+    onPointerEnter: noHover
+      ? undefined
+      : (e: React.PointerEvent) => {
+          if (e.pointerType !== "touch") hoverIn();
+        },
     onPointerLeave: noHover ? undefined : hoverOut,
     // Focus, except when it is the press already being handled.
     //
@@ -411,10 +428,10 @@ export function Tip({
     className: cn(
       stop && FOCUS_RING,
       childProps.className,
-      noHover && LONG_PRESS_CSS,
+      (noHover || !!preview) && LONG_PRESS_CSS,
       // The hold, made visible as it happens, so a player who lifts too soon
       // sees something began. Transform only, so no layout cost.
-      pressing && "scale-95 transition-transform ease-out",
+      pressing && "motion-safe:scale-95 motion-safe:transition-transform ease-out",
     ),
     style: pressing
       ? { ...childProps.style, transitionDuration: `${LONG_PRESS_MS}ms` }
@@ -433,7 +450,8 @@ export function Tip({
             className={cn(
               // HUD tokens, though the tip is portalled to <body> outside
               // HudLayer.
-              "hud-root fixed z-[200] max-w-55",
+              "hud-root fixed z-[200]",
+              preview ? "art-preview" : "max-w-55",
               // An ephemeral tip mustn't eat the pointer (it sits under the
               // cursor that raised it). A sticky one may be pressed inside, and
               // the containment check above keeps those presses from counting
@@ -447,6 +465,11 @@ export function Tip({
             }}
           >
             <div className={cn("hud-surf-solid rounded-lg px-2.5 py-1.5 text-left", className)}>
+              {preview && (
+                <div aria-hidden className="art-preview-picture">
+                  {preview}
+                </div>
+              )}
               {/* Standing facts (how many are left in a deck, what the next
                   level grants) go above the heading in their own band with a
                   rule under it, so the popover ends on its price. Negative

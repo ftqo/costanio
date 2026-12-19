@@ -767,6 +767,21 @@
   border-color: var(--color-border);
   margin-inline: -14px;
 }
+/* An open navigation menu must clear the target prompt (40) and dock
+   (30), while blocking game dialogs (50) still take precedence. */
+.hud-layer:has(.hud-top-row [data-ui-menu]) {
+  z-index: 45;
+}
+.hud-top-row:has([data-ui-menu]) {
+  z-index: 40;
+}
+.hud-top-row [data-ui-menu] {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+}
+.hud-score-dot {
+  background: var(--pc);
+}
 .hud-root [data-ui-menu-trigger].border {
   border-width: 3px;
   box-shadow: none;
@@ -2024,37 +2039,6 @@
   /* The score: a numeral with its unit, no pill. */
   .hud-vp {
     color: var(--hud-ink);
-  }
-  /* The fan of card backs that stands for a hand's size. */
-  .hud-fan {
-    position: relative;
-    display: inline-block;
-    width: 18px;
-    height: 16px;
-    flex: none;
-  }
-  .hud-fan > i {
-    position: absolute;
-    left: 5px;
-    top: 1px;
-    width: 9px;
-    height: 13px;
-    border-radius: 2px;
-    background: var(--card-back);
-    box-shadow: 0 0 0 1px var(--card-back-rim);
-    transform-origin: 50% 100%;
-  }
-  .hud-fan > i:nth-child(1) {
-    transform: rotate(-20deg) translateX(-2px);
-  }
-  .hud-fan > i:nth-child(2) {
-    transform: rotate(-7deg);
-  }
-  .hud-fan > i:nth-child(3) {
-    transform: rotate(7deg);
-  }
-  .hud-fan > i:nth-child(4) {
-    transform: rotate(20deg) translateX(2px);
   }
   /* The one filled button in the HUD. */
   .hud-primary {
@@ -4212,9 +4196,6 @@
 .hud-deck-band {
   box-shadow: none;
 }
-.hud-fan > i {
-  box-shadow: 0 0 0 1px var(--pb-edge);
-}
 /* Build tiles: the selected one changes fill, no ring. */
 .hud-tile::before {
   border-color: transparent;
@@ -4760,3 +4741,84 @@ button.border-line:not([aria-pressed="true"]) {
   box-shadow: none;
 }
 /* === end Punchboard === */
+
+/* Zoom the outermost object once. A cost printed on a tile or an image in
+   a resource card moves with its parent. The board canvas has no targets. */
+[data-art-icon] {
+  --art-zoom: 1.5;
+  -webkit-touch-callout: none;
+}
+[data-res-card] {
+  --art-zoom: 1.3;
+}
+[data-shop-tile] {
+  --art-zoom: 1.1;
+}
+:is([data-res-card], [data-shop-tile]) {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+:is([data-res-card], [data-shop-tile], [data-art-icon]) [data-art-icon] {
+  --art-zoom: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-art-icon], [data-res-card], [data-shop-tile]) {
+    transition:
+      scale 120ms ease-out,
+      translate 120ms ease-out,
+      box-shadow 120ms ease-out;
+  }
+  .art-preview > div {
+    animation: art-appear 120ms ease-out;
+  }
+}
+@keyframes art-appear {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@media (hover: hover) {
+  :is([data-art-icon], [data-res-card], [data-shop-tile]):hover {
+    scale: var(--art-zoom);
+    z-index: 6;
+  }
+}
+@media (hover: none) {
+  [data-shop-tile][aria-describedby] {
+    scale: var(--art-zoom);
+    z-index: 6;
+  }
+  [data-art-icon]:active {
+    scale: var(--art-zoom);
+    transition-delay: 400ms;
+  }
+}
+:is([data-res-card], [data-art-icon]):focus-visible,
+[data-res-card][data-inspecting],
+[data-shop-tile]:has(:focus-visible),
+:where(button, [tabindex]):focus-visible [data-art-icon] {
+  scale: var(--art-zoom);
+  z-index: 6;
+}
+
+/* Keep the face and its existing translated explanation in the same portal.
+   Reserve space for the hint before fitting the 5:7 face on short screens. */
+.art-preview {
+  width: min(278px, 100vw - 16px);
+}
+.art-preview > div {
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+}
+.art-preview-picture {
+  margin: 0 auto 6px;
+  width: min(100%, 256px, 42dvh);
+  aspect-ratio: 5/7;
+}
+.art-preview-face {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}

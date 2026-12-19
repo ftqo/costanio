@@ -76,9 +76,7 @@ function robberExtents(file: string): { height: number; width: number } {
 const STOCK = { height: 1.5, width: 0.9 };
 
 /**
- * The band a skin must fit, taken from `tools/blender/test_robber_designs.py`.
- * That test measures the design function; this one measures the exported
- * bytes.
+ * The band a skin must fit, documented in `docs/cosmetics-assets.md`.
  *
  * The height band is wide at the bottom: a squat design (the keg) is fine.
  * What matters is height (flip.ts's lift is computed against 1.5, and a taller

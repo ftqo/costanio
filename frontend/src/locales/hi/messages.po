@@ -2416,10 +2416,6 @@ msgstr "<0>छोड़ें और देखें</0> आपकी सीट 
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>स्तर 5 स्थायी है।</0> छीनने के लिए सख्ती से ऊँचा स्तर चाहिए और 5 ही अधिकतम है, इसलिए स्तर-5 वाले को कभी हटाया नहीं जा सकता।"
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "टेबल की मेज़बानी करने के लिए <0>Discord से लॉग इन करें</0>, या नीचे कोड डालकर किसी निजी टेबल में शामिल हों।"
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "<0>एकाधिकार</0> तब भी वैध चाल है जब किसी भी विरोधी के पास वह चीज़ न हो, और वह इस बारी के लिए आपका कार्ड फिर भी खर्च कर देता है।"
@@ -3608,6 +3604,10 @@ msgstr "चौक पर पहुँचना"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "ऐसे चौक पर पहुँचना जो आपका माल <0>नहीं</0> लेता, कुछ भी नहीं करता, और फिर भी यात्रा खत्म कर देता है। गलत चौक पर जाने से एक बारी बर्बाद होती है, और यह एक असली गलती है जो खिलाड़ी कर सकता है।"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "तीर से चलें · Enter से लागू करें · Home से बीच में आएँ"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "धर्माध्यक्ष"
 msgid "cosmetic.decoration.fire_black"
 msgstr "काली आग"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "खाली ज़मीन जनरेट से भरी जाती है।"
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "खाली टाइलें टेबल पर तय होती हैं। बोर्ड देखने और उसे रखने के लिए पहले जनरेट या पूर्वावलोकन करें।"
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "खेल शुरू होने पर खाली टाइलें भर जाएँगी।"
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "ब्लिट्ज़"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "अवरुद्ध"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "कैनवास"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "कैनवास का आकार"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "जीता गया: इसकी संख्या आने पर हर बगल की इमारत पर 2 सोना देता है"
@@ -4536,6 +4540,10 @@ msgstr "चैट के लिए <0>जुड़ा हुआ Discord खा�
 msgid "Check this game against the seed we committed to"
 msgstr "इस खेल को उस बीज से जाँचें जिसका वादा हमने पहले किया था"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "नक्शे की जाँच हो रही है…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "कोई दूसरी टाइल चुनें"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "फ़ाइल चुनें"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "बंदरगाह चुनकर तट के किसी किनारे पर क्लिक करें। बंदरगाह खिसकाने से नक्शे का संतुलन बदल सकता है।"
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4796,6 +4808,10 @@ msgstr "कपड़ा"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "तट"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "तट"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5065,6 +5081,10 @@ msgstr "वह लगाया नहीं जा सका"
 msgid "Could not join that table."
 msgstr "उस टेबल में शामिल नहीं हुआ जा सका।"
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "रैंकिंग लोड नहीं हो सकी।"
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "वह रीप्ले लोड नहीं हो सका।"
@@ -5072,6 +5092,10 @@ msgstr "वह रीप्ले लोड नहीं हो सका।"
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "वह रीप्ले खुल नहीं सका।"
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "टेबल की सूची अपडेट नहीं हो सकी।"
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "सीट नहीं ली जा सकी"
 msgid "Could not transfer host"
 msgstr "होस्ट नहीं बदला जा सका"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "इस नक्शे की जाँच नहीं हो सकी।"
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "कॉपी नहीं हो सका"
@@ -5156,6 +5184,10 @@ msgstr "मैच इतिहास लोड नहीं हो सका।"
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "और मैच लोड नहीं हो सके।"
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "स्टोर लोड नहीं हो सका।"
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "राजदूत: अपनी सड़क वहाँ ले जा
 msgid "Diplomat: your open road"
 msgstr "राजदूत: आपकी खुली सड़क"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "हटाएँ"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "{discardNeed} त्यागें ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "पहले अपनी हाथ सीमा तक कार्ड त्यागें।"
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "ड्राफ़्ट हटाएँ?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "इस खेल की हर चाल JSON के रूप में
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "रीप्ले डाउनलोड करें"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "ड्राफ़्ट वापस मिल गया"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "ड्राफ़्ट सेव नहीं हो सकता। जाने से पहले नक्शा सेव करें।"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "खींचकर ज़मीन बनाएँ। मिटाने के लिए पानी और बोर्ड खिसकाने के लिए खिसकाएँ चुनें।"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "मिटाएँ"
 msgid "Error 404"
 msgstr "त्रुटि 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "पैन से निकलने के लिए Esc दबाएँ"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "घटना पासा"
@@ -5990,10 +6047,6 @@ msgstr "हर जहाज़ में एक <0>गोदाम</0> होत
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "यहाँ की हर समर्थक सजावटी चीज़ आपकी है, और हर महीने <0/> आपके बैलेंस में आते हैं।"
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "हर टाइल तय है। उस पर रंग भरें, या दोबारा बाँटने के लिए जनरेट करें।"
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "जनरेट"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "जनरेट पहले ही आपकी आकृति के हिसाब से संतुलित संसाधन और संख्याएँ बाँटता है। उन पर रंग भरने से उसमें से कुछ नहीं बचता, और जो बोर्ड गलत लगे उसकी आकृति आम तौर पर गलत होती है। पहले ज़मीन जोड़कर या हटाकर फिर से जनरेट करके देखें।"
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "जनरेट पहले ही आपके बनाए तट के चारों ओर बंदरगाह बिछाता है। उन्हें हाथ से खिसकाने पर वह संतुलन नहीं बचता, और जो तट गलत लगे उसकी आकृति आम तौर पर गलत होती है। पहले तटरेखा का आकार बदलकर फिर से जनरेट करके देखें।"
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "पूर्वावलोकन के लिए नया बोर्ड बनाएँ?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "बहुत सारा इतिहास लोड हो रहा 
 msgid "Loading leaderboard…"
 msgstr "लीडरबोर्ड लोड हो रहा है…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "स्टोर लोड हो रहा है…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "टेबल लोड हो रही है…"
@@ -7837,6 +7890,10 @@ msgstr "लॉग इन | Costanio"
 msgid "Log in for ranked"
 msgstr "रैंक्ड के लिए लॉग इन करें"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "सीट के रंग, मोहरों के सेट, लुटेरे और नाम की सजावट देखने के लिए लॉग इन करें।"
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "मानचित्र बनाने के लिए लॉग इन करें"
@@ -7846,6 +7903,10 @@ msgstr "मानचित्र बनाने के लिए लॉग इ�
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "टेबल बनाने के लिए लॉग इन करें"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "सार्वजनिक टेबल बनाने या उसमें शामिल होने के लिए लॉग इन करें। आमंत्रण लिंक से आप बिना खाते के निजी टेबल में शामिल हो सकते हैं।"
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "अपने खेले हुए खेल देखने के ल
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "अपनी प्रोफ़ाइल देखने के लिए लॉग इन करें"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Discord से लॉग इन करें"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "मानचित्र निर्माता →"
 msgid "Map Builder | Costanio"
 msgstr "मानचित्र निर्माता | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "नक्शा संपादक"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "मानचित्र का नाम"
@@ -8026,6 +8087,10 @@ msgstr "मानचित्र का नाम"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "तट का नक्शा"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "नक्शे की जाँच नहीं हुई"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "खेलने के लिए किसी खाते की ज़
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "दीवार बनाने के लिए कोई नगर नहीं। दीवार आपके अपने नगर पर बनती है, और हर नगर पर सिर्फ़ एक।"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "कोई तट नहीं"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "अभी कोई सिक्का नहीं। नदी के किनारे निर्माण करें, या भंडार को बेचें।"
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "अभी सजावट का कोई सामान उपलब्ध नहीं है।"
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "पैसे से जीत नहीं, सजावटी चीज
 msgid "camel.bid.prefer.none"
 msgstr "कोई पसंद नहीं"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "अभी कोई सार्वजनिक टेबल नहीं है।"
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "अभी कोई सार्वजनिक टेबल नहीं। एक शुरू करें!"
@@ -8684,6 +8761,10 @@ msgstr "कोई जहाज़ इन पर न आ सकता है न 
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "उस कोड वाली कोई टेबल नहीं।"
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "इन फ़िल्टर से कोई टेबल मेल नहीं खाती।"
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "आपके बताए खिलाड़ी से बिना द�
 msgid "raiders.steal.rule"
 msgstr "बिना देखे एक कार्ड। कुछ खिसकाया नहीं जाता और कोई टाइल रोकी नहीं जाती: इस परिदृश्य में डाकू नहीं है।"
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "मानक बोर्ड की तरह बीच की टाइल पर एक रेगिस्तान। बंद होने पर बेतरतीब बँटवारा रेगिस्तानों को कहीं भी रख देता है।"
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "किसी टेबल का बीज केवल वही जा
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "खतरे में सिर्फ़ तटीय किनारी पट्टी होती है। किला, रेगिस्तान और (मछुआरे के साथ) झील की कोई एक संख्या नहीं होती और उन्हें कभी जीता नहीं जा सकता, और न किसी भीतरी टाइल को।"
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "यहाँ सिर्फ़ वे विस्तार हैं जो नक्शा बदलते हैं; वे पूर्वावलोकन में दिखते हैं और आपकी खोली टेबल के लिए चालू हो जाते हैं। द्वीप चालू या बंद करने पर बोर्ड उस मोड के डिफ़ॉल्ट नक्शे से बदल जाता है। शूरवीर और बाकी लॉबी में चुने जाते हैं।"
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "अवलोकन"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "टाइलें जोड़ने के लिए <0>भूमि</0> और मिटाने के लिए <1>जल</1> भरें। खाली भूमि जनरेट से भरी जाती है; भूमि को अलग-अलग द्वीपों में बाँटने वाला जल इसे <2>द्वीप</2> नक्शा बना देता है।"
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "कम से कम 3 भूमि टाइलें रंगें"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "संसाधन और अंक लगाएँ या उन्हें बदलने के लिए खींचें। हाथ से बदलाव करने पर नक्शे का संतुलन बदल सकता है।"
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "द्वीप बनाएँ, फिर बोर्ड तैयार करें या अलग-अलग टाइलें बदलें।"
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "लॉबी जिन जोड़ियों को अस्वीकार करती है"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "खिसकाएँ"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "कोई द्वीप नक्शा चुनें"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "दूसरा रीप्ले चुनें"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "विस्तार चुनें, आकृति बनाएँ, बोर्ड जनरेट करें, फिर उस पर खेलें या उसे साझा करें।"
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "सार्वजनिक"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "सार्वजनिक टेबल केवल Discord खातों के लिए हैं। कोई टेबल बनाने या उसमें शामिल होने के लिए लॉग इन करें। आमंत्रण लिंक मिला है? आप बिना खाते के किसी निजी टेबल में शामिल हो सकते हैं।"
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "सबको दिखता है"
@@ -10428,6 +10501,10 @@ msgstr "गेहूँ हटाएँ"
 msgid "card.remove.wood"
 msgstr "लकड़ी हटाएँ"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "बदलें"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "एक मालवाहक जहाज़ बदलें"
 msgid "Replace ship {0}"
 msgstr "जहाज़ {0} बदलें"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "यह नक्शा बदलें?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "बदले में आने वाले शूरवीर की शक्ति"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "संसाधन, अंक और बंदरगाह बदलता है। पानी और सोना अपनी जगह रहते हैं।"
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "रीसेट करें"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "खाली नक्शे पर रीसेट करें"
+msgid "Reset to default map"
+msgstr "डिफ़ॉल्ट नक्शा वापस लाएँ"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "नतीजा"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "नतीजे"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "फिर कोशिश करें"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "रोल <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "रोल <0>{total}</0><1>, यानी डाकू</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "आकृति पर संसाधन, संख्याएँ और बंदरगाह बेतरतीब ढंग से बाँटता है; पानी और सोना बने रहते हैं। किसी को ठीक यही बोर्ड देने के लिए \"कोड साझा करें\" इस्तेमाल करें।"
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "बीज: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "नई टेबलों पर आपकी सीट का शुरुआती रंग यही होता है। आप इसे हर खेल में बदल सकते हैं। और रंग <0>स्टोर</0> में हैं।"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "दूसरी टाइल चुनें"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "मैच का विवरण दिखाएँ"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "हर खिलाड़ी के बारे में ज़्यादा दिखाएँ"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "पिछली उपलब्ध रैंकिंग दिखाई जा रही है।"
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "डार्क मोड पर जाएँ"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "लाइट मोड पर जाएँ"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "द्वीप मोड बदलने पर बोर्ड बदल जाएगा। बाकी नियम लॉबी में चुनें।"
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "इस नक्शे में कोई मुख्य द्वी�
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "इस नक्शे में सिर्फ़ एक बंदरगाह है, और बंदरगाह प्रमुख के कार्ड को जीतने के लिए कम से कम 2 बंदरगाह चाहिए। खेल शुरू नहीं होगा। कोई दूसरा नक्शा चुनें, या बंदरगाह प्रमुख बंद करें।"
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "कुछ टाइलें अधूरी हैं। नया बोर्ड बनाने पर मौजूदा संसाधन, अंक और बंदरगाह बदल जाएँगे। पूर्वावलोकन बंद करने के बाद आप इसे पहले जैसा कर सकते हैं।"
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "जो आगे है उस पर नज़र रखता है, 
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "देख रहे हैं:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "जल"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "जब तक किले से निकल सकने वाला
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "आपकी बारी, कदम दर कदम"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "बिना सेव किए गए बदलाव खो जाएँगे।"
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

@@ -307,8 +307,7 @@ describe("robber and merchant motion", () => {
   });
 
   it("scales only the arc bounds, and only down", () => {
-    // 1.63 world units of merchant against 2.25 of robber. The bounds are where
-    // the arc scales with the piece rather than the distance.
+    // The merchant retains its original arc after the stall was resized.
     const ratio = 1.63 / 2.25;
     expect(MERCHANT_TRAVEL.arcMin / ROBBER_TRAVEL.arcMin).toBeCloseTo(ratio, 2);
     expect(MERCHANT_TRAVEL.arcMax / ROBBER_TRAVEL.arcMax).toBeCloseTo(ratio, 2);

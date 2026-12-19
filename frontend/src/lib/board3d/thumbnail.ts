@@ -149,24 +149,6 @@ export function cardStack(count: number): ScenePart[] {
  */
 export const SHOP_SHOTS: PieceShot[] = [
   {
-    slot: "scenario_gold",
-    parts: [{ file: "resicons.glb", prefix: "Res_coin_", color: "var(--color-gold)" }],
-    yawDeg: 0,
-    fill: 0.66,
-  },
-  {
-    slot: "scenario_coins",
-    parts: [{ file: "resicons.glb", prefix: "Res_coin_" }],
-    yawDeg: 0,
-    fill: 0.66,
-  },
-  {
-    slot: "scenario_fish",
-    parts: [{ file: "cargo.glb", prefix: "Haul_" }],
-    yawDeg: 35,
-    fill: 0.66,
-  },
-  {
     slot: "scenario_wagon",
     parts: [{ file: "wagons.glb", prefix: "Wagon_" }],
     yawDeg: 25,

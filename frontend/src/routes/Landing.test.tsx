@@ -8,6 +8,10 @@ import { HOME_COLUMNS_QUERY, HOME_SHORT_QUERY } from "@/components/home/layout";
 // about where the page put it and what it told it about the copy. The marker
 // carries the insets out so they can be asserted. Default export, because
 // Landing reaches it via React.lazy.
+const preloadBoardModels = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/board3d/loader", () => ({ preloadBoardModels }));
+const supportsWebGL = vi.hoisted(() => vi.fn(() => true));
+vi.mock("@/lib/board3d/webgl", () => ({ supportsWebGL }));
 vi.mock("@/components/home/HomeScene", () => ({
   default: ({ chrome }: { chrome: Record<string, number> }) =>
     React.createElement("div", {
@@ -84,7 +88,11 @@ async function render() {
   });
 }
 
-afterEach(teardown);
+afterEach(() => {
+  teardown();
+  supportsWebGL.mockReset();
+  preloadBoardModels.mockClear();
+});
 
 describe("Landing layout", () => {
   it("places the board beside the copy in landscape", async () => {
@@ -92,6 +100,7 @@ describe("Landing layout", () => {
     await render();
     const scene = host!.querySelector("[data-testid=home-scene]");
     expect(scene).not.toBeNull();
+    expect(preloadBoardModels).toHaveBeenCalledWith("base");
     // Framed off the left, where the column is.
     expect(Number(scene!.getAttribute("data-left"))).toBeGreaterThan(0.2);
   });
@@ -116,7 +125,17 @@ describe("Landing layout", () => {
     expect(host!.textContent).not.toContain("to host a table");
   });
 
-  it("always renders the board", async () => {
+  it("keeps the invite form without a scene when WebGL is unavailable", async () => {
+    stubMedia([]);
+    supportsWebGL.mockReturnValue(false);
+    await render();
+    expect(preloadBoardModels).not.toHaveBeenCalled();
+    expect(host!.querySelector("input[name=table-invite]")).not.toBeNull();
+    expect(host!.querySelector("[data-island-scene]")).toBeNull();
+    expect(host!.querySelector("[data-testid=home-scene]")).toBeNull();
+  });
+
+  it("shows the board by default at every size", async () => {
     // No device case: a narrow window gets a small island, not a different
     // page.
     for (const media of [

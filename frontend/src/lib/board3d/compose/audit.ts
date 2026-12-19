@@ -318,7 +318,7 @@ export interface BaseProps {
   group: Map<string, string>;
   /** group id -> member keys. */
   members: Map<string, string[]>;
-  /** key -> the base's own stats for that loose part (what the hand-made tile authored). */
+  /** key -> the base's own stats for that loose part (what the source tile authored). */
   stats: Map<string, BodyStats>;
   /** node|tris -> worst authored stats among its loose parts (for a part that moved). */
   statsByShape: Map<string, BodyStats>;
@@ -498,7 +498,7 @@ function clashPairs(
 
 /**
  * Audit one composed tile. `base` is the tile it was composed from and
- * `baseInfo` its loose parts (`baseProps`), so that what the hand-made tile
+ * `baseInfo` its loose parts (`baseProps`), so that what the source tile
  * already authored (a stilt hut sunk into the bog, two sedge tufts that
  * touch) is not charged to the composer.
  */
@@ -526,7 +526,7 @@ export function auditTile(model: TileModel, base: TileModel, info: BaseProps): T
   const waterF = waterSurface(cls);
 
   // (a) water float: a water body is contained when its outline meets the
-  // ground (its edge tucked into the bank, as on every hand-made pool, pond,
+  // ground (its edge tucked into the bank, as on every source pool, pond,
   // lake and river). Its middle is above the basin by definition; the rim is
   // what shows as a floating slab.
   for (const c of cls) {
@@ -565,7 +565,7 @@ export function auditTile(model: TileModel, base: TileModel, info: BaseProps): T
         const gap = u[k] - g.y;
         if (gap <= EPS_WATER) continue;
         // Over a basin floor with the bank rising just outside, the edge is
-        // contained, as on a hand-made pond: water a few centimetres over the
+        // contained, as on a source pond: water a few centimetres over the
         // mud, the bank climbing past it within a hand's breadth.
         let banked = false;
         const R = Math.round(BANK_REACH / STEP);
@@ -965,7 +965,7 @@ export function counts(
 
 /**
  * The base tile with every prop node split into its loose parts, named as the
- * composer names them (`pool_01`, `sedge_10_02`), so the hand-made tile is
+ * composer names them (`pool_01`, `sedge_10_02`), so the source tile is
  * audited on the same terms and authored defects are not blamed on the
  * composer.
  */

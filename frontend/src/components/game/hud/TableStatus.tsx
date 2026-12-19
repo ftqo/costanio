@@ -185,15 +185,17 @@ export const BankRow = React.memo(function BankRow({ compact }: { compact?: bool
   // rather than cramming eight cells.
   if (compact) {
     return (
-      <span className="flex items-center gap-2 text-[11px] font-extrabold">
+      <span className="flex items-center gap-2 text-[11px] font-extrabold max-sm:gap-1">
         {RES.map((r, i) => (
-          <span key={r.idx} className="flex items-center gap-0.5" title={r.name}>
+          <span key={r.idx} className="flex shrink-0 items-center gap-0.5" title={r.name}>
             <ResIcon slot={resIconSlot(r.idx)} size={15} />
             {counts[i]}
             {/* The always-on phone strip only has room for exceptions: rates
                 that beat your default. The full list is in the bank sheet. */}
             {rates && rates.res[r.idx] < rates.base && (
-              <RateMark rate={rates.res[r.idx]} better compact />
+              <span className="hidden sm:inline-flex">
+                <RateMark rate={rates.res[r.idx]} better compact />
+              </span>
             )}
           </span>
         ))}

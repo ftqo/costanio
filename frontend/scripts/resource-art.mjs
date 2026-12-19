@@ -4,19 +4,8 @@
 //   node scripts/resource-art.mjs --src <render dir> [--only wood,brick] [--dry-run]
 //
 // Reads the pick map (src/lib/resourceArt.json) and, for every item in it,
-// converts the two chosen PNGs out of the render batch into webp:
-//
-//   <src>/<id>-<card>-512.png   ->  public/assets/card_<id>.webp  (cardPx square)
-//   <src>/<id>-<small>-128.png  ->  public/assets/icon_<id>.webp  (smallPx square)
-//
-// and records both slots in public/assets/manifest.json, which the runtime
-// resolves art from (lib/assets). The render dir is the batch folder whose
-// manifest.json lists `items.<id>[]` with `file` (512) and `small` (128); file
-// names are read from that manifest.
-//
-// To swap a pick: edit resourceArt.json, run this, commit the two webp and the
-// manifest. A pick of "shipped" restores a good's shipped icon. A new item is
-// the same plus one line in resourceArt.json.
+// bakes a single source at both sizes. The batch manifest lists
+// items.<id>[] with a variant number (n) and PNG filename (file).
 //
 // Needs `cwebp` (libwebp). The flake does not ship it; on macOS it is
 // `brew install webp`, and CWEBP=/path/to/cwebp overrides the lookup.
@@ -66,7 +55,7 @@ function variant(id, n) {
   return v;
 }
 
-function bake(from, to, px) {
+function bake(from, to, px, crop) {
   if (!existsSync(from)) throw new Error(`missing render: ${from}`);
   const argv = [
     "-quiet",
@@ -76,6 +65,7 @@ function bake(from, to, px) {
     "90",
     "-m",
     "6",
+    ...(crop ? ["-crop", ...crop.map(String), String(crop[2])] : []),
     "-resize",
     `${px}`,
     `${px}`,
@@ -109,16 +99,12 @@ for (const [id, pick] of Object.entries(picks.items)) {
     console.log(`${id}: not in this batch, skipped`);
     continue;
   }
-  if (pick.card) {
-    const v = variant(id, pick.card);
-    bake(join(src, v.file), join(assets, `card_${id}.webp`), picks.cardPx);
-    pack.slots[`card_${id}`] = { ext: "webp" };
-  }
-  if (pick.small) {
-    const v = variant(id, pick.small);
-    bake(join(src, v.small ?? v.file), join(assets, `icon_${id}.webp`), picks.smallPx);
-    pack.slots[`icon_${id}`] = { ext: "webp" };
-  }
+  const { file, crop } = variant(id, pick);
+  const source = join(src, file);
+  bake(source, join(assets, `card_${id}.webp`), picks.cardPx, crop);
+  bake(source, join(assets, `icon_${id}.webp`), picks.smallPx, crop);
+  pack.slots[`card_${id}`] = { ext: "webp" };
+  pack.slots[`icon_${id}`] = { ext: "webp" };
   n++;
 }
 

@@ -130,7 +130,7 @@ export interface Parts {
     lake: string;
   };
   river?: {
-    /** The hand-made channel the kit is lifted from, `{shape}` replaced. */
+    /** The source channel the kit is lifted from, `{shape}` replaced. */
     template: string;
     /** The ground the template is authored on (a key of `grounds`): its plain tile maps the rim. */
     templateGround: string;

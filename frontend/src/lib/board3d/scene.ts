@@ -1510,15 +1510,11 @@ export function makeLights(
 export const REFRAME_EPSILON = 1e-3;
 
 /**
- * Whether a side band (the seat rail, the feed island) that arrived after the
- * board opened should re-open the camera at the exact fit.
- *
- * Only for a camera nobody has touched, with no showcase turn, and when the fit
- * moved by more than the reframe's 2%. Otherwise HUD changes never move the
- * camera; the side columns are the exception because they mount just after the
- * board opens (see Board3D's `reframe`).
+ * Fit late HUD measurements (side rails, portrait seats and dock) only
+ * when the viewer has not moved the camera and no showcase is running.
+ * Ignore differences of up to 2% so rounding never causes a camera jump.
  */
-export function reopenForSideBand(o: {
+export function reopenForHud(o: {
   viewerMoved: boolean;
   showcasing: boolean;
   /** The camera's distance from the target now. */

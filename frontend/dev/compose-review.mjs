@@ -111,7 +111,7 @@ for (const ground of grounds) {
   if (slots.length > 1) cells[ground] = await shoot(`trade_${ground}`, slots);
 }
 
-// Rivers: every composed channel beside the hand-made pasture tile of the same
+// Rivers: every composed channel beside the source pasture tile of the same
 // shape, which it is built from.
 const rivers = recipes.filter((r) => r.kind === "river" && want(r.key));
 const riverGrounds = [...new Set(rivers.map((r) => r.ground))];
@@ -119,7 +119,7 @@ const riverShapes = [...new Set(rivers.map((r) => r.variant))];
 const riverRows = {}; // shape -> cells
 for (const shape of riverShapes) {
   if (!riverGrounds.length) break;
-  const slots = [{ label: `river_pasture_${shape} (hand-made)`, res: `river_pasture_${shape}`, hex: [0, 0], key: null }];
+  const slots = [{ label: `river_pasture_${shape} (source)`, res: `river_pasture_${shape}`, hex: [0, 0], key: null }];
   riverGrounds.forEach((g, i) => {
     const key = `river_${g}_${shape}`;
     if (rivers.some((r) => r.key === key)) slots.push({ label: key, res: key, hex: [2 * DIRS[ORDER[i * 3]][0], 2 * DIRS[ORDER[i * 3]][1]], key });
@@ -165,10 +165,10 @@ const rs = Object.keys(riverRows);
 if (rs.length) {
   const cols = riverRows[rs[0]];
   await sheet(path.join(OUT, "sheet_river_close.jpg"),
-    "Composed rivers, close: the hand-made pasture channel of each shape, then the same channel composed into each ground.",
+    "Composed rivers, close: the source pasture channel of each shape, then the same channel composed into each ground.",
     cols, rs.map((s) => riverRows[s].map((c) => ({ img: c.close, label: c.label, note: c.note }))));
   await sheet(path.join(OUT, "sheet_river_game.jpg"),
-    "Composed rivers at game zoom: the hand-made pasture channel of each shape, then the same channel composed into each ground.",
+    "Composed rivers at game zoom: the source pasture channel of each shape, then the same channel composed into each ground.",
     cols, rs.map((s) => riverRows[s].map((c) => ({ img: c.game, label: c.label }))));
 }
 await writeFile(path.join(OUT, "index.json"), JSON.stringify({ trade: cells, river: riverRows }, null, 1));

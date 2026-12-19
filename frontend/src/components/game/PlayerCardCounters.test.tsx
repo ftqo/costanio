@@ -66,12 +66,16 @@ describe("PlayerCard counter order", () => {
   it("puts the cards left and the board right in a base game", () => {
     // hand, dev, knights played, route.
     expect(counters(base, "base")).toEqual(["4", "2", "3", "5"]);
+    expect(host.querySelectorAll('[data-glyph="dev"] rect')).toHaveLength(1);
+    expect(host.querySelector('[data-glyph="progress"]')).toBeNull();
   });
 
   it("keeps the same two halves under Knights", () => {
     // hand (resources + commodities), progress, knights, route. No dev count
     // and no knights-played: Knights has no development deck or army.
     expect(counters(knightsCard, "knights")).toEqual(["7", "1", "1/2", "5"]);
+    expect(host.querySelectorAll('[data-glyph="progress"] rect')).toHaveLength(3);
+    expect(host.querySelector('[data-glyph="dev"]')).toBeNull();
   });
 
   it("shows a seat with no roads as 0 rather than blank", () => {

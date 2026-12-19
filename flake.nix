@@ -47,6 +47,7 @@
 
             # Node development
             nodejs_24
+            ffmpeg # Encode and check the Discord Activity preview.
             # No wrangler: nixpkgs' build fails from source on darwin. It is
             # deploy-only; use `npx wrangler` from frontend/.
 

@@ -24,6 +24,6 @@ export function PageBody({
   className?: string;
 }) {
   return (
-    <div className={cn("w-full flex flex-col gap-4 px-6 pt-1.5 pb-8", className)}>{children}</div>
+    <main className={cn("w-full flex flex-col gap-4 px-6 pt-1.5 pb-8", className)}>{children}</main>
   );
 }

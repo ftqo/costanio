@@ -1,4 +1,4 @@
-import { Tip } from "@/components/game/Tip";
+import { CardTip } from "./CardTip";
 import { CardFace } from "@/components/asset/AssetParts";
 import {
   progressCardName,
@@ -32,7 +32,7 @@ export function ProgressCardChoice({
   const hint = progressCardHint(card);
   const deck = progressDeckLook(card);
   return (
-    <Tip title={name} hint={hint}>
+    <CardTip slot={progressSlot(card)} title={name} hint={hint}>
       <button
         type="button"
         disabled={disabled}
@@ -53,13 +53,13 @@ export function ProgressCardChoice({
             role="img"
             aria-label={deck.aria}
             className="hud-deck-band"
-            style={{ background: deck.color }}
+            style={{ background: deck.band }}
           />
         )}
         {/* Blank until the face loads: the name and effect are the button's
             label and the tip. */}
         <CardFace slot={progressSlot(card)} className="block h-auto w-full" />
       </button>
-    </Tip>
+    </CardTip>
   );
 }

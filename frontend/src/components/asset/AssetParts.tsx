@@ -56,29 +56,36 @@ function useVerifiedAsset(slot: string): string | null {
 export function ResIcon({
   slot,
   size = 20,
+  inspectLabel,
   fallback = null,
   className,
 }: {
   slot: string;
+  inspectLabel?: string;
   size?: number;
   fallback?: React.ReactNode;
   className?: string;
 }) {
   const url = useVerifiedAsset(slot);
   return url ? (
-    <img src={url} width={size} height={size} className={className} alt="" />
+    <img
+      data-art-icon={slot.startsWith("icon_") || slot.startsWith("card_") ? "" : undefined}
+      src={url}
+      width={size}
+      height={size}
+      className={className}
+      alt={inspectLabel ?? ""}
+      tabIndex={inspectLabel ? 0 : undefined}
+      draggable={false}
+    />
   ) : (
     <>{fallback}</>
   );
 }
 
 /**
- * A good's picture at icon size, by id (`rivercoin`, `gold`, `fish`...).
- *
- * A good whose render is baked into the pack draws that image, and nothing
- * while it loads. A good with no slot in the pack draws `fallback`, which for
- * it is the only art there is (the HUD glyph), not a stand-in. See
- * lib/resourceArt.
+ * Keep the existing HUD symbol visible while the illustration loads or if
+ * the asset pack lacks this good. A delayed image must not hide a currency.
  */
 export function GoodIcon({
   id,
@@ -93,7 +100,14 @@ export function GoodIcon({
 }) {
   const slot = goodIconSlot(id);
   if (!slot) return <>{fallback}</>;
-  return <ResIcon slot={slot} size={size} className={className ?? "object-contain"} />;
+  return (
+    <ResIcon
+      slot={slot}
+      size={size}
+      fallback={fallback}
+      className={className ?? "object-contain"}
+    />
+  );
 }
 
 // Card face. Nothing is drawn until the face has loaded; `fallback` is only for

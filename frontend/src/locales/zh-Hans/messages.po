@@ -2416,10 +2416,6 @@ msgstr "<0>离开并观战</0>会立刻把你的座位交给机器人并让你�
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>5 级是永久的。</0>抢夺需要严格更高的等级，而 5 级已是上限，所以 5 级持有者永远无法被夺走。"
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "<0>用 Discord 登录</0>即可开桌，或在下方用邀请码加入私人牌桌。"
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "对着一个都没有该资源的对手打出<0>垄断</0>仍然是合法出牌，而且照样用掉你本回合的打牌机会。"
@@ -3608,6 +3604,10 @@ msgstr "到达广场"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "到达一个<0>不</0>接收你货物的广场不会发生任何事情，而且这趟行程仍然结束。去错广场会浪费一个回合，这是玩家真的会犯的错误。"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "方向键移动 · Enter 应用 · Home 回到中心"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "主教"
 msgid "cosmetic.decoration.fire_black"
 msgstr "黑焰"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "空白陆地由「生成」填充。"
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "空白地块会在开局时随机生成。先「生成」或「预览」即可看到棋盘并保留它。"
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "游戏开始时会填充空白地块。"
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "闪电"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "已阻挡"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "画布"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "画布大小"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "已攻下：掷出其数字时，每座相邻建筑产出 2 黄金"
@@ -4536,6 +4540,10 @@ msgstr "聊天需要<0>已关联的 Discord 账号</0>。共有两个房间：�
 msgid "Check this game against the seed we committed to"
 msgstr "用我们事先承诺的种子核对这局对局"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "正在检查地图…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "换一个地块"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "选择文件"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "选择港口，然后点击海岸边线。移动港口可能影响地图平衡。"
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4796,6 +4808,10 @@ msgstr "布匹"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "海岸"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "海岸"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5065,6 +5081,10 @@ msgstr "无法装备"
 msgid "Could not join that table."
 msgstr "无法加入该牌桌。"
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "无法加载排行榜。"
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "无法加载该回放。"
@@ -5072,6 +5092,10 @@ msgstr "无法加载该回放。"
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "无法打开该回放。"
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "无法刷新牌桌。"
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "无法入座"
 msgid "Could not transfer host"
 msgstr "无法转让房主"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "无法检查此地图。"
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "复制失败"
@@ -5156,6 +5184,10 @@ msgstr "加载对局记录失败。"
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "加载更多对局失败。"
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "无法加载商店。"
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "外交官：点击高亮位置，把你的道路移到那里"
 msgid "Diplomat: your open road"
 msgstr "外交官：你的开放道路"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "丢弃"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "弃 {discardNeed} 张（{discardSum}/{discardNeed}）"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "请先弃牌至手牌上限。"
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "丢弃草稿？"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "以 JSON 下载本局所有操作"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "下载录像"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "已恢复草稿"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "无法存储草稿。请在离开前保存地图。"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "拖动绘制陆地。用水域擦除陆地，选“平移”移动棋盘。"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "擦除"
 msgid "Error 404"
 msgstr "错误 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "按 Esc 退出平移模式"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "事件骰"
@@ -5990,10 +6047,6 @@ msgstr "每艘船都有一个<0>货舱</0>，每座港口村庄都有一个同�
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "这里所有支持者外观都归你所有，而且每月还有 <0/> 进入你的余额。"
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "每个地块都已设定。可以在上面重新涂绘，或用「生成」重新随机。"
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "生成"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "生成功能已经根据你的形状平衡地发放了资源和数字。在上面涂绘会丢掉这些平衡，而感觉不对的棋盘通常是形状不对。先试着增加或删除陆地，再重新生成。"
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "生成功能已经沿你画出的海岸布置了港口。手动移动它们会丢掉这种平衡，而感觉不对的海岸通常是形状不对。先试着重塑海岸线，再重新生成。"
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "生成新棋盘用于预览？"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "历史记录加载过多，请稍后重试。"
 msgid "Loading leaderboard…"
 msgstr "正在加载排行榜…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "正在加载商店…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "正在加载牌桌…"
@@ -7837,6 +7890,10 @@ msgstr "登录 | Costanio"
 msgid "Log in for ranked"
 msgstr "登录后可玩排位"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "登录后即可浏览座位颜色、棋子套装、强盗和昵称装饰。"
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "登录后可制作地图"
@@ -7846,6 +7903,10 @@ msgstr "登录后可制作地图"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "登录后可创建牌桌"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "登录后即可创建或加入公开牌桌。通过邀请链接加入私人牌桌无需账号。"
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "登录后可以看到你玩过的对局。"
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "登录后可查看个人资料"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "使用 Discord 登录"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "地图编辑器 →"
 msgid "Map Builder | Costanio"
 msgstr "地图编辑器 | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "地图编辑器"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "地图名称"
@@ -8026,6 +8087,10 @@ msgstr "地图名称"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "海岸地图"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "地图尚未检查"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "无需账号即可游玩：开一桌或点开邀请链接，入座后设
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "没有可筑墙的城市。城墙要建在你已经拥有的城市上，而且每座城市只能有一道。"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "无海岸"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "还没有金币。沿河建造，或卖给供应区。"
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "暂无可用的装饰品。"
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "不付费变强，外观绝不触碰对局"
 msgid "camel.bid.prefer.none"
 msgstr "无偏好"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "暂无公开牌桌。"
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "当前没有公开牌桌。开一桌吧！"
@@ -8684,6 +8761,10 @@ msgstr "任何船也不能驶入或驶离这些边"
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "没有该代码对应的牌桌。"
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "没有符合筛选条件的牌桌。"
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "从你指定的一位玩家手中随机拿一张牌。"
 msgid "raiders.steal.rule"
 msgstr "随机 1 张牌。不移动任何东西，也不封锁任何地块：这个剧本没有强盗。"
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "像标准棋盘一样，在中央地块放一块沙漠。关闭时，随机结果会把沙漠放在任意位置。"
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "只有在牌桌上落过座的人才能公开它的种子，所以这项
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "只有沿海边缘地带才会有危险。城堡、沙漠以及（与渔夫同玩时的）湖泊都没有单一数字，永远不会被占领，内陆地块也同样不会。"
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "这里只有会改变地图的扩展；它们会显示在预览中，并为你开设的牌桌启用。开启或关闭群岛会把棋盘替换为该模式的默认地图。骑士扩展和其他扩展在房间中选择。"
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "总览"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "涂绘<0>陆地</0>以添加地块，涂绘<1>水域</1>以擦除地块。空白陆地由生成功能填充；把陆地分割成独立岛屿的水域会使其成为<2>群岛</2>地图。"
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "至少绘制 3 块陆地地块"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "绘制资源和数字，或拖动交换位置。手动修改可能影响地图平衡。"
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "画出岛屿，再生成棋盘或单独编辑地块。"
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "房间拒绝的组合"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "平移"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "选择群岛地图"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "换一个回放"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "选择扩展，绘制形状，生成棋盘，然后开始游戏或分享它。"
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "公开"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "公开牌桌仅限 Discord 用户。登录后才能创建或加入。有邀请链接？无需账号也能加入私密牌桌。"
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "对所有人公开"
@@ -10428,6 +10501,10 @@ msgstr "移除 小麦"
 msgid "card.remove.wood"
 msgstr "移除 木材"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "替换"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "替换一艘货船"
 msgid "Replace ship {0}"
 msgstr "替换第 {0} 艘船"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "替换此地图？"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "替补骑士的强度"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "替换资源、数字和港口。水域和黄金保留在原位。"
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "重置"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "重置为空白地图"
+msgid "Reset to default map"
+msgstr "恢复默认地图"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "结果"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "结果"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "重试"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "掷出 <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "掷出 <0>{total}</0><1>，强盗出动</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "把资源、数字和港口随机分布到形状上；水域和黄金保持不变。要把你现在这块棋盘原样交给别人，请使用「分享代码」。"
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "种子：{0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "新牌桌默认用这个颜色，每局仍可更改。更多颜色见<0>商店</0>。"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "选择第二个地块"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "显示对局详情"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "多显示每位玩家的信息"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "正在显示最近一次获取的排行榜。"
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "切换到深色模式"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "切换到浅色模式"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "切换群岛模式会替换棋盘。其他规则可在大厅选择。"
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "这张地图没有主岛，因此任何岛屿都可以"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "这张地图只有一个港口，而港务长需要至少 2 个港口才能赢得它的卡。游戏无法开始。请换一张地图，或关闭港务长。"
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "部分地块尚未完成。生成棋盘将替换现有资源、数字和港口。关闭预览后可撤销此操作。"
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "盯住领先的人，把强盗放在最疼的地方。"
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "观战中："
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "水域"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "只要还有能离开城堡的骑兵站在那里，你的回合就不能
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "你的回合，逐步拆解"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "未保存的更改将丢失。"
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

@@ -220,7 +220,8 @@ describe("the base development cards are wired to the shared card vocabulary", (
   it("tiles hang their text off Tip, not a native title attribute", () => {
     // A `title=` is a short label with a browser-controlled delay; Tip is the
     // shared popover that can carry the effect sentence and the reason.
-    expect(shelf).toContain("<Tip");
+    expect(shelf).toContain("<CardTip");
+    expect(shelf).toContain("slot={devSlot(i)}");
     // That fact is a `reason` string from lib/reachability.
     expect(shelf).not.toContain("bought this turn, playable next turn");
   });

@@ -2416,10 +2416,6 @@ msgstr "<0>Lämna och titta på</0> lämnar över din plats till en bot direkt o
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>Nivå 5 är permanent.</0> En stöld kräver en strikt högre nivå och 5 är taket, så en innehavare på nivå 5 kan aldrig rubbas."
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "<0>Logga in med Discord</0> för att vara värd för ett bord, eller gå med i ett privat bord med kod nedan."
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "<0>Monopol</0> mot motståndare som ingen av dem har något av är fortfarande ett giltigt drag, och förbrukar ändå ditt kort för turen."
@@ -3608,6 +3604,10 @@ msgstr "Framme vid ett torg"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "Att komma fram till ett torg som <0>inte</0> tar emot din last gör ingenting alls, och det avslutar ändå färden. Att köra till fel torg kostar en tur, och det är ett verkligt misstag en spelare kan göra."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "Piltangenter för att flytta · Enter för att tillämpa · Home för att centrera"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "Biskop"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Svart eld"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "Tomt land fylls av Generera."
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "Tomma brickor slumpas vid bordet. Generera eller förhandsvisa först för att se spelplanen och behålla den."
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "Tomma rutor fylls i när spelet börjar."
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "Blockerad"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "Duk"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "Ritytans storlek"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "Erövrad: ger 2 guld per angränsande byggnad när dess tal slås"
@@ -4536,6 +4540,10 @@ msgstr "Chatt kräver ett <0>länkat Discord-konto</0>. Det finns två rum, lobb
 msgid "Check this game against the seed we committed to"
 msgstr "Kontrollera det här spelet mot fröet vi band oss vid"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "Kontrollerar kartan…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "Välj en annan bricka"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Välj en fil"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "Välj en hamn och klicka på en kustkant. Att flytta hamnar kan ändra kartans balans."
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4797,6 +4809,10 @@ msgstr "Tyg"
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
 msgstr "Kusten"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
+msgstr "Kust"
 
 #: src/routes/HowToPlay.tsx:101
 msgctxt "commodity, standalone label"
@@ -5065,6 +5081,10 @@ msgstr "Kunde inte utrusta det"
 msgid "Could not join that table."
 msgstr "Kunde inte gå med vid det bordet."
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "Kunde inte läsa in topplistan."
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "Den reprisen kunde inte laddas."
@@ -5072,6 +5092,10 @@ msgstr "Den reprisen kunde inte laddas."
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "Den reprisen kunde inte öppnas."
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "Kunde inte uppdatera borden."
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "Kunde inte ta en plats"
 msgid "Could not transfer host"
 msgstr "Kunde inte överlåta värdskapet"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "Det gick inte att kontrollera kartan."
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "Kunde inte kopiera"
@@ -5156,6 +5184,10 @@ msgstr "Kunde inte ladda matchhistoriken."
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "Kunde inte ladda fler matcher."
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "Kunde inte läsa in butiken."
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "Diplomat: tryck på en markerad plats för att flytta din väg dit"
 msgid "Diplomat: your open road"
 msgstr "Diplomat: din öppna väg"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "Kasta"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "Kasta {discardNeed} ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "Kasta ner till din handgräns först."
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "Kasta utkastet?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "Ladda ner varje drag i det här spelet som JSON"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "Ladda ner reprisen"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "Utkastet har återställts"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "Utkastet kan inte sparas. Spara kartan innan du lämnar sidan."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "Dra för att måla land. Radera med Vatten och flytta brädet med Panorera."
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "sudda"
 msgid "Error 404"
 msgstr "Fel 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "Esc för att avsluta panorering"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "händelsetärning"
@@ -5990,10 +6047,6 @@ msgstr "Varje skepp har ett <0>lastrum</0> och varje hamnbosättning en bassäng
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "Varje understödjarkosmetik här är din, och <0/> hamnar på ditt saldo varje månad."
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "Alla brickor är satta. Måla över dem, eller Generera för att slå om."
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Generera"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "Generera delar redan ut resurser och tal balanserat mot din form. Att måla över dem behåller inget av det, och en spelplan som känns fel har oftast fel form. Försök först lägga till eller ta bort land och generera igen."
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "Generera lägger redan ut hamnar runt kusten du ritade. Att flytta dem för hand behåller inget av den balansen, och en kust som känns fel har oftast fel form. Försök först forma om kustlinjen och generera igen."
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "Skapa ett nytt bräde för förhandsvisningen?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "Laddar mycket historik. Försök igen om en stund."
 msgid "Loading leaderboard…"
 msgstr "Laddar topplistan…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "Läser in butiken…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "Laddar bordet…"
@@ -7837,6 +7890,10 @@ msgstr "Logga in | Costanio"
 msgid "Log in for ranked"
 msgstr "Logga in för rankat"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "Logga in för att se spelarfärger, pjäsuppsättningar, rövare och namndekorationer."
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "Logga in för att bygga kartor"
@@ -7846,6 +7903,10 @@ msgstr "Logga in för att bygga kartor"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "Logga in för att skapa ett bord"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "Logga in för att skapa eller gå med vid ett offentligt bord. Med en inbjudningslänk kan du gå med vid ett privat bord utan konto."
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "Logga in för att se spelen du har spelat."
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "Logga in för att se din profil"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Logga in med Discord"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "Kartbyggare →"
 msgid "Map Builder | Costanio"
 msgstr "Kartbyggare | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "Kartredigerare"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "Kartnamn"
@@ -8026,6 +8087,10 @@ msgstr "Kartnamn"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Karta över kusten"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "Kartan är inte kontrollerad"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "Inget konto behövs för att spela, öppna bara ett bord eller följ en 
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Ingen stad att muromgärda. En mur läggs på en stad du redan äger, och varje stad tar bara en."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "Ingen kust"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Inga mynt än. Bygg längs floden, eller sälj till förrådet."
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "Det finns inga kosmetiska föremål just nu."
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "Ingen pay-to-win, kosmetik rör aldrig spelet"
 msgid "camel.bid.prefer.none"
 msgstr "Ingen preferens"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "Det finns inga offentliga bord just nu."
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "Inga offentliga bord just nu. Starta ett!"
@@ -8684,6 +8761,10 @@ msgstr "Inget skepp får heller segla dit eller därifrån"
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "Inget bord med den koden."
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "Inga bord matchar filtren."
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "Ett slumpmässigt kort, från en spelare du utser."
 msgid "raiders.steal.rule"
 msgstr "Ett slumpmässigt kort. Inget flyttas och ingen bricka blockeras: det här scenariot har ingen rövare."
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "En öken på mittbrickan, som på standardspelplanen. Är det avslaget lägger slumpen öknarna där den vill."
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "Bara någon som satt vid ett bord kan släppa dess frö, så kontrollen 
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Bara kustremsan är någonsin i fara. Borgen, öknen och (tillsammans med Fiskare) sjön har inget enskilt tal och kan aldrig erövras, och det kan inte heller någon inlandsbricka."
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "Bara expansionerna som ändrar kartan finns här; de syns i förhandsvisningen och slås på för bordet du öppnar. Att slå på eller av Öar ersätter spelplanen med det lägets standardkarta. Riddare och resten väljs i lobbyn."
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "Översikt"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "Måla <0>Land</0> för att lägga till brickor och <1>Vatten</1> för att sudda bort dem. Tomt land fylls av Generera; vatten som delar landet i separata öar gör det till en <2>Öar</2>-karta."
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "Måla minst 3 landbrickor"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "Måla resurser och siffror eller dra för att byta plats. Manuella ändringar kan påverka kartans balans."
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "Rita ön och skapa sedan ett bräde eller redigera enskilda brickor."
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "Par som lobbyn nekar"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "Panorera"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "Välj en Öar-karta"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "Välj en annan repris"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "Välj expansioner, måla en form, generera en spelplan och spela eller dela den sedan."
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "Offentligt"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "Offentliga bord kräver Discord. Logga in för att skapa eller gå med i ett. Har du en inbjudningslänk? Du kan gå med vid ett privat bord utan konto."
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "Offentligt för alla"
@@ -10428,6 +10501,10 @@ msgstr "Ta bort vete"
 msgid "card.remove.wood"
 msgstr "Ta bort trä"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "Ersätt"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "Ersätt ett lastskepp"
 msgid "Replace ship {0}"
 msgstr "Ersätt skepp {0}"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "Ersätta kartan?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Ersättningsriddarens styrka"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "Ersätter resurser, siffror och hamnar. Vatten och guld ligger kvar."
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Återställ"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "Återställ till en tom karta"
+msgid "Reset to default map"
+msgstr "Återställ standardkartan"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "Resultat"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Resultat"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "Försök igen"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "Slår <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "Slår <0>{total}</0><1>, det är rövaren</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "Slumpar resurser, tal och hamnar över formen; vatten och guld stannar. För att ge någon exakt den spelplan du har, använd Dela en kod."
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "Frö: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "Ger startfärg åt din plats i nya bord. Du kan fortfarande ändra den per spel. Fler färger finns i <0>butiken</0>."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "Välj den andra brickan"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "Visa matchdetaljer"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Visa mer om varje spelare"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "Den senast tillgängliga topplistan visas."
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "Byt till mörkt läge"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "Byt till ljust läge"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "Om du ändrar läget Öar ersätts brädet. Välj övriga regler i lobbyn."
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "Den här kartan har ingen huvudö, så valfri ö är tillåten"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Den här kartan har bara en hamn, och Hamnmästaren kräver minst 2 hamnar för att dess kort ska kunna vinnas. Spelet startar inte. Välj en annan karta eller stäng av Hamnmästaren."
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "Vissa brickor är inte klara. När brädet skapas ersätts resurser, siffror och hamnar. Du kan ångra detta när du stängt förhandsvisningen."
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "Håller koll på den som leder och ställer rövaren där det känns."
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Tittar på:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "Vatten"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "Din tur kan inte ta slut medan en ryttare som kan lämna borgen fortfara
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "Din tur, steg för steg"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "Ändringar som inte sparats går förlorade."
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"

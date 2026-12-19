@@ -396,7 +396,7 @@ function ModuleUiGroups() {
         </State>
         <Break />
         <State label="MChip: default">
-          <MChip icon={<Icons.gold size={12} />}>4</MChip>
+          <MChip icon={<GoodIcon id="gold" size={12} />}>4</MChip>
         </State>
         <State label="MChip: good">
           <MChip tone="good" icon={<Glyph name="delivery" size={12} />}>
@@ -2678,7 +2678,7 @@ function SmallPartsGroups() {
           <Stat icon={<Icons.hand />} value={9} title="Cards in hand" hot />
         </State>
         <State label="Stat: toned">
-          <Stat icon={<Icons.gold />} value={5} title="Gold" tone="var(--color-amber)" />
+          <Stat icon={<GoodIcon id="gold" />} value={5} title="Gold" tone="var(--color-amber)" />
         </State>
         <State label="Stat: focus-visible" force="focus-visible">
           <Stat icon={<Icons.knight />} value="2/3" title="Knights" />
@@ -2706,7 +2706,7 @@ function SmallPartsGroups() {
           />
         </State>
         <State label="Award: penalty, held">
-          <Award icon={<Icons.boot />} title="Old boot" label="-1" name="boot" penalty />
+          <Award icon={<GoodIcon id="boot" />} title="Old boot" label="-1" name="boot" penalty />
         </State>
       </Group>
 

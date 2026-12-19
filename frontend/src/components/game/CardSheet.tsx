@@ -13,8 +13,7 @@ import { cn } from "@/lib/utils";
  * card and the second ("play it?") commits. The art (256x358, with its title
  * plate) is unreadable at tile size.
  *
- * Desktops don't need it, since hover answers for free; the caller gates it on
- * `useNoHover`.
+ * Progress cards use this on every device so inspecting a hand never plays a card.
  *
  * Not an `Overlay`, which is for decisions the game demands. Here nothing is
  * pending, so it dims but doesn't trap, and every way out is one press.

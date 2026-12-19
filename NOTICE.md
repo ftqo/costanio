@@ -23,7 +23,7 @@ licence (CC BY-NC-SA 4.0), Copyright (c) 2026 ftqo:
 | `art/` (except `*.py` scripts and `art/cards/tools/fonts/`) | Blender sources (`*.blend`), card art masters, concept and prototype renders, recipes |
 | `frontend/public/models/` | The 3D board pieces and tiles (`*.glb`) |
 | `frontend/public/assets/` | Card art, resource icons and sound effects |
-| `frontend/public/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `og-image.gif` | Site icons and link-preview images |
+| `frontend/public/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | Site icons and link-preview images |
 | `frontend/src/locales/<language>/` (every language other than `en`) | The translated message catalogues |
 
 Attribution: "costan, by ftqo (https://github.com/ftqo/costan.io)", with a link
@@ -45,6 +45,7 @@ with each font's copyright notice, ships next to the font files.
 | Podkova | `frontend/public/fonts/podkova-*.woff2` | `frontend/public/fonts/OFL-Podkova.txt` |
 | Baloo 2 | `frontend/public/fonts/baloo2-*.woff2` | `frontend/public/fonts/OFL-Baloo2.txt` |
 | Nunito | `frontend/public/fonts/nunito-*.woff2` | `frontend/public/fonts/OFL-Nunito.txt` |
+| Fraunces | `frontend/public/fonts/fraunces-*.woff2` | `frontend/public/fonts/OFL-Fraunces.txt` |
 | Vollkorn SC | `frontend/public/fonts/vollkornsc-*.woff2` | `frontend/public/fonts/OFL-VollkornSC.txt` |
 | Noto Serif JP | `frontend/public/fonts/notoserifjp-titles.woff2` | `frontend/public/fonts/OFL-NotoSerifJP.txt` |
 | Noto Serif SC | `frontend/public/fonts/notoserifsc-titles.woff2` | `frontend/public/fonts/OFL-NotoSerifSC.txt` |

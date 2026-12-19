@@ -419,7 +419,7 @@ function GoodsGroups() {
     <>
       <Group
         id="expansions/good-icons"
-        title="Expansion goods (GoodIcon) at every size. No goods art is in this pack, so each shows the fallback its callers pass (HUD glyph; spice: module glyph)"
+        title="Expansion goods at 12–64 px with their in-game loading fallbacks"
         surface="hud"
         wide
       >
@@ -516,7 +516,7 @@ function ProgressTile({ card: id, playable = true }: { card: string; playable?: 
           role="img"
           aria-label={deck.aria}
           className="hud-deck-band"
-          style={{ background: deck.color }}
+          style={{ background: deck.band }}
         />
       )}
       <CardFace
@@ -577,7 +577,7 @@ function KnightsCardGroups() {
                 role="img"
                 aria-label={PROGRESS_DECK_LOOK[d].aria}
                 className="hud-deck-band"
-                style={{ background: PROGRESS_DECK_LOOK[d].color }}
+                style={{ background: PROGRESS_DECK_LOOK[d].band }}
               />
             </span>
           </State>

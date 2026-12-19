@@ -27,5 +27,13 @@ export function PieceArt({ piece, color }: { piece: ArtPiece; color: string }) {
   const colors = React.useMemo(() => [color], [color]);
   const src = usePieceIcons(colors)(color, piece);
   if (!src) return null;
-  return <img src={src} alt="" draggable={false} className="h-full w-full object-contain" />;
+  return (
+    <img
+      data-art-icon
+      src={src}
+      alt=""
+      draggable={false}
+      className="h-full w-full object-contain"
+    />
+  );
 }

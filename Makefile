@@ -10,7 +10,7 @@ BLENDER ?= $(shell \
 		command -v blender || echo blender; \
 	fi)
 
-.PHONY: gate gate-slow gate-go gate-go-slow gate-frontend gate-deps lint lint-fix lint-all skip-budget skip-budget-update hooks art-live placement-live export-tiles export-assets compose-tiles compose-check compose-audit compose-review robber-skins compress-models test-tools card-faces title-fonts robbers verify-split check-hexes board board-shot board-fixture ui-smoke
+.PHONY: gate gate-slow gate-go gate-go-slow gate-frontend gate-deps lint lint-fix lint-all skip-budget skip-budget-update hooks art-live placement-live export-tiles export-assets compose-tiles compose-check compose-audit compose-review robber-skins compress-models test-tools bake-art bake-icons card-faces title-fonts robbers verify-split check-hexes board board-shot board-fixture ui-smoke
 
 # The gate.
 #
@@ -264,6 +264,14 @@ board-shot:
 	node frontend/dev/board-shot.mjs $(BOARD_PROTO)
 	@echo "board-shot: $(BOARD_PROTO)/ (bearing-000.jpg is the game's opening pose)"
 
+# Record the last 40 board moves of a fresh bot game for the Discord Activity Shelf.
+# Requires frontend dependencies, ffmpeg with libx264, ffprobe and a browser.
+# Uses Chrome on macOS. Elsewhere run frontend/node_modules/.bin/playwright-core install chromium
+# or set PREVIEW_BROWSER=chrome to use an installed Chrome.
+.PHONY: activity-preview
+activity-preview:
+	node frontend/dev/activity-preview.mjs
+
 # Create, start and photograph one table per ruleset through the UI. Needs
 # ./dev.sh running (FE 6767). Exits non-zero on a browser console error, a
 # greyed-out switch, or a ruleset the server did not settle on. Not in the gate
@@ -316,12 +324,14 @@ robbers:
 #       --python tools/blender/render_rivers.py \
 #       -- art/prototypes/river-tiles [hero|board|detail]
 
-# Encode the untitled card masters into the slot files the game loads.
-#
-# art/cards/masters holds untitled 1000x1400 renders; the frontend draws the
-# title in the player's language (localization.md §4.3). Cards without a master
-# keep their baked English art, so `untitled: true` in
-# frontend/public/assets/manifest.json is set per slot.
+# Export the saved Krita composites. Each good supplies both game sizes.
+bake-art:
+	$(WEBP_RUN) bash art/illumination/bake.sh
+
+bake-icons:
+	$(WEBP_RUN) bash art/illumination/bake.sh --goods-only
+
+# Encode the current masters. The frontend draws translated titles.
 card-faces:
 	$(WEBP_RUN) bash tools/cards/encode_faces.sh art/cards/masters $(ICON_DEST)
 	python3 scripts/strip-asset-metadata.py $(ICON_DEST)

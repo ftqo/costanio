@@ -74,8 +74,11 @@ describe("the table is total, and total against the engine", () => {
     for (const deck of PROGRESS_DECKS) {
       const look = PROGRESS_DECK_LOOK[deck];
       expect(look.label, deck).toBeTruthy();
-      expect(look.color, deck).toMatch(/^var\(--color-/);
+      expect(look.color, deck).toMatch(/^var\(--(?:color|fan)-/);
+      expect(look.band, deck).toContain(look.color);
     }
+    expect(PROGRESS_DECK_LOOK.trade.color).toBe("var(--fan-wheat)");
+    expect(PROGRESS_DECK_LOOK.trade.band).toContain("radial-gradient");
     // Three decks, three distinct colours.
     const colors = PROGRESS_DECKS.map((d) => PROGRESS_DECK_LOOK[d].color);
     expect(new Set(colors).size).toBe(3);

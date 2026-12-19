@@ -32,7 +32,7 @@ export function HudLayer({
   ref?: React.Ref<HTMLDivElement>;
 }) {
   return (
-    <div ref={ref} className="hud-root fixed inset-0 z-10 pointer-events-none">
+    <div ref={ref} className="hud-root hud-layer fixed inset-0 z-10 pointer-events-none">
       {children}
     </div>
   );
@@ -149,7 +149,7 @@ export function HudTopRow({
         // Click-through between the islands: this box spans the whole width, so
         // it would otherwise eat every board drag along the top edge. Each island
         // opts back in.
-        "pointer-events-none z-20",
+        "hud-top-row pointer-events-none z-20",
         "grid grid-cols-[minmax(min-content,1fr)_minmax(0,auto)_minmax(min-content,1fr)] items-start gap-2",
       )}
     >

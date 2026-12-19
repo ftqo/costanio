@@ -734,7 +734,7 @@ export function StoreContent({
   children: (body: React.ReactNode, seatColor: string) => React.ReactNode;
 }) {
   const { t, i18n } = useLingui();
-  const { me, refresh } = useAuth();
+  const { me, refresh, loading } = useAuth();
   const toast = useToast();
 
   // All four 401 without a session, so skip them when signed out.
@@ -813,6 +813,53 @@ export function StoreContent({
     }
   }
 
+  const queries = [walletQ, cosmeticsQ, loadoutQ, colorsQ];
+  if (!me && !loading) {
+    return children(
+      <Card className="flex flex-col items-start gap-3 p-5">
+        <p>
+          <Trans>Log in to browse seat colors, piece sets, robbers and name decorations.</Trans>
+        </p>
+        {!inActivityMode() && (
+          <Button asChild>
+            <a href="/login">
+              <Trans>Log in</Trans>
+            </a>
+          </Button>
+        )}
+      </Card>,
+      seatColor(0),
+    );
+  }
+  if (signedIn && queries.some((query) => query.isError)) {
+    return children(
+      <Card className="flex flex-col items-start gap-3 p-5">
+        <p role="alert">
+          <Trans>Couldn't load the store.</Trans>
+        </p>
+        <Button
+          disabled={queries.some((query) => query.isFetching)}
+          onClick={() => void refetchAll()}
+        >
+          <Trans>Retry</Trans>
+        </Button>
+      </Card>,
+      seatColor(0),
+    );
+  }
+  if (!signedIn || queries.some((query) => query.isPending)) {
+    return children(
+      <Card role="status" className="p-5">
+        <Trans>Loading store…</Trans>
+      </Card>,
+      seatColor(0),
+    );
+  }
+  const empty =
+    colors.length === 0 &&
+    !items.some((item) =>
+      SECTIONS.some((section) => section.slot === item.slot && (section.shows?.(item) ?? true)),
+    );
   return children(
     <>
       {/* The balance, and where it comes from. A counter, so a flat print
@@ -832,7 +879,13 @@ export function StoreContent({
       </Card>
 
       {/* Directly under the balance. */}
-      <SupporterPanel supporterColors={supporterColors} />
+      {empty ? (
+        <Card role="status" className="p-5">
+          <Trans>No cosmetics are available right now.</Trans>
+        </Card>
+      ) : (
+        <SupporterPanel supporterColors={supporterColors} />
+      )}
 
       {/* Colours first, because everything under them is drawn in one. */}
       {colors.length > 0 && (

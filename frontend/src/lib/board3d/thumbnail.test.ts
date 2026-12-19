@@ -411,11 +411,7 @@ test("the shop shots stage exactly as they did before", () => {
   for (const shot of SHOP_SHOTS) {
     for (const part of shot.parts) {
       const allowed =
-        shot.slot === "scenario_gold"
-          ? ["color", "file", "prefix"]
-          : shot.slot === "chase_robber"
-            ? ["file", "prefix", "tint"]
-            : ["file", "prefix"];
+        shot.slot === "chase_robber" ? ["file", "prefix", "tint"] : ["file", "prefix"];
       expect(Object.keys(part).sort(), `${shot.slot}`).toEqual(allowed);
     }
   }

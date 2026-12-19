@@ -7,8 +7,8 @@
 // A design is a shape; a chroma is one colourway of it. A chroma names the
 // same file and carries three colours, so it adds no download. Colours are
 // linear RGB, as in the glb's baseColorFactor and palette.json, so they are
-// assigned without conversion. They are generated from
-// `robber_designs.CHROMAS`, not typed by hand.
+// assigned without conversion. Keep these in sync with
+// `robber_designs.CHROMAS`.
 export interface RobberSkin {
   file: string;
   label: string;

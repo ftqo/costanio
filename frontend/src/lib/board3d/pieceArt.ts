@@ -37,7 +37,8 @@ export const MODULE_SCALE = {
   // 0.530 to 1.098). Walled cities sit 6.29 apart, so there is room.
   wall: 2.23,
   metro: 2.0,
-  merchant: 1.5,
+  // V1 at its authored height clears the chip and matches a drawn knight.
+  merchant: 1.0,
   barbarian: 2.0,
   /**
    * The Caravans camel: 1, because it was authored at drawn size, straddling a

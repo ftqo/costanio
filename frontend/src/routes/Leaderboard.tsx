@@ -14,6 +14,7 @@ import { RatingBadge } from "@/components/RatingBadge";
 import { DecoratedName } from "@/components/DecoratedName";
 import { Avatar } from "@/components/ui/avatar";
 import { TrackTabs } from "@/components/TrackTabs";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -31,7 +32,7 @@ const MEDAL = ["bg-yellow", "bg-silver", "bg-bronze"];
 export function Leaderboard() {
   const { t, i18n } = useLingui();
   const [ruleset, setRuleset] = React.useState(RULESETS[0]);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: ["leaderboard", ruleset.key],
     queryFn: () => api.leaderboard(ruleset.key),
   });
@@ -122,7 +123,19 @@ export function Leaderboard() {
                 ))}
               </div>
             )}
-            {!isLoading && rows.length === 0 && (
+            {isError && (
+              <div role="alert" className="flex flex-wrap gap-3 items-center justify-center p-5">
+                {rows.length ? (
+                  <Trans>Showing the last available rankings.</Trans>
+                ) : (
+                  <Trans>Could not load rankings.</Trans>
+                )}
+                <Button size="sm" disabled={isFetching} onClick={() => void refetch()}>
+                  <Trans>Retry</Trans>
+                </Button>
+              </div>
+            )}
+            {!isError && !isLoading && rows.length === 0 && (
               <div className="text-center text-[14px] text-muted py-10">
                 <Trans>No ranked games for {rulesetLabel} yet.</Trans>
               </div>

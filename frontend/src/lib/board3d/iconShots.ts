@@ -1,8 +1,7 @@
-// The resource icons as hero props, and what measuring them against the
-// vectors showed.
+// Preview shots for the eight 3D resource props in resicons.glb.
 //
-// The game's icons are Blender renders of these props.
-// `manifest.json` points all eight icon slots at the `webp` files.
+// The game uses the Krita illustrations exported by `make bake-icons`.
+// The measurements below describe the earlier Blender renders.
 //
 // ## Measurements
 //

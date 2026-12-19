@@ -89,7 +89,9 @@ vi.mock("@/lib/api", () => ({
   ApiErr: class ApiErr extends Error {},
 }));
 // Keep lint quiet/deterministic; the panel still renders its empty state.
-vi.mock("@/lib/maps/useLint", () => ({ useLint: () => [] }));
+vi.mock("@/lib/maps/useLint", () => ({
+  useLint: () => ({ status: "checked", issues: [], retry: vi.fn() }),
+}));
 vi.mock("@tanstack/react-query", () => ({
   useQuery: () => ({ data: { maps: h.maps }, refetch: vi.fn() }),
 }));
@@ -141,12 +143,47 @@ function clickButton(c: HTMLElement, label: string) {
   });
 }
 
+beforeEach(() => {
+  sessionStorage.clear();
+  window.history.replaceState(null, "");
+});
 describe("MapBuilder shell", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.maps = [];
     h.takeBuilderBoard.mockReturnValue(designBoard);
     h.takeBuilderSource.mockReturnValue(null);
+  });
+
+  it("restores a keyboard edit with Undo and clears the draft after saving", async () => {
+    h.takeBuilderBoard.mockReturnValue(null);
+    const first = mount(<MapBuilder />);
+    await clickButton(first.c, "Water");
+    const svg = first.c.querySelector('svg[role="application"]')!;
+    act(() => {
+      svg.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    expect(first.c.textContent).toContain("18 tiles");
+    const name = first.c.querySelector('input[placeholder="Map name"]')!;
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(
+        name,
+        "Island",
+      );
+      name.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => first.r.unmount());
+    const { c, r } = mount(<MapBuilder />);
+    expect(c.textContent).toContain("Draft restored");
+    expect(c.textContent).toContain("18 tiles");
+    expect(c.querySelector<HTMLInputElement>('input[placeholder="Map name"]')?.value).toBe(
+      "Island",
+    );
+    await clickButton(c, "Undo");
+    expect(c.textContent).toContain("19 tiles");
+    await clickButton(c, "Save");
+    expect(sessionStorage.getItem("costan:mapdraft:v1:1")).toBeNull();
+    act(() => r.unmount());
   });
 
   it("loads the handoff board fully rolled", () => {
@@ -385,6 +422,34 @@ describe("MapBuilder shell", () => {
     act(() => r.unmount());
   });
 
+  it("discards edits without losing the lobby on this or the next reload", async () => {
+    const cfg = { ...defaultConfig(), ruleset: "base+cak", board: designBoard };
+    h.takeBuilderSource.mockReturnValueOnce({ id: "lob1", cfg }).mockReturnValue(null);
+    h.takeBuilderBoard.mockReturnValueOnce(designBoard).mockReturnValue(null);
+    h.updateConfig.mockResolvedValue({ game: { id: "lob1" } });
+    const first = mount(<MapBuilder />);
+    await toggleCenterDesert(first.c);
+    act(() => first.r.unmount());
+    const second = mount(<MapBuilder />);
+    await clickButton(second.c, "Discard");
+    await clickButton(
+      document.body.querySelector<HTMLElement>('[role="alertdialog"],[role="dialog"]')!,
+      "Discard",
+    );
+    expect(second.c.textContent).toContain("Apply to lobby");
+    expect(second.c.textContent).not.toContain("Draft restored");
+    act(() => second.r.unmount());
+    const third = mount(<MapBuilder />);
+    expect(third.c.textContent).not.toContain("Draft restored");
+    await clickButton(third.c, "Apply to lobby");
+    expect(h.updateConfig).toHaveBeenCalledWith(
+      "lob1",
+      expect.objectContaining({ ruleset: "base+cak", board: designBoard }),
+    );
+    expect(h.createGame).not.toHaveBeenCalled();
+    act(() => third.r.unmount());
+  });
+
   it("applies the map to the source lobby", async () => {
     const cfg = { ...defaultConfig(), ruleset: "base+cak" }; // a Knights lobby
     h.takeBuilderSource.mockReturnValue({ id: "lob1", cfg });
@@ -490,6 +555,36 @@ describe("MapBuilder tab rolls", () => {
     await clickTab(c, "shape");
     await clickTab(c, "tiles");
     expect(h.randomizeMap, "re-rolled on a tab round trip").toHaveBeenCalledTimes(1);
+    act(() => r.unmount());
+  });
+
+  it("preserves painted tiles when returning to Tiles after adding blank land", async () => {
+    h.takeBuilderBoard.mockReturnValue({
+      ...rolledBoard,
+      tiles: [...rolledBoard.tiles, { hex: { q: 0, r: -1 }, res: "land", num: 0 }],
+    });
+    const { c, r } = mount(<MapBuilder />);
+    await clickTab(c, "tiles");
+    expect(h.randomizeMap).not.toHaveBeenCalled();
+    expect(c.querySelector('[data-tooltab="tiles"]')?.getAttribute("aria-pressed")).toBe("true");
+    await clickTestId(c, "open-preview");
+    expect(document.body.textContent).toContain("Generate a new board for preview?");
+    expect(h.randomizeMap).not.toHaveBeenCalled();
+    expect(c.querySelector("[data-preview-overlay]")).toBeNull();
+    act(() => r.unmount());
+  });
+
+  it("leaves Pan when a brush is selected", async () => {
+    h.takeBuilderBoard.mockReturnValue(blankLandBoard);
+    const { c, r } = mount(<MapBuilder />);
+    const pan = c.querySelector<HTMLButtonElement>("[data-pan-tool]")!;
+    const water = c.querySelector<HTMLButtonElement>('[data-shapebrush="water"]')!;
+    await act(async () => pan.click());
+    expect(pan.getAttribute("aria-pressed")).toBe("true");
+    expect(c.querySelector('[data-shapebrush][aria-pressed="true"]')).toBeNull();
+    await act(async () => water.click());
+    expect(pan.getAttribute("aria-pressed")).toBe("false");
+    expect(water.getAttribute("aria-pressed")).toBe("true");
     act(() => r.unmount());
   });
 

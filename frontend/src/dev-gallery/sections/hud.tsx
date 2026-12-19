@@ -23,7 +23,7 @@ import { progressSlot, progressDeckLook } from "@/lib/progressCards";
 import { usePieceThumbnails } from "@/lib/usePieceThumbnails";
 import { usePieceIcons } from "@/lib/usePieceIcons";
 import { useStickyScroll } from "@/lib/stickyScroll";
-import { CardFace, ResIcon } from "@/components/asset/AssetParts";
+import { GoodIcon, CardFace, ResIcon } from "@/components/asset/AssetParts";
 import {
   ResCard,
   StackBacks,
@@ -411,15 +411,7 @@ function DevTile({
   );
 }
 
-function ProgressTile({
-  card: id,
-  playable = true,
-  tucked,
-}: {
-  card: string;
-  playable?: boolean;
-  tucked?: boolean;
-}) {
+function ProgressTile({ card: id, playable = true }: { card: string; playable?: boolean }) {
   const deck = progressDeckLook(id);
   return (
     <button
@@ -428,7 +420,7 @@ function ProgressTile({
       className={cn(
         PROGRESS_FRAME,
         playable ? "hud-lift cursor-pointer" : "cursor-default",
-        tucked && "-ml-[22px] sm:-ml-[28px] squat:ml-0",
+        "shrink-0",
       )}
     >
       {deck && (
@@ -436,7 +428,7 @@ function ProgressTile({
           role="img"
           aria-label={deck.aria}
           className="hud-deck-band"
-          style={{ background: deck.color }}
+          style={{ background: deck.band }}
         />
       )}
       <CardFace
@@ -536,12 +528,12 @@ function CardGroups() {
         <State label="can't play (grey face, band kept)">
           <ProgressTile card="warlord" playable={false} />
         </State>
-        <State label="stacked hand of 4 (each tucked under the last)">
+        <State label="four progress cards at full width">
           <span className="flex items-center">
             <ProgressTile card="alchemist" />
-            <ProgressTile card="spy" tucked />
-            <ProgressTile card="medicine" tucked />
-            <ProgressTile card="wedding" tucked playable={false} />
+            <ProgressTile card="spy" />
+            <ProgressTile card="medicine" />
+            <ProgressTile card="wedding" playable={false} />
           </span>
         </State>
       </Group>
@@ -778,7 +770,7 @@ function ShopGroups() {
                 Sell for coins, or buy with them
               </span>
             }
-            art={art("scenario_coins")}
+            art={<GoodIcon id="rivercoin" className="w-full h-full object-contain" />}
             onClick={noop}
           />
         </State>
@@ -789,7 +781,7 @@ function ShopGroups() {
             recipe={
               <span className="text-[10px] font-bold leading-tight">2 gold buys a resource</span>
             }
-            art={art("scenario_gold")}
+            art={<GoodIcon id="gold" className="w-full h-full object-contain" />}
             onClick={noop}
           />
         </State>
@@ -1143,7 +1135,12 @@ function SeatGroups({ ready }: { ready: boolean }) {
           />
         </State>
         <State label="held, penalty (Poorest Settler)">
-          <Award icon={<Icons.coin size={13} />} label="-2" title="Poorest Settler" penalty />
+          <Award
+            icon={<GoodIcon id="rivercoin" size={13} />}
+            label="-2"
+            title="Poorest Settler"
+            penalty
+          />
         </State>
         <State label="hover" force="hover">
           <Award icon={<Icons.road size={13} />} label="+2" title="Longest Road" />

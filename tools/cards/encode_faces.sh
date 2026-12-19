@@ -4,9 +4,9 @@
 #   encode_faces.sh MASTERS_DIR DEST_DIR
 #
 # A script rather than a Makefile line because `nix shell ... -c` swallows the
-# leading dashes of the command's own flags (see tools/icons/encode_webp.sh).
+# leading dashes of the command's own flags.
 #
-# The masters are the untitled 1000x1400 renders (art/cards/masters); the title
+# The masters are the untitled 1000x1400 illustrations (art/cards/masters); the title
 # is drawn at runtime in the player's language. See art/cards/README.md.
 #
 # Landing a master takes two steps:
@@ -19,18 +19,12 @@
 # Step 1 alone ships a card with no name; step 2 alone draws a runtime title
 # over the old baked one.
 #
-# A master may feed more than one slot; the extra slots are byte-identical
-# copies of the first encode.
-#
-# Lossy at q92 (~19 KB at 256x358): these are photographic renders and the
-# alpha channel is not used.
 set -euo pipefail
 
 masters=$1
 dest=$2
 
-# master -> the slots that load it. road_building draws both the development
-# card and the science progress card.
+# Road Building uses one drawing on two different deck papers.
 map=(
   "alchemist:progress_alchemist"
   "bishop:progress_bishop"
@@ -52,7 +46,8 @@ map=(
   "monopoly:devcard_monopoly"
   "printer:progress_printer"
   "resource_monopoly:progress_resource_monopoly"
-  "road_building:devcard_roadbuilding progress_road_building"
+  "road_building:devcard_roadbuilding"
+  "road_building_sci:progress_road_building"
   "saboteur:progress_saboteur"
   "smith:progress_smith"
   "spy:progress_spy"
@@ -72,18 +67,10 @@ map=(
 
 for entry in "${map[@]}"; do
   name=${entry%%:*}
-  slots=${entry#*:}
+  slot=${entry#*:}
   src="$masters/$name.webp"
   [ -f "$src" ] || { echo "missing master: $src" >&2; exit 1; }
-  first=""
-  for slot in $slots; do
-    out="$dest/$slot.webp"
-    if [ -z "$first" ]; then
-      cwebp -quiet -q 92 -resize 256 358 "$src" -o "$out"
-      first=$out
-    else
-      cp "$first" "$out"
-    fi
-    echo "encoded $out"
-  done
+  out="$dest/$slot.webp"
+  cwebp -quiet -q 92 -resize 256 358 "$src" -o "$out"
+  echo "encoded $out"
 done

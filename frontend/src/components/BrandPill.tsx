@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { inActivityMode } from "@/lib/activity";
-import { cn } from "@/lib/utils";
 
 /**
  * The COSTAN.IO wordmark. On the web it links to the homepage; in the Discord
@@ -11,13 +10,21 @@ import { cn } from "@/lib/utils";
  * the game screen on every socket frame.
  */
 export const BrandPill = React.memo(function BrandPill({ className }: { className?: string }) {
-  // Always the wordmark face (Dela via --font-wordmark), whatever else the
-  // caller sets, so the header, footer, loading pill and bare uses agree.
-  const cls = cn("font-wordmark", className);
-  if (inActivityMode()) return <span className={cls}>COSTAN.IO</span>;
+  const mark = (
+    <>
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>COSTAN.IO</span>
+    </>
+  );
+  if (inActivityMode())
+    return (
+      <span data-brand-lockup="" className={className}>
+        {mark}
+      </span>
+    );
   return (
-    <Link to="/" className={cls}>
-      COSTAN.IO
+    <Link to="/" data-brand-lockup="" className={className}>
+      {mark}
     </Link>
   );
 });

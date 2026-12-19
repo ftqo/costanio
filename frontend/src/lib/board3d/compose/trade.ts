@@ -530,7 +530,7 @@ export function composeTrade(input: TradeInput): TradeResult {
   }
 
   // Every kept pool, moved or not, is set level on the ground under it and its
-  // basin carved there (the hand-made swamp's pools float at their downhill
+  // basin carved there (the source swamp's pools float at their downhill
   // edges; these do not). The carving is the last thing done to the ground,
   // below. Where a pool left, its dip is filled.
   const neverDrop = new Set(rules.never_drop ?? []);
@@ -839,7 +839,7 @@ export function countNodes(props: { node: string }[]): Map<string, number> {
 }
 
 /**
- * The kept base props as parts, one per loose part as the hand-made tiles ship
+ * The kept base props as parts, one per loose part as the source tiles ship
  * them (a flock is `_sheep_01` .. `_sheep_09`, not one mesh), named after the
  * base node with the composed terrain's prefix. A node that is one part on the
  * base keeps its name; one that splits is numbered from 01 in placement order

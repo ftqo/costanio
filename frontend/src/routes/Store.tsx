@@ -19,7 +19,7 @@ export function Store() {
             <SiteHeader active="store" compact />
             <PageBody>
               <PageTitle
-                icon={<Storefront weight="bold" size={26} className="text-on-background" />}
+                icon={<Storefront weight="bold" size={26} />}
                 title={<Trans context="page title of the cosmetics shop">Store</Trans>}
                 subtitle={<Trans>Cosmetics only. Nothing here touches the game.</Trans>}
               />

@@ -426,3 +426,17 @@ test("a tip opened by keyboard focus ignores the mouse moving elsewhere", () => 
   });
   expect(tooltip()?.textContent).toBe("Road");
 });
+
+test("a preview shares the explanation portal and dismisses on Escape", () => {
+  const tip = open(
+    <Tip title="Knight" hint="Move the robber" preview={<img alt="" src="/knight.webp" />}>
+      <span>card</span>
+    </Tip>,
+  );
+  expect(tip.querySelector(".art-preview-picture img")).toBeTruthy();
+  expect(tip.textContent).toContain("Move the robber");
+  act(() => {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  });
+  expect(document.querySelector('[role="tooltip"]')).toBeNull();
+});

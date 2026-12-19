@@ -675,7 +675,7 @@ export function PlayerCard({
           {knights && show.extras && (
             <Stat
               className={COUNTER}
-              icon={<Icons.devCard />}
+              icon={<Icons.progress />}
               value={knights.progressCount}
               title={t`Progress cards`}
               hint={t`Trade / politics / science cards held. Hand limit 4.`}
@@ -706,7 +706,7 @@ export function PlayerCard({
           {p.gold !== undefined && show.extras && (
             <Stat
               className={COUNTER}
-              icon={<Icons.gold />}
+              icon={<GoodIcon id="gold" size={16} fallback={<Icons.gold />} />}
               value={p.gold}
               title={t({ message: "Gold", context: "a seat's gold counter (Raiders, Wagons)" })}
               hint={t`Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank.`}

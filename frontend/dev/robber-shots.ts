@@ -59,7 +59,7 @@ const YAW = 20;
 // shadow clips.
 const FILL = 0.64;
 
-// The designs that carry their own palette (`robber_designs.PALETTE`). Kept as
+// The designs that carry their own palette (`robber_designs.CHROMAS`). Kept as
 // a plain list because this harness reads the .glb, not the Python.
 const COLORED = new Set(["shard", "hourglass", "brazier", "crow", "keg", "sentinel", "brigand"]);
 

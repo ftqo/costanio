@@ -13,7 +13,8 @@ import {
   type CardKind,
   type CardText,
 } from "@/lib/cardText";
-import { ResIcon, CardFace } from "@/components/asset/AssetParts";
+import { CardTip } from "./CardTip";
+import { ResIcon } from "@/components/asset/AssetParts";
 import { Die, EventDie } from "@/components/board/Die";
 import { Tip } from "@/components/game/Tip";
 import type { PieceIcons } from "@/lib/usePieceIcons";
@@ -124,23 +125,15 @@ function Cards({
 function CardName({ kind, id }: { kind: CardKind; id: string }) {
   const text = playedCardText(kind, id);
   if (!text.hint) return <span className="font-extrabold">{text.name}</span>;
-  // The card face above the sentence: the face answers "which card", the
-  // sentence "what it does". Sentence alone when the pack has no face.
-  const face = (
-    <span className="flex flex-col items-center gap-1.5">
-      <CardFace
-        slot={playedCardSlot(kind, id)}
-        className="block h-auto w-26 rounded-[5px] border border-border"
-      />
-      <span>{text.hint}</span>
-    </span>
-  );
   return (
-    <Tip title={text.name} hint={face} tapToOpen>
-      <span className="cursor-help font-extrabold underline decoration-dotted underline-offset-2 outline-none">
+    <CardTip slot={playedCardSlot(kind, id)} title={text.name} hint={text.hint} tapToOpen focusable>
+      <span
+        tabIndex={0}
+        className="cursor-help font-extrabold underline decoration-dotted underline-offset-2"
+      >
         {text.name}
       </span>
-    </Tip>
+    </CardTip>
   );
 }
 
@@ -156,6 +149,7 @@ function Piece({ url }: { url: string | null }) {
   if (!url) return null;
   return (
     <img
+      data-art-icon
       src={url}
       width={PIECE_PX}
       height={PIECE_PX}

@@ -51,3 +51,26 @@ test("respects a custom margin and gap", () => {
   const p = placeTooltip(anchor(0, 400), TIP, VIEWPORT, { margin: 12, gap: 4 });
   expect(p.left).toBeGreaterThanOrEqual(12);
 });
+
+test("a tall card stays beside its trigger when neither vertical gap fits", () => {
+  const card = { width: 278, height: 440 };
+  expect(placeTooltip(anchor(100, 360), card, VIEWPORT)).toMatchObject({
+    placement: "right",
+    left: 132,
+  });
+  expect(placeTooltip(anchor(900, 360), card, VIEWPORT)).toMatchObject({
+    placement: "left",
+    left: 614,
+  });
+});
+
+test("a card stays on screen when there is no room beside it", () => {
+  const p = placeTooltip(
+    anchor(140, 300),
+    { width: 278, height: 440 },
+    { width: 320, height: 568 },
+  );
+  expect(p.left).toBeGreaterThanOrEqual(M);
+  expect(p.left + 278).toBeLessThanOrEqual(320 - M);
+  expect(p.top + 440).toBeLessThanOrEqual(568 - M);
+});

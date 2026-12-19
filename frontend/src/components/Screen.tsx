@@ -22,6 +22,7 @@ export function Screen({
 }) {
   return (
     <div
+      data-site-screen=""
       className={cn(
         // overflow-x-clip, not -hidden: -hidden makes this a scroll container
         // and breaks `position: sticky` in descendants (e.g. the How-to-play

@@ -2416,10 +2416,6 @@ msgstr "<0>Выйти и смотреть</0> сразу передаёт ваш
 msgid "<0>Level 5 is permanent.</0> A steal needs a strictly higher level and 5 is the cap, so a level-5 holder can never be dislodged."
 msgstr "<0>Уровень 5 остаётся навсегда.</0> Чтобы отобрать метрополию, нужен строго более высокий уровень, а выше 5 не бывает, поэтому владельца с уровнем 5 сместить нельзя."
 
-#: src/routes/Landing.tsx:191
-msgid "<0>Log in with Discord</0> to host a table, or join a private one by code below."
-msgstr "<0>Войдите через Discord</0>, чтобы создать стол, или присоединитесь к закрытому по коду ниже."
-
 #: src/routes/HowToPlay.tsx:987
 msgid "<0>Monopoly</0> against opponents who all hold none of it is still a legal play, and still uses up your card for the turn."
 msgstr "<0>Монополия</0> против соперников, у которых этого ресурса нет вовсе, всё равно законный ход и всё равно тратит вашу карту на этот ход."
@@ -3608,6 +3604,10 @@ msgstr "Прибытие на площадь"
 msgid "Arriving at a plaza that does <0>not</0> take your cargo does nothing at all, and it still ends the trip. Going to the wrong plaza wastes a turn, and it is a real mistake a player can make."
 msgstr "Прибытие на площадь, которая <0>не</0> принимает ваш груз, ничего не даёт, но поездку всё равно завершает. Поехать не на ту площадь значит потерять ход, и это настоящая ошибка, которую игрок может совершить."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1200
+msgid "Arrows to move · Enter to apply · Home to center"
+msgstr "Стрелки для перемещения · Enter для применения · Home для возврата в центр"
+
 #: src/components/game/ActiveOfferCard.tsx:225
 msgctxt "this seat accepted the offer unchanged"
 msgid "as offered"
@@ -3890,18 +3890,18 @@ msgstr "Епископ"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Чёрный огонь"
 
-#: src/routes/MapBuilder.tsx:631
-msgid "Blank land is filled by Generate."
-msgstr "Пустую сушу заполняет «Сгенерировать»."
-
-#: src/routes/MapBuilder.tsx:758
-msgid "Blank tiles are rolled at the table. Generate or Preview first to see the board and keep it."
-msgstr "Пустые тайлы разыгрываются за столом. Сначала нажмите «Сгенерировать» или «Предпросмотр», чтобы увидеть поле и сохранить его."
+#: src/routes/MapBuilder.tsx:753
+msgid "Blank tiles are filled when the game starts."
+msgstr "Пустые клетки заполнятся в начале игры."
 
 #: src/routes/Lobby.tsx:113
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "Блиц"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:529
+msgid "Blocked"
+msgstr "Занято"
 
 #: src/lib/boardInfo.ts:562
 msgid "Blocks ship building on this hex's edges"
@@ -4354,6 +4354,10 @@ msgctxt "map builder panel heading"
 msgid "Canvas"
 msgstr "Холст"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:631
+msgid "Canvas size"
+msgstr "Размер холста"
+
 #: src/lib/boardInfo.ts:487
 msgid "Captured: pays 2 gold per adjacent building when its number is rolled"
 msgstr "Захвачен: платит 2 золота за каждую соседнюю постройку, когда выпадает его число"
@@ -4536,6 +4540,10 @@ msgstr "Для чата нужен <0>привязанный аккаунт Disc
 msgid "Check this game against the seed we committed to"
 msgstr "Проверьте эту игру по сиду, к которому мы обязались заранее"
 
+#: src/routes/MapBuilder.tsx:894
+msgid "Checking map…"
+msgstr "Проверка карты…"
+
 #: src/components/board/CheckList.tsx:49
 #: src/routes/mapbuilder/PreviewOverlay.tsx:91
 msgid "Checks"
@@ -4555,6 +4563,10 @@ msgstr "Выбрать другой гекс"
 msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Выберите файл"
+
+#: src/routes/MapBuilder.tsx:333
+msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
+msgstr "Выберите порт и нажмите на ребро побережья. Перемещение портов может изменить баланс карты."
 
 #. js-lingui-explicit-id
 #: src/components/game/RaidersTreasonPanel.tsx:180
@@ -4796,6 +4808,10 @@ msgstr "Ткань"
 #. js-lingui-explicit-id
 #: src/components/game/RaidersCoast.tsx:23
 msgid "raiders.coast.title"
+msgstr "Побережье"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:525
+msgid "Coast"
 msgstr "Побережье"
 
 #: src/routes/HowToPlay.tsx:101
@@ -5065,6 +5081,10 @@ msgstr "Не удалось надеть"
 msgid "Could not join that table."
 msgstr "Не удалось сесть за этот стол."
 
+#: src/routes/Leaderboard.tsx:131
+msgid "Could not load rankings."
+msgstr "Не удалось загрузить рейтинг."
+
 #: src/routes/Replay.tsx:79
 msgid "Could not load that replay."
 msgstr "Не удалось загрузить эту запись."
@@ -5072,6 +5092,10 @@ msgstr "Не удалось загрузить эту запись."
 #: src/routes/Replay.tsx:226
 msgid "Could not open that replay."
 msgstr "Не удалось открыть эту запись."
+
+#: src/routes/Play.tsx:362
+msgid "Could not refresh tables."
+msgstr "Не удалось обновить список столов."
 
 #: src/routes/Lobby.tsx:794
 msgid "Could not remove that seat"
@@ -5125,6 +5149,10 @@ msgstr "Не удалось занять место"
 msgid "Could not transfer host"
 msgstr "Не удалось передать права хозяина"
 
+#: src/routes/MapBuilder.tsx:786
+msgid "Couldn’t check this map."
+msgstr "Не удалось проверить карту."
+
 #: src/routes/MapBuilder.tsx:516
 msgid "Couldn't copy"
 msgstr "Не удалось скопировать"
@@ -5156,6 +5184,10 @@ msgstr "Не удалось загрузить историю матчей."
 #: src/components/profile/MatchHistory.tsx:370
 msgid "Couldn't load more matches."
 msgstr "Не удалось загрузить ещё матчи."
+
+#: src/components/StoreShelves.tsx:836
+msgid "Couldn't load the store."
+msgstr "Не удалось загрузить магазин."
 
 #: src/routes/Game.tsx:3767
 msgid "Couldn't load this game."
@@ -5463,6 +5495,11 @@ msgstr "«Дипломат»: нажмите на подсвеченное ме�
 msgid "Diplomat: your open road"
 msgstr "Дипломат: ваша дорога со свободным концом"
 
+#: src/routes/MapBuilder.tsx:260
+#: src/routes/MapBuilder.tsx:731
+msgid "Discard"
+msgstr "Удалить"
+
 #: src/routes/Game.tsx:9353
 msgctxt "reopen the discard picker"
 msgid "Discard"
@@ -5492,6 +5529,10 @@ msgstr "Сбросить: {discardNeed} ({discardSum}/{discardNeed})"
 #: src/lib/reachability.ts:676
 msgid "Discard down to your hand limit first."
 msgstr "Сначала сбросьте карты до лимита руки."
+
+#: src/routes/MapBuilder.tsx:258
+msgid "Discard draft?"
+msgstr "Удалить черновик?"
 
 #: src/routes/Lobby.tsx:1516
 msgid "Discard limit"
@@ -5565,6 +5606,18 @@ msgstr "Скачать все ходы этой игры в JSON"
 #: src/components/profile/MatchHistory.tsx:180
 msgid "Download replay"
 msgstr "Скачать запись"
+
+#: src/routes/MapBuilder.tsx:729
+msgid "Draft restored"
+msgstr "Черновик восстановлен"
+
+#: src/routes/MapBuilder.tsx:724
+msgid "Draft storage unavailable. Save before leaving."
+msgstr "Черновик недоступен. Сохраните карту перед выходом."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:571
+msgid "Drag to paint land. Use Water to erase it. Choose Pan to move the board."
+msgstr "Проведите по полю, чтобы нарисовать сушу. Вода стирает её, а инструмент «Сдвиг» перемещает поле."
 
 #: src/routes/mapbuilder/DesignEditor.tsx:154
 msgctxt "paint with a brush"
@@ -5847,6 +5900,10 @@ msgstr "стирать"
 msgid "Error 404"
 msgstr "Ошибка 404"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:1198
+msgid "Escape to exit Pan"
+msgstr "Esc для выхода из режима перемещения"
+
 #: src/components/board/Die.tsx:100
 msgid "event die"
 msgstr "кубик событий"
@@ -5990,10 +6047,6 @@ msgstr "У каждого корабля есть <0>трюм</0>, а у каж�
 #: src/components/StoreShelves.tsx:620
 msgid "Every supporter cosmetic here is yours, and <0/> land in your balance each month."
 msgstr "Вся косметика для сторонников здесь ваша, и <0/> каждый месяц поступают на ваш счёт."
-
-#: src/routes/MapBuilder.tsx:633
-msgid "Every tile is set. Paint over it, or Generate to roll again."
-msgstr "Все тайлы заданы. Закрасьте их или нажмите «Сгенерировать», чтобы сгенерировать заново."
 
 #: src/routes/HowToPlay.tsx:4449
 msgid "Every trade offer, counter, decline and cancellation. There are no private offers"
@@ -6496,13 +6549,9 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Сгенерировать"
 
-#: src/routes/MapBuilder.tsx:322
-msgid "Generate already deals resources and numbers balanced against your shape. Painting over them keeps none of that, and a board that feels wrong is usually the wrong shape. Try adding or removing land and generating again first."
-msgstr "«Сгенерировать» уже раздаёт ресурсы и числа, сбалансированные под вашу форму. Если закрасить их вручную, ничего из этого не сохранится, а поле, которое кажется неправильным, обычно просто неправильной формы. Сначала попробуйте добавить или убрать сушу и сгенерировать снова."
-
-#: src/routes/MapBuilder.tsx:328
-msgid "Generate already lays harbours around the coast you drew. Moving them by hand keeps none of that balance, and a coast that feels wrong is usually the wrong shape. Try reshaping the coastline and generating again first."
-msgstr "«Сгенерировать» уже расставляет порты вокруг нарисованного вами берега. Ручное перемещение ничего из этого баланса не сохраняет, а берег, который кажется неправильным, обычно просто неправильной формы. Сначала попробуйте изменить береговую линию и сгенерировать снова."
+#: src/routes/MapBuilder.tsx:350
+msgid "Generate a new board for preview?"
+msgstr "Создать новое поле для просмотра?"
 
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
@@ -7777,6 +7826,10 @@ msgstr "Загружается много истории. Повторите ч�
 msgid "Loading leaderboard…"
 msgstr "Загрузка таблицы лидеров…"
 
+#: src/components/StoreShelves.tsx:851
+msgid "Loading store…"
+msgstr "Загрузка магазина…"
+
 #: src/components/LoadingScreen.tsx:52
 msgid "Loading table…"
 msgstr "Загрузка стола…"
@@ -7837,6 +7890,10 @@ msgstr "Вход | Costanio"
 msgid "Log in for ranked"
 msgstr "Войдите для рейтинговых игр"
 
+#: src/components/StoreShelves.tsx:821
+msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
+msgstr "Войдите, чтобы посмотреть цвета игроков, наборы фигурок, разбойников и украшения для имени."
+
 #: src/routes/MapBuilder.tsx:539
 msgid "Log in to build maps"
 msgstr "Войдите, чтобы создавать карты"
@@ -7846,6 +7903,10 @@ msgstr "Войдите, чтобы создавать карты"
 #: src/routes/Play.tsx:185
 msgid "Log in to create a table"
 msgstr "Войдите, чтобы создать стол"
+
+#: src/routes/Play.tsx:326
+msgid "Log in to create or join a public table. You can join a private table with an invite link without an account."
+msgstr "Войдите, чтобы создать открытый стол или присоединиться к нему. За закрытый стол можно сесть без аккаунта по ссылке-приглашению."
 
 #: src/routes/Play.tsx:451
 msgid "Log in to join public tables"
@@ -7858,10 +7919,6 @@ msgstr "Войдите, чтобы увидеть сыгранные вами и
 #: src/routes/Profile.tsx:263
 msgid "Log in to see your profile"
 msgstr "Войдите, чтобы увидеть свой профиль"
-
-#: src/routes/Play.tsx:332
-msgid "Log in with Discord"
-msgstr "Войти через Discord"
 
 #: src/components/SiteHeader.tsx:287
 msgid "Log out"
@@ -8017,6 +8074,10 @@ msgstr "Редактор карт →"
 msgid "Map Builder | Costanio"
 msgstr "Редактор карт | Costanio"
 
+#: src/routes/mapbuilder/DesignEditor.tsx:839
+msgid "Map editor"
+msgstr "Редактор карт"
+
 #: src/routes/MapBuilder.tsx:767
 msgid "Map name"
 msgstr "Название карты"
@@ -8026,6 +8087,10 @@ msgstr "Название карты"
 msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Карта побережья"
+
+#: src/routes/MapBuilder.tsx:896
+msgid "Map unchecked"
+msgstr "Карта не проверена"
 
 #. js-lingui-explicit-id
 #: src/components/game/WagonPanel.tsx:461
@@ -8540,9 +8605,17 @@ msgstr "Чтобы играть, аккаунт не нужен: просто о
 msgid "No city to wall. A wall goes on a city you already own, and each one takes only one."
 msgstr "Нет города для стены. Стена ставится на город, который у вас уже есть, и каждый берёт только одну."
 
+#: src/routes/mapbuilder/DesignEditor.tsx:531
+msgid "No coast"
+msgstr "Нет побережья"
+
 #: src/routes/Game.tsx:7308
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Монет пока нет. Стройте у реки или продавайте в запас."
+
+#: src/components/StoreShelves.tsx:882
+msgid "No cosmetics are available right now."
+msgstr "Сейчас нет доступных украшений."
 
 #: src/lib/boardInfo.ts:512
 msgid "No crew has landed here yet"
@@ -8645,6 +8718,10 @@ msgstr "Никакого pay-to-win: оформление не влияет на
 msgid "camel.bid.prefer.none"
 msgstr "Без предпочтения"
 
+#: src/routes/Play.tsx:378
+msgid "No public tables right now."
+msgstr "Сейчас нет открытых столов."
+
 #: src/routes/Play.tsx:366
 msgid "No public tables right now. Start one!"
 msgstr "Сейчас нет публичных столов. Создайте свой!"
@@ -8684,6 +8761,10 @@ msgstr "Ни один корабль не может заходить на ни�
 #: src/routes/Landing.tsx:343
 msgid "No table with that code."
 msgstr "Стола с таким кодом нет."
+
+#: src/routes/Play.tsx:376
+msgid "No tables match these filters."
+msgstr "Нет столов, соответствующих фильтрам."
 
 #: src/routes/Play.tsx:364
 msgid "No tables match these filters. Start one!"
@@ -9075,10 +9156,6 @@ msgstr "Одна случайная карта у игрока, которого
 msgid "raiders.steal.rule"
 msgstr "Одна случайная карта. Ничего не перемещается, и ни один гекс не блокируется: в этом сценарии нет разбойника."
 
-#: src/routes/mapbuilder/GeneratePanel.tsx:71
-msgid "One desert on the centre tile, like the standard board. Off, the roll puts the deserts where it likes."
-msgstr "Одна пустыня на центральном тайле, как на стандартном поле. Если выключено, раздача ставит пустыни куда угодно."
-
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:806
 msgid "error.CHAT_RATE_LIMITED"
@@ -9160,10 +9237,6 @@ msgstr "Раскрыть сид может только тот, кто сиде�
 #: src/routes/HowToPlay.tsx:4815
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Под угрозой только прибрежная кайма. Замок, пустыня и (вместе с «Рыбаками») озеро не имеют одного своего числа и не могут быть захвачены никогда, как и любой внутренний гекс."
-
-#: src/routes/MapBuilder.tsx:723
-msgid "Only the expansions that change the map are here; they show in the preview and are switched on for the table you open. Switching Islands on or off replaces the board with that mode's default map. Knights and the rest are picked in the lobby."
-msgstr "Здесь только дополнения, которые меняют карту; они видны в предпросмотре и включаются для стола, который вы откроете. Включение или выключение «Островов» заменяет поле картой по умолчанию для этого режима. «Рыцарей» и остальное выбирают в лобби."
 
 #: src/routes/Lobby.tsx:1382
 msgid "Only the host can change settings."
@@ -9284,13 +9357,17 @@ msgctxt "scoreboard view: the standings table"
 msgid "Overview"
 msgstr "Обзор"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:551
-msgid "Paint <0>Land</0> to add tiles and <1>Water</1> to erase them. Blank land is filled by Generate; water that splits the land into separate islands makes it an <2>Islands</2> map."
-msgstr "Рисуйте <0>сушу</0>, чтобы добавить тайлы, и <1>воду</1>, чтобы стереть их. Пустую сушу заполняет «Сгенерировать»; вода, разделяющая сушу на отдельные острова, превращает карту в карту <2>«Островов»</2>."
-
 #: src/routes/MapBuilder.tsx:742
 msgid "Paint at least 3 land tiles"
 msgstr "Нарисуйте хотя бы 3 тайла суши"
+
+#: src/routes/MapBuilder.tsx:328
+msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
+msgstr "Нанесите ресурсы и числа или перетащите их, чтобы поменять местами. Ручные правки могут изменить баланс карты."
+
+#: src/routes/MapBuilder.tsx:599
+msgid "Paint the island, then generate a board or edit individual tiles."
+msgstr "Нарисуйте остров, затем создайте поле или измените отдельные клетки."
 
 #: src/routes/Game.tsx:5010
 msgctxt "the short turn a seat takes after another's roll"
@@ -9305,6 +9382,10 @@ msgstr ""
 #: src/routes/HowToPlay.tsx:2522
 msgid "Pairs the lobby refuses"
 msgstr "Пары, которые лобби отклоняет"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:726
+msgid "Pan"
+msgstr "Сдвиг"
 
 #: src/routes/HowToPlay.tsx:97
 msgctxt "commodity, standalone label"
@@ -9455,10 +9536,6 @@ msgstr "Выберите карту для «Островов»"
 #: src/routes/Replay.tsx:133
 msgid "Pick another replay"
 msgstr "Выбрать другую запись"
-
-#: src/routes/MapBuilder.tsx:585
-msgid "Pick expansions, paint a shape, generate a board, then play it or share it."
-msgstr "Выберите дополнения, нарисуйте форму, сгенерируйте поле, а затем сыграйте на нём или поделитесь им."
 
 #: src/routes/Verify.tsx:484
 msgid "Pick one of your finished games"
@@ -10011,10 +10088,6 @@ msgctxt "table privacy"
 msgid "Public"
 msgstr "Публичный"
 
-#: src/routes/Play.tsx:325
-msgid "Public tables are Discord-only. Log in to create or join one. Got an invite link? You can join a private table without an account."
-msgstr "Публичные столы доступны только через Discord. Войдите, чтобы создать стол или сесть за него. Есть ссылка-приглашение? За закрытый стол можно сесть и без аккаунта."
-
 #: src/routes/HowToPlay.tsx:4438
 msgid "Public to everyone"
 msgstr "Открыто всем"
@@ -10428,6 +10501,10 @@ msgstr "Убрать пшеницу"
 msgid "card.remove.wood"
 msgstr "Убрать дерево"
 
+#: src/routes/MapBuilder.tsx:219
+msgid "Replace"
+msgstr "Заменить"
+
 #: src/routes/MapBuilder.tsx:379
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
@@ -10442,9 +10519,17 @@ msgstr "Заменить грузовой корабль"
 msgid "Replace ship {0}"
 msgstr "Заменить корабль {0}"
 
+#: src/routes/MapBuilder.tsx:217
+msgid "Replace this map?"
+msgstr "Заменить эту карту?"
+
 #: src/routes/Game.tsx:9214
 msgid "Replacement knight strength"
 msgstr "Сила рыцаря на замену"
+
+#: src/routes/mapbuilder/GeneratePanel.tsx:103
+msgid "Replaces resources, numbers and harbours. Water and gold stay in place."
+msgstr "Заменяет ресурсы, числа и порты. Вода и золото остаются на месте."
 
 #: src/routes/Replay.tsx:155
 msgid "Replay"
@@ -10536,10 +10621,10 @@ msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/routes/mapbuilder/DesignEditor.tsx:547
+#: src/routes/mapbuilder/DesignEditor.tsx:567
 msgctxt "map builder, clear the canvas"
-msgid "Reset to a blank map"
-msgstr "Сбросить до пустой карты"
+msgid "Reset to default map"
+msgstr "Вернуть исходную карту"
 
 #: src/routes/Game.tsx:3672
 msgid "Reset to lobby"
@@ -10603,6 +10688,14 @@ msgstr "Результат"
 #: src/routes/Game.tsx:5738
 msgid "Results"
 msgstr "Результаты"
+
+#: src/components/StoreShelves.tsx:842
+#: src/routes/Leaderboard.tsx:134
+#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:788
+#: src/routes/Play.tsx:364
+msgid "Retry"
+msgstr "Повторить"
 
 #. js-lingui-explicit-id
 #: src/lib/cardPhrases.ts:86
@@ -10831,10 +10924,6 @@ msgstr "Выпадет <0>{total}</0>"
 #: src/components/game/DicePicker.tsx:89
 msgid "Rolls <0>{total}</0><1>, that's the robber</1>"
 msgstr "Выпадет <0>{total}</0><1>, это разбойник</1>"
-
-#: src/routes/mapbuilder/GeneratePanel.tsx:108
-msgid "Rolls resources, numbers and harbours onto the shape; water and gold stay. To hand somebody the exact board you have, use Share a code."
-msgstr "Раскладывает ресурсы, числа и порты по форме; вода и золото остаются. Чтобы передать кому-то в точности ваше поле, используйте «Поделиться кодом»."
 
 #: src/routes/HowToPlay.tsx:4257
 msgctxt "auto-play: rolls the dice for you"
@@ -11082,6 +11171,10 @@ msgstr "Сид: {0}"
 #: src/routes/Profile.tsx:141
 msgid "Seeds your seat in new tables. You can still change it per game. More colors are in the <0>store</0>."
 msgstr "Задаёт ваш цвет на новых столах. Его всё равно можно менять в каждой игре. Больше цветов в <0>магазине</0>."
+
+#: src/routes/mapbuilder/DesignEditor.tsx:1205
+msgid "Select the second tile"
+msgstr "Выберите второй гекс"
 
 #: src/routes/HowToPlay.tsx:5162
 msgid "Self-contained twists on the standard board: Fishermen, Caravans, Harbormaster, Rivers, Wagons and Explorers. Raiders has a tab of its own."
@@ -11477,6 +11570,10 @@ msgstr "Показать подробности матча"
 msgctxt "seat strip"
 msgid "Show more about each player"
 msgstr "Больше о каждом игроке"
+
+#: src/routes/Leaderboard.tsx:129
+msgid "Showing the last available rankings."
+msgstr "Показан последний доступный рейтинг."
 
 #: src/routes/Lobby.tsx:1554
 msgid "Shuffle turn order at start"
@@ -12069,6 +12166,10 @@ msgstr "Переключить на тёмную тему"
 #: src/components/ThemeToggle.tsx:32
 msgid "Switch to light mode"
 msgstr "Переключить на светлую тему"
+
+#: src/routes/MapBuilder.tsx:723
+msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
+msgstr "Переключение режима «Острова» заменит поле. Остальные правила выберите в лобби."
 
 #: src/routes/Profile.tsx:617
 msgid "Sync roles"
@@ -13790,6 +13891,10 @@ msgstr "На этой карте нет главного острова, так 
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "На этой карте только один порт, а «Начальнику порта» нужно хотя бы 2 порта, чтобы его карту можно было выиграть. Игра не начнётся. Выберите другую карту или отключите «Начальника порта»."
 
+#: src/routes/MapBuilder.tsx:351
+msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
+msgstr "Часть клеток не заполнена. Генерация заменит ресурсы, числа и порты. После закрытия просмотра это действие можно отменить."
+
 #. js-lingui-explicit-id
 #: src/lib/errorCopy.ts:1066
 msgid "error.RAIDERS_NO_REFUGE"
@@ -14835,6 +14940,10 @@ msgstr "Следит за тем, кто впереди, и ставит раз�
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Смотрят:"
+
+#: src/routes/mapbuilder/DesignEditor.tsx:518
+msgid "Water"
+msgstr "Вода"
 
 #: src/routes/mapbuilder/DesignEditor.tsx:150
 msgctxt "map builder brush"
@@ -16198,6 +16307,11 @@ msgstr "Ваш ход не может закончиться, пока у зам
 #: src/routes/HowToPlay.tsx:691
 msgid "Your turn, step by step"
 msgstr "Ваш ход, шаг за шагом"
+
+#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:259
+msgid "Your unsaved changes will be lost."
+msgstr "Несохранённые изменения будут потеряны."
 
 #: src/components/game/WagonPanel.tsx:129
 msgid "Your wagon"
