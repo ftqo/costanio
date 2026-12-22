@@ -8888,7 +8888,7 @@ msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "Normale"
 
-#: src/components/SiteFooter.tsx:59
+#: src/components/SiteFooter.tsx:66
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "Non affiliato né approvato da Catan GmbH / Catan Studio / Asmodee."

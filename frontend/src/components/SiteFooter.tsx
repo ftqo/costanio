@@ -53,7 +53,14 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
         </Link>
         {/* Pushed right only from `sm`; on a wrapped narrow row it stays
             inline. */}
-        <span className="sm:ml-auto">© 2026 ftqo</span>
+        <a
+          href="https://ftqo.dev"
+          target="_blank"
+          rel="noreferrer"
+          className={cn(LINK, "sm:ml-auto")}
+        >
+          © 2026 ftqo
+        </a>
       </div>
       <div className="text-[12px] text-on-background-muted">
         <Trans>Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee.</Trans>
