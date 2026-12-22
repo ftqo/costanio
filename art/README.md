@@ -10,7 +10,7 @@ file it ships from, and no blend produces more than one `.glb`:
 | source | ships as | holds |
 |---|---|---|
 | `art/hexes/<terrain>.blend` ×13 | `models/tiles/<resource>.glb` | one hex tile, its props and its chip socket. Module hexes have their own rows below |
-| `art/pieces.blend` | `pieces.glb` | settlement, city, both roads, the robber (plus the `Player_*` reference copies, which ship nowhere) |
+| `art/pieces.blend` | `pieces.glb` | settlement, city, both roads, the robber (plus the `Player_*` reference copies, which ship nowhere). The roads here and in `art/pieces/{pagoda,toadstool}.blend` are built by `tools/blender/build_roads.py`: edit the script and rerun it, not the mesh |
 | `art/chips.blend` | `chips.glb` | every number chip and the blank |
 | `art/knights.blend` | `knights.glb` | three knights and their six swords |
 | `art/metros.blend` | `metros.glb` | the three metropolises |
