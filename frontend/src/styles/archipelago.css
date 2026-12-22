@@ -474,6 +474,8 @@
 }
 [data-layout="stacked"] [data-island-footer] [data-site-footer] {
   padding-block: 12px;
+  /* Clear of the floating "Your game" dock (see SiteFooter). */
+  padding-bottom: calc(12px + var(--game-dock-h, 0px));
 }
 [data-island-home][data-layout="short"] {
   --gutter: 40px;

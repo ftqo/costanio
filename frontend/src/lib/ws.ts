@@ -158,6 +158,10 @@ const HEARTBEAT_TICK_MS = 5_000;
 const IDLE_PROBE_MS = 20_000;
 const PONG_TIMEOUT_MS = 10_000;
 
+/** The same wait after a wake, when someone is looking at a frozen board. Long
+ * enough for a phone's radio to come back up. */
+const WAKE_PONG_TIMEOUT_MS = 3_000;
+
 // One frame's worth of grace. The server sends one `ev` frame per engine event,
 // so one command (a roll, a bot's whole turn) arrives as a burst of separate
 // websocket messages, each its own macrotask, which a microtask or zero-delay
@@ -230,6 +234,7 @@ export class GameSocket {
   private reconcileTimer: ReturnType<typeof setTimeout> | null = null;
   private stallTimer: ReturnType<typeof setTimeout> | null = null;
   private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+  private wakeTimer: ReturnType<typeof setTimeout> | null = null; // waiting on the ping sent by wake()
   private awaitingFirstFrame = false; // following a game, still waiting for its first server frame
   private stallAttempt = 0; // how many times the wedged subscription has been re-asked
   private backoff = BASE_BACKOFF_MS;
@@ -444,6 +449,36 @@ export class GameSocket {
     this.scheduleReconnect();
   }
 
+  /**
+   * The page is back in front of the player, or the network is back.
+   *
+   * iOS freezes a backgrounded page's timers and drops its socket, often without
+   * a close event. Left alone, a returning player waits out whatever backoff was
+   * pending, or a full heartbeat cycle, on a stale board. So a closed socket is
+   * redialled now, and one that claims to be open is asked to prove it.
+   */
+  wake() {
+    if (!this.wantOpen || this.sessionGone) return;
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+      this.backoff = BASE_BACKOFF_MS;
+      this.open();
+      return;
+    }
+    if (this.ws?.readyState !== WebSocket.OPEN) return;
+    // The outstanding probe, if any, predates the freeze and proves nothing.
+    const asked = this.now();
+    this.pingSentAt = asked;
+    if (!this.send({ t: "ping" })) return;
+    if (this.wakeTimer) clearTimeout(this.wakeTimer);
+    this.wakeTimer = setTimeout(() => {
+      this.wakeTimer = null;
+      // Still the same unanswered ping: `onmessage` clears it on any frame.
+      if (this.pingSentAt === asked) this.reconnectNow();
+    }, WAKE_PONG_TIMEOUT_MS);
+  }
+
   /** Re-subscribe to the game currently being followed, pulling a fresh
    * authoritative response without reopening the connection. The server answers
    * a sub to an active game with `started:true` + a full `state` frame, so this
@@ -573,6 +608,8 @@ export class GameSocket {
   private stopHeartbeat() {
     if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
     this.heartbeatTimer = null;
+    if (this.wakeTimer) clearTimeout(this.wakeTimer);
+    this.wakeTimer = null;
     this.pingSentAt = 0;
   }
 
@@ -971,6 +1008,22 @@ export class GameSocket {
 }
 
 export const gameSocket = new GameSocket();
+
+/** Call `wake` whenever the page returns: a tab or app switch, a restore from
+ * the back/forward cache, the network coming back. Returns an unsubscribe. */
+export function wakeOnReturn(socket: Pick<GameSocket, "wake">): () => void {
+  const wake = () => {
+    if (document.visibilityState === "visible") socket.wake();
+  };
+  document.addEventListener("visibilitychange", wake);
+  window.addEventListener("pageshow", wake);
+  window.addEventListener("online", wake);
+  return () => {
+    document.removeEventListener("visibilitychange", wake);
+    window.removeEventListener("pageshow", wake);
+    window.removeEventListener("online", wake);
+  };
+}
 
 /** Field-by-field equality, the comparator to pass when a selector returns a
  * freshly built object of primitives (`{status, wantOpen}`); otherwise its new

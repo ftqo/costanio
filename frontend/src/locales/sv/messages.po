@@ -21,11 +21,11 @@ msgstr "-2 segerpoäng, för att du hör till spelarna med minst mynt. Avdraget 
 msgid "…or build a counter-offer from your hand"
 msgstr "…eller bygg ett motbud från din hand"
 
-#: src/routes/Lobby.tsx:1019
+#: src/routes/Lobby.tsx:1023
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· behöver {MIN_PLAYERS} för att starta"
 
-#: src/routes/MapBuilder.tsx:572
+#: src/routes/MapBuilder.tsx:573
 msgid "\"{name}\" will be removed from your library. This can't be undone."
 msgstr "\"{name}\" tas bort från ditt bibliotek. Det går inte att ångra."
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "\"Redan bebor\" betyder <0>vilken som helst</0> byggnad du redan har som rör den landmassan, och varje ö betalar dig <1>en gång</1>, hur många bosättningar du än bygger där."
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6917
+#: src/routes/Game.tsx:6922
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {# kort kvar i leken} other {# kort kvar i leken}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, one {# kort kvar i leken} other {# kort kvar i leken}}"
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8270
-#: src/routes/Game.tsx:8426
-#: src/routes/Game.tsx:9588
+#: src/routes/Game.tsx:8275
+#: src/routes/Game.tsx:8431
+#: src/routes/Game.tsx:9593
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# kort} other {# kort}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr ""
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2129
+#: src/routes/Lobby.tsx:2119
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (boosta servern för att låsa upp)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2130
+#: src/routes/Lobby.tsx:2120
 msgid "{0} (support to unlock)"
 msgstr "{0} (stöd oss för att låsa upp)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2065
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (understödjarfärg)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2077
+#: src/routes/Lobby.tsx:2067
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (för nära en annan spelares färg)"
 
@@ -327,13 +327,13 @@ msgstr "{0} vann"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9767
+#: src/routes/Game.tsx:9772
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} vill ha en returmatch"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9762
+#: src/routes/Game.tsx:9767
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} vill ha en returmatch, klicka på Returmatch för att starta"
 
@@ -393,7 +393,7 @@ msgstr "{defense} <0>mot</0> {cities}"
 msgid "{failures} failing"
 msgstr "{failures} misslyckade"
 
-#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9072
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# riddare} other {# riddare}}"
 
@@ -448,7 +448,7 @@ msgstr "{hurried, plural, one {# kant till för två fiskar} other {# kanter til
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · {pool} i kö"
 
-#: src/routes/Game.tsx:7576
+#: src/routes/Game.tsx:7581
 msgid "{label}, {total}"
 msgstr ""
 
@@ -456,7 +456,7 @@ msgstr ""
 msgid "{label}: {n}"
 msgstr ""
 
-#: src/routes/MapBuilder.tsx:184
+#: src/routes/MapBuilder.tsx:185
 msgid "{landCount, plural, one {# tile} other {# tiles}}"
 msgstr "{landCount, plural, one {# bricka} other {# brickor}}"
 
@@ -704,12 +704,12 @@ msgstr "{name}: inget på spelplanen är ett tillåtet mål just nu."
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: ruta {pos} av 7, värd {vp} SP"
 
-#: src/routes/Game.tsx:7654
-#: src/routes/Game.tsx:7782
+#: src/routes/Game.tsx:7659
+#: src/routes/Game.tsx:7787
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, kan inte spelas: {reason}"
 
-#: src/routes/Game.tsx:7656
+#: src/routes/Game.tsx:7661
 msgid "{named}, warning: {warn}"
 msgstr "{named}, varning: {warn}"
 
@@ -717,11 +717,11 @@ msgstr "{named}, varning: {warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr ""
 
-#: src/routes/Game.tsx:9122
+#: src/routes/Game.tsx:9127
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {Vägbygge: placera # gratis väg eller skepp till} other {Vägbygge: placera # gratis vägar eller skepp till}}"
 
-#: src/routes/Game.tsx:9128
+#: src/routes/Game.tsx:9133
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {Vägbygge: placera # gratis väg till} other {Vägbygge: placera # gratis vägar till}}"
 
@@ -1881,7 +1881,7 @@ msgstr "{player}s bosättning <0/> står igen <1>(+{vp} SP)</1>"
 msgid "log.rivers.poorest"
 msgstr "{players} har var sin Fattigaste nybyggaren-bricka"
 
-#: src/routes/Lobby.tsx:1926
+#: src/routes/Lobby.tsx:1916
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} blir värd och tar över lobbykontrollerna. Du behåller din plats men förlorar värdbehörigheten."
 
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 valfri"
 
-#: src/routes/Game.tsx:7605
+#: src/routes/Game.tsx:7610
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# kort spelbart nu} other {# kort spelbara nu}}, {locked, plural, one {# köpt den här turen.} other {# köpta den här turen.}}"
 
@@ -1924,7 +1924,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# spelare} other {# spelare}}"
 
-#: src/routes/Lobby.tsx:1016
+#: src/routes/Lobby.tsx:1020
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} sittande · {openSeats} lediga"
 
@@ -1965,7 +1965,7 @@ msgstr "{thief} tog <0>{count, plural, one {# guld} other {# guld}}</0> från {v
 msgid "log.progressStolen"
 msgstr "{thief} tog ett framstegskort från {victim} <0/>"
 
-#: src/routes/MapBuilder.tsx:931
+#: src/routes/MapBuilder.tsx:929
 msgid "{tileCount} · best with {playerRange} players"
 msgstr "{tileCount} · bäst med {playerRange} spelare"
 
@@ -1982,27 +1982,27 @@ msgstr "{total} SP"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {# spelat spel} other {# spelade spel}}"
 
-#: src/routes/Game.tsx:7421
+#: src/routes/Game.tsx:7426
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: nivå {lvl} av 5"
 
-#: src/routes/Game.tsx:7420
+#: src/routes/Game.tsx:7425
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: nivå {lvl} av 5, metropol"
 
-#: src/routes/Game.tsx:7416
+#: src/routes/Game.tsx:7421
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: nivå {lvl} av 5, metropol. Förbättra med Kranen."
 
-#: src/routes/Game.tsx:7423
+#: src/routes/Game.tsx:7428
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: nivå {lvl} av 5, metropol. Förbättra."
 
-#: src/routes/Game.tsx:7417
+#: src/routes/Game.tsx:7422
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: nivå {lvl} av 5. Förbättra med Kranen."
 
-#: src/routes/Game.tsx:7424
+#: src/routes/Game.tsx:7429
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: nivå {lvl} av 5. Förbättra."
 
@@ -2050,23 +2050,23 @@ msgstr "{victimName} har inget vete"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} har inget trä"
 
-#: src/routes/Game.tsx:8314
+#: src/routes/Game.tsx:8319
 msgid "{vp} VP"
 msgstr "{vp} SP"
 
-#: src/routes/Game.tsx:9843
+#: src/routes/Game.tsx:9848
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} SP · {cards, plural, one {# kort} other {# kort}}"
 
-#: src/routes/Game.tsx:9076
+#: src/routes/Game.tsx:9081
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} ger upp en riddare efter eget val"
 
-#: src/routes/Game.tsx:9199
+#: src/routes/Game.tsx:9204
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} spelade Desertör: tryck på en av dina riddare för att ge upp den"
 
-#: src/routes/Game.tsx:9652
+#: src/routes/Game.tsx:9657
 msgid "{who} wins!"
 msgstr "{who} vinner!"
 
@@ -2693,11 +2693,11 @@ msgstr "<0>Din vagn blockerar aldrig och blockeras aldrig.</0> Hur många vagnar
 msgid "✓ No issues, looks balanced"
 msgstr "✓ Inga problem, ser balanserad ut"
 
-#: src/routes/MapBuilder.tsx:927
+#: src/routes/MapBuilder.tsx:925
 msgid "✓ Playable base map"
 msgstr "✓ Spelbar grundkarta"
 
-#: src/routes/MapBuilder.tsx:925
+#: src/routes/MapBuilder.tsx:923
 msgid "✓ Playable islands map"
 msgstr "✓ Spelbar Öar-karta"
 
@@ -2798,7 +2798,7 @@ msgstr "13 poäng"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 allmänna, 8 särskilda)"
 
-#: src/routes/Game.tsx:7077
+#: src/routes/Game.tsx:7082
 msgid "2 gold buys a resource"
 msgstr "2 guld köper en resurs"
 
@@ -2923,7 +2923,7 @@ msgstr "Ett <0>skepp</0> är din andra anslutningspjäs. Där en väg går över
 msgid "A <0>strict majority</0> (more votes than everyone else combined) wins outright. Failing that, <1>a coalition beats the biggest single bidder</1>: any bid may name the placement it wants, and two or more bidders who name the same one pool their votes, provided that pool is <2>a majority of every vote cast</2>. At 4 / 3 / 3 the two threes agreeing take it from the four, and the camel goes straight to the spot they agreed on. At 5 / 2 / 2 the two twos are not a majority, so the five wins."
 msgstr "En <0>absolut majoritet</0> (fler röster än alla andra tillsammans) vinner direkt. Annars <1>slår en koalition den största enskilda budgivaren</1>: varje bud får ange den placering det vill ha, och två eller fler budgivare som anger samma slår ihop sina röster, förutsatt att summan är <2>en majoritet av alla avgivna röster</2>. Vid 4 / 3 / 3 tar de två eniga treorna det från fyran, och kamelen går direkt till platsen de enades om. Vid 5 / 2 / 2 är de två tvåorna ingen majoritet, så femman vinner."
 
-#: src/components/lobby/ExpansionShelf.tsx:37
+#: src/components/lobby/ExpansionShelf.tsx:38
 #: src/routes/HowToPlay.tsx:2588
 msgid "A 2 point card for whoever builds most on the harbours, and one more point to win."
 msgstr "Ett kort värt 2 poäng till den som bygger mest vid hamnarna, och en poäng till för att vinna."
@@ -2942,7 +2942,7 @@ msgstr "En barbar kan inte stå där."
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "En bot spelar din plats. Ta över den igen innan du gör ett drag."
 
-#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:5949
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "En bot tar över din plats och du fortsätter titta på bordet. Om den gör ett drag räknas det här spelet inte till din ranking."
 
@@ -3024,7 +3024,7 @@ msgstr "En frånkoppling hoppar inte över dig direkt. Din klocka fortsätter g�
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "Ett spel som drar ut extraordinärt länge <0>avslutas med tvång</0>, och vinsten går till ledaren efter flest poäng, sedan flest städer, flest bosättningar, flest spelade riddare och längsta vägen."
 
-#: src/routes/Game.tsx:10270
+#: src/routes/Game.tsx:10275
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "En guldbricka som du gränsar till har producerat. Guld betalas ut i de resurser du väljer."
 
@@ -3032,11 +3032,11 @@ msgstr "En guldbricka som du gränsar till har producerat. Guld betalas ut i de 
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "En guldbricka betalar sina angränsande byggare <0>resurser de själva väljer fritt</0>: en per angränsande bosättning, två per angränsande stad. En guldbricka som ligger <1>under rövaren</1> producerar ingenting, som varje annan bricka."
 
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:935
 msgid "A guest is seated; public is Discord-only"
 msgstr "En gäst sitter vid bordet; offentligt kräver Discord"
 
-#: src/routes/Lobby.tsx:956
+#: src/routes/Lobby.tsx:958
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "En gäst sitter vid bordet. Ta bort gästen för att göra bordet offentligt."
 
@@ -3162,7 +3162,7 @@ msgid "log.raiders.landedAt"
 msgstr "En plundrare gick i land <0/> <1>på {num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8492
+#: src/routes/Game.tsx:8497
 msgid "raiders.prompt.landingNumber"
 msgstr "En plundrare landstiger på en {n}:a. {count} kustbrickor visar en {n}:a och har lika få plundrare, så tryck på brickan där den landstiger."
 
@@ -3267,7 +3267,7 @@ msgstr "Ett skepp som avslutar ett steg vid en av dess korsningar vänder upp de
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "Ett skepp vars båda ändar är upptagna är oftast fastlåst, men två former är undantag värda att känna till. En <0>ring av skepp utan någon byggnad av dina på sig</0> är helt flyttbar, vartenda skepp i den. Och en rutt som lämnar en av dina bosättningar och slingrar tillbaka till samma bosättning, utan någon annan byggnad på sig, lämnar de <1>två skepp som rör den bosättningen</1> fria. Bara en kedja som bär <2>två eller fler</2> av dina byggnader är verkligen låst."
 
-#: src/routes/Lobby.tsx:2158
+#: src/routes/Lobby.tsx:2148
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "En glittereffekt per sätt du stöder på: rosa för boost, blå för Discord, gul för Ko-fi."
 
@@ -3306,7 +3306,7 @@ msgstr "En tur har <0>tre faser i fast ordning</0>: Produktion, Handling, sedan 
 msgid "A walled city <0>destroyed by barbarians loses its wall</0>, and the +2 with it. If that happens on the same roll as a 7, you have already lost the bonus by the time you discard."
 msgstr "En murad stad som <0>förstörs av barbarerna förlorar sin mur</0>, och +2 med den. Om det händer på samma slag som en sjua har du redan förlorat bonusen när du kastar."
 
-#: src/components/lobby/ExpansionShelf.tsx:41
+#: src/components/lobby/ExpansionShelf.tsx:42
 msgid "A whole game of its own: a home island, two thirds of the map face down, cargo ships, and three missions to sail for. Plays alone or with Knights."
 msgstr "Ett helt eget spel: en hemö, två tredjedelar av kartan nedvända, lastskepp och tre uppdrag att segla efter. Spelas ensamt eller med Riddare."
 
@@ -3412,7 +3412,7 @@ msgstr "Aktiva riddare lägger sin nivå till barbarförsvaret. Varje riddare, a
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "Aktiv: lägger till {level} till barbarförsvaret"
 
-#: src/routes/Lobby.tsx:1160
+#: src/routes/Lobby.tsx:1164
 msgid "Add bot"
 msgstr "Lägg till bot"
 
@@ -3474,7 +3474,7 @@ msgstr "Alla riddare: den sammanlagda nivån hos varje aktiv riddare på spelpla
 msgid "All of it is <0>public</0>: the terms, who accepted, who declined, and what was finally traded."
 msgstr "Allt är <0>offentligt</0>: villkoren, vem som accepterade, vem som avböjde och vad som till slut byttes."
 
-#: src/routes/Game.tsx:7038
+#: src/routes/Game.tsx:7043
 msgid "All six of your riders are on the board."
 msgstr "Alla dina sex ryttare står på spelplanen."
 
@@ -3482,7 +3482,7 @@ msgstr "Alla dina sex ryttare står på spelplanen."
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "Alla tre pågår samtidigt, och vart och ett har sitt eget <0>spår</0> med en startruta och sju till, värda <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> poäng. Markörer flyttar bara framåt, de staplas, och framsteg förbi sista rutan går förlorade. Den som har kommit <2>längst</2> på ett spår har också dess bonusbricka, värd <3>1 p</3>; vid lika behåller den som kom först dit den."
 
-#: src/routes/Game.tsx:8015
+#: src/routes/Game.tsx:8020
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "Alla dina skepp står på spelplanen. Välj ett som går tillbaka till förrådet, och välj sedan var ersättaren ska byggas. Dess last går också tillbaka till förrådet. Kostnad: 1 trä och 1 får."
 
@@ -3498,7 +3498,7 @@ msgstr "Tillsammans med de andra"
 msgid "Already at the maximum level."
 msgstr "Redan på högsta nivån."
 
-#: src/routes/Game.tsx:7587
+#: src/routes/Game.tsx:7592
 msgid "Already scoring, nothing to play."
 msgstr "Ger redan poäng, inget att spela."
 
@@ -3541,12 +3541,12 @@ msgid "Another player's road"
 msgstr "En annan spelares väg"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8463
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "Svara"
 
-#: src/routes/Lobby.tsx:1696
+#: src/routes/Lobby.tsx:1700
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "Valfri ö"
@@ -3564,7 +3564,7 @@ msgstr "Vilken som helst av de fem resurserna, om banken fortfarande har den."
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "Vilken repris du än har laddat ner, från vilket spel som helst, även en som någon skickat till dig."
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Anyone can find and join this table"
 msgstr "Vem som helst kan hitta och gå med vid det här bordet"
 
@@ -3572,7 +3572,7 @@ msgstr "Vem som helst kan hitta och gå med vid det här bordet"
 msgid "Appearance"
 msgstr "Utseende"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Apply to lobby"
 msgstr "Tillämpa på lobbyn"
 
@@ -3580,11 +3580,11 @@ msgstr "Tillämpa på lobbyn"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "Akvedukt: på ett slag som inte är 7 och som inte ger dig något, ta valfri 1 resurs, och dra på 1–4"
 
-#: src/routes/Game.tsx:8907
+#: src/routes/Game.tsx:8912
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "Akvedukt: ta valfri 1 resurs från banken"
 
-#: src/routes/Game.tsx:8906
+#: src/routes/Game.tsx:8911
 msgid "Aqueduct: the bank is empty"
 msgstr "Akvedukt: banken är tom"
 
@@ -3639,7 +3639,7 @@ msgstr "Till din egen kurs för den resursen, så ofta du vill under din tur."
 msgid "cosmetic.board.aurora"
 msgstr "Norrskensplan"
 
-#: src/routes/Game.tsx:10143
+#: src/routes/Game.tsx:10148
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "Automatiskt"
@@ -3648,7 +3648,7 @@ msgstr "Automatiskt"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "Autospel löser också <0>ett beslut</0> och stannar. Det kedjar aldrig: efter att det har slagit åt dig startar klockan om på nytt för det du gör härnäst. Det bygger eller byter aldrig åt dig."
 
-#: src/routes/Lobby.tsx:1196
+#: src/routes/Lobby.tsx:1200
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "Tillbaka"
@@ -3685,7 +3685,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "Balanserad"
 
-#: src/routes/Lobby.tsx:1590
+#: src/routes/Lobby.tsx:1594
 msgid "Balanced number spread"
 msgstr "Balanserad sifferfördelning"
 
@@ -3694,13 +3694,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "Banken"
 
-#: src/routes/Game.tsx:6540
+#: src/routes/Game.tsx:6542
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "Banken"
 
-#: src/routes/Game.tsx:5559
-#: src/routes/Game.tsx:5864
+#: src/routes/Game.tsx:5561
+#: src/routes/Game.tsx:5866
 msgid "Bank & table status"
 msgstr "Bank och bordsstatus"
 
@@ -3718,7 +3718,7 @@ msgstr "Barbar"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "Avvärjda barbarattacker: {0}"
 
-#: src/routes/Lobby.tsx:1744
+#: src/routes/Lobby.tsx:1748
 msgid "Barbarian distance"
 msgstr "Barbaravstånd"
 
@@ -3757,7 +3757,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "Barbarerna bröt igenom: betala för att behålla din stad?"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9275
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "Barbarerna bröt igenom. Tryck på en av dina städer för att ge upp den (den blir en bosättning)"
 
@@ -3781,7 +3781,7 @@ msgctxt "ranked queue, base ruleset, 4 players"
 msgid "Base (4p)"
 msgstr "Grund (4 spelare)"
 
-#: src/routes/MapBuilder.tsx:881
+#: src/routes/MapBuilder.tsx:879
 msgid "Base game"
 msgstr "Grundspel"
 
@@ -3816,12 +3816,12 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "vid {a}"
 
-#: src/routes/Lobby.tsx:1281
+#: src/routes/Lobby.tsx:1285
 msgid "best with {range}"
 msgstr "bäst med {range}"
 
-#: src/components/lobby/ExpansionShelf.tsx:114
-#: src/components/lobby/ExpansionShelf.tsx:223
+#: src/components/lobby/ExpansionShelf.tsx:115
+#: src/components/lobby/ExpansionShelf.tsx:224
 #: src/routes/HowToPlay.tsx:5557
 msgid "Beta"
 msgstr ""
@@ -3832,7 +3832,7 @@ msgid "between {a} and {b}"
 msgstr "mellan {a} och {b}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8123
+#: src/routes/Game.tsx:8128
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "Bjud"
@@ -3887,11 +3887,11 @@ msgstr "Biskop"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Svart eld"
 
-#: src/routes/MapBuilder.tsx:937
+#: src/routes/MapBuilder.tsx:935
 msgid "Blank tiles are filled when the game starts."
 msgstr "Tomma rutor fylls i när spelet börjar."
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
@@ -3920,7 +3920,7 @@ msgstr "Ljusblått glitter"
 msgid "Blue-weak"
 msgstr "Blåsvag"
 
-#: src/routes/MapBuilder.tsx:774
+#: src/routes/MapBuilder.tsx:772
 msgctxt "map builder canvas heading"
 msgid "Board"
 msgstr "Spelplan"
@@ -3935,7 +3935,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "Spelplan"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1579
 msgid "Board numbers"
 msgstr "Spelplanens nummer"
 
@@ -3977,7 +3977,7 @@ msgstr ""
 msgid "terrain.border"
 msgstr "Rand"
 
-#: src/routes/Lobby.tsx:1058
+#: src/routes/Lobby.tsx:1062
 msgid "Bot"
 msgstr ""
 
@@ -4031,7 +4031,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "Bro"
 
-#: src/routes/Game.tsx:6878
+#: src/routes/Game.tsx:6883
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "Bro"
@@ -4048,7 +4048,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "Bro"
 
-#: src/routes/Game.tsx:6874
+#: src/routes/Game.tsx:6879
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "Bro ({myBridgesLeft} av {bridgeTotal})"
@@ -4290,33 +4290,33 @@ msgstr "Kan tränga undan fiendriddare med styrka {below} eller lägre"
 msgid "can't act this turn"
 msgstr "kan inte agera den här turen"
 
-#: src/routes/Game.tsx:7592
-#: src/routes/Game.tsx:7770
+#: src/routes/Game.tsx:7597
+#: src/routes/Game.tsx:7775
 msgid "Can't play: {reason}"
 msgstr "Kan inte spelas: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5986
-#: src/routes/Game.tsx:6589
-#: src/routes/Game.tsx:6592
-#: src/routes/Game.tsx:7966
-#: src/routes/Game.tsx:8051
-#: src/routes/Game.tsx:8240
-#: src/routes/Game.tsx:8279
-#: src/routes/Game.tsx:8323
-#: src/routes/Game.tsx:8357
-#: src/routes/Game.tsx:9088
-#: src/routes/Game.tsx:9111
-#: src/routes/Game.tsx:9458
-#: src/routes/Game.tsx:9611
-#: src/routes/Game.tsx:9853
-#: src/routes/Game.tsx:10074
-#: src/routes/Game.tsx:10146
-#: src/routes/Game.tsx:10239
-#: src/routes/Game.tsx:10497
-#: src/routes/Game.tsx:10593
-#: src/routes/Lobby.tsx:1933
+#: src/routes/Game.tsx:5988
+#: src/routes/Game.tsx:6591
+#: src/routes/Game.tsx:6594
+#: src/routes/Game.tsx:7971
+#: src/routes/Game.tsx:8056
+#: src/routes/Game.tsx:8245
+#: src/routes/Game.tsx:8284
+#: src/routes/Game.tsx:8328
+#: src/routes/Game.tsx:8362
+#: src/routes/Game.tsx:9093
+#: src/routes/Game.tsx:9116
+#: src/routes/Game.tsx:9463
+#: src/routes/Game.tsx:9616
+#: src/routes/Game.tsx:9858
+#: src/routes/Game.tsx:10079
+#: src/routes/Game.tsx:10151
+#: src/routes/Game.tsx:10244
+#: src/routes/Game.tsx:10502
+#: src/routes/Game.tsx:10598
+#: src/routes/Lobby.tsx:1923
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -4424,7 +4424,7 @@ msgstr "Kort på hand"
 msgid "Cargo"
 msgstr "Last"
 
-#: src/routes/Game.tsx:7157
+#: src/routes/Game.tsx:7162
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "Lastskepp"
@@ -4514,11 +4514,11 @@ msgstr "Jaga bort barbaren"
 msgid "Chase the barbarian {place}"
 msgstr "Jaga bort barbaren {place}"
 
-#: src/routes/Game.tsx:9183
+#: src/routes/Game.tsx:9188
 msgid "Chase: tap a land hex to push the robber"
 msgstr "Jaga: tryck på en landbricka för att knuffa rövaren"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9194
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "Jaga: tryck på en havsbricka för att knuffa piraten dit"
 
@@ -4538,7 +4538,7 @@ msgstr "Chatt kräver ett <0>länkat Discord-konto</0>. Det finns två rum, lobb
 msgid "Check this game against the seed we committed to"
 msgstr "Kontrollera det här spelet mot fröet vi band oss vid"
 
-#: src/routes/MapBuilder.tsx:919
+#: src/routes/MapBuilder.tsx:917
 msgid "Checking map…"
 msgstr "Kontrollerar kartan…"
 
@@ -4562,7 +4562,7 @@ msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Välj en fil"
 
-#: src/routes/MapBuilder.tsx:463
+#: src/routes/MapBuilder.tsx:464
 msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
 msgstr "Välj en hamn och klicka på en kustkant. Att flytta hamnar kan ändra kartans balans."
 
@@ -4575,18 +4575,16 @@ msgstr "Välj en bricka att ta en plundrare från."
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "Välj ett skepp och sedan ett markerat mål. Lämna fisk och kryddor vid någon av Rådets två ankarplatser."
 
-#: src/routes/Game.tsx:6413
+#: src/routes/Game.tsx:6415
 msgid "Choose cards above to ask for."
 msgstr "Välj ovan vilka kort du vill be om."
 
-#: src/routes/Game.tsx:6290
-#: src/routes/Game.tsx:6462
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:6464
 msgid "Choose cards from your hand."
 msgstr "Välj kort från din hand."
 
-#: src/routes/Lobby.tsx:1382
-#: src/routes/Lobby.tsx:1814
-#: src/routes/Lobby.tsx:1815
+#: src/routes/Lobby.tsx:1386
 msgid "Choose map"
 msgstr "Välj karta"
 
@@ -4600,7 +4598,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "Välj var ett köp ska hamna. En nybyggare fyller båda platserna, en besättning en. Lasta och lossa skepp under förflyttningen."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8626
+#: src/routes/Game.tsx:8631
 msgid "wagons.prompt.barbarianChoose"
 msgstr "Välj vilken barbar du flyttar och tryck sedan på en markerad tom kant."
 
@@ -4630,7 +4628,7 @@ msgstr "Städerna är underlägsna, men den första invasionen ignoreras"
 msgid "Cities lost"
 msgstr "Förlorade städer"
 
-#: src/routes/Game.tsx:6827
+#: src/routes/Game.tsx:6832
 #: src/routes/HowToPlay.tsx:920
 msgctxt "a city piece"
 msgid "City"
@@ -4651,7 +4649,7 @@ msgstr "Stad"
 msgid "City improvements"
 msgstr "Stadsförbättringar"
 
-#: src/components/lobby/ExpansionShelf.tsx:33
+#: src/components/lobby/ExpansionShelf.tsx:34
 msgid "City improvements, knights, and barbarian invasions. No development deck, and you play to 13. Longer, heavier games."
 msgstr "Stadsförbättringar, riddare och barbarinvasioner. Ingen utvecklingslek, och spelet går till 13. Längre, tyngre spel."
 
@@ -4702,7 +4700,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "Rensa"
 
-#: src/routes/Game.tsx:9979
+#: src/routes/Game.tsx:9984
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "Rensa"
@@ -4723,13 +4721,13 @@ msgstr "Klicka på en bricka för att måla den valda resursen eller siffran. <0
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "Klicka eller dra för att <0>måla</0> den valda resursen eller siffran över brickorna."
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to discard"
 msgstr "Klicka för att kasta"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to give in a trade"
 msgstr "Klicka för att ge i ett byte"
 
@@ -4770,8 +4768,8 @@ msgstr "Stäng"
 #: src/components/SiteHeader.tsx:316
 #: src/components/StoreShelves.tsx:1018
 #: src/components/StoreShelves.tsx:1018
-#: src/routes/Lobby.tsx:2024
-#: src/routes/Lobby.tsx:2024
+#: src/routes/Lobby.tsx:2014
+#: src/routes/Lobby.tsx:2014
 msgid "Close"
 msgstr "Stäng"
 
@@ -4829,7 +4827,7 @@ msgstr "Mynt"
 msgid "Coins"
 msgstr "Mynt"
 
-#: src/routes/Game.tsx:7329
+#: src/routes/Game.tsx:7334
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "Mynt"
@@ -4863,7 +4861,7 @@ msgstr "Mynt, intjänade genom att bygga längs floden. De är inga resurser: de
 msgid "bot.character.B"
 msgstr "Samlar hamnar och byter till kurser som ingen annan får."
 
-#: src/routes/Lobby.tsx:2056
+#: src/routes/Lobby.tsx:2046
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "Färg"
@@ -4877,7 +4875,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "Handels­hamn"
 
-#: src/routes/Game.tsx:10056
+#: src/routes/Game.tsx:10061
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "Handelshamn: välj vad du lägger på varje motståndare"
 
@@ -4941,8 +4939,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "Handelsvaror, stadsförbättringar och riddare som avvärjer barbarräder. Kapplöpning till 13."
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6331
-#: src/routes/Game.tsx:10140
+#: src/routes/Game.tsx:6333
+#: src/routes/Game.tsx:10145
 msgid "Confirm"
 msgstr "Bekräfta"
 
@@ -4956,7 +4954,7 @@ msgstr "Bekräfta"
 msgid "Connected accounts"
 msgstr "Anslutna konton"
 
-#: src/routes/Lobby.tsx:1074
+#: src/routes/Lobby.tsx:1078
 msgid "Connected to the table"
 msgstr "Ansluten till bordet"
 
@@ -4968,12 +4966,12 @@ msgstr "Ansluter till spelet…"
 msgid "Connecting to the table…"
 msgstr "Ansluter till bordet…"
 
-#: src/routes/Lobby.tsx:1080
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1084
+#: src/routes/Lobby.tsx:1899
 msgid "Connecting…"
 msgstr "Ansluter…"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5724
 msgid "Connection lost"
 msgstr "Anslutningen bröts"
 
@@ -5021,15 +5019,16 @@ msgstr "Fortsätter karavan {n} och {other} som en, en kedja på {len}."
 msgid "Copied"
 msgstr "Kopierat"
 
-#: src/routes/MapBuilder.tsx:670
+#: src/routes/Lobby.tsx:987
+#: src/routes/MapBuilder.tsx:668
 msgid "Copied!"
 msgstr "Kopierat!"
 
-#: src/routes/Lobby.tsx:987
+#: src/routes/Lobby.tsx:992
 msgid "Copy link"
 msgstr "Kopiera länk"
 
-#: src/routes/MapBuilder.tsx:992
+#: src/routes/MapBuilder.tsx:990
 msgid "Copy map code"
 msgstr "Kopiera kartkod"
 
@@ -5053,11 +5052,11 @@ msgstr "Costanio är ett spel om att bosätta sig och byta varor på en hexö. D
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio är gratis. För alltid.<0/>Och aldrig pay-to-win."
 
-#: src/routes/Lobby.tsx:796
+#: src/routes/Lobby.tsx:798
 msgid "Could not add bot"
 msgstr "Kunde inte lägga till bot"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 msgid "Could not apply the map to your lobby"
 msgstr "Kunde inte tillämpa kartan på din lobby"
 
@@ -5090,7 +5089,7 @@ msgstr "Den reprisen kunde inte öppnas."
 msgid "Could not refresh tables."
 msgstr "Kunde inte uppdatera borden."
 
-#: src/routes/Lobby.tsx:803
+#: src/routes/Lobby.tsx:805
 msgid "Could not remove that seat"
 msgstr "Kunde inte ta bort den platsen"
 
@@ -5098,10 +5097,10 @@ msgstr "Kunde inte ta bort den platsen"
 msgid "Could not save name"
 msgstr "Kunde inte spara namnet"
 
-#: src/routes/Lobby.tsx:437
-#: src/routes/Lobby.tsx:448
-#: src/routes/Lobby.tsx:692
-#: src/routes/Lobby.tsx:764
+#: src/routes/Lobby.tsx:439
+#: src/routes/Lobby.tsx:450
+#: src/routes/Lobby.tsx:694
+#: src/routes/Lobby.tsx:766
 msgid "Could not save that change"
 msgstr "Kunde inte spara ändringen"
 
@@ -5109,37 +5108,37 @@ msgstr "Kunde inte spara ändringen"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "Det gick inte att skicka din feedback. Försök igen om en stund."
 
-#: src/routes/Lobby.tsx:818
+#: src/routes/Lobby.tsx:820
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "Kunde inte ställa in färgen"
 
-#: src/routes/Lobby.tsx:833
+#: src/routes/Lobby.tsx:835
 msgid "Could not set decoration"
 msgstr "Kunde inte ställa in dekorationen"
 
-#: src/routes/Lobby.tsx:826
+#: src/routes/Lobby.tsx:828
 msgid "Could not set name"
 msgstr "Kunde inte ställa in namnet"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 #: src/routes/Play.tsx:120
 msgid "Could not start a game"
 msgstr "Kunde inte starta ett spel"
 
-#: src/routes/Lobby.tsx:789
+#: src/routes/Lobby.tsx:791
 msgid "Could not start the game"
 msgstr "Kunde inte starta spelet"
 
-#: src/routes/Lobby.tsx:859
+#: src/routes/Lobby.tsx:861
 msgid "Could not switch to spectator"
 msgstr "Kunde inte byta till åskådare"
 
-#: src/routes/Lobby.tsx:873
+#: src/routes/Lobby.tsx:875
 msgid "Could not take a seat"
 msgstr "Kunde inte ta en plats"
 
-#: src/routes/Lobby.tsx:811
+#: src/routes/Lobby.tsx:813
 msgid "Could not transfer host"
 msgstr "Kunde inte överlåta värdskapet"
 
@@ -5147,15 +5146,16 @@ msgstr "Kunde inte överlåta värdskapet"
 msgid "Couldn't cancel the ranked search. Try again."
 msgstr "Det gick inte att avbryta sökningen efter en rankad match. Försök igen."
 
-#: src/routes/MapBuilder.tsx:802
+#: src/routes/MapBuilder.tsx:800
 msgid "Couldn’t check this map."
 msgstr "Det gick inte att kontrollera kartan."
 
-#: src/routes/MapBuilder.tsx:672
+#: src/routes/Lobby.tsx:988
+#: src/routes/MapBuilder.tsx:670
 msgid "Couldn't copy"
 msgstr "Kunde inte kopiera"
 
-#: src/routes/MapBuilder.tsx:581
+#: src/routes/MapBuilder.tsx:582
 msgid "Couldn't delete map"
 msgstr "Kunde inte radera kartan"
 
@@ -5163,7 +5163,7 @@ msgstr "Kunde inte radera kartan"
 msgid "Couldn't download the replay."
 msgstr "Kunde inte ladda ner reprisen."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't generate"
 msgstr "Kunde inte generera"
 
@@ -5191,7 +5191,7 @@ msgstr "Kunde inte läsa in butiken."
 msgid "Couldn't load this game."
 msgstr "Kunde inte ladda det här spelet."
 
-#: src/routes/MapBuilder.tsx:560
+#: src/routes/MapBuilder.tsx:561
 msgid "Couldn't place harbours"
 msgstr "Kunde inte placera hamnar"
 
@@ -5200,11 +5200,11 @@ msgstr "Kunde inte placera hamnar"
 msgid "error.REPLAY_FOLD_FAILED"
 msgstr "Kunde inte återskapa det spelet. Det har loggats."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't regenerate"
 msgstr "Kunde inte generera om"
 
-#: src/components/Root.tsx:113
+#: src/components/Root.tsx:116
 msgid "Couldn't start the Activity"
 msgstr "Kunde inte starta aktiviteten"
 
@@ -5217,7 +5217,7 @@ msgstr "Kunde inte starta returmatchen."
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "Kunde inte synka rollerna. Försök igen om en stund."
 
-#: src/routes/Game.tsx:6567
+#: src/routes/Game.tsx:6569
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "Motbud"
@@ -5235,7 +5235,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "Kran"
 
-#: src/routes/Game.tsx:9482
+#: src/routes/Game.tsx:9487
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "Kran: välj ett stadsförbättringsspår att förbättra för en handelsvara mindre än vanligt."
 
@@ -5288,8 +5288,7 @@ msgstr "Valuta du ger"
 msgid "Currency you request"
 msgstr "Valuta du begär"
 
-#: src/routes/Lobby.tsx:1386
-#: src/routes/Lobby.tsx:1821
+#: src/routes/Lobby.tsx:1390
 msgid "Custom map"
 msgstr "Egen karta"
 
@@ -5329,7 +5328,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "Tackade nej: {declinedNames}"
 
-#: src/routes/Lobby.tsx:278
+#: src/routes/Lobby.tsx:279
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "Minska"
@@ -5357,7 +5356,7 @@ msgctxt "victory point source"
 msgid "Defender of the Realm"
 msgstr "Rikets försvarare"
 
-#: src/routes/MapBuilder.tsx:573
+#: src/routes/MapBuilder.tsx:574
 msgctxt "confirm deleting a saved map"
 msgid "Delete"
 msgstr "Radera"
@@ -5368,11 +5367,11 @@ msgid "error.MAP_LIMIT_REACHED"
 msgstr "Radera en karta innan du sparar en till."
 
 #. placeholder {0}: m.name
-#: src/routes/MapBuilder.tsx:1038
+#: src/routes/MapBuilder.tsx:1036
 msgid "Delete map {0}"
 msgstr "Radera kartan {0}"
 
-#: src/routes/MapBuilder.tsx:571
+#: src/routes/MapBuilder.tsx:572
 msgid "Delete this map?"
 msgstr "Radera den här kartan?"
 
@@ -5413,11 +5412,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "Desertör"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9049
 msgid "Deserter: choose an opponent"
 msgstr "Desertör: välj en motståndare"
 
-#: src/routes/Game.tsx:9226
+#: src/routes/Game.tsx:9231
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "Desertör: tryck på en korsning vid dina vägar för att placera din ersättningsriddare med styrka {deserterLevel}"
 
@@ -5445,7 +5444,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "Utv.kort"
 
-#: src/routes/Game.tsx:6925
+#: src/routes/Game.tsx:6930
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "Utv.kort"
@@ -5454,7 +5453,7 @@ msgstr "Utv.kort"
 msgid "Dev cards held"
 msgstr "Utvecklingskort på hand"
 
-#: src/routes/Game.tsx:6902
+#: src/routes/Game.tsx:6907
 #: src/routes/HowToPlay.tsx:930
 msgid "Development Card"
 msgstr "Utvecklings­kort"
@@ -5466,7 +5465,7 @@ msgstr "Utvecklings­kort"
 msgid "Development cards"
 msgstr "Utvecklingskort"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1559
 msgid "Dice"
 msgstr "Tärningar"
 
@@ -5492,20 +5491,20 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr ""
 
-#: src/routes/Game.tsx:9151
+#: src/routes/Game.tsx:9156
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "Diplomat: tryck på en markerad plats för att flytta din väg dit"
 
-#: src/routes/Game.tsx:9096
+#: src/routes/Game.tsx:9101
 msgid "Diplomat: your open road"
 msgstr "Diplomat: din öppna väg"
 
-#: src/routes/MapBuilder.tsx:268
-#: src/routes/MapBuilder.tsx:747
+#: src/routes/MapBuilder.tsx:269
+#: src/routes/MapBuilder.tsx:745
 msgid "Discard"
 msgstr "Kasta"
 
-#: src/routes/Game.tsx:9374
+#: src/routes/Game.tsx:9379
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "Kasta"
@@ -5525,7 +5524,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "Kasta {discardNeed}"
 
-#: src/routes/Game.tsx:6278
+#: src/routes/Game.tsx:6280
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "Kasta {discardNeed} ({discardSum}/{discardNeed})"
 
@@ -5535,11 +5534,11 @@ msgstr "Kasta {discardNeed} ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "Kasta ner till din handgräns först."
 
-#: src/routes/MapBuilder.tsx:266
+#: src/routes/MapBuilder.tsx:267
 msgid "Discard draft?"
 msgstr "Kasta utkastet?"
 
-#: src/routes/Lobby.tsx:1504
+#: src/routes/Lobby.tsx:1508
 msgid "Discard limit"
 msgstr "Kastgräns"
 
@@ -5616,11 +5615,11 @@ msgstr "Ladda ner varje drag i det här spelet som JSON"
 msgid "Download replay"
 msgstr "Ladda ner reprisen"
 
-#: src/routes/MapBuilder.tsx:745
+#: src/routes/MapBuilder.tsx:743
 msgid "Draft restored"
 msgstr "Utkastet har återställts"
 
-#: src/routes/MapBuilder.tsx:740
+#: src/routes/MapBuilder.tsx:738
 msgid "Draft storage unavailable. Save before leaving."
 msgstr "Utkastet kan inte sparas. Spara kartan innan du lämnar sidan."
 
@@ -5649,7 +5648,7 @@ msgid "fish.spend.progressCard"
 msgstr "Dra ett framstegskort"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8334
+#: src/routes/Game.tsx:8339
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "Dra ett framstegskort: välj en lek"
@@ -5686,7 +5685,7 @@ msgstr "Kör vagnen hit"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "Kör till en markerad korsning. Leverera en last för att tjäna 1 segerpoäng."
 
-#: src/routes/Game.tsx:7241
+#: src/routes/Game.tsx:7246
 msgid "Drive, upgrade, buy, sell"
 msgstr "Kör, uppgradera, köp, sälj"
 
@@ -5699,7 +5698,7 @@ msgstr "Driver bort på"
 msgid "Driving a barbarian off"
 msgstr "Driva bort en barbar"
 
-#: src/routes/Lobby.tsx:893
+#: src/routes/Lobby.tsx:895
 msgid "Drop your seat and watch"
 msgstr "Lämna din plats och titta på"
 
@@ -5760,7 +5759,7 @@ msgstr "Var och en av dina metropoler ligger på en <0>egen stad</0>, och <1>du 
 msgid "raiders.riders.rule"
 msgstr "Var och en av dina ryttare får flytta en gång, upp till tre kanter. Ett vete låter en enskild ryttare flytta upp till fem. En ryttare får inte sluta på en kant där det redan står en."
 
-#: src/routes/Game.tsx:10087
+#: src/routes/Game.tsx:10092
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "Varje erbjudande kostar en av dina resurser, så med en hand på {budget} kan du göra högst {budget} av de här {all} erbjudandena."
 
@@ -5808,21 +5807,21 @@ msgstr "Förtjänas genom att spela. Avsluta ett spel med någon annan vid borde
 msgid "Earned currency, spendable in the store."
 msgstr "Intjänad valuta, går att spendera i butiken."
 
-#: src/routes/MapBuilder.tsx:450
+#: src/routes/MapBuilder.tsx:451
 msgctxt "confirm entering the map builder's harbors tab"
 msgid "Edit harbours"
 msgstr "Redigera hamnar"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit harbours by hand?"
 msgstr "Redigera hamnar för hand?"
 
-#: src/routes/MapBuilder.tsx:449
+#: src/routes/MapBuilder.tsx:450
 msgctxt "confirm entering the map builder's tiles tab"
 msgid "Edit tiles"
 msgstr "Redigera brickor"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit tiles by hand?"
 msgstr "Redigera brickor för hand?"
 
@@ -5844,7 +5843,7 @@ msgstr "Tom hand"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "Tom. Kör till valfritt torg för att hämta en last."
 
-#: src/routes/Game.tsx:5663
+#: src/routes/Game.tsx:5665
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "Att slå på hårdvaruacceleration, eller att öppna spelet i en annan webbläsare, brukar lösa det."
 
@@ -5855,11 +5854,11 @@ msgid "End"
 msgstr "Slut"
 
 #: src/routes/Game.tsx:3674
-#: src/routes/Game.tsx:6062
+#: src/routes/Game.tsx:6064
 msgid "End the game"
 msgstr "Avsluta spelet"
 
-#: src/routes/Game.tsx:6041
+#: src/routes/Game.tsx:6043
 msgid "End the game?"
 msgstr "Avsluta spelet?"
 
@@ -5922,8 +5921,8 @@ msgid "event die: unrolled"
 msgstr "händelsetärning: oslagen"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5593
-#: src/routes/Game.tsx:5885
+#: src/routes/Game.tsx:5595
+#: src/routes/Game.tsx:5887
 msgid "Event log"
 msgstr "Händelselogg"
 
@@ -5979,7 +5978,7 @@ msgstr "Varje motståndare med minst lika många segerpoäng som du kastar halva
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "Alla andra par går att kombinera, Öar och Riddare inräknade."
 
-#: src/routes/Game.tsx:5978
+#: src/routes/Game.tsx:5980
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "Varje annan spelare måste acceptera. Ett nej avslutar budet, och det gör slutet på den här turen också. Du får ett bud per tur."
 
@@ -5991,7 +5990,7 @@ msgstr "Varje annan spelare måste acceptera. Budet förfaller om det inte besva
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "Varje annan spelare får acceptera, avböja eller lägga ett <0>motbud</0> med egna villkor. Ett svar är <1>inte slutgiltigt</1>: så länge budet står kan du ändra det, ersätta ett motbud med andra villkor eller ta tillbaka det helt, hur många gånger du vill. Bara att skicka samma svar två gånger nekas."
 
-#: src/routes/Game.tsx:6044
+#: src/routes/Game.tsx:6046
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "Varje annan plats spelas av en bot, så det här bordet kan avslutas utan deras samtycke. Du vinner bara om du leder på poäng som alla kan se. Annars blir det remi."
 
@@ -6081,7 +6080,7 @@ msgstr "Allt nedan räknades fram ur det släppta fröet, och vart och ett stäm
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "Allt sker på <0>huvudlandmassan</0>. Borgen ligger i dess mitt, plundrare landstiger bara på dess kustbrickor, och ryttare korsar aldrig vatten eller står på en yttre ö, Snabb ryttare inräknad. Lämnar utdelningen landmassan med för lite kust växer spelplanen tills den har minst åtta numrerade kustbrickor."
 
-#: src/routes/Game.tsx:9706
+#: src/routes/Game.tsx:9711
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "Lämna"
@@ -6096,7 +6095,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "Enkelval i expansioner"
 
-#: src/routes/Lobby.tsx:1791
+#: src/routes/Lobby.tsx:1795
 msgid "Expansion options"
 msgstr "Expansionsalternativ"
 
@@ -6105,11 +6104,11 @@ msgctxt "clock table row"
 msgid "Expansion target picks"
 msgstr "Målval i expansioner"
 
-#: src/components/lobby/ExpansionShelf.tsx:47
+#: src/components/lobby/ExpansionShelf.tsx:48
 msgid "Expansions"
 msgstr "Expansioner"
 
-#: src/routes/MapBuilder.tsx:877
+#: src/routes/MapBuilder.tsx:875
 msgctxt "map builder panel heading"
 msgid "Expansions"
 msgstr "Expansioner"
@@ -6215,12 +6214,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "rättvis"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1589
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "Balanserad"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1569
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "Rättvis"
@@ -6331,7 +6330,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "Fisk"
 
-#: src/routes/Game.tsx:7277
+#: src/routes/Game.tsx:7282
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "Fisk"
@@ -6390,7 +6389,7 @@ msgctxt "board piece"
 msgid "Fishing ground"
 msgstr "Fiskevatten"
 
-#: src/components/lobby/ExpansionShelf.tsx:35
+#: src/components/lobby/ExpansionShelf.tsx:36
 msgid "Fishing grounds on the coast and a lake where the desert was, paying fish you spend on a ladder of favours. The robber starts off the board, and whoever lands the old boot needs one more point to win."
 msgstr "Fiskevatten längs kusten och en sjö där öknen var, som ger fisk som du lägger på en stege av förmåner. Rövaren börjar bredvid spelplanen, och den som drar upp den gamla stöveln behöver en poäng till för att vinna."
 
@@ -6398,7 +6397,7 @@ msgstr "Fiskevatten längs kusten och en sjö där öknen var, som ger fisk som 
 msgid "Fishing now ends the move of the ship you are sailing."
 msgstr "Att fiska avslutar nu förflyttningen för skeppet du seglar."
 
-#: src/routes/MapBuilder.tsx:923
+#: src/routes/MapBuilder.tsx:921
 msgid "Fix the errors below to play"
 msgstr "Rätta felen nedan för att kunna spela"
 
@@ -6406,7 +6405,7 @@ msgstr "Rätta felen nedan för att kunna spela"
 msgid "Fleet"
 msgstr "Flotta"
 
-#: src/routes/Game.tsx:7205
+#: src/routes/Game.tsx:7210
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "Flotta"
@@ -6445,8 +6444,8 @@ msgstr "Hittat en bugg eller har en idé? Berätta vad som hände eller vad du s
 
 #: src/routes/Game.tsx:1379
 #: src/routes/Game.tsx:1486
-#: src/routes/Game.tsx:7478
-#: src/routes/Game.tsx:7509
+#: src/routes/Game.tsx:7483
+#: src/routes/Game.tsx:7514
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "Gratis"
@@ -6456,11 +6455,11 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "Gratis och för Pips"
 
-#: src/routes/Lobby.tsx:2098
+#: src/routes/Lobby.tsx:2088
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "Gratisfärger plus dina understödjarfärger. Bleka rutor är låsta, eller för lika en annan spelares färg."
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1612
 msgid "Friendly robber"
 msgstr "Vänlig rövare"
 
@@ -6512,7 +6511,7 @@ msgstr "Spelet slut"
 msgid "log.gameOver"
 msgstr "Spelet är slut!"
 
-#: src/routes/Lobby.tsx:1356
+#: src/routes/Lobby.tsx:1360
 msgid "Game settings"
 msgstr "Spelinställningar"
 
@@ -6542,11 +6541,11 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Generera"
 
-#: src/routes/MapBuilder.tsx:480
+#: src/routes/MapBuilder.tsx:481
 msgid "Generate a new board for preview?"
 msgstr "Skapa ett nytt bräde för förhandsvisningen?"
 
-#: src/routes/MapBuilder.tsx:482
+#: src/routes/MapBuilder.tsx:483
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
 msgstr "Generera spelplan"
@@ -6555,7 +6554,7 @@ msgstr "Generera spelplan"
 msgid "Give"
 msgstr "Ge"
 
-#: src/routes/Game.tsx:10436
+#: src/routes/Game.tsx:10441
 msgid "Give {total}/{target}"
 msgstr "Ge {total}/{target}"
 
@@ -6569,7 +6568,7 @@ msgstr "Ge 2 tyg"
 msgid "card.giveTwo.coin"
 msgstr "Ge 2 mynt"
 
-#: src/routes/Game.tsx:10173
+#: src/routes/Game.tsx:10178
 msgid "Give 2 of one commodity"
 msgstr "Ge 2 av en handelsvara"
 
@@ -6701,7 +6700,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "Guld"
 
-#: src/routes/Game.tsx:7064
+#: src/routes/Game.tsx:7069
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "Guld"
@@ -6775,7 +6774,7 @@ msgstr "Guld, leken och målet"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "Guld: ingen resurs, kastas aldrig och stjäls aldrig. 2 guld köper en resurs från banken."
 
-#: src/routes/Game.tsx:10262
+#: src/routes/Game.tsx:10267
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "Guld: välj {count, plural, one {# resurs} other {# resurser}}"
 
@@ -6914,7 +6913,7 @@ msgstr "Hamnpoäng mot Hamnmästaren: 1 för en bosättning här, 2 för en stad
 msgid "Harbour settlement"
 msgstr "Hamnbosättning"
 
-#: src/routes/Game.tsx:7127
+#: src/routes/Game.tsx:7132
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "Hamnbosättning"
@@ -6938,7 +6937,7 @@ msgstr "Hamnar"
 msgid "Haul cargo between three trade hexes for points. No robber, no longest road."
 msgstr "Frakta last mellan tre handelsbrickor för poäng. Ingen rövare, ingen Längsta vägen."
 
-#: src/components/lobby/ExpansionShelf.tsx:40
+#: src/components/lobby/ExpansionShelf.tsx:41
 msgid "Haul cargo between three trade hexes. No robber, no longest road."
 msgstr "Frakta last mellan tre handelsbrickor. Ingen rövare, ingen Längsta vägen."
 
@@ -6951,7 +6950,7 @@ msgstr "Brickor"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "Dolda saker (vilket kort en rövare stjäl, vilket kort du drar) körs på ett <0>andra, separat frö</0>. Det är avsiktligt: det gör att det första fröet kan släppas för kontroll utan att också avslöja någons hand."
 
-#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:971
 msgid "Hide code"
 msgstr "Dölj koden"
 
@@ -6993,7 +6992,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "Hem"
 
-#: src/routes/Lobby.tsx:1049
+#: src/routes/Lobby.tsx:1053
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "Värd"
@@ -7020,7 +7019,7 @@ msgstr "Hur många kort du får ha innan en sjua tvingar dig att kasta. 5 till 1
 msgid "How many cards you hold, and how many development cards"
 msgstr "Hur många kort du har, och hur många utvecklingskort"
 
-#: src/routes/Lobby.tsx:1745
+#: src/routes/Lobby.tsx:1749
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "Hur många skeppssidor på händelsetärningen flottan behöver för att nå ön. Kortare betyder tidigare och tätare anfall."
 
@@ -7093,7 +7092,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "Är du fortfarande borta efter <0>ett helt varv runt bordet</0> tar en bot din plats och spelar vidare. <1>Du kan alltid ta tillbaka den</1> genom att komma tillbaka."
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9662
+#: src/routes/Game.tsx:9667
 msgid "in {0} rolls"
 msgstr "på {0} slag"
 
@@ -7143,7 +7142,7 @@ msgstr "I turordning placerar varje spelare en <0>hamnbosättning</0>, utan väg
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "Inaktiv: bidrar inget till försvaret och kan inte agera (aktivera för 1 vete)"
 
-#: src/routes/Lobby.tsx:290
+#: src/routes/Lobby.tsx:291
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "Öka"
@@ -7163,7 +7162,7 @@ msgid "Intrigue"
 msgstr "Intrig"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8482
+#: src/routes/Game.tsx:8487
 msgid "raiders.prompt.intrigue"
 msgstr "Intrig: tryck på en bricka för att ta en plundrare därifrån och lägga den bland dina fångar."
 
@@ -7172,11 +7171,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "Uppfinnare"
 
-#: src/routes/Game.tsx:9214
+#: src/routes/Game.tsx:9219
 msgid "Inventor: tap the first number token to swap"
 msgstr "Uppfinnare: tryck på den första sifferbrickan för att byta"
 
-#: src/routes/Game.tsx:9216
+#: src/routes/Game.tsx:9221
 msgid "Inventor: tap the second number token to swap"
 msgstr "Uppfinnare: tryck på den andra sifferbrickan för att byta"
 
@@ -7185,7 +7184,7 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "Bjud in"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Invite only"
 msgstr "Endast med inbjudan"
 
@@ -7209,7 +7208,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "Öupptäckt"
 
-#: src/routes/Lobby.tsx:1666
+#: src/routes/Lobby.tsx:1670
 msgid "Island bonus VP"
 msgstr "Bonus-SP för öar"
 
@@ -7251,7 +7250,7 @@ msgstr "Öar-kartor behöver öppet vatten. Måla ut några havsbrickor."
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "Öar behöver en karta med öppet hav. Välj en Öar-karta eller stäng av Öar."
 
-#: src/routes/Lobby.tsx:1224
+#: src/routes/Lobby.tsx:1228
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "Öar kräver öppet hav. Välj en av de här kartorna för att slå på Öar, eller gå Tillbaka för att lämna Öar avstängt."
 
@@ -7305,7 +7304,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "Den är <0>permanent och öppen</0>. Inget tar tillbaka den, och motståndarna kan se den."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8127
+#: src/routes/Game.tsx:8132
 msgid "camel.prompt.bid"
 msgstr "Det är din tur att bjuda på nästa kamel."
 
@@ -7315,7 +7314,7 @@ msgid "fish.hint.removeRobber"
 msgstr "Den lämnar spelet helt, utan stöld, och kommer tillbaka nästa gång någon slår en sjua eller spelar en riddare."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8297
+#: src/routes/Game.tsx:8302
 msgid "fish.boot.rule"
 msgstr "Den får bara gå till en spelare som ligger minst lika bra till som du. Den som har den behöver en extra poäng för att vinna."
 
@@ -7327,7 +7326,7 @@ msgstr "Det flyttar <0>i samma stund som poängen ändras</0>, inte vid turens s
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "Det betalar vägtullar, och <0>2 guld köper valfri resurs</0> från banken, högst två gånger per tur. Det kan ligga på vilken sida som helst av ett byte med en annan spelare."
 
-#: src/routes/Game.tsx:9654
+#: src/routes/Game.tsx:9659
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "Det blir remi"
@@ -7388,12 +7387,12 @@ msgstr "Nyss synkat. Försök igen om en stund."
 msgid "Just synced. Try again in a moment."
 msgstr "Nyss synkat. Försök igen om en stund."
 
-#: src/routes/Game.tsx:6020
-#: src/routes/Game.tsx:6052
+#: src/routes/Game.tsx:6022
+#: src/routes/Game.tsx:6054
 msgid "Keep playing"
 msgstr "Fortsätt spela"
 
-#: src/routes/MapBuilder.tsx:454
+#: src/routes/MapBuilder.tsx:455
 msgctxt "decline hand editing a built map"
 msgid "Keep shaping"
 msgstr "Fortsätt forma"
@@ -7404,7 +7403,7 @@ msgstr "Fortsätt forma"
 msgid "cosmetic.robber.keg"
 msgstr "Kagge"
 
-#: src/routes/Game.tsx:6947
+#: src/routes/Game.tsx:6952
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "Riddare"
@@ -7425,7 +7424,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "Riddare"
 
-#: src/routes/Game.tsx:9261
+#: src/routes/Game.tsx:9266
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "Riddare undanträngd. Tryck på en tom korsning längs dina rutter för att flytta den"
 
@@ -7645,7 +7644,7 @@ msgstr "Topplista | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "Topplistan uppdateras var 24:e timme · <0>hitta ett bord →</0>"
 
-#: src/routes/Lobby.tsx:885
+#: src/routes/Lobby.tsx:887
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "Lämna"
@@ -7655,11 +7654,11 @@ msgid "Leave & continue"
 msgstr "Lämna och fortsätt"
 
 #: src/routes/Game.tsx:3681
-#: src/routes/Game.tsx:5963
+#: src/routes/Game.tsx:5965
 msgid "Leave & Spectate"
 msgstr "Lämna och titta på"
 
-#: src/routes/Game.tsx:5944
+#: src/routes/Game.tsx:5946
 msgid "Leave & Spectate?"
 msgstr "Lämna och titta på?"
 
@@ -7769,12 +7768,12 @@ msgstr "Länka ditt Discord-konto för att anmäla meddelanden."
 msgid "Linking failed. Please try again."
 msgstr "Länkningen misslyckades. Försök igen."
 
-#: src/routes/MapBuilder.tsx:1008
+#: src/routes/MapBuilder.tsx:1006
 msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "Ladda"
 
-#: src/routes/Lobby.tsx:1341
+#: src/routes/Lobby.tsx:1345
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "Ladda"
@@ -7788,15 +7787,15 @@ msgstr "Lasta {0}"
 msgid "Load more"
 msgstr "Ladda fler"
 
-#: src/routes/MapBuilder.tsx:683
+#: src/routes/MapBuilder.tsx:681
 msgid "Loaded map from code."
 msgstr "Kartan laddad från kod."
 
-#: src/routes/MapBuilder.tsx:359
+#: src/routes/MapBuilder.tsx:360
 msgid "Loaded the lobby's current map. Tweak it, then apply it back."
 msgstr "Lobbyns nuvarande karta är laddad. Justera den och tillämpa den sedan tillbaka."
 
-#: src/routes/MapBuilder.tsx:360
+#: src/routes/MapBuilder.tsx:361
 msgid "Loaded the lobby's current map. Tweak it, then save or play."
 msgstr "Lobbyns nuvarande karta är laddad. Justera den och spara eller spela sedan."
 
@@ -7865,7 +7864,7 @@ msgstr ""
 #: src/components/SiteHeader.tsx:453
 #: src/components/StoreShelves.tsx:825
 #: src/routes/Login.tsx:32
-#: src/routes/MapBuilder.tsx:702
+#: src/routes/MapBuilder.tsx:700
 #: src/routes/Play.tsx:341
 #: src/routes/Profile.tsx:267
 msgid "Log in"
@@ -7883,11 +7882,11 @@ msgstr "Logga in för rankat"
 msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
 msgstr "Logga in för att se spelarfärger, pjäsuppsättningar, rövare och namndekorationer."
 
-#: src/routes/MapBuilder.tsx:695
+#: src/routes/MapBuilder.tsx:693
 msgid "Log in to build maps"
 msgstr "Logga in för att bygga kartor"
 
-#: src/routes/MapBuilder.tsx:848
+#: src/routes/MapBuilder.tsx:846
 #: src/routes/Play.tsx:181
 #: src/routes/Play.tsx:192
 msgid "Log in to create a table"
@@ -7977,11 +7976,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "Längsta handelsvägens längd"
 
-#: src/routes/Game.tsx:9847
+#: src/routes/Game.tsx:9852
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "Titta på {who}s hand och ta 2 kort"
 
-#: src/routes/Game.tsx:9592
+#: src/routes/Game.tsx:9597
 msgid "Look at {who}'s progress cards"
 msgstr "Titta på {who}s framstegskort"
 
@@ -8018,35 +8017,35 @@ msgstr "Förlorat till rövaren"
 msgid "Luck vs table"
 msgstr "Tur mot bordet"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1693
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "Huvudön"
 
-#: src/routes/Lobby.tsx:1680
+#: src/routes/Lobby.tsx:1684
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "Huvudön: varje startbosättning placeras på huvudön, och de små öarna är vad skeppen är till för. En karta med öar av liknande storlek har ingen huvudö, så där är valfri ö tillåten. Valfri ö: börja var du vill."
 
-#: src/routes/Game.tsx:10126
+#: src/routes/Game.tsx:10131
 msgid "Make {who} no offer"
 msgstr "Ge {who} inget erbjudande"
 
-#: src/routes/Lobby.tsx:1117
-#: src/routes/Lobby.tsx:1118
-#: src/routes/Lobby.tsx:1945
+#: src/routes/Lobby.tsx:1121
+#: src/routes/Lobby.tsx:1122
+#: src/routes/Lobby.tsx:1935
 msgid "Make host"
 msgstr "Gör till värd"
 
-#: src/routes/Lobby.tsx:1923
+#: src/routes/Lobby.tsx:1913
 msgid "Make host?"
 msgstr "Gör till värd?"
 
-#: src/routes/Lobby.tsx:1379
+#: src/routes/Lobby.tsx:1383
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "Karta"
 
-#: src/routes/MapBuilder.tsx:737
+#: src/routes/MapBuilder.tsx:735
 msgctxt "page title of the map editor"
 msgid "Map builder"
 msgstr "Kartbyggare"
@@ -8056,7 +8055,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "Kartbyggare"
 
-#: src/routes/Lobby.tsx:1216
+#: src/routes/Lobby.tsx:1220
 msgid "Map builder →"
 msgstr "Kartbyggare →"
 
@@ -8068,8 +8067,8 @@ msgstr "Kartbyggare | Costanio"
 msgid "Map editor"
 msgstr "Kartredigerare"
 
-#: src/routes/MapBuilder.tsx:951
-#: src/routes/MapBuilder.tsx:952
+#: src/routes/MapBuilder.tsx:949
+#: src/routes/MapBuilder.tsx:950
 msgid "Map name"
 msgstr "Kartnamn"
 
@@ -8079,7 +8078,7 @@ msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Karta över kusten"
 
-#: src/routes/MapBuilder.tsx:921
+#: src/routes/MapBuilder.tsx:919
 msgid "Map unchecked"
 msgstr "Kartan är inte kontrollerad"
 
@@ -8107,11 +8106,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "Mäster­köpman"
 
-#: src/routes/Game.tsx:9816
+#: src/routes/Game.tsx:9821
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "Mästerköpman: välj vems hand du vill titta på"
 
-#: src/routes/Game.tsx:9888
+#: src/routes/Game.tsx:9893
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "Mästerköpman: ta {need, plural, one {# kort} other {# kort}} från {victimName}"
 
@@ -8127,12 +8126,12 @@ msgstr "stämmer"
 msgid "max 3 cities"
 msgstr "max 3 städer"
 
-#: src/routes/Game.tsx:7498
+#: src/routes/Game.tsx:7503
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "Högsta nivån"
 
-#: src/routes/Lobby.tsx:223
+#: src/routes/Lobby.tsx:224
 msgid "Max players"
 msgstr "Max spelare"
 
@@ -8154,11 +8153,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "Mellan"
 
-#: src/routes/Lobby.tsx:1646
+#: src/routes/Lobby.tsx:1650
 msgid "Memory mode"
 msgstr "Minnesläge"
 
-#: src/routes/Lobby.tsx:1633
+#: src/routes/Lobby.tsx:1637
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "Minnesläget döljer bankens förråd. Stäng av minnesläget för att ändra detta."
 
@@ -8187,7 +8186,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "Handels­flotta"
 
-#: src/routes/Game.tsx:6511
+#: src/routes/Game.tsx:6513
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "Köpmansgille → ge 2 av en handelsvara, ta valfri 1"
 
@@ -8195,7 +8194,7 @@ msgstr "Köpmansgille → ge 2 av en handelsvara, ta valfri 1"
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "Köpmansgille: ge 2 av en handelsvara, ta 1 valfri annan handelsvara eller en resurs, och dra på 1–4"
 
-#: src/routes/Game.tsx:10169
+#: src/routes/Game.tsx:10174
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "Köpmansgille: ge 2 av en handelsvara, ta valfri 1"
 
@@ -8215,7 +8214,7 @@ msgstr "Sammanslagningen misslyckades. Försök igen."
 msgid "Merging…"
 msgstr "Slår ihop…"
 
-#: src/routes/Game.tsx:7494
+#: src/routes/Game.tsx:7499
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "Metropol"
@@ -8279,7 +8278,7 @@ msgstr "Monopol"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "Monopol, Överflödsår och Vägbygge i sin helhet, inklusive vem som förlorade vad"
 
-#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:7951
 msgid "Monopoly: take all of one resource"
 msgstr "Monopol: ta allt av en resurs"
 
@@ -8307,12 +8306,12 @@ msgid "Move"
 msgstr "Flytta"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8723
+#: src/routes/Game.tsx:8728
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "Flytta"
 
-#: src/routes/Game.tsx:9166
+#: src/routes/Game.tsx:9171
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "Flytta riddare: tryck på en markerad korsning för att flytta den dit"
 
@@ -8326,7 +8325,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "Flytta skepp"
 
-#: src/routes/Game.tsx:9160
+#: src/routes/Game.tsx:9165
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "Flytta skepp: tryck på en markerad havskant för att segla det dit"
 
@@ -8336,7 +8335,7 @@ msgid "Move the barbarian here"
 msgstr "Flytta barbaren hit"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8646
+#: src/routes/Game.tsx:8651
 msgid "wagons.prompt.barbarian"
 msgstr "Flytta barbaren till en markerad tom kant."
 
@@ -8419,7 +8418,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "Flytta dina ryttare"
 
-#: src/routes/Game.tsx:7106
+#: src/routes/Game.tsx:7111
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "Flytta dina ryttare: 3 kanter, eller 5 för ett vete"
 
@@ -8427,16 +8426,16 @@ msgstr "Flytta dina ryttare: 3 kanter, eller 5 för ett vete"
 msgid "Move your ships"
 msgstr "Flytta dina skepp"
 
-#: src/routes/Game.tsx:5805
+#: src/routes/Game.tsx:5807
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "Flytta:"
 
-#: src/routes/Game.tsx:7103
+#: src/routes/Game.tsx:7108
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "Flytta: 3 kanter, 5 för ett vete"
 
-#: src/routes/Lobby.tsx:741
+#: src/routes/Lobby.tsx:743
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "Bytte till kartan {mapName}: {fromName} har bara plats för {fromSeats}."
 
@@ -8493,13 +8492,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "Uppbåd"
 
-#: src/routes/Game.tsx:7016
+#: src/routes/Game.tsx:7021
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "Uppbåd"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8679
+#: src/routes/Game.tsx:8684
 msgid "raiders.prompt.muster"
 msgstr "Uppbåd: placera en av dina ryttare på en ledig kant vid borgen."
 
@@ -8512,7 +8511,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "Ej tillämpl."
 
-#: src/routes/Lobby.tsx:2031
+#: src/routes/Lobby.tsx:2021
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "Namn"
@@ -8529,7 +8528,7 @@ msgstr "Namnge en resurs; varje annan spelare lämnar över all sin."
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "Namnge en resurs; ta upp till 2 av den från varje motståndare."
 
-#: src/routes/Lobby.tsx:2105
+#: src/routes/Lobby.tsx:2095
 msgid "Name decoration"
 msgstr "Namndekoration"
 
@@ -8557,7 +8556,7 @@ msgstr "Behöver <0/> till"
 msgid "Neither the pirate nor the robber is in play. The island bonus and the rest of Islands scoring are unchanged, and the target stays <0>12</0>."
 msgstr "Varken piraten eller rövaren är med. Öbonusen och resten av poängräkningen i Öar är oförändrade, och målet stannar på <0>12</0>."
 
-#: src/components/lobby/ExpansionShelf.tsx:36
+#: src/components/lobby/ExpansionShelf.tsx:37
 msgid "Neutral caravans grow out of an oasis, and the table bids for where each camel goes. Buildings between two camels score."
 msgstr "Neutrala karavaner växer ut från en oas, och bordet bjuder om var varje kamel hamnar. Byggnader mellan två kameler ger poäng."
 
@@ -8599,7 +8598,7 @@ msgstr "Ingen stad att muromgärda. En mur läggs på en stad du redan äger, oc
 msgid "No coast"
 msgstr "Ingen kust"
 
-#: src/routes/Game.tsx:7348
+#: src/routes/Game.tsx:7353
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Inga mynt än. Bygg längs floden, eller sälj till förrådet."
 
@@ -8627,7 +8626,7 @@ msgstr "Inget utforskat stim kan ta emot en fiskfångst än."
 msgid "No finished games yet. Play one and it will be here."
 msgstr "Inga avslutade spel än. Spela ett så dyker det upp här."
 
-#: src/routes/Game.tsx:7311
+#: src/routes/Game.tsx:7316
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "Ingen fisk än. Den kommer från sjön och fiskevattnen."
 
@@ -8635,7 +8634,7 @@ msgstr "Ingen fisk än. Den kommer från sjön och fiskevattnen."
 msgid "No games played yet. Jump into a table!"
 msgstr "Inga spelade spel än. Hoppa in vid ett bord!"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7088
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "Inget guld än. Det kommer från strider, från Förräderi och från att sälja resurser."
 
@@ -8652,21 +8651,21 @@ msgid "No new road or settlement may touch it"
 msgstr "Ingen ny väg eller bosättning får röra den"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9047
+#: src/routes/Game.tsx:9052
 msgid "No opponent has a knight to give up."
 msgstr "Ingen motståndare har en riddare att ge upp."
 
-#: src/routes/Game.tsx:10065
+#: src/routes/Game.tsx:10070
 msgid "No opponent holds a commodity to take."
 msgstr "Ingen motståndare har en handelsvara att ta."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8264
 msgid "fish.steal.none"
 msgstr "Ingen motståndare har ett kort att stjäla."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8409
+#: src/routes/Game.tsx:8414
 msgid "raiders.steal.none"
 msgstr "Ingen motståndare har ett kort att stjäla."
 
@@ -8679,7 +8678,7 @@ msgstr "Ingen motståndare har en handelsvara."
 msgid "No opponent is holding a progress card to take."
 msgstr "Ingen motståndare har ett framstegskort att ta."
 
-#: src/routes/Game.tsx:9576
+#: src/routes/Game.tsx:9581
 msgid "No opponent is holding a progress card."
 msgstr "Ingen motståndare har ett framstegskort."
 
@@ -8753,7 +8752,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "Inga bord matchar de här filtren. Starta ett!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8660
+#: src/routes/Game.tsx:8665
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "Nej tack"
@@ -8793,7 +8792,7 @@ msgid "camel.place.what.nobody"
 msgstr "Ingen bjöd, så kamelen tillfaller dig för att du avslutar turen. Välj vilken karavan den ansluter till: en korsning mellan två valfria kameler är värd en poäng för den som har byggt på den."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8142
+#: src/routes/Game.tsx:8147
 msgid "camel.prompt.place.nobody"
 msgstr "Ingen bjöd, så kamelen är din att placera eftersom du avslutade turen."
 
@@ -8807,7 +8806,7 @@ msgstr "Ingen bjöd, så kamelen gick till {player}, som avslutade turen"
 msgid "log.rivers.wealthiestNobody"
 msgstr "Ingen har Rikaste nybyggaren: myntledningen är delad"
 
-#: src/routes/Game.tsx:9828
+#: src/routes/Game.tsx:9833
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "Ingen ligger före dig i offentliga segerpoäng, så det finns ingen att titta på."
 
@@ -8817,7 +8816,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "Ingen ligger före dig i offentliga segerpoäng."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8304
+#: src/routes/Game.tsx:8309
 msgid "fish.boot.none"
 msgstr "Ingen ligger lika bra till som du. Den stannar."
 
@@ -8838,7 +8837,7 @@ msgstr "Ingen producerade"
 msgid "Nobody rolled a die in this game."
 msgstr "Ingen slog en tärning i det här spelet."
 
-#: src/routes/Lobby.tsx:1647
+#: src/routes/Lobby.tsx:1651
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "Ingen räknar åt dig: inget bankförråd, inga poäng eller kortantal på spelarkorten, och händelseloggen bleknar efter hand. Kvar blir det spelplanen inte kan berätta."
 
@@ -8853,7 +8852,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "inga"
 
-#: src/routes/Lobby.tsx:2115
+#: src/routes/Lobby.tsx:2105
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "Ingen"
@@ -8884,12 +8883,12 @@ msgstr "Ingen av dina ryttare har någon förflyttning kvar den här turen. Köp
 msgid "error.NO_CHASE"
 msgstr "Inget av dina skepp är redo att jaga piraten. Ett skepp som har flyttats den här turen kan inte strida."
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:110
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "Normalt"
 
-#: src/components/SiteFooter.tsx:60
+#: src/components/SiteFooter.tsx:59
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "Inte associerad med eller godkänd av Catan GmbH / Catan Studio / Asmodee."
@@ -8913,7 +8912,7 @@ msgstr "Inte för Pips"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "Innehas inte av den här spelaren: värd +2 för den som tar den."
 
-#: src/routes/Game.tsx:6578
+#: src/routes/Game.tsx:6580
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8990,7 +8989,7 @@ msgstr "Siffra"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "Sifferbrickorna kommer ur standardpåsen med 18 brickor: en 2:a, en 12:a, två vardera av 3–6 och 8–11, och ingen 7:a. En spelplan med 19 brickor är exakt den påsen. Större spelplaner behåller samma <0>proportioner</0> i stället för att upprepa påsen, så <1>2:or och 12:or förblir hälften så vanliga</1> som alla andra siffror hur stor ön än blir. Brickor som blir över efter fördelningen går till de siffror som ligger längst från sin andel."
 
-#: src/routes/Lobby.tsx:1598
+#: src/routes/Lobby.tsx:1602
 msgid "Numbers may clump; some spots get hot"
 msgstr "Siffrorna kan klumpa ihop sig; vissa platser blir heta"
 
@@ -9016,22 +9015,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "av"
 
-#: src/routes/Lobby.tsx:1715
+#: src/routes/Lobby.tsx:1719
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "Av: en sjua flyttar alltid landrövaren, och det finns ingen pirat till sjöss."
 
-#: src/routes/Game.tsx:6571
+#: src/routes/Game.tsx:6573
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "Bud"
 
 #: src/routes/Game.tsx:3667
-#: src/routes/Game.tsx:5997
+#: src/routes/Game.tsx:5999
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "Erbjud remi"
 
-#: src/routes/Game.tsx:5975
+#: src/routes/Game.tsx:5977
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "Erbjuda remi?"
@@ -9134,7 +9133,7 @@ msgid "fish.hint.steal"
 msgstr "Ett slumpmässigt kort, från en spelare du utser."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8402
+#: src/routes/Game.tsx:8407
 msgid "raiders.steal.rule"
 msgstr "Ett slumpmässigt kort. Inget flyttas och ingen bricka blockeras: det här scenariot har ingen rövare."
 
@@ -9220,7 +9219,7 @@ msgstr "Bara någon som satt vid ett bord kan släppa dess frö, så kontrollen 
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Bara kustremsan är någonsin i fara. Borgen, öknen och (tillsammans med Fiskare) sjön har inget enskilt tal och kan aldrig erövras, och det kan inte heller någon inlandsbricka."
 
-#: src/routes/Lobby.tsx:1362
+#: src/routes/Lobby.tsx:1366
 msgid "Only the host can change settings."
 msgstr "Bara värden kan ändra inställningar."
 
@@ -9249,7 +9248,7 @@ msgstr "Öppna Discord"
 msgid "Open Ko-fi"
 msgstr "Öppna Ko-fi"
 
-#: src/routes/Lobby.tsx:1149
+#: src/routes/Lobby.tsx:1153
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "Ledig plats"
@@ -9345,12 +9344,12 @@ msgstr "Översikt"
 msgid "cosmetic.pieces.pagoda"
 msgstr "Pagodset"
 
-#: src/routes/MapBuilder.tsx:783
-#: src/routes/MapBuilder.tsx:917
+#: src/routes/MapBuilder.tsx:781
+#: src/routes/MapBuilder.tsx:915
 msgid "Paint at least 3 land tiles"
 msgstr "Måla minst 3 landbrickor"
 
-#: src/routes/MapBuilder.tsx:458
+#: src/routes/MapBuilder.tsx:459
 msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
 msgstr "Måla resurser och siffror eller dra för att byta plats. Manuella ändringar kan påverka kartans balans."
 
@@ -9399,13 +9398,13 @@ msgid "fish.panel.passBoot"
 msgstr "Skicka vidare den gamla stöveln"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8289
+#: src/routes/Game.tsx:8294
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "Skicka vidare den gamla stöveln"
 
-#: src/routes/Lobby.tsx:1329
-#: src/routes/MapBuilder.tsx:998
+#: src/routes/Lobby.tsx:1333
+#: src/routes/MapBuilder.tsx:996
 msgid "Paste a map code"
 msgstr "Klistra in en kartkod"
 
@@ -9434,12 +9433,12 @@ msgid "rivers.pillage.rule"
 msgstr "Betala {PILLAGE_BUYOUT_COINS} mynt så står staden kvar. Eller ge upp en: tryck på en av dina städer på spelplanen, så blir den en bosättning igen (1 poäng)."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8709
+#: src/routes/Game.tsx:8714
 msgid "raiders.prompt.payFish"
 msgstr "Betala med två fiskar i stället"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8712
 msgid "raiders.prompt.payGrain"
 msgstr "Betala med vete i stället"
 
@@ -9501,7 +9500,7 @@ msgstr "Välj en sida på varje tärning."
 msgid "error.NAME_REQUIRED"
 msgstr "Välj ett namn."
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9825
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "Välj en spelare som ligger före dig i offentliga segerpoäng; du får se handen och ta 2 kort."
 
@@ -9510,11 +9509,11 @@ msgstr "Välj en spelare som ligger före dig i offentliga segerpoäng; du får 
 msgid "error.SLOT_REQUIRED"
 msgstr "Välj en plats först."
 
-#: src/routes/Lobby.tsx:1203
+#: src/routes/Lobby.tsx:1207
 msgid "Pick a standard map"
 msgstr "Välj en standardkarta"
 
-#: src/routes/Lobby.tsx:1201
+#: src/routes/Lobby.tsx:1205
 msgid "Pick an Islands map"
 msgstr "Välj en Öar-karta"
 
@@ -9547,7 +9546,7 @@ msgstr "Pjäsuppsättningar"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1714
+#: src/routes/Lobby.tsx:1718
 msgid "Pirate"
 msgstr "Pirat"
 
@@ -9568,7 +9567,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "Pirat"
 
-#: src/routes/Game.tsx:5816
+#: src/routes/Game.tsx:5818
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "Pirat"
@@ -9583,7 +9582,7 @@ msgid "Pirate lairs"
 msgstr "Piratnästen"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8133
+#: src/routes/Game.tsx:8138
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "Placera"
@@ -9670,7 +9669,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "Placera köpmannen på en resursproducerande bricka intill en av dina byggnader: värd 1 SP så länge du har den, och du byter den brickans resurs med banken till 2:1. Guld-, öken- och sjöbrickor producerar ingen resurs, så där går den inte att placera."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8671
+#: src/routes/Game.tsx:8676
 msgid "raiders.prompt.path"
 msgstr "Placera plundraren på en markerad kant av dess bricka."
 
@@ -9688,7 +9687,7 @@ msgstr "Placera vägen och skeppet"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "Placera ditt skepp, med dess nybyggare, bredvid din hamnbosättning"
 
-#: src/routes/Game.tsx:5830
+#: src/routes/Game.tsx:5832
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "Placera:"
@@ -9723,8 +9722,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "Spela"
 
-#: src/routes/Game.tsx:7677
-#: src/routes/Game.tsx:7793
+#: src/routes/Game.tsx:7682
+#: src/routes/Game.tsx:7798
 msgctxt "play this card now"
 msgid "Play"
 msgstr "Spela"
@@ -9745,7 +9744,7 @@ msgstr "Spela {0} här"
 msgid "Play | Costanio"
 msgstr "Spela | Costanio"
 
-#: src/routes/Game.tsx:9359
+#: src/routes/Game.tsx:9364
 msgid "Play a card instead"
 msgstr "Spela ett kort i stället"
 
@@ -9753,7 +9752,7 @@ msgstr "Spela ett kort i stället"
 msgid "Play a Swift Journey"
 msgstr "Spela en Snabb resa"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1554
 msgid "Play in seating order"
 msgstr "Spela i sittordning"
 
@@ -9761,7 +9760,7 @@ msgstr "Spela i sittordning"
 msgid "Play the replay"
 msgstr "Spela upp reprisen"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Play this map"
 msgstr "Spela den här kartan"
 
@@ -9813,7 +9812,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "Spelare"
 
-#: src/routes/Lobby.tsx:1609
+#: src/routes/Lobby.tsx:1613
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "Spelare som fortfarande har sin startpoäng (2 poäng, eller 3 där du börjar med en stad) kan inte bestjälas"
 
@@ -9845,7 +9844,7 @@ msgstr "Logga in igen."
 msgid "error.UNAUTHENTICATED"
 msgstr "Logga in."
 
-#: src/routes/Lobby.tsx:1667
+#: src/routes/Lobby.tsx:1671
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "Poäng för en spelares första bosättning på varje ö som spelaren når efter uppställningen. 0 stänger av upptäcktspoängen."
 
@@ -9925,7 +9924,7 @@ msgctxt "fullscreen board preview heading"
 msgid "Preview"
 msgstr "Förhandsvisning"
 
-#: src/routes/MapBuilder.tsx:841
+#: src/routes/MapBuilder.tsx:839
 msgid "Preview in 3D"
 msgstr "Förhandsvisa i 3D"
 
@@ -9944,7 +9943,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "Fångar"
 
-#: src/routes/Game.tsx:7109
+#: src/routes/Game.tsx:7114
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "Fångar: {myPrisoners}. Två är värda en poäng; en är inget värd."
 
@@ -9953,7 +9952,7 @@ msgctxt "post-game stats row: raiders captured"
 msgid "Prisoners taken"
 msgstr "Tagna fångar"
 
-#: src/components/SiteFooter.tsx:53
+#: src/components/SiteFooter.tsx:52
 msgctxt "footer link to the Privacy Policy"
 msgid "Privacy"
 msgstr "Integritet"
@@ -9966,8 +9965,8 @@ msgstr "Integritetspolicy"
 msgid "Privacy Policy | Costanio"
 msgstr "Integritetspolicy | Costanio"
 
-#: src/routes/Lobby.tsx:927
-#: src/routes/Lobby.tsx:944
+#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:946
 msgctxt "table privacy"
 msgid "Private"
 msgstr "Privat"
@@ -10068,8 +10067,8 @@ msgstr "Protanopi / protanomali (den andra röd-gröna typen)"
 msgid "Provisional rating"
 msgstr "Preliminär rating"
 
-#: src/routes/Lobby.tsx:929
-#: src/routes/Lobby.tsx:946
+#: src/routes/Lobby.tsx:931
+#: src/routes/Lobby.tsx:948
 msgctxt "table privacy"
 msgid "Public"
 msgstr "Offentligt"
@@ -10181,8 +10180,8 @@ msgid "Quarry"
 msgstr "Stenbrott"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1305
-#: src/routes/MapBuilder.tsx:1031
+#: src/routes/Lobby.tsx:1309
+#: src/routes/MapBuilder.tsx:1029
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
 msgstr ""
@@ -10221,7 +10220,7 @@ msgstr "Plundrare tillsammans med resten"
 msgid "Raiders and riders: two different figures"
 msgstr "Plundrare och ryttare: två olika figurer"
 
-#: src/components/lobby/ExpansionShelf.tsx:39
+#: src/components/lobby/ExpansionShelf.tsx:40
 #: src/routes/HowToPlay.tsx:5295
 msgid "Raiders land on the coast every time anybody builds. No robber, and no development deck: you answer with riders, and defending is a joint effort."
 msgstr "Plundrare landstiger på kusten varje gång någon bygger. Ingen rövare och ingen utvecklingslek: du svarar med ryttare, och försvaret är ett gemensamt arbete."
@@ -10249,7 +10248,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "slumpmässig"
 
-#: src/routes/Lobby.tsx:1593
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Random"
 msgstr "Slumpmässig"
@@ -10259,12 +10258,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "Slumpmässig"
 
-#: src/routes/Lobby.tsx:1569
+#: src/routes/Lobby.tsx:1573
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "Slumpmässig"
 
-#: src/routes/Lobby.tsx:1540
+#: src/routes/Lobby.tsx:1544
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "Slumpmässig"
@@ -10326,29 +10325,29 @@ msgstr "Det lönar sig att nå över vattnet: den <0>första bosättning en spel
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "Läs <0>Målet</0> och <1>Din tur</1> på fliken Grundspel så kan du nog för att spela. Allt annat finns här för när spelet gör något du vill ha förklarat."
 
-#: src/routes/Lobby.tsx:1076
+#: src/routes/Lobby.tsx:1080
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "Ansluten"
 
-#: src/routes/Lobby.tsx:1085
+#: src/routes/Lobby.tsx:1089
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "Klar"
 
-#: src/routes/Lobby.tsx:1757
+#: src/routes/Lobby.tsx:1761
 msgid "recommended: {recBarbDist}"
 msgstr "rekommenderat: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1517
+#: src/routes/Lobby.tsx:1521
 msgid "recommended: {recDiscard}"
 msgstr "rekommenderat: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1400
+#: src/routes/Lobby.tsx:1404
 msgid "recommended: {recMapName}"
 msgstr "rekommenderat: {recMapName}"
 
-#: src/routes/Lobby.tsx:1492
+#: src/routes/Lobby.tsx:1496
 msgid "recommended: {recVP}"
 msgstr "rekommenderat: {recVP}"
 
@@ -10374,7 +10373,7 @@ msgstr "Rött glitter"
 msgid "Red-weak"
 msgstr "Rödsvag"
 
-#: src/routes/MapBuilder.tsx:780
+#: src/routes/MapBuilder.tsx:778
 msgid "Redo"
 msgstr "Gör om"
 
@@ -10391,13 +10390,13 @@ msgstr "Avslå"
 msgid "Rejoin"
 msgstr "Återanslut"
 
-#: src/routes/Game.tsx:5788
-#: src/routes/Game.tsx:6214
+#: src/routes/Game.tsx:5790
+#: src/routes/Game.tsx:6216
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "Återanslut"
 
-#: src/routes/Lobby.tsx:108
+#: src/routes/Lobby.tsx:109
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "Lugnt"
@@ -10406,7 +10405,7 @@ msgstr "Lugnt"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "Lugnt 120 s, Normal 60 s eller Blitz 30 s. Varje annan klocka skalas för att rymmas inom den."
 
-#: src/routes/Game.tsx:9108
+#: src/routes/Game.tsx:9113
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "Flytta"
@@ -10415,11 +10414,11 @@ msgstr "Flytta"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "Att flytta ett skepp <0>kan</0> göra det värre, eftersom titeln räknas om vid varje skeppsbygge och varje skeppsflytt."
 
-#: src/routes/Game.tsx:9694
+#: src/routes/Game.tsx:9699
 msgid "Rematch"
 msgstr "Returmatch"
 
-#: src/routes/Game.tsx:9105
+#: src/routes/Game.tsx:9110
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "Ta bort"
@@ -10443,8 +10442,8 @@ msgstr "Ta bort ett får"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "Ta bort valfri väg med öppen ände; om det är din egen får du bygga om den någon annanstans."
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove bot"
 msgstr "Ta bort bot"
 
@@ -10469,8 +10468,8 @@ msgstr "Ta bort malm"
 msgid "card.remove.paper"
 msgstr "Ta bort papper"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove player"
 msgstr "Ta bort spelare"
 
@@ -10489,29 +10488,29 @@ msgstr "Ta bort vete"
 msgid "card.remove.wood"
 msgstr "Ta bort trä"
 
-#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:221
 msgid "Replace"
 msgstr "Ersätt"
 
-#: src/routes/MapBuilder.tsx:523
+#: src/routes/MapBuilder.tsx:524
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "Ersätt"
 
-#: src/routes/Game.tsx:8011
+#: src/routes/Game.tsx:8016
 msgid "Replace a cargo ship"
 msgstr "Ersätt ett lastskepp"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8043
+#: src/routes/Game.tsx:8048
 msgid "Replace ship {0}"
 msgstr "Ersätt skepp {0}"
 
-#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:219
 msgid "Replace this map?"
 msgstr "Ersätta kartan?"
 
-#: src/routes/Game.tsx:9235
+#: src/routes/Game.tsx:9240
 msgid "Replacement knight strength"
 msgstr "Ersättningsriddarens styrka"
 
@@ -10546,12 +10545,12 @@ msgid "Report a translation problem on Discord"
 msgstr "Rapportera ett översättningsfel på Discord"
 
 #: src/routes/Game.tsx:5425
-#: src/routes/Lobby.tsx:1873
+#: src/routes/Lobby.tsx:1861
 msgid "Report message"
 msgstr "Anmäl meddelande"
 
-#: src/routes/Game.tsx:5429
-#: src/routes/Lobby.tsx:1877
+#: src/routes/Game.tsx:5431
+#: src/routes/Lobby.tsx:1867
 msgid "Report submitted"
 msgstr "Anmälan skickad"
 
@@ -10559,7 +10558,7 @@ msgstr "Anmälan skickad"
 msgid "Request"
 msgstr "Begär"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6364
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "Begär"
@@ -10604,7 +10603,7 @@ msgstr "Begär vete"
 msgid "card.request.wood"
 msgstr "Begär trä"
 
-#: src/routes/Game.tsx:9455
+#: src/routes/Game.tsx:9460
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Återställ"
@@ -10618,7 +10617,7 @@ msgstr "Återställ standardkartan"
 msgid "Reset to lobby"
 msgstr "Återställ till lobbyn"
 
-#: src/routes/Game.tsx:9442
+#: src/routes/Game.tsx:9447
 msgid "Reset to lobby?"
 msgstr "Återställa till lobbyn?"
 
@@ -10629,8 +10628,8 @@ msgstr "Återställa till lobbyn?"
 msgid "Reset view"
 msgstr "Återställ vyn"
 
-#: src/routes/Game.tsx:5920
-#: src/routes/Game.tsx:5921
+#: src/routes/Game.tsx:5922
+#: src/routes/Game.tsx:5923
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "Återställ vyn"
@@ -10674,14 +10673,14 @@ msgstr "Resurser och handelsvaror tillsammans, det som en sjua räknar."
 msgid "Result"
 msgstr "Resultat"
 
-#: src/routes/Game.tsx:5777
+#: src/routes/Game.tsx:5779
 msgid "Results"
 msgstr "Resultat"
 
 #: src/components/StoreShelves.tsx:843
 #: src/routes/Leaderboard.tsx:129
-#: src/routes/MapBuilder.tsx:793
-#: src/routes/MapBuilder.tsx:804
+#: src/routes/MapBuilder.tsx:791
+#: src/routes/MapBuilder.tsx:802
 #: src/routes/Play.tsx:372
 msgid "Retry"
 msgstr "Försök igen"
@@ -10729,7 +10728,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "Ryttare"
 
-#: src/routes/Game.tsx:7092
+#: src/routes/Game.tsx:7097
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "Ryttare"
@@ -10757,7 +10756,7 @@ msgctxt "scenario name"
 msgid "Rivers"
 msgstr "Floder"
 
-#: src/components/lobby/ExpansionShelf.tsx:38
+#: src/components/lobby/ExpansionShelf.tsx:39
 msgid "Rivers only a bridge may cross, and coins for building along the water."
 msgstr "Floder som bara en bro får korsa, och mynt för att bygga längs vattnet."
 
@@ -10766,8 +10765,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "väg"
 
-#: src/routes/Game.tsx:5836
-#: src/routes/Game.tsx:6784
+#: src/routes/Game.tsx:5838
+#: src/routes/Game.tsx:6789
 #: src/routes/HowToPlay.tsx:900
 #: src/routes/HowToPlay.tsx:3844
 msgctxt "a road piece"
@@ -10826,7 +10825,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "Rövare"
 
-#: src/routes/Game.tsx:5811
+#: src/routes/Game.tsx:5813
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "Rövare"
@@ -10950,7 +10949,7 @@ msgstr "Segla hit"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "Segla till någon av Rådsbrickans två ankarplatser för att leverera."
 
-#: src/routes/Game.tsx:7219
+#: src/routes/Game.tsx:7224
 msgid "Sail, explore, deliver"
 msgstr "Segla, utforska, leverera"
 
@@ -10976,7 +10975,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr ""
 
-#: src/routes/Lobby.tsx:2051
+#: src/routes/Lobby.tsx:2041
 msgid "Save"
 msgstr "Spara"
 
@@ -10985,20 +10984,20 @@ msgctxt "save the display name typed beside this button"
 msgid "Save"
 msgstr "Spara"
 
-#: src/routes/MapBuilder.tsx:961
+#: src/routes/MapBuilder.tsx:959
 msgctxt "save the map to your library"
 msgid "Save"
 msgstr "Spara"
 
-#: src/routes/MapBuilder.tsx:596
+#: src/routes/MapBuilder.tsx:597
 msgid "Save failed"
 msgstr "Sparandet misslyckades"
 
-#: src/routes/Lobby.tsx:1291
+#: src/routes/Lobby.tsx:1295
 msgid "Saved maps"
 msgstr "Sparade kartor"
 
-#: src/routes/MapBuilder.tsx:593
+#: src/routes/MapBuilder.tsx:594
 msgid "Saved to your library."
 msgstr "Sparad i ditt bibliotek."
 
@@ -11007,7 +11006,7 @@ msgstr "Sparad i ditt bibliotek."
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "Sparar många kartor. Vänta ett ögonblick."
 
-#: src/routes/Lobby.tsx:1840
+#: src/routes/Lobby.tsx:1828
 msgid "Say hi to your table…"
 msgstr "Säg hej till ditt bord…"
 
@@ -11015,8 +11014,8 @@ msgstr "Säg hej till ditt bord…"
 msgid "Say something to the table…"
 msgstr "Säg något till bordet…"
 
-#: src/routes/Game.tsx:10667
-#: src/routes/Lobby.tsx:2200
+#: src/routes/Game.tsx:10672
+#: src/routes/Lobby.tsx:2190
 msgid "Say something…"
 msgstr "Säg något…"
 
@@ -11029,7 +11028,7 @@ msgstr "Scenariovarianter"
 msgid "module.tab"
 msgstr "Scenarier"
 
-#: src/components/lobby/ExpansionShelf.tsx:48
+#: src/components/lobby/ExpansionShelf.tsx:49
 msgid "Scenarios"
 msgstr "Scenarier"
 
@@ -11134,11 +11133,11 @@ msgstr "Platsfärg"
 msgid "Seat colors"
 msgstr "Platsfärger"
 
-#: src/routes/Lobby.tsx:2012
+#: src/routes/Lobby.tsx:2002
 msgid "Seat cosmetics"
 msgstr "Platskosmetik"
 
-#: src/routes/Lobby.tsx:1545
+#: src/routes/Lobby.tsx:1549
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "Sittordning"
@@ -11187,7 +11186,7 @@ msgstr "Sälj 3 för 1 guld"
 msgid "rivers.coins.goods.title"
 msgstr "Sälj en handelsvara för ett mynt"
 
-#: src/routes/Game.tsx:7342
+#: src/routes/Game.tsx:7347
 msgid "Sell for coins, or buy with them"
 msgstr "Sälj för mynt, eller köp med dem"
 
@@ -11196,7 +11195,7 @@ msgstr "Sälj för mynt, eller köp med dem"
 msgid "raiders.gold.sellFor"
 msgstr "Sälj likadana resurser för 1 guld"
 
-#: src/routes/Game.tsx:7345
+#: src/routes/Game.tsx:7350
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "Sälj resurser för mynt, eller köp en resurs med mynt"
 
@@ -11221,8 +11220,8 @@ msgstr "Att sälja till banken ger guld till den kurs dina hamnar ger dig: norma
 msgid "Send"
 msgstr "Skicka"
 
-#: src/routes/Game.tsx:10672
-#: src/routes/Lobby.tsx:2205
+#: src/routes/Game.tsx:10677
+#: src/routes/Lobby.tsx:2195
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "Skicka"
@@ -11279,7 +11278,7 @@ msgstr "Att ställa upp spelplanen"
 msgid "Settings"
 msgstr "Inställningar"
 
-#: src/routes/Lobby.tsx:1360
+#: src/routes/Lobby.tsx:1364
 msgid "Settings update live."
 msgstr "Inställningar uppdateras direkt."
 
@@ -11289,7 +11288,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "Bosättning"
 
-#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6813
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "Bosättning"
@@ -11391,7 +11390,7 @@ msgctxt "map builder tool mode"
 msgid "shape"
 msgstr "form"
 
-#: src/routes/MapBuilder.tsx:980
+#: src/routes/MapBuilder.tsx:978
 msgctxt "map builder panel heading"
 msgid "Share a code"
 msgstr "Dela en kod"
@@ -11429,9 +11428,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "skepp"
 
-#: src/routes/Game.tsx:5841
-#: src/routes/Game.tsx:6848
-#: src/routes/Game.tsx:6850
+#: src/routes/Game.tsx:5843
+#: src/routes/Game.tsx:6853
+#: src/routes/Game.tsx:6855
 #: src/routes/HowToPlay.tsx:1348
 #: src/routes/HowToPlay.tsx:3870
 msgctxt "a ship piece"
@@ -11445,7 +11444,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "Skepp"
 
-#: src/routes/Game.tsx:6847
+#: src/routes/Game.tsx:6852
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "Skepp ({left})"
@@ -11495,7 +11494,7 @@ msgstr "Skepp seglar på havet, guldbrickor betalar ditt val, och piraten stryke
 msgid "Ships settle new land"
 msgstr "Skepp bosätter nytt land"
 
-#: src/components/lobby/ExpansionShelf.tsx:34
+#: src/components/lobby/ExpansionShelf.tsx:35
 msgid "Ships, sea routes, and bonus points for settling new islands. Needs a map with sea."
 msgstr "Skepp, sjövägar och bonuspoäng för att bosätta nya öar. Kräver en karta med hav."
 
@@ -11524,24 +11523,24 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "Visa banken"
 
-#: src/routes/Lobby.tsx:1630
+#: src/routes/Lobby.tsx:1634
 msgid "Show bank supply"
 msgstr "Visa bankens förråd"
 
-#: src/routes/Lobby.tsx:1771
+#: src/routes/Lobby.tsx:1775
 msgid "Show city improvements"
 msgstr "Visa stadsförbättringar"
 
-#: src/routes/Lobby.tsx:969
-#: src/routes/Lobby.tsx:974
+#: src/routes/Lobby.tsx:971
+#: src/routes/Lobby.tsx:976
 msgid "Show code"
 msgstr "Visa koden"
 
-#: src/routes/Lobby.tsx:1772
+#: src/routes/Lobby.tsx:1776
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "Visa varje spelares nivåer i Handel / Politik / Vetenskap på deras kort i spelarlisten. Stäng av för att hålla kapplöpningen till varje metropol för er själva."
 
-#: src/routes/Lobby.tsx:1634
+#: src/routes/Lobby.tsx:1638
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "Visa hur mycket av varje resurs banken har kvar. Stäng av för ett svårare spel där spelarna håller reda på banken själva."
 
@@ -11563,7 +11562,7 @@ msgstr "Visa mer om varje spelare"
 msgid "Showing the last available rankings."
 msgstr "Den senast tillgängliga topplistan visas."
 
-#: src/routes/Lobby.tsx:1542
+#: src/routes/Lobby.tsx:1546
 msgid "Shuffle turn order at start"
 msgstr "Blanda turordningen vid start"
 
@@ -11608,13 +11607,13 @@ msgstr "En korsning som en gång ligger mellan två kameler <0>förblir så</0>,
 msgid "Six figures, and how they march"
 msgstr "Sex figurer, och hur de marscherar"
 
-#: src/routes/Game.tsx:10129
+#: src/routes/Game.tsx:10134
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "Hoppa över"
 
 #: src/routes/HowToPlay.tsx:4340
-#: src/routes/Lobby.tsx:1731
+#: src/routes/Lobby.tsx:1735
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "Hoppa över första anfallet"
@@ -11720,7 +11719,7 @@ msgstr "Ljudeffekter"
 msgid "Special cards"
 msgstr "Specialkort"
 
-#: src/routes/Lobby.tsx:895
+#: src/routes/Lobby.tsx:897
 msgid "Spectate"
 msgstr "Titta på"
 
@@ -11760,15 +11759,15 @@ msgid "Spend fish on a road here"
 msgstr "Spendera fisk på en väg här"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7296
-#: src/routes/Game.tsx:7306
+#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7311
 msgid "Spend fish: {0}"
 msgstr "Spendera fisk: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7298
-#: src/routes/Game.tsx:7307
+#: src/routes/Game.tsx:7303
+#: src/routes/Game.tsx:7312
 msgid "Spend fish: {0} to {1}"
 msgstr "Spendera fisk: {0} till {1}"
 
@@ -11777,7 +11776,7 @@ msgstr "Spendera fisk: {0} till {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "Spendera guld"
 
-#: src/routes/Game.tsx:7080
+#: src/routes/Game.tsx:7085
 msgid "Spend gold: 2 for a resource"
 msgstr "Spendera guld: 2 för en resurs"
 
@@ -11831,7 +11830,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "Spion"
 
-#: src/routes/Game.tsx:8961
+#: src/routes/Game.tsx:8966
 msgid "Spy: take a card from {who}"
 msgstr "Spion: ta ett kort från {who}"
 
@@ -11845,16 +11844,16 @@ msgstr "Personal"
 msgid "Stands on a {rate} harbour"
 msgstr "Står vid en {rate}-hamn"
 
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1899
 msgid "Start game"
 msgstr "Starta spelet"
 
-#: src/routes/MapBuilder.tsx:539
+#: src/routes/MapBuilder.tsx:540
 msgctxt "confirm clearing the map builder"
 msgid "Start over"
 msgstr "Börja om"
 
-#: src/routes/MapBuilder.tsx:537
+#: src/routes/MapBuilder.tsx:538
 msgid "Start over?"
 msgstr "Börja om?"
 
@@ -11891,11 +11890,11 @@ msgstr "Att starta ett spel mot bara botar är en understödjarförmån."
 msgid "Starting game…"
 msgstr "Startar spelet…"
 
-#: src/routes/Lobby.tsx:1679
+#: src/routes/Lobby.tsx:1683
 msgid "Starting island"
 msgstr "Startö"
 
-#: src/routes/Game.tsx:9680
+#: src/routes/Game.tsx:9685
 msgid "Starting rematch…"
 msgstr "Startar returmatchen…"
 
@@ -11904,7 +11903,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "Mått"
 
-#: src/routes/Game.tsx:5955
+#: src/routes/Game.tsx:5957
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "Stanna"
@@ -11930,13 +11929,13 @@ msgid "Steal a card from {who}"
 msgstr "Stjäl ett kort från {who}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8255
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "Stjäl ett kort: välj en motståndare"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8394
+#: src/routes/Game.tsx:8399
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "Stjäl ett kort: välj en motståndare"
@@ -11953,7 +11952,7 @@ msgstr "Ett drag bakåt"
 msgid "Step forward one move"
 msgstr "Ett drag framåt"
 
-#: src/routes/Lobby.tsx:1079
+#: src/routes/Lobby.tsx:1083
 msgid "Still connecting to the table"
 msgstr "Ansluter fortfarande till bordet"
 
@@ -11990,7 +11989,7 @@ msgstr "Direkt från högen överst."
 msgid "Strength {level} of 3"
 msgstr "Styrka {level} av 3"
 
-#: src/routes/Game.tsx:9250
+#: src/routes/Game.tsx:9255
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "Styrka {n}"
@@ -12030,7 +12029,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "Stöd"
 
-#: src/routes/Lobby.tsx:2165
+#: src/routes/Lobby.tsx:2155
 msgid "Support →"
 msgstr "Stöd →"
 
@@ -12072,11 +12071,11 @@ msgid "Supporting is set up on the website."
 msgstr "Understöd ställs in på webbplatsen."
 
 #: src/routes/Game.tsx:3689
-#: src/routes/Game.tsx:6030
+#: src/routes/Game.tsx:6032
 msgid "Surrender"
 msgstr "Ge upp"
 
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:6011
 msgid "Surrender?"
 msgstr "Ge upp?"
 
@@ -12133,15 +12132,15 @@ msgid "Swift Rider"
 msgstr "Snabb ryttare"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8675
+#: src/routes/Game.tsx:8680
 msgid "raiders.prompt.swift"
 msgstr "Snabb ryttare: du får placera en av dina ryttare på valfri ledig kant på spelplanen."
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch back to a base map?"
 msgstr "Byta tillbaka till en grundkarta?"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch to an islands map?"
 msgstr "Byta till en Öar-karta?"
 
@@ -12155,7 +12154,7 @@ msgstr "Byt till mörkt läge"
 msgid "Switch to light mode"
 msgstr "Byt till ljust läge"
 
-#: src/routes/MapBuilder.tsx:903
+#: src/routes/MapBuilder.tsx:901
 msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
 msgstr "Om du ändrar läget Öar ersätts brädet. Välj övriga regler i lobbyn."
 
@@ -12172,9 +12171,9 @@ msgid "System"
 msgstr ""
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5599
-#: src/routes/Game.tsx:5888
-#: src/routes/Lobby.tsx:1835
+#: src/routes/Game.tsx:5601
+#: src/routes/Game.tsx:5890
+#: src/routes/Lobby.tsx:1819
 msgid "Table chat"
 msgstr "Bordschatt"
 
@@ -12187,19 +12186,19 @@ msgstr "Bordets gräns:"
 msgid "Table settings"
 msgstr "Bordsinställningar"
 
-#: src/routes/Game.tsx:10323
+#: src/routes/Game.tsx:10328
 msgid "Take {total}/{count}"
 msgstr "Ta {total}/{count}"
 
-#: src/routes/Game.tsx:9982
+#: src/routes/Game.tsx:9987
 msgid "Take {total}/{need}"
 msgstr "Ta {total}/{need}"
 
-#: src/routes/Game.tsx:10590
+#: src/routes/Game.tsx:10595
 msgid "Take {total}/2"
 msgstr "Ta {total}/2"
 
-#: src/routes/Game.tsx:10207
+#: src/routes/Game.tsx:10212
 msgid "Take 1"
 msgstr "Ta 1"
 
@@ -12271,12 +12270,12 @@ msgid "fish.spend.takeResource"
 msgstr "Ta en resurs från banken"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8210
+#: src/routes/Game.tsx:8215
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "Ta en resurs från banken"
 
-#: src/routes/Lobby.tsx:900
+#: src/routes/Lobby.tsx:902
 msgid "Take a seat"
 msgstr "Ta en plats"
 
@@ -12319,12 +12318,12 @@ msgstr "Ta allt tegel i spel"
 msgid "card.takeEvery.sheep"
 msgstr "Ta alla får i spel"
 
-#: src/routes/Game.tsx:8949
+#: src/routes/Game.tsx:8954
 msgid "Take nothing"
 msgstr "Ta ingenting"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8446
+#: src/routes/Game.tsx:8451
 msgid "raiders.steal.skip"
 msgstr "Ta ingenting"
 
@@ -12421,7 +12420,7 @@ msgid "Takes tools"
 msgstr "Tar emot verktyg"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8781
+#: src/routes/Game.tsx:8786
 msgid "fish.prompt.bridge"
 msgstr "Tryck på en broplats för att bygga en bro där för 6 fiskar. Du får fortfarande brons mynt."
 
@@ -12429,22 +12428,22 @@ msgstr "Tryck på en broplats för att bygga en bro där för 6 fiskar. Du får 
 msgid "tap a hex to move the robber to"
 msgstr "tryck på en bricka att flytta rövaren till"
 
-#: src/routes/Game.tsx:9144
+#: src/routes/Game.tsx:9149
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "Tryck på en landbricka för att flytta rövaren, välj sedan vem du bestjäl"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8547
+#: src/routes/Game.tsx:8552
 msgid "explorers.prompt.sail"
 msgstr "Tryck på en upplyst kant för att segla ett steg. Skeppet förblir valt tills det har slut på förflyttning eller upptäcker en bricka."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8592
+#: src/routes/Game.tsx:8597
 msgid "wagons.prompt.drive"
 msgstr "Tryck på en upplyst korsning för att köra dit. Förflyttning kvar: {wagonMpLeft}."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8566
 msgid "explorers.prompt.found"
 msgstr "Tryck på en upplyst korsning för att landsätta nybyggaren där."
 
@@ -12456,7 +12455,7 @@ msgstr "Tryck på en spelare för att göra affären"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "tryck på en resursproducerande bricka intill en av dina byggnader"
 
-#: src/routes/Game.tsx:9142
+#: src/routes/Game.tsx:9147
 msgid "Tap a sea hex to move the pirate"
 msgstr "Tryck på en havsbricka för att flytta piraten"
 
@@ -12486,46 +12485,46 @@ msgstr "Tryck på vad som helst för att se vad det gör"
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "tryck på en av dina bosättningar för att uppgradera den för 2 malm och 1 vete"
 
-#: src/routes/Game.tsx:9175
+#: src/routes/Game.tsx:9180
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "Tryck på staden som ska muras. En mur rymmer två extra kort och tar den första barbarträffen"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8565
+#: src/routes/Game.tsx:8570
 msgid "explorers.prompt.landCrew"
 msgstr "Tryck på den upplysta korsningen för att sätta en besättning i land."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8569
+#: src/routes/Game.tsx:8574
 msgid "explorers.prompt.takeCrew"
 msgstr "Tryck på den upplysta korsningen för att ta en besättning ombord igen."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8573
+#: src/routes/Game.tsx:8578
 msgid "explorers.prompt.loadHaul"
 msgstr "Tryck på den upplysta korsningen för att ta fiskfångsten ombord."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8694
+#: src/routes/Game.tsx:8699
 msgid "raiders.prompt.riderMove"
 msgstr "Tryck där ryttaren ska sluta. Kanterna bortom den tredje kostar ett vete, och vetet betalas för just den ryttaren."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8689
+#: src/routes/Game.tsx:8694
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "Tryck där ryttaren ska sluta. Kanterna bortom den tredje kostar två fiskar, betalda för just den ryttaren i hela brickor: en 3-fiskbricka används hel."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8793
+#: src/routes/Game.tsx:8798
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "Tryck där vägen eller skeppet ska ligga. Bygget kostar 5 fiskar."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8797
+#: src/routes/Game.tsx:8802
 msgid "fish.prompt.freeRoad.placed"
 msgstr "Tryck där vägen ska ligga. Den byggs där för 5 fiskar."
 
-#: src/routes/Lobby.tsx:1479
+#: src/routes/Lobby.tsx:1483
 msgid "Target VP"
 msgstr "Mål-SP"
 
@@ -12541,7 +12540,7 @@ msgstr "Blågrön eld"
 msgid "cosmetic.decoration.sparkle_teal"
 msgstr "Blågrönt glitter"
 
-#: src/components/SiteFooter.tsx:50
+#: src/components/SiteFooter.tsx:49
 msgctxt "footer link to the Terms of Service"
 msgid "Terms"
 msgstr "Villkor"
@@ -12710,8 +12709,8 @@ msgstr "Det är allt deras vete"
 msgid "card.allTheirs.wood"
 msgstr "Det är allt deras trä"
 
-#: src/routes/Lobby.tsx:1347
-#: src/routes/MapBuilder.tsx:685
+#: src/routes/Lobby.tsx:1351
+#: src/routes/MapBuilder.tsx:683
 msgid "That isn't a valid map code."
 msgstr "Det är inte en giltig kartkod."
 
@@ -12838,7 +12837,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "Den sidan ligger på vår webbplats, så den bevisar mindre än den ser ut att göra. Samma kontroll är en enda fil utan beroenden, nedladdningsbar från den sidan, och du kan köra den själv mot din sparade spellogg."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8601
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.hex"
 msgstr "Den kanten gränsar till två brickor. Välj vilken av dem barbaren ansluter sig till."
 
@@ -12892,7 +12891,7 @@ msgstr "Den ryttaren har redan flyttat den här turen. Var och en av dina ryttar
 msgid "error.NO_OPEN_ROAD"
 msgstr "Den vägen har ingen öppen ände."
 
-#: src/routes/Game.tsx:8913
+#: src/routes/Game.tsx:8918
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "Det slaget gav dig ingenting, så din Akvedukt ger ett kort i stället."
 
@@ -13003,7 +13002,7 @@ msgstr "Den <0>andra</0> bosättningen betalar genast en resurs för varje angr�
 msgid "The 7-roll discard"
 msgstr "Kastet på en sjua"
 
-#: src/components/Root.tsx:94
+#: src/components/Root.tsx:97
 msgid "The Activity couldn't reach the server."
 msgstr "Aktiviteten kunde inte nå servern."
 
@@ -13062,7 +13061,7 @@ msgstr "Barbarerna kan bara skövla en stad som är din."
 msgid "The barbarians, and rolling a 7"
 msgstr "Barbarerna, och att slå en sjua"
 
-#: src/routes/Lobby.tsx:1732
+#: src/routes/Lobby.tsx:1736
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "Barbarernas första landstigning gör ingen skada: ingen stad jämnas med marken och ingen försvarare belönas."
 
@@ -13092,7 +13091,7 @@ msgstr "Spelplanen växer med antalet. Se Grundspel → Att ställa upp spelplan
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "Spelplanen är en hexagon av brickor, och den <0>växer med bordet</0>. Costanio rymmer 2 till 10 spelare, så den klassiska ön med 19 brickor är bara den lilla storleken."
 
-#: src/routes/Game.tsx:5657
+#: src/routes/Game.tsx:5659
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "Spelplanen kräver WebGL, som den här webbläsaren har stängt av eller inte stöder. Resten av bordet fungerar fortfarande, men du kommer inte att kunna se eller klicka på kartan."
 
@@ -13123,7 +13122,7 @@ msgstr "Kamelen anslöt till karavan {n}"
 msgid "The Caravans"
 msgstr "Karavanerna"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7053
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "Kortet vänds upp och verkställs direkt. Inget behålls."
 
@@ -13221,7 +13220,7 @@ msgstr "Hela paletten med 64 färger"
 msgid "log.gameDrawn"
 msgstr "Spelet slutade oavgjort"
 
-#: src/routes/Game.tsx:6012
+#: src/routes/Game.tsx:6014
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "Spelet slutar nu och din motståndare vinner. Det finns ingen påföljd för att ge upp ett spel du har bestämt är över."
 
@@ -13576,7 +13575,7 @@ msgstr "Turklockan mäter inaktivitet, inte turen"
 msgid "the turn timer"
 msgstr "turklockan"
 
-#: src/routes/Game.tsx:9363
+#: src/routes/Game.tsx:9368
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "Turklockan löser fortfarande det här åt dig om du inte gör något av det."
 
@@ -13598,7 +13597,7 @@ msgid "camel.place.what.tie"
 msgstr "Omröstningen blev oavgjord, så kamelen tillfaller dig för att du avslutar turen. Välj vilken karavan den ansluter till: en korsning mellan två valfria kameler är värd en poäng för den som har byggt på den."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8146
+#: src/routes/Game.tsx:8151
 msgid "camel.prompt.place.tie"
 msgstr "Omröstningen blev lika, så kamelen är din att placera eftersom du avslutade turen."
 
@@ -13616,7 +13615,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "Vagnen har flyttat klart den här turen."
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7266
+#: src/routes/Game.tsx:7271
 msgid "The wagon is at the top level."
 msgstr "Vagnen är på högsta nivån."
 
@@ -13727,11 +13726,11 @@ msgstr "De pausar ungefär en och en halv sekund mellan handlingar så att deras
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "De spelar grundspelet och Riddare ordentligt, och faller tillbaka på enklare spel för Öars skepp och scenariopjäser."
 
-#: src/routes/Game.tsx:5654
+#: src/routes/Game.tsx:5656
 msgid "This browser can't draw the board"
 msgstr "Den här webbläsaren kan inte rita spelplanen"
 
-#: src/routes/Game.tsx:7671
+#: src/routes/Game.tsx:7676
 msgid "This card is never played. It already counts toward your score."
 msgstr "Det här kortet spelas aldrig. Det räknas redan in i dina poäng."
 
@@ -13748,7 +13747,7 @@ msgstr "Det här valet går på tid. Om tiden tar slut placeras kamelen åt dig.
 msgid "This city already has a wall."
 msgstr "Den här staden har redan en mur."
 
-#: src/routes/MapBuilder.tsx:538
+#: src/routes/MapBuilder.tsx:539
 msgid "This clears the shape and everything painted on it."
 msgstr "Det här rensar formen och allt som är målat på den."
 
@@ -13760,7 +13759,7 @@ msgstr "Den här egna kartan är en enda sammanhängande landmassa utan hav, och
 msgid "This document is in English, the version that applies."
 msgstr "Dokumentet är på engelska, den version som gäller."
 
-#: src/routes/Game.tsx:9445
+#: src/routes/Game.tsx:9450
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "Det här avslutar spelet för alla och återställer bordet till lobbyn."
 
@@ -13871,7 +13870,7 @@ msgstr "Den här kartan har inte plats för så många spelare. Välj en större
 msgid "mapIssue.fallback"
 msgstr "Den här kartan har ett problem som byggaren inte kan beskriva än."
 
-#: src/routes/Lobby.tsx:1707
+#: src/routes/Lobby.tsx:1711
 msgid "This map has no main island, so any island is allowed"
 msgstr "Den här kartan har ingen huvudö, så valfri ö är tillåten"
 
@@ -13879,7 +13878,7 @@ msgstr "Den här kartan har ingen huvudö, så valfri ö är tillåten"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Den här kartan har bara en hamn, och Hamnmästaren kräver minst 2 hamnar för att dess kort ska kunna vinnas. Spelet startar inte. Välj en annan karta eller stäng av Hamnmästaren."
 
-#: src/routes/MapBuilder.tsx:481
+#: src/routes/MapBuilder.tsx:482
 msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
 msgstr "Vissa brickor är inte klara. När brädet skapas ersätts resurser, siffror och hamnar. Du kan ångra detta när du stängt förhandsvisningen."
 
@@ -13888,7 +13887,7 @@ msgstr "Vissa brickor är inte klara. När brädet skapas ersätts resurser, sif
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "Den här kartan behöver ett större fastland med produktiv terräng i inlandet för Plundrare."
 
-#: src/routes/Lobby.tsx:746
+#: src/routes/Lobby.tsx:748
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "Den här kartan har plats för högst {seatsN} spelare. Välj en större karta för fler platser."
 
@@ -13910,7 +13909,7 @@ msgstr "Den här sammanslagningsbegäran är ogiltig eller har gått ut."
 msgid "This page is not on the map"
 msgstr "Den här sidan finns inte på kartan"
 
-#: src/routes/MapBuilder.tsx:522
+#: src/routes/MapBuilder.tsx:523
 msgid "This replaces the board you have now."
 msgstr "Det här ersätter spelplanen du har nu."
 
@@ -14002,7 +14001,7 @@ msgstr "Tre varningar, och nästa är en permanent avstängning."
 msgid "log.barb.tied"
 msgstr "Lika starkast försvarare, var och en drar ett framstegskort: {players}"
 
-#: src/routes/Game.tsx:9295
+#: src/routes/Game.tsx:9300
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "Lika starkast försvarare: dra ett framstegskort ur en lek du väljer"
 
@@ -14102,11 +14101,11 @@ msgid "Timing"
 msgstr "Tidpunkt"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5615
+#: src/routes/Game.tsx:5617
 msgid "hud.targetWithBoot"
 msgstr "till {bootTargetVp} (den gamla stöveln)"
 
-#: src/routes/Game.tsx:5617
+#: src/routes/Game.tsx:5619
 msgid "to {targetVp}"
 msgstr "till {targetVp}"
 
@@ -14114,12 +14113,12 @@ msgstr "till {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "För att flytta ett, <0>tryck på skeppet</0> på spelplanen och välj Flytta skepp, och tryck sedan på en av de markerade havskanterna. Avbryt ställer tillbaka det där det var."
 
-#: src/routes/Game.tsx:6576
+#: src/routes/Game.tsx:6578
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "till den spelaren"
 
-#: src/routes/Game.tsx:6582
+#: src/routes/Game.tsx:6584
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "till bordet"
@@ -14371,7 +14370,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "Förräderi kan inte flytta plundrarna på det sättet. Det tar två från olika brickor och sätter dem på två andra, oerövrade kustbrickor."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8467
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.treason"
 msgstr "Förräderi är ditt att planera."
 
@@ -14383,7 +14382,7 @@ msgstr "Tritanopi / tritanomali (ovanlig)"
 msgid "Trouble reaching this table. Still trying…"
 msgstr "Problem att nå det här bordet. Försöker fortfarande…"
 
-#: src/components/Root.tsx:120
+#: src/components/Root.tsx:123
 msgid "Trying again…"
 msgstr "Försöker igen…"
 
@@ -14392,7 +14391,7 @@ msgstr "Försöker igen…"
 msgid "Turn {0}"
 msgstr "Tur {0}"
 
-#: src/routes/Lobby.tsx:1528
+#: src/routes/Lobby.tsx:1532
 msgid "Turn order"
 msgstr "Turordning"
 
@@ -14405,7 +14404,7 @@ msgstr "Turordning"
 msgid "Turn the sound on"
 msgstr "Slå på ljudet"
 
-#: src/routes/Lobby.tsx:1461
+#: src/routes/Lobby.tsx:1465
 msgid "Turn timer"
 msgstr "Turklocka"
 
@@ -14456,7 +14455,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "Två hamnar skulle lägga sina kajer på samma vattenbricka."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8497
+#: src/routes/Game.tsx:8502
 msgid "raiders.prompt.landing"
 msgstr "Två brickor har det talet och lika få plundrare, så du väljer vilken plundraren landstiger på."
 
@@ -14485,7 +14484,7 @@ msgid "camel.bid.coalition"
 msgstr "Två eller fler budgivare som anger samma placering slår ihop sina röster, och en majoritet mellan dem slår den största enskilda budgivaren. Det är därför man anger en."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8511
+#: src/routes/Game.tsx:8516
 msgid "explorers.prompt.pirateVictim"
 msgstr "Två spelare har skepp bredvid den brickan. Vem ska piraten råna?"
 
@@ -14523,7 +14522,7 @@ msgctxt "the toll is not changed"
 msgid "unchanged"
 msgstr "oförändrad"
 
-#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:775
 msgid "Undo"
 msgstr "Ångra"
 
@@ -14573,7 +14572,7 @@ msgid "Unplayed development cards."
 msgstr "Ospelade utvecklingskort."
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1092
+#: src/routes/Lobby.tsx:1096
 msgid "Unrated"
 msgstr "Orankad"
 
@@ -14585,7 +14584,7 @@ msgstr "Tills barbarerna har anfallit <0>en gång</0> gör en sjua ingenting ann
 msgid "Upgrade"
 msgstr "Uppgradera"
 
-#: src/routes/Game.tsx:7251
+#: src/routes/Game.tsx:7256
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "Uppgradera"
@@ -14598,7 +14597,7 @@ msgstr "Uppgradera en bosättning till en stad för 2 malm och 1 vete i stället
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "Uppgradera innan du kör: {woodCost} trä, 1 får och 1 malm."
 
-#: src/routes/Game.tsx:7268
+#: src/routes/Game.tsx:7273
 msgid "Upgrade before the wagon starts moving."
 msgstr "Uppgradera innan vagnen börjar köra."
 
@@ -14621,7 +14620,7 @@ msgstr "Uppgradera till nivå {0}, innan du kör"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "Uppgraderingar köps <0>medan du bygger</0>, inte medan du kör. En nivå i taget, inga hopp och ingen väg tillbaka."
 
-#: src/routes/Lobby.tsx:306
+#: src/routes/Lobby.tsx:307
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "använd"
@@ -14647,7 +14646,7 @@ msgstr "Verifiera ett spel"
 msgid "Verify a Game | Costanio"
 msgstr "Verifiera ett spel | Costanio"
 
-#: src/routes/Game.tsx:9752
+#: src/routes/Game.tsx:9757
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "Verifiera tärningarna"
@@ -14691,7 +14690,7 @@ msgstr "Segerpoäng från den här spelarens byggnader mellan två kameler, 1 va
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "Segerpoäng i den här platsens byggnader som står vid hamnar: 1 för en bosättning, 2 för en stad. Hamnmästaren går till den som leder ensam, och först från tre."
 
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9716
 msgid "View board"
 msgstr "Visa spelplanen"
 
@@ -14703,11 +14702,11 @@ msgstr "Visa profil"
 msgid "Volume"
 msgstr "Volym"
 
-#: src/routes/Game.tsx:9698
+#: src/routes/Game.tsx:9703
 msgid "Vote rematch"
 msgstr "Rösta för returmatch"
 
-#: src/routes/Game.tsx:9696
+#: src/routes/Game.tsx:9701
 msgid "Voted ✓"
 msgstr "Röstat ✓"
 
@@ -14747,7 +14746,7 @@ msgstr "SP för dina tre uppdragsmarkörer och bonusbrickorna"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "mot de 10 gratis förvalen, för din platsfärg."
 
-#: src/routes/Game.tsx:7228
+#: src/routes/Game.tsx:7233
 msgid "Wagon"
 msgstr "Vagn"
 
@@ -14756,7 +14755,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "Vagn"
 
-#: src/routes/Game.tsx:8585
+#: src/routes/Game.tsx:8590
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "Vagn"
@@ -14841,7 +14840,7 @@ msgstr "väntar"
 msgid "Waiting for {waitingNames}…"
 msgstr "Väntar på {waitingNames}…"
 
-#: src/routes/Lobby.tsx:1913
+#: src/routes/Lobby.tsx:1903
 msgid "Waiting for host…"
 msgstr "Väntar på värden…"
 
@@ -14856,11 +14855,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "Väntar på att spelare ska kasta."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8414
+#: src/routes/Game.tsx:8419
 msgid "raiders.steal.waiting"
 msgstr "Väntar på att de andra spelarna ska kasta. Välj sedan."
 
-#: src/routes/Game.tsx:6966
+#: src/routes/Game.tsx:6971
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "Mur"
@@ -14914,7 +14913,7 @@ msgid "Watch replay"
 msgstr "Se reprisen"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9733
+#: src/routes/Game.tsx:9738
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "Se reprisen"
@@ -14928,7 +14927,7 @@ msgstr "Se tillbaka på det här spelet, drag för drag"
 msgid "bot.character.Moriarty"
 msgstr "Håller koll på den som leder och ställer rövaren där det känns."
 
-#: src/routes/Lobby.tsx:1170
+#: src/routes/Lobby.tsx:1174
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Tittar på:"
@@ -14950,7 +14949,7 @@ msgstr "Sätt att stödja"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "Vi levererar den här sidan, så den bevisar mindre än den ser ut att göra. Samma kontroll är en enda fil utan beroenden och utan installationssteg. Spara den, spara din spellogg, och kör den själv."
 
-#: src/routes/Game.tsx:9069
+#: src/routes/Game.tsx:9074
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "svagast: {weakest}"
@@ -14969,7 +14968,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "Bröllop"
 
-#: src/routes/Game.tsx:10360
+#: src/routes/Game.tsx:10365
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "Bröllop: ge {target, plural, one {# kort} other {# kort}} till {recipient}"
 
@@ -15200,7 +15199,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "Dra tillbaka budet"
 
-#: src/routes/Lobby.tsx:1229
+#: src/routes/Lobby.tsx:1233
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "Utan Öar finns inga skepp, så den här kartans yttre land går inte att nå. Välj en av de här kartorna för att stänga av Öar, eller gå Tillbaka för att låta Öar vara på."
 
@@ -15278,7 +15277,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "Överflöds­år"
 
-#: src/routes/Game.tsx:10550
+#: src/routes/Game.tsx:10555
 msgid "Year of Plenty: pick 2 resources"
 msgstr "Överflödsår: välj 2 resurser"
 
@@ -15564,12 +15563,12 @@ msgstr "Du drog det här kortet"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "Du får det 3 åt gången för varje ryttare du förlorar i en strid, 3 när du slår om fångar och går tomhänt, 2 från Förräderi, och från sjöhandel."
 
-#: src/routes/Game.tsx:6406
+#: src/routes/Game.tsx:6408
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "Du får"
 
-#: src/routes/Game.tsx:6455
+#: src/routes/Game.tsx:6457
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "Du ger"
@@ -15638,8 +15637,8 @@ msgstr "Du har byggt alla tre dina broar. Det finns inga fler."
 msgid "You have cards to discard"
 msgstr "Du har kort att kasta"
 
-#: src/routes/Game.tsx:10388
-#: src/routes/Game.tsx:10422
+#: src/routes/Game.tsx:10393
+#: src/routes/Game.tsx:10427
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "Du har valt alla {target, plural, one {# kort} other {# kort}}"
 
@@ -15757,16 +15756,16 @@ msgstr "Du har inga skepp kvar."
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "Du har inga skepp på vattnet. Bygg ett bredvid en av dina hamnbosättningar."
 
-#: src/routes/Game.tsx:10298
+#: src/routes/Game.tsx:10303
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "Du har valt alla {count, plural, one {# kort} other {# kort}}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10580
 msgid "You have picked both cards"
 msgstr "Du har valt båda korten"
 
-#: src/routes/Game.tsx:9917
-#: src/routes/Game.tsx:9954
+#: src/routes/Game.tsx:9922
+#: src/routes/Game.tsx:9959
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "Du har tagit alla {need, plural, one {# kort} other {# kort}}"
 
@@ -15815,7 +15814,7 @@ msgstr "Du har ingen malm"
 msgid "card.holdNone.paper"
 msgstr "Du har inget papper"
 
-#: src/routes/Game.tsx:10069
+#: src/routes/Game.tsx:10074
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "Du har inga resurser att erbjuda, så det här skulle inte tvinga någon."
 
@@ -15856,11 +15855,11 @@ msgstr "Du får ha högst {FISH_TILE_CAP} brickor. Vid taket drar du ingenting, 
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "Du får ha <0>högst sju brickor</0>. Det är ett antal brickor, inte fiskar: sju 3-fiskbrickor är tjugoen fiskar och helt tillåtet. En spelare som redan är vid taket <1>drar inget mer</1>; i stället får en fångst byta en av spelarens 1-fiskbrickor mot en ny, en gång per tur. Den gamla stöveln är ingen bricka och räknas inte till de sju."
 
-#: src/routes/Game.tsx:9337
+#: src/routes/Game.tsx:9342
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "Du får ha högst 4 framstegskort. Kasta ett, eller stäng det här och spela ett i stället, vilket räknas precis lika."
 
-#: src/routes/Game.tsx:9342
+#: src/routes/Game.tsx:9347
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "Du får ha högst 4 framstegskort. Kasta ett. Att spela ett kort räknas också, men bara på din egen tur efter slaget."
 
@@ -15984,12 +15983,12 @@ msgid "reveal.you.played"
 msgstr "Du spelade det här kortet"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8469
+#: src/routes/Game.tsx:8474
 msgid "raiders.prompt.steal"
 msgstr "Du slog en sjua. Välj vem du stjäl ett kort från."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8529
+#: src/routes/Game.tsx:8534
 msgid "explorers.prompt.pirate"
 msgstr "Du slog en sjua. Placera ditt piratskepp på en markerad havsbricka: det stjäl ett kort från en spelare vars skepp ligger bredvid och tar ut tull av skepp som seglar förbi."
 
@@ -16020,7 +16019,7 @@ msgid "camel.place.what"
 msgstr "Du vann omröstningen. Välj vilken karavan kamelen ansluter till: en korsning mellan två valfria kameler är värd en poäng för den som har byggt på den."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8150
+#: src/routes/Game.tsx:8155
 msgid "camel.prompt.place"
 msgstr "Du vann omröstningen. Kamelen är din att placera."
 
@@ -16191,16 +16190,16 @@ msgstr "Din gräns:"
 msgid "your load"
 msgstr "din last"
 
-#: src/routes/MapBuilder.tsx:1017
+#: src/routes/MapBuilder.tsx:1015
 msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "Dina kartor"
 
-#: src/routes/Game.tsx:5725
+#: src/routes/Game.tsx:5727
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "Dina drag når inte bordet. Återansluter nu; din plats hålls, så inget går förlorat."
 
-#: src/routes/Lobby.tsx:2041
+#: src/routes/Lobby.tsx:2031
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "Ditt namn"
@@ -16210,7 +16209,7 @@ msgstr "Ditt namn"
 msgid "error.NAME_LOCKED"
 msgstr "Ditt namn är låst. Kontakta en moderator."
 
-#: src/routes/Lobby.tsx:2011
+#: src/routes/Lobby.tsx:2001
 msgid "Your name, color & decoration"
 msgstr "Ditt namn, färg och dekoration"
 
@@ -16227,11 +16226,11 @@ msgstr "Ditt bud"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "Ditt eget piratskepp måste flytta till en ny plats."
 
-#: src/routes/Game.tsx:9332
+#: src/routes/Game.tsx:9337
 msgid "Your progress hand is full"
 msgstr "Din framstegshand är full"
 
-#: src/routes/Game.tsx:9378
+#: src/routes/Game.tsx:9383
 msgid "Your progress hand is over the limit."
 msgstr "Din framstegshand är över gränsen."
 
@@ -16252,7 +16251,7 @@ msgstr "Dina ryttare"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "Din poäng är den <0>bättre</0> av din bästa rutt med bara vägar och din bästa blandade rutt, så att lägga till skepp kan aldrig göra din poäng sämre."
 
-#: src/routes/Lobby.tsx:2020
+#: src/routes/Lobby.tsx:2010
 msgid "Your seat"
 msgstr "Din plats"
 
@@ -16265,7 +16264,7 @@ msgstr "Din session har gått ut. Logga in igen."
 msgid "Your ships do not reach this edge yet."
 msgstr "Dina skepp når inte den här kanten än."
 
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7227
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "Dina skepp, uppdragen och förflyttningsfasen"
 
@@ -16293,7 +16292,7 @@ msgid "Your turn · {vp} VP"
 msgstr "Din tur · {vp} SP"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8731
+#: src/routes/Game.tsx:8736
 msgid "raiders.prompt.mustLeave"
 msgstr "Din tur kan inte ta slut medan en ryttare som kan lämna borgen fortfarande står där."
 
@@ -16301,8 +16300,8 @@ msgstr "Din tur kan inte ta slut medan en ryttare som kan lämna borgen fortfara
 msgid "Your turn, step by step"
 msgstr "Din tur, steg för steg"
 
-#: src/routes/MapBuilder.tsx:219
-#: src/routes/MapBuilder.tsx:267
+#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:268
 msgid "Your unsaved changes will be lost."
 msgstr "Ändringar som inte sparats går förlorade."
 
@@ -16330,7 +16329,7 @@ msgstr "Din vagn står inte på spelplanen."
 msgid "error.WAGON_LEVEL"
 msgstr "Din vagn är inte tillräckligt uppgraderad för det."
 
-#: src/routes/Game.tsx:7234
+#: src/routes/Game.tsx:7239
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "Din vagn får flytta den här turen. Avslutar du turen står den kvar där den är."
 

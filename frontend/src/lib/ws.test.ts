@@ -1,5 +1,5 @@
 import { test, expect, vi, beforeEach, afterEach } from "vitest";
-import { GameSocket } from "./ws";
+import { wakeOnReturn, GameSocket } from "./ws";
 import type { FullView } from "./types";
 
 // Minimal FullView factory; only `seq` matters for these tests.
@@ -1165,4 +1165,64 @@ test("a seeded roll never replaces a newer one that arrived live", () => {
   } as never);
   s.seed({ log: [{ seq: 9, type: "dice_rolled", data: { d1: 4, d2: 4 } }] });
   expect(s.getSnapshot().lastRoll).toEqual({ d1: 1, d2: 1, seq: 12 });
+});
+
+test("wake redials at once instead of waiting out the backoff", () => {
+  const s = makeSocket();
+  s.follow("g");
+  FakeWS.last!.open();
+  FakeWS.last!.close(); // dropped while the phone was locked
+  const dropped = FakeWS.last;
+  s.wake();
+  expect(FakeWS.last).not.toBe(dropped); // no timer advanced
+  const redialled = FakeWS.last;
+  vi.advanceTimersByTime(60_000);
+  expect(FakeWS.last).toBe(redialled); // and the pending retry was cancelled
+});
+
+test("wake redials an open socket that does not answer", () => {
+  const s = makeSocket();
+  s.follow("g");
+  const dead = FakeWS.last!;
+  dead.open();
+  now = 5_000;
+  s.wake();
+  expect(dead.sent.map((r) => (JSON.parse(r) as { t: string }).t)).toContain("ping");
+  vi.advanceTimersByTime(4_000);
+  expect(FakeWS.last).not.toBe(dead);
+});
+
+test("wake leaves a socket that answers alone", () => {
+  const s = makeSocket();
+  s.follow("g");
+  const ws = FakeWS.last!;
+  ws.open();
+  now = 5_000;
+  s.wake();
+  ws.recv({ t: "pong" });
+  vi.advanceTimersByTime(4_000);
+  expect(FakeWS.last).toBe(ws);
+});
+
+test("wake does nothing after a logout", () => {
+  const s = makeSocket();
+  s.ensureOpen();
+  FakeWS.last!.open();
+  s.disconnect();
+  const after = FakeWS.last;
+  s.wake();
+  vi.advanceTimersByTime(60_000);
+  expect(FakeWS.last).toBe(after);
+});
+
+test("returning to the page and regaining the network both wake the socket", () => {
+  const wake = vi.fn();
+  const off = wakeOnReturn({ wake });
+  document.dispatchEvent(new Event("visibilitychange"));
+  window.dispatchEvent(new Event("pageshow"));
+  window.dispatchEvent(new Event("online"));
+  expect(wake).toHaveBeenCalledTimes(3);
+  off();
+  window.dispatchEvent(new Event("online"));
+  expect(wake).toHaveBeenCalledTimes(3);
 });

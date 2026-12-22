@@ -1008,6 +1008,20 @@
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
   }
+  /* A double tap is two taps (a stepper, a card added twice to a trade), never
+     Safari's zoom. Pinch zoom still works. */
+  html,
+  :is(a, button, input, label, select, summary, textarea, [role="button"]) {
+    touch-action: manipulation;
+  }
+}
+
+/* iOS Safari zooms the page into any focused field set below 16px and leaves it
+   zoomed. Outside the layers, so it beats the text-size utility on each field. */
+@media (pointer: coarse) {
+  :is(input, select, textarea) {
+    font-size: 16px;
+  }
 }
 
 /* Surfaces reset the ink they carry. The shell sets --on-background on the

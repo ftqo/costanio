@@ -4,6 +4,10 @@ import { DISCORD_INVITE_URL } from "@/lib/links";
 import { inActivityMode } from "@/lib/activity";
 import { cn } from "@/lib/utils";
 
+/** A thumb's reach on a touch screen, without moving the type. */
+const LINK =
+  "relative pointer-coarse:before:absolute pointer-coarse:before:-inset-x-2 pointer-coarse:before:-inset-y-3 hover:text-on-background transition-colors";
+
 /**
  * Full-width site footer. Rendered by Screen on content pages, and pinned over
  * the board on the homepage, which passes `rule={false}` and draws its own fade.
@@ -38,18 +42,13 @@ export function SiteFooter({ rule = true }: { rule?: boolean }) {
           <img src="/favicon.svg" width="24" height="24" alt="" />
           <span>COSTAN.IO</span>
         </Link>
-        <a
-          href={DISCORD_INVITE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-on-background transition-colors"
-        >
+        <a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" className={LINK}>
           Discord
         </a>
-        <Link to="/terms" className="hover:text-on-background transition-colors">
+        <Link to="/terms" className={LINK}>
           <Trans context="footer link to the Terms of Service">Terms</Trans>
         </Link>
-        <Link to="/privacy" className="hover:text-on-background transition-colors">
+        <Link to="/privacy" className={LINK}>
           <Trans context="footer link to the Privacy Policy">Privacy</Trans>
         </Link>
         {/* Pushed right only from `sm`; on a wrapped narrow row it stays

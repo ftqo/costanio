@@ -14,7 +14,7 @@ import { test, expect, vi, beforeEach, afterEach } from "vitest";
 
 /** A context whose resume can be resolved on demand, so the race is explicit. */
 class DeferredCtx {
-  state: AudioContextState = "suspended";
+  state: AudioContextState | "interrupted" = "suspended";
   currentTime = 0;
   destination = {};
   started: number[] = [];
@@ -141,4 +141,15 @@ test("mute silences a waiting cue", async () => {
   await ctx.settle();
   expect(ctx.started).toHaveLength(0);
   sound.setMuted(false);
+});
+
+// iOS Safari's own state, after a call, Siri or a locked screen.
+test("a context iOS interrupted is resumed when the page returns", async () => {
+  const sound = await armed();
+  ctx.state = "interrupted";
+  document.dispatchEvent(new Event("visibilitychange"));
+  await ctx.settle();
+  expect(ctx.state).toBe("running");
+  sound.play("sound_start");
+  expect(ctx.started).toHaveLength(1);
 });

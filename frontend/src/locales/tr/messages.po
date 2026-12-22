@@ -21,11 +21,11 @@ msgstr "-2 zafer puanı, en az sikkeye sahip oyuncular arasında olduğun için.
 msgid "…or build a counter-offer from your hand"
 msgstr "…ya da elinden bir karşı teklif oluştur"
 
-#: src/routes/Lobby.tsx:1019
+#: src/routes/Lobby.tsx:1023
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· başlamak için {MIN_PLAYERS} oyuncu lazım"
 
-#: src/routes/MapBuilder.tsx:572
+#: src/routes/MapBuilder.tsx:573
 msgid "\"{name}\" will be removed from your library. This can't be undone."
 msgstr "\"{name}\" kitaplığından kaldırılacak. Bu geri alınamaz."
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "\"Zaten bulunuyor olmak\", o kara parçasına değen <0>herhangi bir</0> yapının olması demektir ve orada kaç yerleşim kurarsan kur, her ada sana <1>bir kez</1> ödeme yapar."
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6917
+#: src/routes/Game.tsx:6922
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {destede # kart kaldı} other {destede # kart kaldı}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, one {destede # kart kaldı} other {destede # kart kaldı}}"
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8270
-#: src/routes/Game.tsx:8426
-#: src/routes/Game.tsx:9588
+#: src/routes/Game.tsx:8275
+#: src/routes/Game.tsx:8431
+#: src/routes/Game.tsx:9593
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# kart} other {# kart}}"
 
@@ -219,24 +219,24 @@ msgid "{0} ({1} Pips)"
 msgstr ""
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2129
+#: src/routes/Lobby.tsx:2119
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (kilidi açmak için sunucuyu boost et)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2130
+#: src/routes/Lobby.tsx:2120
 msgid "{0} (support to unlock)"
 msgstr "{0} (kilidi açmak için destekçi ol)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2065
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (destekçi rengi)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2077
+#: src/routes/Lobby.tsx:2067
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (başka bir oyuncunun rengine çok yakın)"
 
@@ -329,13 +329,13 @@ msgstr "{0} kazandı"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9767
+#: src/routes/Game.tsx:9772
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} rövanş istiyor"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9762
+#: src/routes/Game.tsx:9767
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} rövanş istiyor, başlatmak için Rövanş'a bas"
 
@@ -395,7 +395,7 @@ msgstr "{defense} <0>karşı</0> {cities}"
 msgid "{failures} failing"
 msgstr "{failures} başarısız"
 
-#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9072
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# şövalye} other {# şövalye}}"
 
@@ -451,7 +451,7 @@ msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · sırada {pool}"
 
 # NOTE: deliberately blank: placeholders and punctuation only. An empty msgstr falls back to exactly this string.
-#: src/routes/Game.tsx:7576
+#: src/routes/Game.tsx:7581
 msgid "{label}, {total}"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgstr ""
 msgid "{label}: {n}"
 msgstr ""
 
-#: src/routes/MapBuilder.tsx:184
+#: src/routes/MapBuilder.tsx:185
 msgid "{landCount, plural, one {# tile} other {# tiles}}"
 msgstr "{landCount, plural, one {# karo} other {# karo}}"
 
@@ -709,12 +709,12 @@ msgstr "Şu anda tahtada {name} için geçerli bir hedef yok."
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: basamak {pos}/7, değeri {vp} ZP"
 
-#: src/routes/Game.tsx:7654
-#: src/routes/Game.tsx:7782
+#: src/routes/Game.tsx:7659
+#: src/routes/Game.tsx:7787
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, oynanamaz: {reason}"
 
-#: src/routes/Game.tsx:7656
+#: src/routes/Game.tsx:7661
 msgid "{named}, warning: {warn}"
 msgstr "{named}, uyarı: {warn}"
 
@@ -723,11 +723,11 @@ msgstr "{named}, uyarı: {warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr ""
 
-#: src/routes/Game.tsx:9122
+#: src/routes/Game.tsx:9127
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {Yol Yapımı: # bedava yol veya gemi daha yerleştir} other {Yol Yapımı: # bedava yol veya gemi daha yerleştir}}"
 
-#: src/routes/Game.tsx:9128
+#: src/routes/Game.tsx:9133
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {Yol Yapımı: # bedava yol daha yerleştir} other {Yol Yapımı: # bedava yol daha yerleştir}}"
 
@@ -1887,7 +1887,7 @@ msgstr "{player} oyuncusunun yerleşimi <0/> yeniden ayakta <1>(+{vp} ZP)</1>"
 msgid "log.rivers.poorest"
 msgstr "{players}: her biri bir En Yoksul Yerleşimci pulu tutuyor"
 
-#: src/routes/Lobby.tsx:1926
+#: src/routes/Lobby.tsx:1916
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} host olacak ve lobi kontrollerini devralacak. Koltuğun sende kalır ama host yetkilerini kaybedersin."
 
@@ -1913,7 +1913,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 herhangi biri"
 
-#: src/routes/Game.tsx:7605
+#: src/routes/Game.tsx:7610
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# kart şimdi oynanabilir} other {# kart şimdi oynanabilir}}, {locked, plural, one {# tanesi bu tur alındı.} other {# tanesi bu tur alındı.}}"
 
@@ -1932,7 +1932,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# oyuncu} other {# oyuncu}}"
 
-#: src/routes/Lobby.tsx:1016
+#: src/routes/Lobby.tsx:1020
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} oturan · {openSeats} boş"
 
@@ -1973,7 +1973,7 @@ msgstr "{thief} <0>{count, plural, one {# altın} other {# altın}}</0> aldı (k
 msgid "log.progressStolen"
 msgstr "{thief} bir ilerleme kartı aldı (kimden: {victim}) <0/>"
 
-#: src/routes/MapBuilder.tsx:931
+#: src/routes/MapBuilder.tsx:929
 msgid "{tileCount} · best with {playerRange} players"
 msgstr "{tileCount} · en iyi {playerRange} oyuncuyla"
 
@@ -1990,27 +1990,27 @@ msgstr "{total} ZP"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {# oyun oynandı} other {# oyun oynandı}}"
 
-#: src/routes/Game.tsx:7421
+#: src/routes/Game.tsx:7426
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: seviye {lvl}/5"
 
-#: src/routes/Game.tsx:7420
+#: src/routes/Game.tsx:7425
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: seviye {lvl}/5, metropol"
 
-#: src/routes/Game.tsx:7416
+#: src/routes/Game.tsx:7421
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: seviye {lvl}/5, metropol. Vinçle geliştir."
 
-#: src/routes/Game.tsx:7423
+#: src/routes/Game.tsx:7428
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: seviye {lvl}/5, metropol. Geliştir."
 
-#: src/routes/Game.tsx:7417
+#: src/routes/Game.tsx:7422
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: seviye {lvl}/5. Vinçle geliştir."
 
-#: src/routes/Game.tsx:7424
+#: src/routes/Game.tsx:7429
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: seviye {lvl}/5. Geliştir."
 
@@ -2058,23 +2058,23 @@ msgstr "{victimName} hiç buğdaya sahip değil"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} hiç oduna sahip değil"
 
-#: src/routes/Game.tsx:8314
+#: src/routes/Game.tsx:8319
 msgid "{vp} VP"
 msgstr "{vp} ZP"
 
-#: src/routes/Game.tsx:9843
+#: src/routes/Game.tsx:9848
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} ZP · {cards, plural, one {# kart} other {# kart}}"
 
-#: src/routes/Game.tsx:9076
+#: src/routes/Game.tsx:9081
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} kendi seçtiği bir şövalyeden vazgeçer"
 
-#: src/routes/Game.tsx:9199
+#: src/routes/Game.tsx:9204
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} Asker Kaçağı oynadı: teslim etmek için şövalyelerinden birine dokun"
 
-#: src/routes/Game.tsx:9652
+#: src/routes/Game.tsx:9657
 msgid "{who} wins!"
 msgstr "{who} kazandı!"
 
@@ -2702,11 +2702,11 @@ msgstr "<0>Yük araban asla engellemez ve asla engellenmez.</0> Bir köşeyi ist
 msgid "✓ No issues, looks balanced"
 msgstr "✓ Sorun yok, dengeli görünüyor"
 
-#: src/routes/MapBuilder.tsx:927
+#: src/routes/MapBuilder.tsx:925
 msgid "✓ Playable base map"
 msgstr "✓ Oynanabilir temel harita"
 
-#: src/routes/MapBuilder.tsx:925
+#: src/routes/MapBuilder.tsx:923
 msgid "✓ Playable islands map"
 msgstr "✓ Oynanabilir adalar haritası"
 
@@ -2807,7 +2807,7 @@ msgstr "13 puan"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 genel, 8 özel)"
 
-#: src/routes/Game.tsx:7077
+#: src/routes/Game.tsx:7082
 msgid "2 gold buys a resource"
 msgstr "2 altın bir kaynak alır"
 
@@ -2933,7 +2933,7 @@ msgstr "Bir <0>gemi</0> ikinci bağlantı parçandır. Yol karada ilerlerken gem
 msgid "A <0>strict majority</0> (more votes than everyone else combined) wins outright. Failing that, <1>a coalition beats the biggest single bidder</1>: any bid may name the placement it wants, and two or more bidders who name the same one pool their votes, provided that pool is <2>a majority of every vote cast</2>. At 4 / 3 / 3 the two threes agreeing take it from the four, and the camel goes straight to the spot they agreed on. At 5 / 2 / 2 the two twos are not a majority, so the five wins."
 msgstr "<0>Mutlak çoğunluk</0> (diğer herkesin toplamından fazla oy) doğrudan kazanır. Bu olmazsa <1>bir koalisyon en büyük tekil teklifçiyi yener</1>: her teklif istediği yerleştirmeyi belirtebilir ve aynı yeri belirten iki ya da daha fazla teklifçi oylarını birleştirir; yeter ki bu toplam <2>verilen bütün oyların çoğunluğu</2> olsun. 4 / 3 / 3'te anlaşan iki üçlü dörtlüyü yener ve deve doğrudan anlaştıkları yere gider. 5 / 2 / 2'de iki ikili çoğunluk değildir, bu yüzden beşli kazanır."
 
-#: src/components/lobby/ExpansionShelf.tsx:37
+#: src/components/lobby/ExpansionShelf.tsx:38
 #: src/routes/HowToPlay.tsx:2588
 msgid "A 2 point card for whoever builds most on the harbours, and one more point to win."
 msgstr "Limanlara en çok inşa edene 2 puanlık bir kart ve kazanmak için bir puan daha."
@@ -2952,7 +2952,7 @@ msgstr "Oraya barbar konamaz."
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "Koltuğunda bir bot oynuyor. Hamle yapmadan önce koltuğuna geri katıl."
 
-#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:5949
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "Bir bot koltuğunu devralacak ve sen masayı izlemeye devam edeceksin. Bot bir hamle yaparsa bu oyun sıralamana sayılmaz."
 
@@ -3034,7 +3034,7 @@ msgstr "Bağlantının kopması seni hemen atlamaz. Saatin işlemeye devam eder 
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "Olağanüstü uzun süren bir oyun <0>zorla bitirilir</0> ve galibiyet; en çok puan, sonra en çok şehir, en çok yerleşim, en çok oynanmış şövalye ve en uzun yol sırasıyla önde olana gider."
 
-#: src/routes/Game.tsx:10270
+#: src/routes/Game.tsx:10275
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "Sınırındaki bir altın yatağı üretim yaptı. Altın, seçtiğin kaynaklarla ödenir."
 
@@ -3042,11 +3042,11 @@ msgstr "Sınırındaki bir altın yatağı üretim yaptı. Altın, seçtiğin ka
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "Bir altın altıgeni, komşusundaki inşacılara <0>istedikleri kaynağı ya da kaynakları serbestçe seçme</0> hakkı öder: komşu her yerleşim için bir, her şehir için iki. <1>Haydudun altındaki</1> bir altın altıgeni, diğer altıgenler gibi hiçbir şey üretmez."
 
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:935
 msgid "A guest is seated; public is Discord-only"
 msgstr "Bir misafir oturuyor; herkese açık masa yalnızca Discord ile olur"
 
-#: src/routes/Lobby.tsx:956
+#: src/routes/Lobby.tsx:958
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "Bir misafir oturuyor. Bu masayı herkese açık yapmak için onu çıkar."
 
@@ -3172,7 +3172,7 @@ msgid "log.raiders.landedAt"
 msgstr "Bir yağmacı karaya çıktı <0/> <1>sayı: {num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8492
+#: src/routes/Game.tsx:8497
 msgid "raiders.prompt.landingNumber"
 msgstr "Bir yağmacı {n} sayısına çıkıyor. {n} gösteren {count} kıyı altıgeninde eşit derecede az yağmacı var, bu yüzden çıktığı altıgene dokun."
 
@@ -3277,7 +3277,7 @@ msgstr "Köşelerinden birinde bir adımı bitiren gemi onu açar"
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "İki ucu da dolu olan bir gemi genelde donmuştur, ama bilmeye değer iki istisna var. <0>Üzerinde senin hiçbir yapının olmadığı bir gemi halkası</0> bütünüyle hareket ettirilebilir, içindeki her gemi. Ayrıca yerleşimlerinden birinden çıkıp aynı yerleşime dönen ve üzerinde başka yapı bulunmayan bir güzergâhta, <1>o yerleşime değen iki gemi</1> serbest kalır. Yalnızca <2>iki ya da daha fazla</2> yapını taşıyan bir zincir gerçekten kilitlidir."
 
-#: src/routes/Lobby.tsx:2158
+#: src/routes/Lobby.tsx:2148
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "Destek verdiğin her yol için bir parıltı: boost için pembe, Discord için mavi, Ko-fi için sarı."
 
@@ -3316,7 +3316,7 @@ msgstr "Bir sıranın <0>sabit bir düzende üç aşaması</0> vardır: Üretim,
 msgid "A walled city <0>destroyed by barbarians loses its wall</0>, and the +2 with it. If that happens on the same roll as a 7, you have already lost the bonus by the time you discard."
 msgstr "<0>Barbarlarca yıkılan surlu bir şehir surunu kaybeder</0>, +2 de onunla gider. Bu aynı zarda 7 ile birlikte olursa, kart atma sırası geldiğinde bonusu çoktan kaybetmiş olursun."
 
-#: src/components/lobby/ExpansionShelf.tsx:41
+#: src/components/lobby/ExpansionShelf.tsx:42
 msgid "A whole game of its own: a home island, two thirds of the map face down, cargo ships, and three missions to sail for. Plays alone or with Knights."
 msgstr "Başlı başına bir oyun: bir ana ada, haritanın üçte ikisi kapalı, yük gemileri ve yelken açılacak üç görev. Tek başına ya da Şövalyeler ile oynanır."
 
@@ -3422,7 +3422,7 @@ msgstr "Etkin şövalyeler kendi seviyelerini barbar savunmasına ekler. Etkin o
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "Etkin: barbar savunmasına {level} ekler"
 
-#: src/routes/Lobby.tsx:1160
+#: src/routes/Lobby.tsx:1164
 msgid "Add bot"
 msgstr "Bot ekle"
 
@@ -3484,7 +3484,7 @@ msgstr "Tüm şövalyeler: tahtadaki her etkin şövalyenin toplam seviyesi; yal
 msgid "All of it is <0>public</0>: the terms, who accepted, who declined, and what was finally traded."
 msgstr "Hepsi <0>herkese açık</0>: şartlar, kimin kabul ettiği, kimin reddettiği ve sonunda neyin takas edildiği."
 
-#: src/routes/Game.tsx:7038
+#: src/routes/Game.tsx:7043
 msgid "All six of your riders are on the board."
 msgstr "Altı atlının altısı da tahtada."
 
@@ -3492,7 +3492,7 @@ msgstr "Altı atlının altısı da tahtada."
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "Üçü aynı anda işler ve her birinin bir başlangıç basamağı ile yedi basamak daha içeren kendi <0>çizelgesi</0> vardır; değerleri <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> puandır. İşaretler yalnızca ileri gider, üst üste binebilir ve son basamağın ötesindeki ilerleme atılır. Bir çizelgede <2>en ileride</2> olan, <3>1 puan</3> değerindeki bonus pulunu da tutar; beraberlikte önce varan oyuncu onu korur."
 
-#: src/routes/Game.tsx:8015
+#: src/routes/Game.tsx:8020
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "Bütün gemilerin tahtada. Stoğa geri dönecek birini seç, sonra yerine yenisinin nereye inşa edileceğini seç. Yükü de stoğa döner. Maliyet: 1 odun ve 1 koyun."
 
@@ -3508,7 +3508,7 @@ msgstr "Diğerleriyle birlikte"
 msgid "Already at the maximum level."
 msgstr "Zaten en üst seviyede."
 
-#: src/routes/Game.tsx:7587
+#: src/routes/Game.tsx:7592
 msgid "Already scoring, nothing to play."
 msgstr "Zaten puan veriyor, oynanacak bir şey yok."
 
@@ -3551,12 +3551,12 @@ msgid "Another player's road"
 msgstr "Başka bir oyuncunun yolu"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8463
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "Yanıtla"
 
-#: src/routes/Lobby.tsx:1696
+#: src/routes/Lobby.tsx:1700
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "Herhangi bir ada"
@@ -3574,7 +3574,7 @@ msgstr "Bankada hâlâ varsa, beş kaynaktan herhangi biri."
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "İndirdiğin herhangi bir tekrar kaydı; hangi oyundan olursa olsun, birinin sana gönderdiği bir kayıt da olur."
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Anyone can find and join this table"
 msgstr "Bu masayı herkes bulup katılabilir"
 
@@ -3582,7 +3582,7 @@ msgstr "Bu masayı herkes bulup katılabilir"
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Apply to lobby"
 msgstr "Lobiye uygula"
 
@@ -3590,11 +3590,11 @@ msgstr "Lobiye uygula"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "Su Kemeri: 7 dışındaki bir zar sana hiçbir şey vermezse istediğin 1 kaynağı al, ayrıca 1–4'te kart çek"
 
-#: src/routes/Game.tsx:8907
+#: src/routes/Game.tsx:8912
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "Su Kemeri: bankadan istediğin 1 kaynağı al"
 
-#: src/routes/Game.tsx:8906
+#: src/routes/Game.tsx:8911
 msgid "Aqueduct: the bank is empty"
 msgstr "Su Kemeri: banka boş"
 
@@ -3649,7 +3649,7 @@ msgstr "O kaynak için kendi oranınla, sıranda istediğin kadar."
 msgid "cosmetic.board.aurora"
 msgstr "Aurora Tahtası"
 
-#: src/routes/Game.tsx:10143
+#: src/routes/Game.tsx:10148
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "Otomatik"
@@ -3658,7 +3658,7 @@ msgstr "Otomatik"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "Otomatik oynatma da <0>tek bir kararı</0> çözer ve durur. Asla zincirlemez: senin yerine zar attıktan sonra, bundan sonra yapacağın şey için saat sıfırdan başlar. Senin adına asla inşa etmez ya da takas yapmaz."
 
-#: src/routes/Lobby.tsx:1196
+#: src/routes/Lobby.tsx:1200
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "Geri"
@@ -3695,7 +3695,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "Dengeli"
 
-#: src/routes/Lobby.tsx:1590
+#: src/routes/Lobby.tsx:1594
 msgid "Balanced number spread"
 msgstr "Dengeli sayı dağılımı"
 
@@ -3704,13 +3704,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "Banka"
 
-#: src/routes/Game.tsx:6540
+#: src/routes/Game.tsx:6542
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "Banka"
 
-#: src/routes/Game.tsx:5559
-#: src/routes/Game.tsx:5864
+#: src/routes/Game.tsx:5561
+#: src/routes/Game.tsx:5866
 msgid "Bank & table status"
 msgstr "Banka ve masa durumu"
 
@@ -3728,7 +3728,7 @@ msgstr "Barbar"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "Püskürtülen barbar saldırısı: {0}"
 
-#: src/routes/Lobby.tsx:1744
+#: src/routes/Lobby.tsx:1748
 msgid "Barbarian distance"
 msgstr "Barbar mesafesi"
 
@@ -3767,7 +3767,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "Barbarlar savunmayı yardı: şehrini korumak için ödeyecek misin?"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9275
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "Barbarlar savunmayı yardı. Vazgeçmek için şehirlerinden birine dokun (yerleşime döner)"
 
@@ -3791,7 +3791,7 @@ msgctxt "ranked queue, base ruleset, 4 players"
 msgid "Base (4p)"
 msgstr "Temel (4o)"
 
-#: src/routes/MapBuilder.tsx:881
+#: src/routes/MapBuilder.tsx:879
 msgid "Base game"
 msgstr "Temel oyun"
 
@@ -3826,12 +3826,12 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "{a} yanında"
 
-#: src/routes/Lobby.tsx:1281
+#: src/routes/Lobby.tsx:1285
 msgid "best with {range}"
 msgstr "en iyisi {range}"
 
-#: src/components/lobby/ExpansionShelf.tsx:114
-#: src/components/lobby/ExpansionShelf.tsx:223
+#: src/components/lobby/ExpansionShelf.tsx:115
+#: src/components/lobby/ExpansionShelf.tsx:224
 #: src/routes/HowToPlay.tsx:5557
 msgid "Beta"
 msgstr ""
@@ -3842,7 +3842,7 @@ msgid "between {a} and {b}"
 msgstr "{a} ile {b} arasında"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8123
+#: src/routes/Game.tsx:8128
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "Teklif ver"
@@ -3897,12 +3897,12 @@ msgstr "Piskopos"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Siyah Ateş"
 
-#: src/routes/MapBuilder.tsx:937
+#: src/routes/MapBuilder.tsx:935
 msgid "Blank tiles are filled when the game starts."
 msgstr "Boş karolar oyun başlarken doldurulur."
 
 # NOTE: deliberately blank: the word this catalogue already uses in the manual's `Relaxed 120s, Normal 60s, or Blitz 30s.` sentence is `Blitz`, byte-identical to the message id, which catalog.test.ts forbids as a msgstr. An empty msgstr falls back to exactly this string. Its sibling `Relaxed` is translated (`Rahat`).
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
@@ -3931,7 +3931,7 @@ msgstr "Açık Mavi Işıltı"
 msgid "Blue-weak"
 msgstr "Mavi zayıflığı"
 
-#: src/routes/MapBuilder.tsx:774
+#: src/routes/MapBuilder.tsx:772
 msgctxt "map builder canvas heading"
 msgid "Board"
 msgstr "Tahta"
@@ -3946,7 +3946,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "Tahta"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1579
 msgid "Board numbers"
 msgstr "Tahta sayıları"
 
@@ -3990,7 +3990,7 @@ msgid "terrain.border"
 msgstr "Sınır"
 
 # NOTE: deliberately blank: the Turkish is the same word, so a filled msgstr would equal the message id. An empty msgstr falls back to exactly this string.
-#: src/routes/Lobby.tsx:1058
+#: src/routes/Lobby.tsx:1062
 msgid "Bot"
 msgstr ""
 
@@ -4044,7 +4044,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "Köprü"
 
-#: src/routes/Game.tsx:6878
+#: src/routes/Game.tsx:6883
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "Köprü"
@@ -4061,7 +4061,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "Köprü"
 
-#: src/routes/Game.tsx:6874
+#: src/routes/Game.tsx:6879
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "Köprü ({myBridgesLeft}/{bridgeTotal})"
@@ -4303,33 +4303,33 @@ msgstr "{below} ve altı güçteki düşman şövalyeleri yerinden edebilir"
 msgid "can't act this turn"
 msgstr "bu tur iş yapamaz"
 
-#: src/routes/Game.tsx:7592
-#: src/routes/Game.tsx:7770
+#: src/routes/Game.tsx:7597
+#: src/routes/Game.tsx:7775
 msgid "Can't play: {reason}"
 msgstr "Oynanamaz: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5986
-#: src/routes/Game.tsx:6589
-#: src/routes/Game.tsx:6592
-#: src/routes/Game.tsx:7966
-#: src/routes/Game.tsx:8051
-#: src/routes/Game.tsx:8240
-#: src/routes/Game.tsx:8279
-#: src/routes/Game.tsx:8323
-#: src/routes/Game.tsx:8357
-#: src/routes/Game.tsx:9088
-#: src/routes/Game.tsx:9111
-#: src/routes/Game.tsx:9458
-#: src/routes/Game.tsx:9611
-#: src/routes/Game.tsx:9853
-#: src/routes/Game.tsx:10074
-#: src/routes/Game.tsx:10146
-#: src/routes/Game.tsx:10239
-#: src/routes/Game.tsx:10497
-#: src/routes/Game.tsx:10593
-#: src/routes/Lobby.tsx:1933
+#: src/routes/Game.tsx:5988
+#: src/routes/Game.tsx:6591
+#: src/routes/Game.tsx:6594
+#: src/routes/Game.tsx:7971
+#: src/routes/Game.tsx:8056
+#: src/routes/Game.tsx:8245
+#: src/routes/Game.tsx:8284
+#: src/routes/Game.tsx:8328
+#: src/routes/Game.tsx:8362
+#: src/routes/Game.tsx:9093
+#: src/routes/Game.tsx:9116
+#: src/routes/Game.tsx:9463
+#: src/routes/Game.tsx:9616
+#: src/routes/Game.tsx:9858
+#: src/routes/Game.tsx:10079
+#: src/routes/Game.tsx:10151
+#: src/routes/Game.tsx:10244
+#: src/routes/Game.tsx:10502
+#: src/routes/Game.tsx:10598
+#: src/routes/Lobby.tsx:1923
 msgid "Cancel"
 msgstr "İptal"
 
@@ -4437,7 +4437,7 @@ msgstr "Eldeki kartlar"
 msgid "Cargo"
 msgstr "Yük"
 
-#: src/routes/Game.tsx:7157
+#: src/routes/Game.tsx:7162
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "Yük Gemisi"
@@ -4527,11 +4527,11 @@ msgstr "Barbarı kovala"
 msgid "Chase the barbarian {place}"
 msgstr "Barbarı kovala: {place}"
 
-#: src/routes/Game.tsx:9183
+#: src/routes/Game.tsx:9188
 msgid "Chase: tap a land hex to push the robber"
 msgstr "Kovala: haydudu itmek için bir kara altıgenine dokun"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9194
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "Kovala: korsanı itmek için bir deniz altıgenine dokun"
 
@@ -4551,7 +4551,7 @@ msgstr "Sohbet için <0>bağlı bir Discord hesabı</0> gerekir. İki oda vardı
 msgid "Check this game against the seed we committed to"
 msgstr "Bu oyunu, baştan bağlandığımız tohuma karşı kontrol et"
 
-#: src/routes/MapBuilder.tsx:919
+#: src/routes/MapBuilder.tsx:917
 msgid "Checking map…"
 msgstr "Harita kontrol ediliyor…"
 
@@ -4575,7 +4575,7 @@ msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Bir dosya seç"
 
-#: src/routes/MapBuilder.tsx:463
+#: src/routes/MapBuilder.tsx:464
 msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
 msgstr "Bir liman seçip kıyı kenarına tıkla. Limanları taşımak haritanın dengesini etkileyebilir."
 
@@ -4588,18 +4588,16 @@ msgstr "Yağmacı alınacak bir altıgen seç."
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "Bir gemi, sonra işaretli bir hedef seç. Balıkları ve baharatları Konsey'in iki demir yerinden birine teslim et."
 
-#: src/routes/Game.tsx:6413
+#: src/routes/Game.tsx:6415
 msgid "Choose cards above to ask for."
 msgstr "İstenecek kartları yukarıdan seç."
 
-#: src/routes/Game.tsx:6290
-#: src/routes/Game.tsx:6462
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:6464
 msgid "Choose cards from your hand."
 msgstr "Elinden kartları seç."
 
-#: src/routes/Lobby.tsx:1382
-#: src/routes/Lobby.tsx:1814
-#: src/routes/Lobby.tsx:1815
+#: src/routes/Lobby.tsx:1386
 msgid "Choose map"
 msgstr "Harita seç"
 
@@ -4613,7 +4611,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "Bir satın alımın nereye konacağını seç. Yerleşimci iki yeri de doldurur; tayfa bir yer doldurur. Gemileri hareket sırasında yükle ve boşalt."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8626
+#: src/routes/Game.tsx:8631
 msgid "wagons.prompt.barbarianChoose"
 msgstr "Hangi barbarı taşıyacağını seç, sonra işaretli boş bir kenara dokun."
 
@@ -4643,7 +4641,7 @@ msgstr "Şehirler zayıf, ama ilk istila yok sayılıyor"
 msgid "Cities lost"
 msgstr "Kaybedilen şehir"
 
-#: src/routes/Game.tsx:6827
+#: src/routes/Game.tsx:6832
 #: src/routes/HowToPlay.tsx:920
 msgctxt "a city piece"
 msgid "City"
@@ -4664,7 +4662,7 @@ msgstr "Şehir"
 msgid "City improvements"
 msgstr "Şehir gelişmeleri"
 
-#: src/components/lobby/ExpansionShelf.tsx:33
+#: src/components/lobby/ExpansionShelf.tsx:34
 msgid "City improvements, knights, and barbarian invasions. No development deck, and you play to 13. Longer, heavier games."
 msgstr "Şehir gelişmeleri, şövalyeler ve barbar istilaları. Gelişim destesi yok, 13 puana oynanır. Daha uzun, daha ağır oyunlar."
 
@@ -4715,7 +4713,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "Temizle"
 
-#: src/routes/Game.tsx:9979
+#: src/routes/Game.tsx:9984
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "Temizle"
@@ -4736,13 +4734,13 @@ msgstr "Seçili kaynağı ya da sayıyı boyamak için bir karoya tıkla. Bir ka
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "Seçili kaynağı ya da sayıyı karolar üzerine <0>boyamak</0> için tıkla veya sürükle."
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to discard"
 msgstr "Atmak için tıkla"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to give in a trade"
 msgstr "Takasta vermek için tıkla"
 
@@ -4783,8 +4781,8 @@ msgstr "Kapat"
 #: src/components/SiteHeader.tsx:316
 #: src/components/StoreShelves.tsx:1018
 #: src/components/StoreShelves.tsx:1018
-#: src/routes/Lobby.tsx:2024
-#: src/routes/Lobby.tsx:2024
+#: src/routes/Lobby.tsx:2014
+#: src/routes/Lobby.tsx:2014
 msgid "Close"
 msgstr "Kapat"
 
@@ -4842,7 +4840,7 @@ msgstr "Sikke"
 msgid "Coins"
 msgstr "Sikkeler"
 
-#: src/routes/Game.tsx:7329
+#: src/routes/Game.tsx:7334
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "Sikkeler"
@@ -4876,7 +4874,7 @@ msgstr "Nehir boyunca inşa ederek kazanılan sikkeler. Kaynak değildir: 7'de a
 msgid "bot.character.B"
 msgstr "Liman toplar ve başka kimsenin alamadığı oranlarla takas yapar."
 
-#: src/routes/Lobby.tsx:2056
+#: src/routes/Lobby.tsx:2046
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "Renk"
@@ -4890,7 +4888,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "Ticaret Limanı"
 
-#: src/routes/Game.tsx:10056
+#: src/routes/Game.tsx:10061
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "Ticaret Limanı: her rakip için ne harcayacağını seç"
 
@@ -4954,8 +4952,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "Emtia, şehir gelişmeleri ve barbar akınlarını püskürten şövalyeler. 13 puana yarış."
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6331
-#: src/routes/Game.tsx:10140
+#: src/routes/Game.tsx:6333
+#: src/routes/Game.tsx:10145
 msgid "Confirm"
 msgstr "Onayla"
 
@@ -4969,7 +4967,7 @@ msgstr "Onayla"
 msgid "Connected accounts"
 msgstr "Bağlı hesaplar"
 
-#: src/routes/Lobby.tsx:1074
+#: src/routes/Lobby.tsx:1078
 msgid "Connected to the table"
 msgstr "Masaya bağlanıldı"
 
@@ -4981,12 +4979,12 @@ msgstr "Oyuna bağlanılıyor…"
 msgid "Connecting to the table…"
 msgstr "Masaya bağlanılıyor…"
 
-#: src/routes/Lobby.tsx:1080
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1084
+#: src/routes/Lobby.tsx:1899
 msgid "Connecting…"
 msgstr "Bağlanılıyor…"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5724
 msgid "Connection lost"
 msgstr "Bağlantı koptu"
 
@@ -5034,15 +5032,16 @@ msgstr "{n}. ve {other}. kervanı tek kervan olarak sürdürür, zincir uzunluğ
 msgid "Copied"
 msgstr "Kopyalandı"
 
-#: src/routes/MapBuilder.tsx:670
+#: src/routes/Lobby.tsx:987
+#: src/routes/MapBuilder.tsx:668
 msgid "Copied!"
 msgstr "Kopyalandı!"
 
-#: src/routes/Lobby.tsx:987
+#: src/routes/Lobby.tsx:992
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: src/routes/MapBuilder.tsx:992
+#: src/routes/MapBuilder.tsx:990
 msgid "Copy map code"
 msgstr "Harita kodunu kopyala"
 
@@ -5066,11 +5065,11 @@ msgstr "Costanio, altıgenlerden oluşan bir adada yerleşme ve takas oyunudur. 
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio ücretsiz. Sonsuza dek.<0/>Ve parayla üstünlük satılmaz."
 
-#: src/routes/Lobby.tsx:796
+#: src/routes/Lobby.tsx:798
 msgid "Could not add bot"
 msgstr "Bot eklenemedi"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 msgid "Could not apply the map to your lobby"
 msgstr "Harita lobine uygulanamadı"
 
@@ -5103,7 +5102,7 @@ msgstr "O tekrar kaydı açılamadı."
 msgid "Could not refresh tables."
 msgstr "Masalar yenilenemedi."
 
-#: src/routes/Lobby.tsx:803
+#: src/routes/Lobby.tsx:805
 msgid "Could not remove that seat"
 msgstr "Bu koltuk kaldırılamadı"
 
@@ -5111,10 +5110,10 @@ msgstr "Bu koltuk kaldırılamadı"
 msgid "Could not save name"
 msgstr "İsim kaydedilemedi"
 
-#: src/routes/Lobby.tsx:437
-#: src/routes/Lobby.tsx:448
-#: src/routes/Lobby.tsx:692
-#: src/routes/Lobby.tsx:764
+#: src/routes/Lobby.tsx:439
+#: src/routes/Lobby.tsx:450
+#: src/routes/Lobby.tsx:694
+#: src/routes/Lobby.tsx:766
 msgid "Could not save that change"
 msgstr "Güncellenemedi"
 
@@ -5122,37 +5121,37 @@ msgstr "Güncellenemedi"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "Geri bildirimin gönderilemedi. Birazdan tekrar dene."
 
-#: src/routes/Lobby.tsx:818
+#: src/routes/Lobby.tsx:820
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "Renk ayarlanamadı"
 
-#: src/routes/Lobby.tsx:833
+#: src/routes/Lobby.tsx:835
 msgid "Could not set decoration"
 msgstr "Süsleme ayarlanamadı"
 
-#: src/routes/Lobby.tsx:826
+#: src/routes/Lobby.tsx:828
 msgid "Could not set name"
 msgstr "İsim ayarlanamadı"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 #: src/routes/Play.tsx:120
 msgid "Could not start a game"
 msgstr "Oyun başlatılamadı"
 
-#: src/routes/Lobby.tsx:789
+#: src/routes/Lobby.tsx:791
 msgid "Could not start the game"
 msgstr "Başlatılamadı"
 
-#: src/routes/Lobby.tsx:859
+#: src/routes/Lobby.tsx:861
 msgid "Could not switch to spectator"
 msgstr "İzleyiciliğe geçilemedi"
 
-#: src/routes/Lobby.tsx:873
+#: src/routes/Lobby.tsx:875
 msgid "Could not take a seat"
 msgstr "Koltuğa oturulamadı"
 
-#: src/routes/Lobby.tsx:811
+#: src/routes/Lobby.tsx:813
 msgid "Could not transfer host"
 msgstr "Host devredilemedi"
 
@@ -5160,15 +5159,16 @@ msgstr "Host devredilemedi"
 msgid "Couldn't cancel the ranked search. Try again."
 msgstr "Dereceli maç araması iptal edilemedi. Tekrar dene."
 
-#: src/routes/MapBuilder.tsx:802
+#: src/routes/MapBuilder.tsx:800
 msgid "Couldn’t check this map."
 msgstr "Harita kontrol edilemedi."
 
-#: src/routes/MapBuilder.tsx:672
+#: src/routes/Lobby.tsx:988
+#: src/routes/MapBuilder.tsx:670
 msgid "Couldn't copy"
 msgstr "Kopyalanamadı"
 
-#: src/routes/MapBuilder.tsx:581
+#: src/routes/MapBuilder.tsx:582
 msgid "Couldn't delete map"
 msgstr "Harita silinemedi"
 
@@ -5176,7 +5176,7 @@ msgstr "Harita silinemedi"
 msgid "Couldn't download the replay."
 msgstr "Tekrar kaydı indirilemedi."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't generate"
 msgstr "Üretilemedi"
 
@@ -5204,7 +5204,7 @@ msgstr "Mağaza yüklenemedi."
 msgid "Couldn't load this game."
 msgstr "Bu oyun yüklenemedi."
 
-#: src/routes/MapBuilder.tsx:560
+#: src/routes/MapBuilder.tsx:561
 msgid "Couldn't place harbours"
 msgstr "Limanlar yerleştirilemedi"
 
@@ -5213,11 +5213,11 @@ msgstr "Limanlar yerleştirilemedi"
 msgid "error.REPLAY_FOLD_FAILED"
 msgstr "O oyun yeniden kurulamadı. Kayıt altına alındı."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't regenerate"
 msgstr "Yeniden üretilemedi"
 
-#: src/components/Root.tsx:113
+#: src/components/Root.tsx:116
 msgid "Couldn't start the Activity"
 msgstr "Activity başlatılamadı"
 
@@ -5230,7 +5230,7 @@ msgstr "Rövanş başlatılamadı."
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "Roller eşitlenemedi. Birazdan tekrar dene."
 
-#: src/routes/Game.tsx:6567
+#: src/routes/Game.tsx:6569
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "Karşı teklif"
@@ -5248,7 +5248,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "Vinç"
 
-#: src/routes/Game.tsx:9482
+#: src/routes/Game.tsx:9487
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "Vinç: bir şehir gelişme dalını, normalden bir emtia eksiğine geliştirmek için seç."
 
@@ -5301,8 +5301,7 @@ msgstr "Verdiğin para birimi"
 msgid "Currency you request"
 msgstr "İstediğin para birimi"
 
-#: src/routes/Lobby.tsx:1386
-#: src/routes/Lobby.tsx:1821
+#: src/routes/Lobby.tsx:1390
 msgid "Custom map"
 msgstr "Özel harita"
 
@@ -5342,7 +5341,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "Reddedenler: {declinedNames}"
 
-#: src/routes/Lobby.tsx:278
+#: src/routes/Lobby.tsx:279
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "Azalt"
@@ -5370,7 +5369,7 @@ msgctxt "victory point source"
 msgid "Defender of the Realm"
 msgstr "Diyarın Savunucusu"
 
-#: src/routes/MapBuilder.tsx:573
+#: src/routes/MapBuilder.tsx:574
 msgctxt "confirm deleting a saved map"
 msgid "Delete"
 msgstr "Sil"
@@ -5381,11 +5380,11 @@ msgid "error.MAP_LIMIT_REACHED"
 msgstr "Yeni bir harita kaydetmeden önce bir haritayı sil."
 
 #. placeholder {0}: m.name
-#: src/routes/MapBuilder.tsx:1038
+#: src/routes/MapBuilder.tsx:1036
 msgid "Delete map {0}"
 msgstr "Haritayı sil: {0}"
 
-#: src/routes/MapBuilder.tsx:571
+#: src/routes/MapBuilder.tsx:572
 msgid "Delete this map?"
 msgstr "Bu harita silinsin mi?"
 
@@ -5426,11 +5425,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "Asker Kaçağı"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9049
 msgid "Deserter: choose an opponent"
 msgstr "Asker Kaçağı: bir rakip seç"
 
-#: src/routes/Game.tsx:9226
+#: src/routes/Game.tsx:9231
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "Asker Kaçağı: {deserterLevel} güçteki yedek şövalyeni yerleştirmek için yollarının üzerindeki bir köşeye dokun"
 
@@ -5458,7 +5457,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "Gelişim kartı"
 
-#: src/routes/Game.tsx:6925
+#: src/routes/Game.tsx:6930
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "Gelişim kartı"
@@ -5467,7 +5466,7 @@ msgstr "Gelişim kartı"
 msgid "Dev cards held"
 msgstr "Elde tutulan gelişim kartı"
 
-#: src/routes/Game.tsx:6902
+#: src/routes/Game.tsx:6907
 #: src/routes/HowToPlay.tsx:930
 msgid "Development Card"
 msgstr "Gelişim Kartı"
@@ -5479,7 +5478,7 @@ msgstr "Gelişim Kartı"
 msgid "Development cards"
 msgstr "Gelişim kartları"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1559
 msgid "Dice"
 msgstr "Zar"
 
@@ -5506,20 +5505,20 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr ""
 
-#: src/routes/Game.tsx:9151
+#: src/routes/Game.tsx:9156
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "Diplomat: yolunu oraya taşımak için vurgulanan bir yere dokun"
 
-#: src/routes/Game.tsx:9096
+#: src/routes/Game.tsx:9101
 msgid "Diplomat: your open road"
 msgstr "Diplomat: açık yolun"
 
-#: src/routes/MapBuilder.tsx:268
-#: src/routes/MapBuilder.tsx:747
+#: src/routes/MapBuilder.tsx:269
+#: src/routes/MapBuilder.tsx:745
 msgid "Discard"
 msgstr "Sil"
 
-#: src/routes/Game.tsx:9374
+#: src/routes/Game.tsx:9379
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "Kart at"
@@ -5539,7 +5538,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "{discardNeed} kart at"
 
-#: src/routes/Game.tsx:6278
+#: src/routes/Game.tsx:6280
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "{discardNeed} kart at ({discardSum}/{discardNeed})"
 
@@ -5549,11 +5548,11 @@ msgstr "{discardNeed} kart at ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "Önce el sınırına kadar kart at."
 
-#: src/routes/MapBuilder.tsx:266
+#: src/routes/MapBuilder.tsx:267
 msgid "Discard draft?"
 msgstr "Taslak silinsin mi?"
 
-#: src/routes/Lobby.tsx:1504
+#: src/routes/Lobby.tsx:1508
 msgid "Discard limit"
 msgstr "Kart atma sınırı"
 
@@ -5630,11 +5629,11 @@ msgstr "Bu oyunun her hamlesini JSON olarak indir"
 msgid "Download replay"
 msgstr "Tekrar kaydını indir"
 
-#: src/routes/MapBuilder.tsx:745
+#: src/routes/MapBuilder.tsx:743
 msgid "Draft restored"
 msgstr "Taslak geri yüklendi"
 
-#: src/routes/MapBuilder.tsx:740
+#: src/routes/MapBuilder.tsx:738
 msgid "Draft storage unavailable. Save before leaving."
 msgstr "Taslak kaydedilemiyor. Ayrılmadan önce haritayı kaydet."
 
@@ -5663,7 +5662,7 @@ msgid "fish.spend.progressCard"
 msgstr "Bir ilerleme kartı çek"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8334
+#: src/routes/Game.tsx:8339
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "Bir ilerleme kartı çek: bir deste seç"
@@ -5700,7 +5699,7 @@ msgstr "Yük arabasını buraya sür"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "İşaretli bir köşeye sür. 1 zafer puanı kazanmak için bir yük teslim et."
 
-#: src/routes/Game.tsx:7241
+#: src/routes/Game.tsx:7246
 msgid "Drive, upgrade, buy, sell"
 msgstr "Sür, yükselt, al, sat"
 
@@ -5713,7 +5712,7 @@ msgstr "Kovduğu zar"
 msgid "Driving a barbarian off"
 msgstr "Bir barbarı kovmak"
 
-#: src/routes/Lobby.tsx:893
+#: src/routes/Lobby.tsx:895
 msgid "Drop your seat and watch"
 msgstr "Koltuğunu bırak ve izle"
 
@@ -5774,7 +5773,7 @@ msgstr "Metropollerinin her biri <0>ayrı bir şehirde</0> durur ve <1>hangisi o
 msgid "raiders.riders.rule"
 msgstr "Atlılarının her biri bir kez, en fazla üç kenar hareket edebilir. Bir buğday tek bir atlının menzilini beş kenara çıkarır. Atlı, zaten atlı bulunan bir kenarda hareketini bitiremez."
 
-#: src/routes/Game.tsx:10087
+#: src/routes/Game.tsx:10092
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "Her teklif kaynaklarından birine mal olur, yani elinde {budget} kart varken bu {all} tekliften en fazla {budget} tanesini yapabilirsin."
 
@@ -5822,21 +5821,21 @@ msgstr "Oynayarak kazanılır. Masada başka biri varken bir oyunu bitir."
 msgid "Earned currency, spendable in the store."
 msgstr "Kazanılan para birimi, mağazada harcanabilir."
 
-#: src/routes/MapBuilder.tsx:450
+#: src/routes/MapBuilder.tsx:451
 msgctxt "confirm entering the map builder's harbors tab"
 msgid "Edit harbours"
 msgstr "Limanları düzenle"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit harbours by hand?"
 msgstr "Limanlar elle düzenlensin mi?"
 
-#: src/routes/MapBuilder.tsx:449
+#: src/routes/MapBuilder.tsx:450
 msgctxt "confirm entering the map builder's tiles tab"
 msgid "Edit tiles"
 msgstr "Karoları düzenle"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit tiles by hand?"
 msgstr "Karolar elle düzenlensin mi?"
 
@@ -5858,7 +5857,7 @@ msgstr "El boş"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "Boş. Yük almak için herhangi bir meydana sür."
 
-#: src/routes/Game.tsx:5663
+#: src/routes/Game.tsx:5665
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "Donanım hızlandırmayı açmak ya da oyunu farklı bir tarayıcıda açmak genellikle sorunu çözer."
 
@@ -5869,11 +5868,11 @@ msgid "End"
 msgstr "Bitir"
 
 #: src/routes/Game.tsx:3674
-#: src/routes/Game.tsx:6062
+#: src/routes/Game.tsx:6064
 msgid "End the game"
 msgstr "Oyunu bitir"
 
-#: src/routes/Game.tsx:6041
+#: src/routes/Game.tsx:6043
 msgid "End the game?"
 msgstr "Oyun bitirilsin mi?"
 
@@ -5936,8 +5935,8 @@ msgid "event die: unrolled"
 msgstr "olay zarı: atılmadı"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5593
-#: src/routes/Game.tsx:5885
+#: src/routes/Game.tsx:5595
+#: src/routes/Game.tsx:5887
 msgid "Event log"
 msgstr "Olay kaydı"
 
@@ -5993,7 +5992,7 @@ msgstr "Zafer puanı seninki kadar ya da senden fazla olan her rakip, elinin yar
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "Adalar ve Şövalyeler dahil, diğer her ikili birlikte oynanır."
 
-#: src/routes/Game.tsx:5978
+#: src/routes/Game.tsx:5980
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "Diğer bütün oyuncuların kabul etmesi gerekir. Tek bir ret teklifi bitirir, bu sıranın sonu da öyle. Sıra başına bir teklif hakkın var."
 
@@ -6005,7 +6004,7 @@ msgstr "Diğer bütün oyuncuların kabul etmesi gerekir. Yanıtlanmazsa teklifi
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "Diğer her oyuncu kabul edebilir, reddedebilir ya da kendi şartlarıyla <0>karşı teklif verebilir</0>. Bir yanıt <1>kesin değildir</1>: teklif masada durduğu sürece yanıtını değiştirebilir, karşı teklifini başka şartlarla değiştirebilir ya da tamamen geri çekebilirsin, hem de istediğin kadar. Yalnızca aynı yanıtı ikinci kez göndermek reddedilir."
 
-#: src/routes/Game.tsx:6044
+#: src/routes/Game.tsx:6046
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "Diğer bütün koltuklarda bot oynuyor, bu yüzden bu masa onların onayı olmadan bitebilir. Yalnızca herkesin görebildiği puanlarda öndeysen kazanırsın. Aksi halde berabere biter."
 
@@ -6095,7 +6094,7 @@ msgstr "Aşağıdaki her şey açıklanan tohumdan hesaplandı ve hepsi kayıtta
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "Her şey <0>ana kara parçasında</0> olur. Hisar onun ortasında durur, yağmacılar yalnızca onun kıyı altıgenlerine çıkar ve atlılar, Hızlı Atlı dahil, asla suyu geçmez ya da bir dış adada durmaz. Dağıtım sonunda o kara parçasının kıyısı yetersiz kalırsa, tahta en az sekiz numaralı kıyı altıgeni taşıyana kadar büyütülür."
 
-#: src/routes/Game.tsx:9706
+#: src/routes/Game.tsx:9711
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "Çık"
@@ -6110,7 +6109,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "Genişleme tek dokunuş seçimleri"
 
-#: src/routes/Lobby.tsx:1791
+#: src/routes/Lobby.tsx:1795
 msgid "Expansion options"
 msgstr "Genişleme seçenekleri"
 
@@ -6119,11 +6118,11 @@ msgctxt "clock table row"
 msgid "Expansion target picks"
 msgstr "Genişleme hedef seçimleri"
 
-#: src/components/lobby/ExpansionShelf.tsx:47
+#: src/components/lobby/ExpansionShelf.tsx:48
 msgid "Expansions"
 msgstr "Genişlemeler"
 
-#: src/routes/MapBuilder.tsx:877
+#: src/routes/MapBuilder.tsx:875
 msgctxt "map builder panel heading"
 msgid "Expansions"
 msgstr "Genişlemeler"
@@ -6229,12 +6228,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "adil"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1589
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "Adil"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1569
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "Adil"
@@ -6345,7 +6344,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "Balık"
 
-#: src/routes/Game.tsx:7277
+#: src/routes/Game.tsx:7282
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "Balık"
@@ -6404,7 +6403,7 @@ msgctxt "board piece"
 msgid "Fishing ground"
 msgstr "Balıkçılık alanı"
 
-#: src/components/lobby/ExpansionShelf.tsx:35
+#: src/components/lobby/ExpansionShelf.tsx:36
 msgid "Fishing grounds on the coast and a lake where the desert was, paying fish you spend on a ladder of favours. The robber starts off the board, and whoever lands the old boot needs one more point to win."
 msgstr "Kıyıda balıkçılık sahaları ve çölün yerinde bir göl; bunlar, bir iyilik merdiveninde harcayacağın balığı verir. Haydut tahtanın dışında başlar ve eski çizmeyi çeken, kazanmak için bir puana daha ihtiyaç duyar."
 
@@ -6412,7 +6411,7 @@ msgstr "Kıyıda balıkçılık sahaları ve çölün yerinde bir göl; bunlar, 
 msgid "Fishing now ends the move of the ship you are sailing."
 msgstr "Balık tutmak artık yol aldığın geminin hareketini bitirir."
 
-#: src/routes/MapBuilder.tsx:923
+#: src/routes/MapBuilder.tsx:921
 msgid "Fix the errors below to play"
 msgstr "Oynamak için aşağıdaki hataları düzelt"
 
@@ -6420,7 +6419,7 @@ msgstr "Oynamak için aşağıdaki hataları düzelt"
 msgid "Fleet"
 msgstr "Filo"
 
-#: src/routes/Game.tsx:7205
+#: src/routes/Game.tsx:7210
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "Filo"
@@ -6459,8 +6458,8 @@ msgstr "Bir hata mı buldun ya da bir fikrin mi var? Ne olduğunu veya neyi değ
 
 #: src/routes/Game.tsx:1379
 #: src/routes/Game.tsx:1486
-#: src/routes/Game.tsx:7478
-#: src/routes/Game.tsx:7509
+#: src/routes/Game.tsx:7483
+#: src/routes/Game.tsx:7514
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "Bedava"
@@ -6470,11 +6469,11 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "Ücretsiz ve Pips ile"
 
-#: src/routes/Lobby.tsx:2098
+#: src/routes/Lobby.tsx:2088
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "Ücretsiz renkler ve destekçi renklerin. Soluk örnekler kilitlidir ya da başka bir oyuncununkine fazla benzer."
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1612
 msgid "Friendly robber"
 msgstr "Dost haydut"
 
@@ -6526,7 +6525,7 @@ msgstr "Oyun bitti"
 msgid "log.gameOver"
 msgstr "Oyun bitti!"
 
-#: src/routes/Lobby.tsx:1356
+#: src/routes/Lobby.tsx:1360
 msgid "Game settings"
 msgstr "Oyun ayarları"
 
@@ -6556,11 +6555,11 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Üret"
 
-#: src/routes/MapBuilder.tsx:480
+#: src/routes/MapBuilder.tsx:481
 msgid "Generate a new board for preview?"
 msgstr "Önizleme için yeni tahta oluşturulsun mu?"
 
-#: src/routes/MapBuilder.tsx:482
+#: src/routes/MapBuilder.tsx:483
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
 msgstr "Tahta üret"
@@ -6569,7 +6568,7 @@ msgstr "Tahta üret"
 msgid "Give"
 msgstr "Ver"
 
-#: src/routes/Game.tsx:10436
+#: src/routes/Game.tsx:10441
 msgid "Give {total}/{target}"
 msgstr "Ver {total}/{target}"
 
@@ -6583,7 +6582,7 @@ msgstr "2 kumaş ver"
 msgid "card.giveTwo.coin"
 msgstr "2 sikke ver"
 
-#: src/routes/Game.tsx:10173
+#: src/routes/Game.tsx:10178
 msgid "Give 2 of one commodity"
 msgstr "Bir emtiadan 2 ver"
 
@@ -6715,7 +6714,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "Altın"
 
-#: src/routes/Game.tsx:7064
+#: src/routes/Game.tsx:7069
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "Altın"
@@ -6789,7 +6788,7 @@ msgstr "Altın, deste ve hedef"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "Altın: kaynak değildir, asla atılmaz ve asla çalınmaz. 2 altın bankadan bir kaynak alır."
 
-#: src/routes/Game.tsx:10262
+#: src/routes/Game.tsx:10267
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "Altın: {count, plural, one {# kaynak} other {# kaynak}} seç"
 
@@ -6928,7 +6927,7 @@ msgstr "Liman Reisi için liman puanı: buradaki bir yerleşim için 1, şehir i
 msgid "Harbour settlement"
 msgstr "Liman yerleşimi"
 
-#: src/routes/Game.tsx:7127
+#: src/routes/Game.tsx:7132
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "Liman Yer­le­şi­mi"
@@ -6952,7 +6951,7 @@ msgstr "Limanlar"
 msgid "Haul cargo between three trade hexes for points. No robber, no longest road."
 msgstr "Üç ticaret altıgeni arasında puan için yük taşı. Haydut yok, en uzun yol yok."
 
-#: src/components/lobby/ExpansionShelf.tsx:40
+#: src/components/lobby/ExpansionShelf.tsx:41
 msgid "Haul cargo between three trade hexes. No robber, no longest road."
 msgstr "Üç ticaret altıgeni arasında yük taşı. Haydut yok, en uzun yol yok."
 
@@ -6965,7 +6964,7 @@ msgstr "Altıgenler"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "Gizli şeyler (haydudun hangi kartı çaldığı, senin hangi kartı çektiğin) <0>ikinci, ayrı bir tohumla</0> yürür. Bu bilinçlidir: ilk tohum, kimsenin elini açığa vurmadan kontrol için açıklanabilsin diye."
 
-#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:971
 msgid "Hide code"
 msgstr "Kodu gizle"
 
@@ -7007,7 +7006,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "Ana sayfa"
 
-#: src/routes/Lobby.tsx:1049
+#: src/routes/Lobby.tsx:1053
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr ""
@@ -7034,7 +7033,7 @@ msgstr "7 seni kart atmaya zorlamadan önce elinde kaç kart tutabileceğin. 5 i
 msgid "How many cards you hold, and how many development cards"
 msgstr "Kaç kart tuttuğun ve kaç gelişim kartın olduğu"
 
-#: src/routes/Lobby.tsx:1745
+#: src/routes/Lobby.tsx:1749
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "Filonun adaya ulaşması için olay zarında kaç kez gemi çıkması gerektiği. Daha kısa, daha erken ve daha sık saldırı demektir."
 
@@ -7107,7 +7106,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "<0>Masa bir tam tur döndükten</0> sonra hâlâ dönmediysen bir bot koltuğuna geçer ve oynamayı sürdürür. Geri dönerek <1>koltuğunu her zaman geri alabilirsin</1>."
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9662
+#: src/routes/Game.tsx:9667
 msgid "in {0} rolls"
 msgstr "{0} atışta"
 
@@ -7157,7 +7156,7 @@ msgstr "Sıra düzeniyle her oyuncu, ana adanın herhangi bir kıyı köşesine 
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "Etkin değil: savunmaya bir şey katmaz ve hamle yapamaz (1 buğdayla etkinleştir)"
 
-#: src/routes/Lobby.tsx:290
+#: src/routes/Lobby.tsx:291
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "Artır"
@@ -7177,7 +7176,7 @@ msgid "Intrigue"
 msgstr "Entrika"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8482
+#: src/routes/Game.tsx:8487
 msgid "raiders.prompt.intrigue"
 msgstr "Entrika: üzerindeki bir yağmacıyı alıp esirlerine eklemek için bir altıgene dokun."
 
@@ -7186,11 +7185,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "Mucit"
 
-#: src/routes/Game.tsx:9214
+#: src/routes/Game.tsx:9219
 msgid "Inventor: tap the first number token to swap"
 msgstr "Mucit: değiştirmek için ilk sayı puluna dokun"
 
-#: src/routes/Game.tsx:9216
+#: src/routes/Game.tsx:9221
 msgid "Inventor: tap the second number token to swap"
 msgstr "Mucit: değiştirmek için ikinci sayı puluna dokun"
 
@@ -7199,7 +7198,7 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "Davet et"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Invite only"
 msgstr "Yalnızca davetle"
 
@@ -7223,7 +7222,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "Ada bonusu"
 
-#: src/routes/Lobby.tsx:1666
+#: src/routes/Lobby.tsx:1670
 msgid "Island bonus VP"
 msgstr "Ada bonus ZP"
 
@@ -7265,7 +7264,7 @@ msgstr "Adalar haritaları açık su ister. Biraz deniz karosu boya."
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "Adalar için açık denizli bir harita gerekir. Bir Adalar haritası seç ya da Adalar'ı kapat."
 
-#: src/routes/Lobby.tsx:1224
+#: src/routes/Lobby.tsx:1228
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "Adalar açık deniz ister. Açmak için bu haritalardan birini seç, Adalar kapalı kalsın istiyorsan Geri'ye dön."
 
@@ -7319,7 +7318,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "<0>Kalıcı ve herkese açıktır</0>. Hiçbir şey onu geri almaz ve rakipler onu görebilir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8127
+#: src/routes/Game.tsx:8132
 msgid "camel.prompt.bid"
 msgstr "Bir sonraki deve için teklif verme sırası sende."
 
@@ -7329,7 +7328,7 @@ msgid "fish.hint.removeRobber"
 msgstr "Hiç çalma olmadan oyundan tamamen çıkar ve biri bir sonraki 7'yi attığında ya da bir şövalye oynadığında geri gelir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8297
+#: src/routes/Game.tsx:8302
 msgid "fish.boot.rule"
 msgstr "Yalnızca en az senin kadar iyi giden bir oyuncuya verilebilir. Onu elinde tutan kazanmak için bir puan fazladan ister."
 
@@ -7341,7 +7340,7 @@ msgstr "Kart, bir sıranın sonunda değil <0>puanlar değiştiği anda</0> el d
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "Yol geçiş ücretlerini öder ve <0>2 altın bankadan herhangi bir kaynağı alır</0>, sıra başına en fazla iki kez. Başka bir oyuncuyla yapılan takasın iki tarafında da yer alabilir."
 
-#: src/routes/Game.tsx:9654
+#: src/routes/Game.tsx:9659
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "Berabere"
@@ -7402,12 +7401,12 @@ msgstr "Az önce eşitlendi. Birazdan tekrar dene."
 msgid "Just synced. Try again in a moment."
 msgstr "Az önce eşitlendi. Birazdan tekrar dene."
 
-#: src/routes/Game.tsx:6020
-#: src/routes/Game.tsx:6052
+#: src/routes/Game.tsx:6022
+#: src/routes/Game.tsx:6054
 msgid "Keep playing"
 msgstr "Oynamaya devam et"
 
-#: src/routes/MapBuilder.tsx:454
+#: src/routes/MapBuilder.tsx:455
 msgctxt "decline hand editing a built map"
 msgid "Keep shaping"
 msgstr "Şekil vermeye devam et"
@@ -7418,7 +7417,7 @@ msgstr "Şekil vermeye devam et"
 msgid "cosmetic.robber.keg"
 msgstr "Fıçı"
 
-#: src/routes/Game.tsx:6947
+#: src/routes/Game.tsx:6952
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "Şövalye"
@@ -7439,7 +7438,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "Şövalye"
 
-#: src/routes/Game.tsx:9261
+#: src/routes/Game.tsx:9266
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "Şövalye yerinden edildi. Yeniden yerleştirmek için güzergâhların üzerindeki boş bir köşeye dokun"
 
@@ -7659,7 +7658,7 @@ msgstr "Sıralama | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "Sıralama 24 saatte bir güncellenir · <0>masa bul →</0>"
 
-#: src/routes/Lobby.tsx:885
+#: src/routes/Lobby.tsx:887
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "Ayrıl"
@@ -7669,11 +7668,11 @@ msgid "Leave & continue"
 msgstr "Ayrıl ve devam et"
 
 #: src/routes/Game.tsx:3681
-#: src/routes/Game.tsx:5963
+#: src/routes/Game.tsx:5965
 msgid "Leave & Spectate"
 msgstr "Ayrıl ve izle"
 
-#: src/routes/Game.tsx:5944
+#: src/routes/Game.tsx:5946
 msgid "Leave & Spectate?"
 msgstr "Ayrılıp izleyiciye geçilsin mi?"
 
@@ -7783,12 +7782,12 @@ msgstr "Mesajları bildirmek için Discord hesabını bağla."
 msgid "Linking failed. Please try again."
 msgstr "Bağlama başarısız oldu. Lütfen tekrar dene."
 
-#: src/routes/MapBuilder.tsx:1008
+#: src/routes/MapBuilder.tsx:1006
 msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "Yükle"
 
-#: src/routes/Lobby.tsx:1341
+#: src/routes/Lobby.tsx:1345
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "Yükle"
@@ -7802,15 +7801,15 @@ msgstr "Yükle: {0}"
 msgid "Load more"
 msgstr "Daha fazla yükle"
 
-#: src/routes/MapBuilder.tsx:683
+#: src/routes/MapBuilder.tsx:681
 msgid "Loaded map from code."
 msgstr "Harita koddan yüklendi."
 
-#: src/routes/MapBuilder.tsx:359
+#: src/routes/MapBuilder.tsx:360
 msgid "Loaded the lobby's current map. Tweak it, then apply it back."
 msgstr "Lobinin mevcut haritası yüklendi. İstediğin gibi değiştir, sonra geri uygula."
 
-#: src/routes/MapBuilder.tsx:360
+#: src/routes/MapBuilder.tsx:361
 msgid "Loaded the lobby's current map. Tweak it, then save or play."
 msgstr "Lobinin mevcut haritası yüklendi. İstediğin gibi değiştir, sonra kaydet veya oyna."
 
@@ -7879,7 +7878,7 @@ msgstr "Lobi | Costanio"
 #: src/components/SiteHeader.tsx:453
 #: src/components/StoreShelves.tsx:825
 #: src/routes/Login.tsx:32
-#: src/routes/MapBuilder.tsx:702
+#: src/routes/MapBuilder.tsx:700
 #: src/routes/Play.tsx:341
 #: src/routes/Profile.tsx:267
 msgid "Log in"
@@ -7897,11 +7896,11 @@ msgstr "Dereceli için giriş yap"
 msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
 msgstr "Oyuncu renklerini, taş setlerini, haydutları ve isim süslerini görmek için giriş yap."
 
-#: src/routes/MapBuilder.tsx:695
+#: src/routes/MapBuilder.tsx:693
 msgid "Log in to build maps"
 msgstr "Harita yapmak için giriş yap"
 
-#: src/routes/MapBuilder.tsx:848
+#: src/routes/MapBuilder.tsx:846
 #: src/routes/Play.tsx:181
 #: src/routes/Play.tsx:192
 msgid "Log in to create a table"
@@ -7991,11 +7990,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "En uzun ticaret güzergâhı uzunluğu"
 
-#: src/routes/Game.tsx:9847
+#: src/routes/Game.tsx:9852
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "{who} oyuncusunun eline bak ve 2 kart al"
 
-#: src/routes/Game.tsx:9592
+#: src/routes/Game.tsx:9597
 msgid "Look at {who}'s progress cards"
 msgstr "{who} oyuncusunun ilerleme kartlarına bak"
 
@@ -8032,35 +8031,35 @@ msgstr "Haydutta kaybedilen"
 msgid "Luck vs table"
 msgstr "Masaya göre şans"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1693
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "Ana ada"
 
-#: src/routes/Lobby.tsx:1680
+#: src/routes/Lobby.tsx:1684
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "Ana ada: her başlangıç yerleşimi ana adaya konur; küçük adalar gemilerin içindir. Benzer büyüklükte adalardan oluşan bir haritada ana ada yoktur, bu yüzden orada her adaya izin verilir. Herhangi bir ada: istediğin yerde başla."
 
-#: src/routes/Game.tsx:10126
+#: src/routes/Game.tsx:10131
 msgid "Make {who} no offer"
 msgstr "{who} için teklif yapma"
 
-#: src/routes/Lobby.tsx:1117
-#: src/routes/Lobby.tsx:1118
-#: src/routes/Lobby.tsx:1945
+#: src/routes/Lobby.tsx:1121
+#: src/routes/Lobby.tsx:1122
+#: src/routes/Lobby.tsx:1935
 msgid "Make host"
 msgstr "Host yap"
 
-#: src/routes/Lobby.tsx:1923
+#: src/routes/Lobby.tsx:1913
 msgid "Make host?"
 msgstr "Host yapılsın mı?"
 
-#: src/routes/Lobby.tsx:1379
+#: src/routes/Lobby.tsx:1383
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "Harita"
 
-#: src/routes/MapBuilder.tsx:737
+#: src/routes/MapBuilder.tsx:735
 msgctxt "page title of the map editor"
 msgid "Map builder"
 msgstr "Harita düzenleyici"
@@ -8070,7 +8069,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "Harita düzenleyici"
 
-#: src/routes/Lobby.tsx:1216
+#: src/routes/Lobby.tsx:1220
 msgid "Map builder →"
 msgstr "Harita düzenleyici →"
 
@@ -8082,8 +8081,8 @@ msgstr "Harita Düzenleyici | Costanio"
 msgid "Map editor"
 msgstr "Harita düzenleyici"
 
-#: src/routes/MapBuilder.tsx:951
-#: src/routes/MapBuilder.tsx:952
+#: src/routes/MapBuilder.tsx:949
+#: src/routes/MapBuilder.tsx:950
 msgid "Map name"
 msgstr "Harita adı"
 
@@ -8093,7 +8092,7 @@ msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Kıyı haritası"
 
-#: src/routes/MapBuilder.tsx:921
+#: src/routes/MapBuilder.tsx:919
 msgid "Map unchecked"
 msgstr "Harita kontrol edilmedi"
 
@@ -8121,11 +8120,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "Usta Tüccar"
 
-#: src/routes/Game.tsx:9816
+#: src/routes/Game.tsx:9821
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "Usta Tüccar: kimin eline bakacağını seç"
 
-#: src/routes/Game.tsx:9888
+#: src/routes/Game.tsx:9893
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "Usta Tüccar: {victimName} oyuncusundan {need, plural, one {# kart} other {# kart}} al"
 
@@ -8141,12 +8140,12 @@ msgstr "uyuşuyor"
 msgid "max 3 cities"
 msgstr "en fazla 3 şehir"
 
-#: src/routes/Game.tsx:7498
+#: src/routes/Game.tsx:7503
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "En üst seviye"
 
-#: src/routes/Lobby.tsx:223
+#: src/routes/Lobby.tsx:224
 msgid "Max players"
 msgstr "En fazla oyuncu"
 
@@ -8168,11 +8167,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "Orta"
 
-#: src/routes/Lobby.tsx:1646
+#: src/routes/Lobby.tsx:1650
 msgid "Memory mode"
 msgstr "Hafıza modu"
 
-#: src/routes/Lobby.tsx:1633
+#: src/routes/Lobby.tsx:1637
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "Hafıza modu banka stoğunu gizler. Bunu değiştirmek için hafıza modunu kapat."
 
@@ -8201,7 +8200,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "Tüccar Filosu"
 
-#: src/routes/Game.tsx:6511
+#: src/routes/Game.tsx:6513
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "Tüccar Loncası → bir emtiadan 2 ver, herhangi 1 al"
 
@@ -8209,7 +8208,7 @@ msgstr "Tüccar Loncası → bir emtiadan 2 ver, herhangi 1 al"
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "Tüccar Loncası: bir emtiadan 2 ver, başka herhangi 1 emtia ya da bir kaynak al ve 1–4'te kart çek"
 
-#: src/routes/Game.tsx:10169
+#: src/routes/Game.tsx:10174
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "Tüccar Loncası: tek bir emtiadan 2 ver, herhangi 1 al"
 
@@ -8229,7 +8228,7 @@ msgstr "Birleştirme başarısız oldu. Lütfen tekrar dene."
 msgid "Merging…"
 msgstr "Birleştiriliyor…"
 
-#: src/routes/Game.tsx:7494
+#: src/routes/Game.tsx:7499
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "Metropol"
@@ -8293,7 +8292,7 @@ msgstr "Tekel"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "Tekel, Bereket Yılı ve Yol Yapımı tam olarak, kimin ne kaybettiği dahil"
 
-#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:7951
 msgid "Monopoly: take all of one resource"
 msgstr "Tekel: bir kaynağın tamamını al"
 
@@ -8321,12 +8320,12 @@ msgid "Move"
 msgstr "Taşı"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8723
+#: src/routes/Game.tsx:8728
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "Taşı"
 
-#: src/routes/Game.tsx:9166
+#: src/routes/Game.tsx:9171
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "Şövalyeyi taşı: oraya taşımak için işaretli bir yere dokun"
 
@@ -8340,7 +8339,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "Gemiyi taşı"
 
-#: src/routes/Game.tsx:9160
+#: src/routes/Game.tsx:9165
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "Gemiyi taşı: oraya götürmek için işaretli bir deniz kenarına dokun"
 
@@ -8350,7 +8349,7 @@ msgid "Move the barbarian here"
 msgstr "Barbarı buraya taşı"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8646
+#: src/routes/Game.tsx:8651
 msgid "wagons.prompt.barbarian"
 msgstr "Barbarı işaretli boş bir kenara taşı."
 
@@ -8433,7 +8432,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "Atlılarını taşı"
 
-#: src/routes/Game.tsx:7106
+#: src/routes/Game.tsx:7111
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "Atlılarını taşı: 3 kenar, bir buğdayla 5"
 
@@ -8441,16 +8440,16 @@ msgstr "Atlılarını taşı: 3 kenar, bir buğdayla 5"
 msgid "Move your ships"
 msgstr "Gemilerini taşı"
 
-#: src/routes/Game.tsx:5805
+#: src/routes/Game.tsx:5807
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "Taşı:"
 
-#: src/routes/Game.tsx:7103
+#: src/routes/Game.tsx:7108
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "Hareket: 3 kenar, bir buğdayla 5"
 
-#: src/routes/Lobby.tsx:741
+#: src/routes/Lobby.tsx:743
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "{mapName} haritasına geçildi: {fromName} yalnızca {fromSeats} oyuncu alır."
 
@@ -8507,13 +8506,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "Seferberlik"
 
-#: src/routes/Game.tsx:7016
+#: src/routes/Game.tsx:7021
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "Se­fer­ber­lik"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8679
+#: src/routes/Game.tsx:8684
 msgid "raiders.prompt.muster"
 msgstr "Seferberlik: atlılarından birini hisardaki boş bir kenara koy."
 
@@ -8526,7 +8525,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "Yok"
 
-#: src/routes/Lobby.tsx:2031
+#: src/routes/Lobby.tsx:2021
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "Ad"
@@ -8543,7 +8542,7 @@ msgstr "Bir kaynak söyle; diğer tüm oyuncular ellerindekilerin hepsini sana v
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "Bir kaynak söyle; her rakipten en fazla 2 tane al."
 
-#: src/routes/Lobby.tsx:2105
+#: src/routes/Lobby.tsx:2095
 msgid "Name decoration"
 msgstr "Ad süsü"
 
@@ -8571,7 +8570,7 @@ msgstr "<0/> daha lazım"
 msgid "Neither the pirate nor the robber is in play. The island bonus and the rest of Islands scoring are unchanged, and the target stays <0>12</0>."
 msgstr "Ne korsan ne de haydut oyundadır. Ada bonusu ve Adalar puanlamasının geri kalanı değişmez ve hedef <0>12</0> olarak kalır."
 
-#: src/components/lobby/ExpansionShelf.tsx:36
+#: src/components/lobby/ExpansionShelf.tsx:37
 msgid "Neutral caravans grow out of an oasis, and the table bids for where each camel goes. Buildings between two camels score."
 msgstr "Tarafsız kervanlar bir vahadan büyür ve masa her devenin nereye gideceği için teklif verir. İki deve arasındaki binalar puan alır."
 
@@ -8613,7 +8612,7 @@ msgstr "Sur çevrilecek şehir yok. Sur, zaten sahip olduğun bir şehre kurulur
 msgid "No coast"
 msgstr "Kıyı yok"
 
-#: src/routes/Game.tsx:7348
+#: src/routes/Game.tsx:7353
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Henüz sikke yok. Nehir boyunca inşa et ya da stoğa sat."
 
@@ -8641,7 +8640,7 @@ msgstr "Henüz balık yükü alınabilecek keşfedilmiş bir balık sürüsü yo
 msgid "No finished games yet. Play one and it will be here."
 msgstr "Henüz bitmiş oyun yok. Bir tane oyna, burada olsun."
 
-#: src/routes/Game.tsx:7311
+#: src/routes/Game.tsx:7316
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "Henüz balık yok. Balıklar gölden ve balıkçılık sahalarından gelir."
 
@@ -8649,7 +8648,7 @@ msgstr "Henüz balık yok. Balıklar gölden ve balıkçılık sahalarından gel
 msgid "No games played yet. Jump into a table!"
 msgstr "Henüz oynanmış oyun yok. Bir masaya atla!"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7088
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "Henüz altın yok. Savaşlardan, İhanet'ten ve kaynak satmaktan gelir."
 
@@ -8666,21 +8665,21 @@ msgid "No new road or settlement may touch it"
 msgstr "Ona hiçbir yeni yol ya da yerleşim değemez"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9047
+#: src/routes/Game.tsx:9052
 msgid "No opponent has a knight to give up."
 msgstr "Hiçbir rakibin vazgeçebileceği bir şövalyesi yok."
 
-#: src/routes/Game.tsx:10065
+#: src/routes/Game.tsx:10070
 msgid "No opponent holds a commodity to take."
 msgstr "Hiçbir rakibin alınacak bir emtiası yok."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8264
 msgid "fish.steal.none"
 msgstr "Hiçbir rakibin elinde çalınacak kart yok."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8409
+#: src/routes/Game.tsx:8414
 msgid "raiders.steal.none"
 msgstr "Çalınacak kartı olan rakip yok."
 
@@ -8693,7 +8692,7 @@ msgstr "Hiçbir rakibin elinde emtia yok."
 msgid "No opponent is holding a progress card to take."
 msgstr "Hiçbir rakipte alınacak bir ilerleme kartı yok."
 
-#: src/routes/Game.tsx:9576
+#: src/routes/Game.tsx:9581
 msgid "No opponent is holding a progress card."
 msgstr "Hiçbir rakipte ilerleme kartı yok."
 
@@ -8767,7 +8766,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "Bu filtrelere uyan masa yok. Bir tane başlat!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8660
+#: src/routes/Game.tsx:8665
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "Hayır, teşekkürler"
@@ -8807,7 +8806,7 @@ msgid "camel.place.what.nobody"
 msgstr "Kimse teklif vermedi, bu yüzden sırayı bitirdiğin için deve sana düşüyor. Hangi kervana katılacağını seç: herhangi iki deve arasındaki bir köşe, üzerine inşa etmiş olana bir puan değerindedir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8142
+#: src/routes/Game.tsx:8147
 msgid "camel.prompt.place.nobody"
 msgstr "Kimse teklif vermedi, bu yüzden sırayı bitiren sen olduğun için deveyi yerleştirmek sana kaldı."
 
@@ -8821,7 +8820,7 @@ msgstr "Kimse teklif vermedi, bu yüzden deveyi sırasını bitiren {player} ald
 msgid "log.rivers.wealthiestNobody"
 msgstr "En Zengin Yerleşimci kimsede değil: sikke liderliği berabere"
 
-#: src/routes/Game.tsx:9828
+#: src/routes/Game.tsx:9833
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "Açık zafer puanında kimse senden önde değil, yani bakılacak kimse yok."
 
@@ -8831,7 +8830,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "Açık zafer puanında senden önde kimse yok."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8304
+#: src/routes/Game.tsx:8309
 msgid "fish.boot.none"
 msgstr "Senin kadar iyi giden kimse yok. Çizme sende kalır."
 
@@ -8852,7 +8851,7 @@ msgstr "Kimse üretmedi"
 msgid "Nobody rolled a die in this game."
 msgstr "Bu oyunda kimse zar atmadı."
 
-#: src/routes/Lobby.tsx:1647
+#: src/routes/Lobby.tsx:1651
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "Kimse senin yerine saymıyor: banka stoğu yok, oyuncu kartlarında puan ya da kart sayısı yok ve olay kaydı ilerledikçe soluyor. Geriye tahtanın sana söyleyemediği şeyler kalıyor."
 
@@ -8867,7 +8866,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "yok"
 
-#: src/routes/Lobby.tsx:2115
+#: src/routes/Lobby.tsx:2105
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "Yok"
@@ -8899,12 +8898,12 @@ msgid "error.NO_CHASE"
 msgstr "Gemilerinden hiçbiri korsanı kovalamaya hazır değil. Bu tur hareket etmiş bir gemi savaşamaz."
 
 # NOTE: deliberately blank: the word this catalogue already uses in the manual's `Relaxed 120s, Normal 60s, or Blitz 30s.` sentence is `Normal`, byte-identical to the message id, which catalog.test.ts forbids as a msgstr. An empty msgstr falls back to exactly this string. Its sibling `Relaxed` is translated (`Rahat`).
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:110
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr ""
 
-#: src/components/SiteFooter.tsx:60
+#: src/components/SiteFooter.tsx:59
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "Catan GmbH / Catan Studio / Asmodee ile bağlantılı değildir, onlar tarafından onaylanmamıştır."
@@ -8928,7 +8927,7 @@ msgstr "Pips ile alınmaz"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "Bu oyuncuda değil: kim alırsa ona +2 değerinde."
 
-#: src/routes/Game.tsx:6578
+#: src/routes/Game.tsx:6580
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -9005,7 +9004,7 @@ msgstr "Sayı"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "Sayı pulları standart 18 pulluk torbadan gelir: bir 2, bir 12, 3–6 ve 8–11 arasındaki her sayıdan ikişer tane ve 7 yok. 19 altıgenlik bir tahta tam olarak bu torbadır. Daha büyük tahtalar torbayı tekrarlamak yerine aynı <0>oranları</0> korur, yani ada ne kadar büyürse büyüsün <1>2 ve 12 diğer her sayının yarısı kadar seyrek kalır</1>. Paylaşımdan artan pullar, payından en çok geride kalan sayılara gider."
 
-#: src/routes/Lobby.tsx:1598
+#: src/routes/Lobby.tsx:1602
 msgid "Numbers may clump; some spots get hot"
 msgstr "Sayılar kümelenebilir; bazı noktalar kızışır"
 
@@ -9031,22 +9030,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "kapalı"
 
-#: src/routes/Lobby.tsx:1715
+#: src/routes/Lobby.tsx:1719
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "Kapalı: 7 her zaman karadaki haydudu taşır ve denizde korsan olmaz."
 
-#: src/routes/Game.tsx:6571
+#: src/routes/Game.tsx:6573
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "Teklif et"
 
 #: src/routes/Game.tsx:3667
-#: src/routes/Game.tsx:5997
+#: src/routes/Game.tsx:5999
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "Beraberlik teklif et"
 
-#: src/routes/Game.tsx:5975
+#: src/routes/Game.tsx:5977
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "Beraberlik teklif edilsin mi?"
@@ -9149,7 +9148,7 @@ msgid "fish.hint.steal"
 msgstr "Adını verdiğin bir oyuncudan rastgele bir kart."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8402
+#: src/routes/Game.tsx:8407
 msgid "raiders.steal.rule"
 msgstr "Rastgele tek bir kart. Hiçbir şey taşınmaz ve hiçbir altıgen engellenmez: bu senaryoda haydut yoktur."
 
@@ -9236,7 +9235,7 @@ msgstr "Bir masanın tohumunu ancak orada oturmuş biri açıklayabilir, bu yüz
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Yalnızca kıyı şeridi risk altındadır. Hisar, çöl ve (Balıkçılar ile birlikte) göl tek bir sayı taşımaz ve asla fethedilemez; hiçbir iç altıgen de fethedilemez."
 
-#: src/routes/Lobby.tsx:1362
+#: src/routes/Lobby.tsx:1366
 msgid "Only the host can change settings."
 msgstr "Ayarları yalnızca host değiştirebilir."
 
@@ -9265,7 +9264,7 @@ msgstr "Discord'u aç"
 msgid "Open Ko-fi"
 msgstr "Ko-fi'yi aç"
 
-#: src/routes/Lobby.tsx:1149
+#: src/routes/Lobby.tsx:1153
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "Boş koltuk"
@@ -9361,12 +9360,12 @@ msgstr "Genel bakış"
 msgid "cosmetic.pieces.pagoda"
 msgstr "Pagoda Seti"
 
-#: src/routes/MapBuilder.tsx:783
-#: src/routes/MapBuilder.tsx:917
+#: src/routes/MapBuilder.tsx:781
+#: src/routes/MapBuilder.tsx:915
 msgid "Paint at least 3 land tiles"
 msgstr "En az 3 kara karosu boya"
 
-#: src/routes/MapBuilder.tsx:458
+#: src/routes/MapBuilder.tsx:459
 msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
 msgstr "Kaynakları ve sayıları boya veya yer değiştirmek için sürükle. Elle yapılan değişiklikler dengeyi etkileyebilir."
 
@@ -9415,13 +9414,13 @@ msgid "fish.panel.passBoot"
 msgstr "Eski çizmeyi devret"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8289
+#: src/routes/Game.tsx:8294
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "Eski çizmeyi devret"
 
-#: src/routes/Lobby.tsx:1329
-#: src/routes/MapBuilder.tsx:998
+#: src/routes/Lobby.tsx:1333
+#: src/routes/MapBuilder.tsx:996
 msgid "Paste a map code"
 msgstr "Bir harita kodu yapıştır"
 
@@ -9450,12 +9449,12 @@ msgid "rivers.pillage.rule"
 msgstr "{PILLAGE_BUYOUT_COINS} sikke öde, şehir ayakta kalsın. Ya da birinden vazgeç: tahtada şehirlerinden birine dokun, yeniden yerleşime döner (1 puan)."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8709
+#: src/routes/Game.tsx:8714
 msgid "raiders.prompt.payFish"
 msgstr "Onun yerine iki balıkla öde"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8712
 msgid "raiders.prompt.payGrain"
 msgstr "Onun yerine buğdayla öde"
 
@@ -9517,7 +9516,7 @@ msgstr "Her zarda bir yüz seç."
 msgid "error.NAME_REQUIRED"
 msgstr "Bir ad seç."
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9825
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "Açık zafer puanında senden önde olan bir oyuncu seç; elini görecek ve 2 kart alacaksın."
 
@@ -9526,11 +9525,11 @@ msgstr "Açık zafer puanında senden önde olan bir oyuncu seç; elini görecek
 msgid "error.SLOT_REQUIRED"
 msgstr "Önce bir yuva seç."
 
-#: src/routes/Lobby.tsx:1203
+#: src/routes/Lobby.tsx:1207
 msgid "Pick a standard map"
 msgstr "Standart bir harita seç"
 
-#: src/routes/Lobby.tsx:1201
+#: src/routes/Lobby.tsx:1205
 msgid "Pick an Islands map"
 msgstr "Bir Adalar haritası seç"
 
@@ -9564,7 +9563,7 @@ msgstr "Taş setleri"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1714
+#: src/routes/Lobby.tsx:1718
 msgid "Pirate"
 msgstr "Korsan"
 
@@ -9585,7 +9584,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "Korsan"
 
-#: src/routes/Game.tsx:5816
+#: src/routes/Game.tsx:5818
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "Korsan"
@@ -9600,7 +9599,7 @@ msgid "Pirate lairs"
 msgstr "Korsan inleri"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8133
+#: src/routes/Game.tsx:8138
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "Yerleştir"
@@ -9687,7 +9686,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "Tüccarı, binalarından birinin yanındaki kaynak üreten bir altıgene koy: elinde tuttuğun sürece 1 ZP değerindedir ve o altıgenin kaynağını bankayla 2:1 takas edersin. Altın, çöl ve göl altıgenleri kaynak üretmez, bu yüzden tüccarı alamaz."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8671
+#: src/routes/Game.tsx:8676
 msgid "raiders.prompt.path"
 msgstr "Yağmacıyı altıgeninin işaretli bir kenarına koy."
 
@@ -9705,7 +9704,7 @@ msgstr "Yolu ve gemiyi koy"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "Gemini, yerleşimcisiyle birlikte liman yerleşiminin yanına koy"
 
-#: src/routes/Game.tsx:5830
+#: src/routes/Game.tsx:5832
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "Koy:"
@@ -9740,8 +9739,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "Oyna"
 
-#: src/routes/Game.tsx:7677
-#: src/routes/Game.tsx:7793
+#: src/routes/Game.tsx:7682
+#: src/routes/Game.tsx:7798
 msgctxt "play this card now"
 msgid "Play"
 msgstr "Oyna"
@@ -9762,7 +9761,7 @@ msgstr "{0} kartını burada oyna"
 msgid "Play | Costanio"
 msgstr "Oyna | Costanio"
 
-#: src/routes/Game.tsx:9359
+#: src/routes/Game.tsx:9364
 msgid "Play a card instead"
 msgstr "Onun yerine bir kart oyna"
 
@@ -9770,7 +9769,7 @@ msgstr "Onun yerine bir kart oyna"
 msgid "Play a Swift Journey"
 msgstr "Hızlı Yolculuk oyna"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1554
 msgid "Play in seating order"
 msgstr "Oturma sırasına göre oyna"
 
@@ -9778,7 +9777,7 @@ msgstr "Oturma sırasına göre oyna"
 msgid "Play the replay"
 msgstr "Tekrar kaydını oynat"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Play this map"
 msgstr "Bu haritayı oyna"
 
@@ -9830,7 +9829,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "Oyuncular"
 
-#: src/routes/Lobby.tsx:1609
+#: src/routes/Lobby.tsx:1613
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "Hâlâ başlangıç puanındaki oyuncular (2 puan, ya da şehirle başlanan oyunda 3) soyulamaz"
 
@@ -9862,7 +9861,7 @@ msgstr "Lütfen tekrar giriş yap."
 msgid "error.UNAUTHENTICATED"
 msgstr "Lütfen giriş yap."
 
-#: src/routes/Lobby.tsx:1667
+#: src/routes/Lobby.tsx:1671
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "Bir oyuncunun kurulumdan sonra ulaştığı her adadaki ilk yerleşimi için verilen puan. 0, keşif puanlamasını kapatır."
 
@@ -9942,7 +9941,7 @@ msgctxt "fullscreen board preview heading"
 msgid "Preview"
 msgstr "Önizleme"
 
-#: src/routes/MapBuilder.tsx:841
+#: src/routes/MapBuilder.tsx:839
 msgid "Preview in 3D"
 msgstr "3B önizle"
 
@@ -9961,7 +9960,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "Esirler"
 
-#: src/routes/Game.tsx:7109
+#: src/routes/Game.tsx:7114
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "Tutulan esirler: {myPrisoners}. İki tanesi bir puan eder; tek başına biri hiçbir şey etmez."
 
@@ -9970,7 +9969,7 @@ msgctxt "post-game stats row: raiders captured"
 msgid "Prisoners taken"
 msgstr "Alınan esirler"
 
-#: src/components/SiteFooter.tsx:53
+#: src/components/SiteFooter.tsx:52
 msgctxt "footer link to the Privacy Policy"
 msgid "Privacy"
 msgstr "Gizlilik"
@@ -9983,8 +9982,8 @@ msgstr "Gizlilik Politikası"
 msgid "Privacy Policy | Costanio"
 msgstr "Gizlilik Politikası | Costanio"
 
-#: src/routes/Lobby.tsx:927
-#: src/routes/Lobby.tsx:944
+#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:946
 msgctxt "table privacy"
 msgid "Private"
 msgstr "Özel"
@@ -10085,8 +10084,8 @@ msgstr "Protanopi / protanomali (diğer kırmızı-yeşil türü)"
 msgid "Provisional rating"
 msgstr "Geçici puan"
 
-#: src/routes/Lobby.tsx:929
-#: src/routes/Lobby.tsx:946
+#: src/routes/Lobby.tsx:931
+#: src/routes/Lobby.tsx:948
 msgctxt "table privacy"
 msgid "Public"
 msgstr "Herkese açık"
@@ -10198,8 +10197,8 @@ msgid "Quarry"
 msgstr "Taş Ocağı"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1305
-#: src/routes/MapBuilder.tsx:1031
+#: src/routes/Lobby.tsx:1309
+#: src/routes/MapBuilder.tsx:1029
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
 msgstr ""
@@ -10238,7 +10237,7 @@ msgstr "Yağmacılar ve diğer genişlemeler"
 msgid "Raiders and riders: two different figures"
 msgstr "Yağmacılar ve atlılar: iki ayrı figür"
 
-#: src/components/lobby/ExpansionShelf.tsx:39
+#: src/components/lobby/ExpansionShelf.tsx:40
 #: src/routes/HowToPlay.tsx:5295
 msgid "Raiders land on the coast every time anybody builds. No robber, and no development deck: you answer with riders, and defending is a joint effort."
 msgstr "Biri her inşa ettiğinde yağmacılar kıyıya çıkar. Haydut ve gelişim destesi yok: atlılarla karşılık verirsin ve savunma ortak bir çabadır."
@@ -10266,7 +10265,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "rastgele"
 
-#: src/routes/Lobby.tsx:1593
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Random"
 msgstr "Rastgele"
@@ -10276,12 +10275,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "Rastgele"
 
-#: src/routes/Lobby.tsx:1569
+#: src/routes/Lobby.tsx:1573
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "Rastgele"
 
-#: src/routes/Lobby.tsx:1540
+#: src/routes/Lobby.tsx:1544
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "Rastgele"
@@ -10343,29 +10342,29 @@ msgstr "Suyun ötesine uzanmak ödüllendirilir: <0>bir oyuncunun henüz bulunma
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "Temel oyun sekmesindeki <0>Amaç</0> ve <1>Senin sıran</1> bölümlerini oku, oynamak için yeterince bilirsin. Geri kalan her şey, oyunda açıklanmasını istediğin bir şey olduğunda burada."
 
-#: src/routes/Lobby.tsx:1076
+#: src/routes/Lobby.tsx:1080
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "Hazır"
 
-#: src/routes/Lobby.tsx:1085
+#: src/routes/Lobby.tsx:1089
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "Hazır"
 
-#: src/routes/Lobby.tsx:1757
+#: src/routes/Lobby.tsx:1761
 msgid "recommended: {recBarbDist}"
 msgstr "önerilen: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1517
+#: src/routes/Lobby.tsx:1521
 msgid "recommended: {recDiscard}"
 msgstr "önerilen: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1400
+#: src/routes/Lobby.tsx:1404
 msgid "recommended: {recMapName}"
 msgstr "önerilen: {recMapName}"
 
-#: src/routes/Lobby.tsx:1492
+#: src/routes/Lobby.tsx:1496
 msgid "recommended: {recVP}"
 msgstr "önerilen: {recVP}"
 
@@ -10391,7 +10390,7 @@ msgstr "Kırmızı Işıltı"
 msgid "Red-weak"
 msgstr "Kırmızı zayıflığı"
 
-#: src/routes/MapBuilder.tsx:780
+#: src/routes/MapBuilder.tsx:778
 msgid "Redo"
 msgstr "Yinele"
 
@@ -10408,13 +10407,13 @@ msgstr "Reddet"
 msgid "Rejoin"
 msgstr "Yeniden katıl"
 
-#: src/routes/Game.tsx:5788
-#: src/routes/Game.tsx:6214
+#: src/routes/Game.tsx:5790
+#: src/routes/Game.tsx:6216
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "Yeniden katıl"
 
-#: src/routes/Lobby.tsx:108
+#: src/routes/Lobby.tsx:109
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "Rahat"
@@ -10423,7 +10422,7 @@ msgstr "Rahat"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "Rahat 120 sn, Normal 60 sn ya da Blitz 30 sn. Diğer bütün süreler buna sığacak şekilde ölçeklenir."
 
-#: src/routes/Game.tsx:9108
+#: src/routes/Game.tsx:9113
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "Taşı"
@@ -10432,11 +10431,11 @@ msgstr "Taşı"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "Bir gemiyi taşımak durumu <0>kötüleştirebilir</0>, çünkü unvan her gemi inşasında ve her gemi taşımasında yeniden hesaplanır."
 
-#: src/routes/Game.tsx:9694
+#: src/routes/Game.tsx:9699
 msgid "Rematch"
 msgstr "Rövanş"
 
-#: src/routes/Game.tsx:9105
+#: src/routes/Game.tsx:9110
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "Kaldır"
@@ -10460,8 +10459,8 @@ msgstr "Bir koyun kaldır"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "Ucu açık herhangi bir yolu kaldır; kendi yolunsa onu başka bir yere yeniden inşa edebilirsin."
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove bot"
 msgstr "Botu çıkar"
 
@@ -10486,8 +10485,8 @@ msgstr "Maden kaldır"
 msgid "card.remove.paper"
 msgstr "Kâğıt kaldır"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove player"
 msgstr "Oyuncuyu çıkar"
 
@@ -10506,29 +10505,29 @@ msgstr "Buğday kaldır"
 msgid "card.remove.wood"
 msgstr "Odun kaldır"
 
-#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:221
 msgid "Replace"
 msgstr "Değiştir"
 
-#: src/routes/MapBuilder.tsx:523
+#: src/routes/MapBuilder.tsx:524
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "Değiştir"
 
-#: src/routes/Game.tsx:8011
+#: src/routes/Game.tsx:8016
 msgid "Replace a cargo ship"
 msgstr "Bir yük gemisini değiştir"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8043
+#: src/routes/Game.tsx:8048
 msgid "Replace ship {0}"
 msgstr "{0}. gemiyi değiştir"
 
-#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:219
 msgid "Replace this map?"
 msgstr "Bu harita değiştirilsin mi?"
 
-#: src/routes/Game.tsx:9235
+#: src/routes/Game.tsx:9240
 msgid "Replacement knight strength"
 msgstr "Yeni şövalyenin gücü"
 
@@ -10563,12 +10562,12 @@ msgid "Report a translation problem on Discord"
 msgstr "Discord'da çeviri hatası bildir"
 
 #: src/routes/Game.tsx:5425
-#: src/routes/Lobby.tsx:1873
+#: src/routes/Lobby.tsx:1861
 msgid "Report message"
 msgstr "Mesajı bildir"
 
-#: src/routes/Game.tsx:5429
-#: src/routes/Lobby.tsx:1877
+#: src/routes/Game.tsx:5431
+#: src/routes/Lobby.tsx:1867
 msgid "Report submitted"
 msgstr "Bildirim gönderildi"
 
@@ -10576,7 +10575,7 @@ msgstr "Bildirim gönderildi"
 msgid "Request"
 msgstr "İste"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6364
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "İstenen"
@@ -10621,7 +10620,7 @@ msgstr "Buğday iste"
 msgid "card.request.wood"
 msgstr "Odun iste"
 
-#: src/routes/Game.tsx:9455
+#: src/routes/Game.tsx:9460
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Sıfırla"
@@ -10635,7 +10634,7 @@ msgstr "Varsayılan haritaya dön"
 msgid "Reset to lobby"
 msgstr "Lobiye döndür"
 
-#: src/routes/Game.tsx:9442
+#: src/routes/Game.tsx:9447
 msgid "Reset to lobby?"
 msgstr "Lobiye döndürülsün mü?"
 
@@ -10646,8 +10645,8 @@ msgstr "Lobiye döndürülsün mü?"
 msgid "Reset view"
 msgstr "Görünümü sıfırla"
 
-#: src/routes/Game.tsx:5920
-#: src/routes/Game.tsx:5921
+#: src/routes/Game.tsx:5922
+#: src/routes/Game.tsx:5923
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "Görünümü sıfırla"
@@ -10691,14 +10690,14 @@ msgstr "Kaynaklar ve emtialar birlikte; 7'nin saydığı da budur."
 msgid "Result"
 msgstr "Sonuç"
 
-#: src/routes/Game.tsx:5777
+#: src/routes/Game.tsx:5779
 msgid "Results"
 msgstr "Sonuçlar"
 
 #: src/components/StoreShelves.tsx:843
 #: src/routes/Leaderboard.tsx:129
-#: src/routes/MapBuilder.tsx:793
-#: src/routes/MapBuilder.tsx:804
+#: src/routes/MapBuilder.tsx:791
+#: src/routes/MapBuilder.tsx:802
 #: src/routes/Play.tsx:372
 msgid "Retry"
 msgstr "Tekrar dene"
@@ -10746,7 +10745,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "Atlılar"
 
-#: src/routes/Game.tsx:7092
+#: src/routes/Game.tsx:7097
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "Atlılar"
@@ -10774,7 +10773,7 @@ msgctxt "scenario name"
 msgid "Rivers"
 msgstr "Nehirler"
 
-#: src/components/lobby/ExpansionShelf.tsx:38
+#: src/components/lobby/ExpansionShelf.tsx:39
 msgid "Rivers only a bridge may cross, and coins for building along the water."
 msgstr "Yalnızca köprünün geçebildiği nehirler ve su kenarına inşa ettikçe kazanılan sikkeler."
 
@@ -10783,8 +10782,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "yol"
 
-#: src/routes/Game.tsx:5836
-#: src/routes/Game.tsx:6784
+#: src/routes/Game.tsx:5838
+#: src/routes/Game.tsx:6789
 #: src/routes/HowToPlay.tsx:900
 #: src/routes/HowToPlay.tsx:3844
 msgctxt "a road piece"
@@ -10843,7 +10842,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "Haydut"
 
-#: src/routes/Game.tsx:5811
+#: src/routes/Game.tsx:5813
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "Haydut"
@@ -10967,7 +10966,7 @@ msgstr "Buraya yelken aç"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "Teslim etmek için Konsey altıgeninin iki demir yerinden birine yelken aç."
 
-#: src/routes/Game.tsx:7219
+#: src/routes/Game.tsx:7224
 msgid "Sail, explore, deliver"
 msgstr "Yelken aç, keşfet, teslim et"
 
@@ -10993,7 +10992,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "kum"
 
-#: src/routes/Lobby.tsx:2051
+#: src/routes/Lobby.tsx:2041
 msgid "Save"
 msgstr "Kaydet"
 
@@ -11002,20 +11001,20 @@ msgctxt "save the display name typed beside this button"
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/routes/MapBuilder.tsx:961
+#: src/routes/MapBuilder.tsx:959
 msgctxt "save the map to your library"
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/routes/MapBuilder.tsx:596
+#: src/routes/MapBuilder.tsx:597
 msgid "Save failed"
 msgstr "Kaydedilemedi"
 
-#: src/routes/Lobby.tsx:1291
+#: src/routes/Lobby.tsx:1295
 msgid "Saved maps"
 msgstr "Kayıtlı haritalar"
 
-#: src/routes/MapBuilder.tsx:593
+#: src/routes/MapBuilder.tsx:594
 msgid "Saved to your library."
 msgstr "Kitaplığına kaydedildi."
 
@@ -11024,7 +11023,7 @@ msgstr "Kitaplığına kaydedildi."
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "Çok fazla harita kaydediyorsun. Biraz bekle."
 
-#: src/routes/Lobby.tsx:1840
+#: src/routes/Lobby.tsx:1828
 msgid "Say hi to your table…"
 msgstr "Masana selam ver…"
 
@@ -11032,8 +11031,8 @@ msgstr "Masana selam ver…"
 msgid "Say something to the table…"
 msgstr "Masaya bir şeyler yaz…"
 
-#: src/routes/Game.tsx:10667
-#: src/routes/Lobby.tsx:2200
+#: src/routes/Game.tsx:10672
+#: src/routes/Lobby.tsx:2190
 msgid "Say something…"
 msgstr "Bir şeyler yaz…"
 
@@ -11046,7 +11045,7 @@ msgstr "Senaryo çeşitlemeleri"
 msgid "module.tab"
 msgstr "Senaryolar"
 
-#: src/components/lobby/ExpansionShelf.tsx:48
+#: src/components/lobby/ExpansionShelf.tsx:49
 msgid "Scenarios"
 msgstr "Senaryolar"
 
@@ -11151,11 +11150,11 @@ msgstr "Koltuk rengi"
 msgid "Seat colors"
 msgstr "Koltuk renkleri"
 
-#: src/routes/Lobby.tsx:2012
+#: src/routes/Lobby.tsx:2002
 msgid "Seat cosmetics"
 msgstr "Koltuk kozmetikleri"
 
-#: src/routes/Lobby.tsx:1545
+#: src/routes/Lobby.tsx:1549
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "Oturma düzeni"
@@ -11204,7 +11203,7 @@ msgstr "3 tanesini 1 altına sat"
 msgid "rivers.coins.goods.title"
 msgstr "Bir sikke karşılığında emtia sat"
 
-#: src/routes/Game.tsx:7342
+#: src/routes/Game.tsx:7347
 msgid "Sell for coins, or buy with them"
 msgstr "Sikke karşılığında sat ya da sikkeyle al"
 
@@ -11213,7 +11212,7 @@ msgstr "Sikke karşılığında sat ya da sikkeyle al"
 msgid "raiders.gold.sellFor"
 msgstr "1 altın karşılığında özdeş kaynaklar sat"
 
-#: src/routes/Game.tsx:7345
+#: src/routes/Game.tsx:7350
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "Sikke karşılığında kaynak sat ya da sikkeyle kaynak al"
 
@@ -11238,8 +11237,8 @@ msgstr "Bankaya satış, limanlarının verdiği oranla altın öder: normalde 4
 msgid "Send"
 msgstr "Gönder"
 
-#: src/routes/Game.tsx:10672
-#: src/routes/Lobby.tsx:2205
+#: src/routes/Game.tsx:10677
+#: src/routes/Lobby.tsx:2195
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "Gönder"
@@ -11296,7 +11295,7 @@ msgstr "Tahtayı kurmak"
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/routes/Lobby.tsx:1360
+#: src/routes/Lobby.tsx:1364
 msgid "Settings update live."
 msgstr "Ayarlar anında güncellenir."
 
@@ -11306,7 +11305,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "Yerleşim"
 
-#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6813
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "Yer­le­şim"
@@ -11408,7 +11407,7 @@ msgctxt "map builder tool mode"
 msgid "shape"
 msgstr "şekil"
 
-#: src/routes/MapBuilder.tsx:980
+#: src/routes/MapBuilder.tsx:978
 msgctxt "map builder panel heading"
 msgid "Share a code"
 msgstr "Kod paylaş"
@@ -11446,9 +11445,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "gemi"
 
-#: src/routes/Game.tsx:5841
-#: src/routes/Game.tsx:6848
-#: src/routes/Game.tsx:6850
+#: src/routes/Game.tsx:5843
+#: src/routes/Game.tsx:6853
+#: src/routes/Game.tsx:6855
 #: src/routes/HowToPlay.tsx:1348
 #: src/routes/HowToPlay.tsx:3870
 msgctxt "a ship piece"
@@ -11462,7 +11461,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "Gemi"
 
-#: src/routes/Game.tsx:6847
+#: src/routes/Game.tsx:6852
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "Gemi ({left})"
@@ -11512,7 +11511,7 @@ msgstr "Gemiler denize açılır, altın altıgenleri seçtiğin kaynağı öder
 msgid "Ships settle new land"
 msgstr "Gemiler yeni toprakları yerleşime açar"
 
-#: src/components/lobby/ExpansionShelf.tsx:34
+#: src/components/lobby/ExpansionShelf.tsx:35
 msgid "Ships, sea routes, and bonus points for settling new islands. Needs a map with sea."
 msgstr "Gemiler, deniz güzergâhları ve yeni adalara yerleşince bonus puanlar. Denizi olan bir harita gerekir."
 
@@ -11541,24 +11540,24 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "Bankayı göster"
 
-#: src/routes/Lobby.tsx:1630
+#: src/routes/Lobby.tsx:1634
 msgid "Show bank supply"
 msgstr "Banka stokunu göster"
 
-#: src/routes/Lobby.tsx:1771
+#: src/routes/Lobby.tsx:1775
 msgid "Show city improvements"
 msgstr "Şehir gelişmelerini göster"
 
-#: src/routes/Lobby.tsx:969
-#: src/routes/Lobby.tsx:974
+#: src/routes/Lobby.tsx:971
+#: src/routes/Lobby.tsx:976
 msgid "Show code"
 msgstr "Kodu göster"
 
-#: src/routes/Lobby.tsx:1772
+#: src/routes/Lobby.tsx:1776
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "Her oyuncunun Ticaret / Siyaset / Bilim seviyelerini oyuncu şeridindeki kartında göster. Metropol yarışını kendinize saklamak için kapat."
 
-#: src/routes/Lobby.tsx:1634
+#: src/routes/Lobby.tsx:1638
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "Bankada her kaynaktan kaç tane kaldığını göster. Oyuncuların bankayı kendilerinin takip ettiği daha zor bir oyun için kapat."
 
@@ -11580,7 +11579,7 @@ msgstr "Her oyuncu hakkında daha çok göster"
 msgid "Showing the last available rankings."
 msgstr "Son alınan sıralama gösteriliyor."
 
-#: src/routes/Lobby.tsx:1542
+#: src/routes/Lobby.tsx:1546
 msgid "Shuffle turn order at start"
 msgstr "Başlangıçta oyun sırasını karıştır"
 
@@ -11625,13 +11624,13 @@ msgstr "Kervanlar yalnızca büyüdüğü için, bir kez iki devenin arasında k
 msgid "Six figures, and how they march"
 msgstr "Altı figür ve nasıl yürüdükleri"
 
-#: src/routes/Game.tsx:10129
+#: src/routes/Game.tsx:10134
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "Atla"
 
 #: src/routes/HowToPlay.tsx:4340
-#: src/routes/Lobby.tsx:1731
+#: src/routes/Lobby.tsx:1735
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "İlk saldırıyı atla"
@@ -11737,7 +11736,7 @@ msgstr "Ses efektleri"
 msgid "Special cards"
 msgstr "Özel kartlar"
 
-#: src/routes/Lobby.tsx:895
+#: src/routes/Lobby.tsx:897
 msgid "Spectate"
 msgstr "İzle"
 
@@ -11777,15 +11776,15 @@ msgid "Spend fish on a road here"
 msgstr "Buraya yol için balık harca"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7296
-#: src/routes/Game.tsx:7306
+#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7311
 msgid "Spend fish: {0}"
 msgstr "Balık harca: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7298
-#: src/routes/Game.tsx:7307
+#: src/routes/Game.tsx:7303
+#: src/routes/Game.tsx:7312
 msgid "Spend fish: {0} to {1}"
 msgstr "Balık harca: {1} için {0}"
 
@@ -11794,7 +11793,7 @@ msgstr "Balık harca: {1} için {0}"
 msgid "raiders.riders.goldOpen"
 msgstr "Altın harca"
 
-#: src/routes/Game.tsx:7080
+#: src/routes/Game.tsx:7085
 msgid "Spend gold: 2 for a resource"
 msgstr "Altın harca: bir kaynak için 2"
 
@@ -11848,7 +11847,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "Casus"
 
-#: src/routes/Game.tsx:8961
+#: src/routes/Game.tsx:8966
 msgid "Spy: take a card from {who}"
 msgstr "Casus: {who} oyuncusundan bir kart al"
 
@@ -11862,16 +11861,16 @@ msgstr "Ekip"
 msgid "Stands on a {rate} harbour"
 msgstr "{rate} limanının üzerinde duruyor"
 
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1899
 msgid "Start game"
 msgstr "Oyunu başlat"
 
-#: src/routes/MapBuilder.tsx:539
+#: src/routes/MapBuilder.tsx:540
 msgctxt "confirm clearing the map builder"
 msgid "Start over"
 msgstr "Baştan başla"
 
-#: src/routes/MapBuilder.tsx:537
+#: src/routes/MapBuilder.tsx:538
 msgid "Start over?"
 msgstr "Baştan başlansın mı?"
 
@@ -11908,11 +11907,11 @@ msgstr "Yalnızca botlara karşı oyun başlatmak destekçilere özeldir."
 msgid "Starting game…"
 msgstr "Oyun başlatılıyor…"
 
-#: src/routes/Lobby.tsx:1679
+#: src/routes/Lobby.tsx:1683
 msgid "Starting island"
 msgstr "Başlangıç adası"
 
-#: src/routes/Game.tsx:9680
+#: src/routes/Game.tsx:9685
 msgid "Starting rematch…"
 msgstr "Rövanş başlatılıyor…"
 
@@ -11921,7 +11920,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "İstatistik"
 
-#: src/routes/Game.tsx:5955
+#: src/routes/Game.tsx:5957
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "Kal"
@@ -11947,13 +11946,13 @@ msgid "Steal a card from {who}"
 msgstr "{who} oyuncusundan bir kart çal"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8255
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "Bir kart çal: bir rakip seç"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8394
+#: src/routes/Game.tsx:8399
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "Bir kart çal: bir rakip seç"
@@ -11970,7 +11969,7 @@ msgstr "Bir hamle geri git"
 msgid "Step forward one move"
 msgstr "Bir hamle ileri git"
 
-#: src/routes/Lobby.tsx:1079
+#: src/routes/Lobby.tsx:1083
 msgid "Still connecting to the table"
 msgstr "Masaya hâlâ bağlanılıyor"
 
@@ -12007,7 +12006,7 @@ msgstr "Doğrudan destenin üstünden."
 msgid "Strength {level} of 3"
 msgstr "Güç: {level} / 3"
 
-#: src/routes/Game.tsx:9250
+#: src/routes/Game.tsx:9255
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "Güç {n}"
@@ -12047,7 +12046,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "Destek"
 
-#: src/routes/Lobby.tsx:2165
+#: src/routes/Lobby.tsx:2155
 msgid "Support →"
 msgstr "Destek →"
 
@@ -12089,11 +12088,11 @@ msgid "Supporting is set up on the website."
 msgstr "Destek olma işlemi web sitesinde yapılır."
 
 #: src/routes/Game.tsx:3689
-#: src/routes/Game.tsx:6030
+#: src/routes/Game.tsx:6032
 msgid "Surrender"
 msgstr "Teslim ol"
 
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:6011
 msgid "Surrender?"
 msgstr "Teslim olunsun mu?"
 
@@ -12150,15 +12149,15 @@ msgid "Swift Rider"
 msgstr "Hızlı Atlı"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8675
+#: src/routes/Game.tsx:8680
 msgid "raiders.prompt.swift"
 msgstr "Hızlı Atlı: atlılarından birini tahtadaki herhangi bir boş kenara koyabilirsin."
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch back to a base map?"
 msgstr "Temel bir haritaya geri dönülsün mü?"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch to an islands map?"
 msgstr "Adalar haritasına geçilsin mi?"
 
@@ -12172,7 +12171,7 @@ msgstr "Koyu moda geç"
 msgid "Switch to light mode"
 msgstr "Açık moda geç"
 
-#: src/routes/MapBuilder.tsx:903
+#: src/routes/MapBuilder.tsx:901
 msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
 msgstr "Adalar modunu değiştirmek tahtayı yeniler. Diğer kuralları lobide seç."
 
@@ -12189,9 +12188,9 @@ msgid "System"
 msgstr "Sistem"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5599
-#: src/routes/Game.tsx:5888
-#: src/routes/Lobby.tsx:1835
+#: src/routes/Game.tsx:5601
+#: src/routes/Game.tsx:5890
+#: src/routes/Lobby.tsx:1819
 msgid "Table chat"
 msgstr "Masa sohbeti"
 
@@ -12204,19 +12203,19 @@ msgstr "Masa sınırı:"
 msgid "Table settings"
 msgstr "Masa ayarları"
 
-#: src/routes/Game.tsx:10323
+#: src/routes/Game.tsx:10328
 msgid "Take {total}/{count}"
 msgstr "{total}/{count} al"
 
-#: src/routes/Game.tsx:9982
+#: src/routes/Game.tsx:9987
 msgid "Take {total}/{need}"
 msgstr "{total}/{need} al"
 
-#: src/routes/Game.tsx:10590
+#: src/routes/Game.tsx:10595
 msgid "Take {total}/2"
 msgstr "{total}/2 al"
 
-#: src/routes/Game.tsx:10207
+#: src/routes/Game.tsx:10212
 msgid "Take 1"
 msgstr "1 al"
 
@@ -12288,12 +12287,12 @@ msgid "fish.spend.takeResource"
 msgstr "Bankadan bir kaynak al"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8210
+#: src/routes/Game.tsx:8215
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "Bankadan bir kaynak al"
 
-#: src/routes/Lobby.tsx:900
+#: src/routes/Lobby.tsx:902
 msgid "Take a seat"
 msgstr "Masaya otur"
 
@@ -12336,12 +12335,12 @@ msgstr "Oyundaki her tuğlayı al"
 msgid "card.takeEvery.sheep"
 msgstr "Oyundaki her koyunu al"
 
-#: src/routes/Game.tsx:8949
+#: src/routes/Game.tsx:8954
 msgid "Take nothing"
 msgstr "Hiçbir şey alma"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8446
+#: src/routes/Game.tsx:8451
 msgid "raiders.steal.skip"
 msgstr "Hiçbir şey alma"
 
@@ -12438,7 +12437,7 @@ msgid "Takes tools"
 msgstr "Alet alır"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8781
+#: src/routes/Game.tsx:8786
 msgid "fish.prompt.bridge"
 msgstr "6 balık karşılığında köprü inşa etmek için bir köprü yerine dokun. Yine de köprünün sikkelerini sen alırsın."
 
@@ -12446,22 +12445,22 @@ msgstr "6 balık karşılığında köprü inşa etmek için bir köprü yerine 
 msgid "tap a hex to move the robber to"
 msgstr "haydudu taşımak için bir altıgene dokun"
 
-#: src/routes/Game.tsx:9144
+#: src/routes/Game.tsx:9149
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "Haydudu taşımak için bir kara altıgenine dokun, sonra kimi soyacağını seç"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8547
+#: src/routes/Game.tsx:8552
 msgid "explorers.prompt.sail"
 msgstr "Bir adım yelken açmak için ışıklı bir kenara dokun. Gemi, hareketi bitene ya da bir altıgen keşfedene kadar seçili kalır."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8592
+#: src/routes/Game.tsx:8597
 msgid "wagons.prompt.drive"
 msgstr "Oraya sürmek için ışıklı bir köşeye dokun. Kalan hareket: {wagonMpLeft}."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8566
 msgid "explorers.prompt.found"
 msgstr "Yerleşimciyi oraya çıkarmak için ışıklı bir köşeye dokun."
 
@@ -12473,7 +12472,7 @@ msgstr "Anlaşmayı bitirmek için bir oyuncuya dokun"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "binalarından birinin yanındaki kaynak üreten bir altıgene dokun"
 
-#: src/routes/Game.tsx:9142
+#: src/routes/Game.tsx:9147
 msgid "Tap a sea hex to move the pirate"
 msgstr "Korsanı taşımak için bir deniz altıgenine dokun"
 
@@ -12503,46 +12502,46 @@ msgstr "Ne işe yaradığını öğrenmek için bir şeye dokun"
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "2 maden ve 1 buğdayla geliştirmek için yerleşimlerinden birine dokun"
 
-#: src/routes/Game.tsx:9175
+#: src/routes/Game.tsx:9180
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "Sur örmek istediğin şehre dokun. Sur iki fazladan kart taşır ve ilk barbar darbesini üstlenir"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8565
+#: src/routes/Game.tsx:8570
 msgid "explorers.prompt.landCrew"
 msgstr "Bir tayfayı karaya çıkarmak için ışıklı köşeye dokun."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8569
+#: src/routes/Game.tsx:8574
 msgid "explorers.prompt.takeCrew"
 msgstr "Bir tayfayı gemiye geri almak için ışıklı köşeye dokun."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8573
+#: src/routes/Game.tsx:8578
 msgid "explorers.prompt.loadHaul"
 msgstr "Balık yükünü gemiye almak için ışıklı köşeye dokun."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8694
+#: src/routes/Game.tsx:8699
 msgid "raiders.prompt.riderMove"
 msgstr "O atlının varacağı yere dokun. Üçüncüden sonraki kenarlar bir buğdaya mal olur ve buğday yalnızca o atlı için ödenir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8689
+#: src/routes/Game.tsx:8694
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "O atlının varacağı yere dokun. Üçüncüden sonraki kenarlar iki balığa mal olur ve yalnızca o atlı için bütün pullarla ödenir: 3 balıklık bir pul bütün olarak harcanır."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8793
+#: src/routes/Game.tsx:8798
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "Yolun ya da geminin gideceği yere dokun. 5 balık karşılığında oraya inşa edilir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8797
+#: src/routes/Game.tsx:8802
 msgid "fish.prompt.freeRoad.placed"
 msgstr "Yolun gideceği yere dokun. 5 balık karşılığında oraya inşa edilir."
 
-#: src/routes/Lobby.tsx:1479
+#: src/routes/Lobby.tsx:1483
 msgid "Target VP"
 msgstr "Hedef ZP"
 
@@ -12558,7 +12557,7 @@ msgstr "Camgöbeği Ateş"
 msgid "cosmetic.decoration.sparkle_teal"
 msgstr "Camgöbeği Işıltı"
 
-#: src/components/SiteFooter.tsx:50
+#: src/components/SiteFooter.tsx:49
 msgctxt "footer link to the Terms of Service"
 msgid "Terms"
 msgstr "Koşullar"
@@ -12727,8 +12726,8 @@ msgstr "Elindeki tüm buğday bu kadar"
 msgid "card.allTheirs.wood"
 msgstr "Elindeki tüm odun bu kadar"
 
-#: src/routes/Lobby.tsx:1347
-#: src/routes/MapBuilder.tsx:685
+#: src/routes/Lobby.tsx:1351
+#: src/routes/MapBuilder.tsx:683
 msgid "That isn't a valid map code."
 msgstr "Bu geçerli bir harita kodu değil."
 
@@ -12855,7 +12854,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "O sayfa bizim sitemizde, bu yüzden göründüğü kadarını kanıtlamaz. Aynı kontrol, o sayfadan indirilebilen, hiçbir bağımlılığı olmayan tek bir dosyadır ve onu kaydettiğin oyun kaydına karşı kendin çalıştırabilirsin."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8601
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.hex"
 msgstr "O kenar iki altıgene komşu. Barbarın hangisine katılacağını seç."
 
@@ -12909,7 +12908,7 @@ msgstr "O atlı bu turda zaten hareket etti. Atlılarının her biri bir kez har
 msgid "error.NO_OPEN_ROAD"
 msgstr "O yolun ucu açık değil."
 
-#: src/routes/Game.tsx:8913
+#: src/routes/Game.tsx:8918
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "Bu zar sana hiçbir şey kazandırmadı, bu yüzden Su Kemerin onun yerine bir kart veriyor."
 
@@ -13020,7 +13019,7 @@ msgstr "<0>İkinci</0> yerleşim, komşusu olduğu her üretken altıgen için h
 msgid "The 7-roll discard"
 msgstr "7 atıldığında kart atma"
 
-#: src/components/Root.tsx:94
+#: src/components/Root.tsx:97
 msgid "The Activity couldn't reach the server."
 msgstr "Activity sunucuya ulaşamadı."
 
@@ -13079,7 +13078,7 @@ msgstr "Barbarlar yalnızca senin bir şehrini yıkabilir."
 msgid "The barbarians, and rolling a 7"
 msgstr "Barbarlar ve 7 atmak"
 
-#: src/routes/Lobby.tsx:1732
+#: src/routes/Lobby.tsx:1736
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "Barbarların ilk karaya çıkışı zarar vermez: hiçbir şehir yıkılmaz ve hiçbir savunucu ödüllendirilmez."
 
@@ -13109,7 +13108,7 @@ msgstr "Tahta, oyuncu sayısıyla birlikte büyür. Bkz. Temel Oyun → Tahtayı
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "Tahta, altıgenlerden oluşan bir altıgendir ve <0>masayla birlikte büyür</0>. Costanio 2 ila 10 oyuncu alır, yani klasik 19 altıgenlik ada yalnızca küçük boyuttur."
 
-#: src/routes/Game.tsx:5657
+#: src/routes/Game.tsx:5659
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "Tahta WebGL gerektiriyor, bu tarayıcı ise WebGL'i kapatmış ya da desteklemiyor. Masanın geri kalanı çalışmaya devam eder, ama haritayı göremez veya tıklayamazsın."
 
@@ -13140,7 +13139,7 @@ msgstr "Deve {n}. kervana katıldı"
 msgid "The Caravans"
 msgstr "Kervanlar"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7053
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "Kart hemen açılır ve çözülür. Elde hiçbir şey tutulmaz."
 
@@ -13238,7 +13237,7 @@ msgstr "64 renklik paletin tamamı"
 msgid "log.gameDrawn"
 msgstr "Oyun berabere bitti"
 
-#: src/routes/Game.tsx:6012
+#: src/routes/Game.tsx:6014
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "Oyun hemen biter ve rakibin kazanır. Bittiğine karar verdiğin bir oyunda pes etmenin cezası yoktur."
 
@@ -13593,7 +13592,7 @@ msgstr "Sıra saati sıranın uzunluğunu değil, hareketsizliği ölçer"
 msgid "the turn timer"
 msgstr "sıra zamanlayıcısı"
 
-#: src/routes/Game.tsx:9363
+#: src/routes/Game.tsx:9368
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "İkisini de yapmazsan sıra zamanlayıcısı bunu senin yerine yine de sonuçlandırır."
 
@@ -13615,7 +13614,7 @@ msgid "camel.place.what.tie"
 msgstr "Oylama berabere bitti, bu yüzden sırayı bitirdiğin için deve sana düşüyor. Hangi kervana katılacağını seç: herhangi iki deve arasındaki bir köşe, üzerine inşa etmiş olana bir puan değerindedir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8146
+#: src/routes/Game.tsx:8151
 msgid "camel.prompt.place.tie"
 msgstr "Oylama berabere kaldı, bu yüzden sırayı bitiren sen olduğun için deveyi yerleştirmek sana kaldı."
 
@@ -13633,7 +13632,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "Yük arabası bu turdaki hareketini bitirdi."
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7266
+#: src/routes/Game.tsx:7271
 msgid "The wagon is at the top level."
 msgstr "Yük arabası en üst seviyede."
 
@@ -13744,11 +13743,11 @@ msgstr "Hamleler arasında yaklaşık bir buçuk saniye beklerler, böylece sır
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "Temel oyunu ve Şövalyeler'i düzgün oynarlar; Adalar gemilerinde ve senaryo parçalarında daha basit bir oyuna geri çekilirler."
 
-#: src/routes/Game.tsx:5654
+#: src/routes/Game.tsx:5656
 msgid "This browser can't draw the board"
 msgstr "Bu tarayıcı tahtayı çizemiyor"
 
-#: src/routes/Game.tsx:7671
+#: src/routes/Game.tsx:7676
 msgid "This card is never played. It already counts toward your score."
 msgstr "Bu kart asla oynanmaz. Puanına zaten sayılıyor."
 
@@ -13765,7 +13764,7 @@ msgstr "Bu seçim süreye bağlı. Süre biterse deve senin yerine yerleştirili
 msgid "This city already has a wall."
 msgstr "Bu şehrin zaten bir suru var."
 
-#: src/routes/MapBuilder.tsx:538
+#: src/routes/MapBuilder.tsx:539
 msgid "This clears the shape and everything painted on it."
 msgstr "Bu, şekli ve üzerine boyanan her şeyi temizler."
 
@@ -13777,7 +13776,7 @@ msgstr "Bu özel harita denizi olmayan tek bir kara parçası, oysa Adalar açı
 msgid "This document is in English, the version that applies."
 msgstr "Bu belge İngilizcedir ve geçerli olan sürüm budur."
 
-#: src/routes/Game.tsx:9445
+#: src/routes/Game.tsx:9450
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "Bu, oyunu herkes için bitirir ve masayı lobiye geri döndürür."
 
@@ -13888,7 +13887,7 @@ msgstr "Bu harita o kadar oyuncu alamaz. Daha büyük bir harita seç."
 msgid "mapIssue.fallback"
 msgstr "Bu haritada düzenleyicinin henüz tarif edemediği bir sorun var."
 
-#: src/routes/Lobby.tsx:1707
+#: src/routes/Lobby.tsx:1711
 msgid "This map has no main island, so any island is allowed"
 msgstr "Bu haritada ana ada yok, bu yüzden her adaya izin verilir"
 
@@ -13896,7 +13895,7 @@ msgstr "Bu haritada ana ada yok, bu yüzden her adaya izin verilir"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Bu haritada yalnızca bir liman var ve Liman Reisi kartının kazanılabilmesi için en az 2 liman gerekir. Oyun başlamaz. Başka bir harita seç ya da Liman Reisi'ni kapat."
 
-#: src/routes/MapBuilder.tsx:481
+#: src/routes/MapBuilder.tsx:482
 msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
 msgstr "Bazı karolar eksik. Yeni tahta oluşturmak kaynakları, sayıları ve limanları değiştirir. Önizlemeyi kapattıktan sonra bunu geri alabilirsin."
 
@@ -13905,7 +13904,7 @@ msgstr "Bazı karolar eksik. Yeni tahta oluşturmak kaynakları, sayıları ve l
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "Bu haritanın Yağmacılar için üretken iç araziye sahip daha büyük bir ana karaya ihtiyacı var."
 
-#: src/routes/Lobby.tsx:746
+#: src/routes/Lobby.tsx:748
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "Bu harita en fazla {seatsN} oyuncu alır. Daha fazla oyuncu için daha büyük bir harita seç."
 
@@ -13927,7 +13926,7 @@ msgstr "Bu birleştirme isteği geçersiz veya süresi dolmuş."
 msgid "This page is not on the map"
 msgstr "Bu sayfa haritada yok"
 
-#: src/routes/MapBuilder.tsx:522
+#: src/routes/MapBuilder.tsx:523
 msgid "This replaces the board you have now."
 msgstr "Bu, şu anki tahtanın yerini alır."
 
@@ -14019,7 +14018,7 @@ msgstr "Üç uyarı, sonraki ise kalıcı yasak."
 msgid "log.barb.tied"
 msgstr "En güçlü savunucuda berabere kalıp birer ilerleme kartı çekenler: {players}"
 
-#: src/routes/Game.tsx:9295
+#: src/routes/Game.tsx:9300
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "En güçlü savunucuda beraberlik: seçtiğin bir desteden bir ilerleme kartı çek"
 
@@ -14119,11 +14118,11 @@ msgid "Timing"
 msgstr "Zamanlama"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5615
+#: src/routes/Game.tsx:5617
 msgid "hud.targetWithBoot"
 msgstr "hedef {bootTargetVp} (eski çizme)"
 
-#: src/routes/Game.tsx:5617
+#: src/routes/Game.tsx:5619
 msgid "to {targetVp}"
 msgstr "hedef: {targetVp}"
 
@@ -14131,12 +14130,12 @@ msgstr "hedef: {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "Birini taşımak için tahtada <0>gemiye dokun</0> ve \"Gemiyi taşı\" seçeneğini seç, sonra işaretli deniz kenarlarından birine dokun. İptal, gemiyi olduğu yere geri koyar."
 
-#: src/routes/Game.tsx:6576
+#: src/routes/Game.tsx:6578
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "o oyuncuya"
 
-#: src/routes/Game.tsx:6582
+#: src/routes/Game.tsx:6584
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "masaya"
@@ -14388,7 +14387,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "İhanet yağmacıları o şekilde taşıyamaz. Farklı altıgenlerden iki tane alır ve onları fethedilmemiş başka iki kıyı altıgenine koyar."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8467
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.treason"
 msgstr "İhanet'i planlamak sana düşüyor."
 
@@ -14400,7 +14399,7 @@ msgstr "Tritanopi / tritanomali (nadir)"
 msgid "Trouble reaching this table. Still trying…"
 msgstr "Bu masaya ulaşmakta sorun var. Denemeye devam ediliyor…"
 
-#: src/components/Root.tsx:120
+#: src/components/Root.tsx:123
 msgid "Trying again…"
 msgstr "Yeniden deneniyor…"
 
@@ -14409,7 +14408,7 @@ msgstr "Yeniden deneniyor…"
 msgid "Turn {0}"
 msgstr "Sıra {0}"
 
-#: src/routes/Lobby.tsx:1528
+#: src/routes/Lobby.tsx:1532
 msgid "Turn order"
 msgstr "Sıra düzeni"
 
@@ -14422,7 +14421,7 @@ msgstr "Sıra düzeni"
 msgid "Turn the sound on"
 msgstr "Sesi aç"
 
-#: src/routes/Lobby.tsx:1461
+#: src/routes/Lobby.tsx:1465
 msgid "Turn timer"
 msgstr "Sıra zamanlayıcısı"
 
@@ -14473,7 +14472,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "İki liman iskelesini aynı su altıgenine koyacaktı."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8497
+#: src/routes/Game.tsx:8502
 msgid "raiders.prompt.landing"
 msgstr "İki altıgen o sayıyı taşıyor ve eşit derecede az yağmacı barındırıyor, bu yüzden yağmacının hangisine çıkacağını sen seçersin."
 
@@ -14502,7 +14501,7 @@ msgid "camel.bid.coalition"
 msgstr "Aynı yerleştirmeyi belirten iki ya da daha fazla teklifçi oylarını birleştirir ve aralarındaki çoğunluk en büyük tekil teklifçiyi yener. Bir yerleştirme belirtmenin amacı budur."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8511
+#: src/routes/Game.tsx:8516
 msgid "explorers.prompt.pirateVictim"
 msgstr "O altıgenin yanında iki oyuncunun gemisi var. Korsan kimi soysun?"
 
@@ -14540,7 +14539,7 @@ msgctxt "the toll is not changed"
 msgid "unchanged"
 msgstr "değişmez"
 
-#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:775
 msgid "Undo"
 msgstr "Geri al"
 
@@ -14590,7 +14589,7 @@ msgid "Unplayed development cards."
 msgstr "Oynanmamış gelişim kartları."
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1092
+#: src/routes/Lobby.tsx:1096
 msgid "Unrated"
 msgstr "Derecesiz"
 
@@ -14602,7 +14601,7 @@ msgstr "Barbarlar <0>bir kez</0> saldırana kadar 7 yalnızca kart atmayı tetik
 msgid "Upgrade"
 msgstr "Yükselt"
 
-#: src/routes/Game.tsx:7251
+#: src/routes/Game.tsx:7256
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "Yükselt"
@@ -14615,7 +14614,7 @@ msgstr "Bir yerleşimi, alışılmış 3 ve 2 yerine 2 maden ve 1 buğdayla şeh
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "Sürmeden önce yükselt: {woodCost} odun, 1 koyun ve 1 maden."
 
-#: src/routes/Game.tsx:7268
+#: src/routes/Game.tsx:7273
 msgid "Upgrade before the wagon starts moving."
 msgstr "Yük arabası hareket etmeye başlamadan önce yükselt."
 
@@ -14638,7 +14637,7 @@ msgstr "Sürmeden önce {0}. seviyeye yükselt"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "Yükseltmeler sürerken değil, <0>inşa ederken</0> satın alınır. Her seferinde bir seviye; atlamak yok, geri inmek de yok."
 
-#: src/routes/Lobby.tsx:306
+#: src/routes/Lobby.tsx:307
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "uygula"
@@ -14664,7 +14663,7 @@ msgstr "Bir oyunu doğrula"
 msgid "Verify a Game | Costanio"
 msgstr "Bir Oyunu Doğrula | Costanio"
 
-#: src/routes/Game.tsx:9752
+#: src/routes/Game.tsx:9757
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "Zarları doğrula"
@@ -14708,7 +14707,7 @@ msgstr "Bu koltuğun iki deve arasındaki binalarından gelen zafer puanları, h
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "Bu koltuğun limanlarda duran binalarındaki zafer puanı: yerleşim için 1, şehir için 2. Liman Reisi tek başına önde olana gider, o da ancak üçten itibaren."
 
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9716
 msgid "View board"
 msgstr "Tahtayı gör"
 
@@ -14720,11 +14719,11 @@ msgstr "Profili gör"
 msgid "Volume"
 msgstr "Ses"
 
-#: src/routes/Game.tsx:9698
+#: src/routes/Game.tsx:9703
 msgid "Vote rematch"
 msgstr "Rövanşa oy ver"
 
-#: src/routes/Game.tsx:9696
+#: src/routes/Game.tsx:9701
 msgid "Voted ✓"
 msgstr "Oy verildi ✓"
 
@@ -14764,7 +14763,7 @@ msgstr "Üç görev işaretin ve bonus pulları için ZP"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "koltuk rengin için, 10 ücretsiz hazır ayara karşılık."
 
-#: src/routes/Game.tsx:7228
+#: src/routes/Game.tsx:7233
 msgid "Wagon"
 msgstr "Yük arabası"
 
@@ -14773,7 +14772,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "Yük arabası"
 
-#: src/routes/Game.tsx:8585
+#: src/routes/Game.tsx:8590
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "Yük arabası"
@@ -14858,7 +14857,7 @@ msgstr "bekliyor"
 msgid "Waiting for {waitingNames}…"
 msgstr "{waitingNames} bekleniyor…"
 
-#: src/routes/Lobby.tsx:1913
+#: src/routes/Lobby.tsx:1903
 msgid "Waiting for host…"
 msgstr "Host bekleniyor…"
 
@@ -14873,11 +14872,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "Oyuncuların kart atması bekleniyor."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8414
+#: src/routes/Game.tsx:8419
 msgid "raiders.steal.waiting"
 msgstr "Diğer oyuncuların kart atması bekleniyor. Sonra seç."
 
-#: src/routes/Game.tsx:6966
+#: src/routes/Game.tsx:6971
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "Sur"
@@ -14931,7 +14930,7 @@ msgid "Watch replay"
 msgstr "Tekrar kaydını izle"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9733
+#: src/routes/Game.tsx:9738
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "Tekrar kaydını izle"
@@ -14945,7 +14944,7 @@ msgstr "Bu oyunu hamle hamle izle"
 msgid "bot.character.Moriarty"
 msgstr "Öndekini izler ve haydudu acısını hissettireceği yere koyar."
 
-#: src/routes/Lobby.tsx:1170
+#: src/routes/Lobby.tsx:1174
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "İzleyenler:"
@@ -14967,7 +14966,7 @@ msgstr "Destek olma yolları"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "Bu sayfayı biz sunuyoruz, bu yüzden göründüğü kadarını kanıtlamaz. Aynı kontrol, hiçbir bağımlılığı ve kurulum adımı olmayan tek bir dosyadır. Onu kaydet, oyun kaydını kaydet ve kendin çalıştır."
 
-#: src/routes/Game.tsx:9069
+#: src/routes/Game.tsx:9074
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "en zayıf: {weakest}"
@@ -14986,7 +14985,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "Düğün"
 
-#: src/routes/Game.tsx:10360
+#: src/routes/Game.tsx:10365
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "Düğün: {recipient} oyuncusuna {target, plural, one {# kart} other {# kart}} ver"
 
@@ -15217,7 +15216,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "Teklifi geri çek"
 
-#: src/routes/Lobby.tsx:1229
+#: src/routes/Lobby.tsx:1233
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "Adalar olmadan gemi yoktur, bu yüzden bu haritanın dış karasına ulaşılamaz. Adalar'ı kapatmak için şu haritalardan birini seç ya da açık bırakmak için Geri'ye dön."
 
@@ -15295,7 +15294,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "Bereket Yılı"
 
-#: src/routes/Game.tsx:10550
+#: src/routes/Game.tsx:10555
 msgid "Year of Plenty: pick 2 resources"
 msgstr "Bereket Yılı: 2 kaynak seç"
 
@@ -15581,12 +15580,12 @@ msgstr "Bu kartı çektin"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "Bir savaşta kaybettiğin her atlı için 3, esir paylaşımında zar atıp eli boş kalınca 3, İhanet'ten 2 ve deniz ticaretinden kazanırsın."
 
-#: src/routes/Game.tsx:6406
+#: src/routes/Game.tsx:6408
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "Alacakların"
 
-#: src/routes/Game.tsx:6455
+#: src/routes/Game.tsx:6457
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "Vereceklerin"
@@ -15655,8 +15654,8 @@ msgstr "Üç köprünün üçünü de inşa ettin. Başka köprü yok."
 msgid "You have cards to discard"
 msgstr "Atman gereken kartlar var"
 
-#: src/routes/Game.tsx:10388
-#: src/routes/Game.tsx:10422
+#: src/routes/Game.tsx:10393
+#: src/routes/Game.tsx:10427
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "Hepsini seçtin: {target, plural, one {# kart} other {# kart}}"
 
@@ -15774,16 +15773,16 @@ msgstr "Hiç gemin kalmadı."
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "Suda gemin yok. Liman yerleşimlerinden birinin yanında bir tane inşa et."
 
-#: src/routes/Game.tsx:10298
+#: src/routes/Game.tsx:10303
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "{count, plural, one {# kartı seçtin} other {# kartın hepsini seçtin}}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10580
 msgid "You have picked both cards"
 msgstr "İki kartı da seçtin"
 
-#: src/routes/Game.tsx:9917
-#: src/routes/Game.tsx:9954
+#: src/routes/Game.tsx:9922
+#: src/routes/Game.tsx:9959
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "{need, plural, one {# kartı aldın} other {# kartın hepsini aldın}}"
 
@@ -15832,7 +15831,7 @@ msgstr "Elinde hiç maden yok"
 msgid "card.holdNone.paper"
 msgstr "Elinde hiç kâğıt yok"
 
-#: src/routes/Game.tsx:10069
+#: src/routes/Game.tsx:10074
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "Teklif edecek hiç kaynağın yok, bu yüzden kimseyi zorlayamazsın."
 
@@ -15873,11 +15872,11 @@ msgstr "En fazla {FISH_TILE_CAP} pul tutabilirsin. Sınırdayken hiçbir şey ç
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "<0>En fazla yedi pul</0> tutabilirsin. Bu, balık değil pul sayısıdır: yedi tane 3 balıklık pul yirmi bir balıktır ve tamamen geçerlidir. Zaten sınırda olan bir oyuncu <1>daha fazla çekmez</1>; bunun yerine bir av, sıra başına bir kez, 1 balıklık pullarından birini yenisiyle değiştirebilir. Eski çizme bir pul değildir ve yediye sayılmaz."
 
-#: src/routes/Game.tsx:9337
+#: src/routes/Game.tsx:9342
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "Elinde en fazla 4 ilerleme kartı tutabilirsin. Birini at ya da bunu kapatıp onun yerine bir kart oyna; o da aynı şekilde sayılır."
 
-#: src/routes/Game.tsx:9342
+#: src/routes/Game.tsx:9347
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "Elinde en fazla 4 ilerleme kartı tutabilirsin. Birini at. Bir kart oynamak da sayılır, ama yalnızca kendi sırandayken, zar atıldıktan sonra."
 
@@ -16001,12 +16000,12 @@ msgid "reveal.you.played"
 msgstr "Bu kartı oynadın"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8469
+#: src/routes/Game.tsx:8474
 msgid "raiders.prompt.steal"
 msgstr "7 attın. Kimden kart çalacağını seç."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8529
+#: src/routes/Game.tsx:8534
 msgid "explorers.prompt.pirate"
 msgstr "7 attın. Korsan gemini işaretli bir deniz altıgenine koy: yanında gemisi olan bir oyuncudan bir kart çalar ve yanından geçen gemilerden haraç alır."
 
@@ -16037,7 +16036,7 @@ msgid "camel.place.what"
 msgstr "Oylamayı kazandın. Devenin hangi kervana katılacağını seç: herhangi iki deve arasındaki bir köşe, üzerine inşa etmiş olana bir puan değerindedir."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8150
+#: src/routes/Game.tsx:8155
 msgid "camel.prompt.place"
 msgstr "Oylamayı kazandın. Deveyi yerleştirmek sana kaldı."
 
@@ -16208,16 +16207,16 @@ msgstr "Senin sınırın:"
 msgid "your load"
 msgstr "yükün"
 
-#: src/routes/MapBuilder.tsx:1017
+#: src/routes/MapBuilder.tsx:1015
 msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "Haritaların"
 
-#: src/routes/Game.tsx:5725
+#: src/routes/Game.tsx:5727
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "Hamlelerin masaya ulaşmıyor. Yeniden bağlanılıyor; koltuğun tutuluyor, yani hiçbir şey kaybolmuyor."
 
-#: src/routes/Lobby.tsx:2041
+#: src/routes/Lobby.tsx:2031
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "Adın"
@@ -16227,7 +16226,7 @@ msgstr "Adın"
 msgid "error.NAME_LOCKED"
 msgstr "Adın kilitli. Bir moderatörle iletişime geç."
 
-#: src/routes/Lobby.tsx:2011
+#: src/routes/Lobby.tsx:2001
 msgid "Your name, color & decoration"
 msgstr "Adın, rengin ve süslemen"
 
@@ -16244,11 +16243,11 @@ msgstr "Teklifin"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "Kendi korsan gemin yeni bir yere gitmeli."
 
-#: src/routes/Game.tsx:9332
+#: src/routes/Game.tsx:9337
 msgid "Your progress hand is full"
 msgstr "İlerleme kartı elin dolu"
 
-#: src/routes/Game.tsx:9378
+#: src/routes/Game.tsx:9383
 msgid "Your progress hand is over the limit."
 msgstr "İlerleme kartı elin sınırın üzerinde."
 
@@ -16269,7 +16268,7 @@ msgstr "Atlıların"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "Puanın, yalnızca yollardan oluşan en iyi güzergâhın ile karışık en iyi güzergâhının <0>daha iyisidir</0>, yani gemi eklemek puanını asla düşürmez."
 
-#: src/routes/Lobby.tsx:2020
+#: src/routes/Lobby.tsx:2010
 msgid "Your seat"
 msgstr "Koltuğun"
 
@@ -16282,7 +16281,7 @@ msgstr "Oturumun sona erdi. Lütfen tekrar giriş yap."
 msgid "Your ships do not reach this edge yet."
 msgstr "Gemilerin bu kenara henüz ulaşmıyor."
 
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7227
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "Gemilerin, görevler ve Hareket aşaması"
 
@@ -16310,7 +16309,7 @@ msgid "Your turn · {vp} VP"
 msgstr "Senin sıran · {vp} ZP"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8731
+#: src/routes/Game.tsx:8736
 msgid "raiders.prompt.mustLeave"
 msgstr "Hisardan çıkabilecek bir atlı hâlâ orada dururken sıran bitemez."
 
@@ -16318,8 +16317,8 @@ msgstr "Hisardan çıkabilecek bir atlı hâlâ orada dururken sıran bitemez."
 msgid "Your turn, step by step"
 msgstr "Adım adım senin sıran"
 
-#: src/routes/MapBuilder.tsx:219
-#: src/routes/MapBuilder.tsx:267
+#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:268
 msgid "Your unsaved changes will be lost."
 msgstr "Kaydedilmemiş değişiklikler kaybolacak."
 
@@ -16347,7 +16346,7 @@ msgstr "Yük araban tahtada değil."
 msgid "error.WAGON_LEVEL"
 msgstr "Yük araban bunu yapacak kadar yükseltilmemiş."
 
-#: src/routes/Game.tsx:7234
+#: src/routes/Game.tsx:7239
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "Yük araban bu tur hareket edebilir. Sırayı bitirmek onu olduğu yerde bırakır."
 

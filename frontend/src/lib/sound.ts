@@ -46,6 +46,16 @@ let held = false;
  */
 let resuming: Promise<void> | null = null;
 
+/**
+ * Stopped but resumable. iOS Safari has a third state, `interrupted` (a call,
+ * Siri, the screen locking, another app taking the audio), missing from the DOM
+ * types; a context left in it stays silent until someone resumes it.
+ */
+function isStopped(c: AudioContext | null): c is AudioContext {
+  const s = c?.state as string | undefined;
+  return s === "suspended" || s === "interrupted";
+}
+
 export function setAudioHeld(h: boolean) {
   if (held === h) return;
   held = h;
@@ -56,7 +66,7 @@ export function setAudioHeld(h: boolean) {
   }
   // The clock stopped and restarted, so pacing timestamps are stale.
   resetPacing();
-  if (ctx?.state === "suspended") {
+  if (isStopped(ctx)) {
     // Kept so a cue raised before this lands can wait for it. Cleared either
     // way, so a refused resume leaves nothing waiting.
     const done = () => {
@@ -344,7 +354,7 @@ function armLifecycle(c: AudioContext) {
   if (typeof document === "undefined") return;
   document.addEventListener("visibilitychange", () => {
     // Not while the entry screen is up: the context is suspended on purpose.
-    if (c.state === "suspended" && !held) void c.resume().catch(() => {});
+    if (isStopped(c) && !held) void c.resume().catch(() => {});
     if (document.hidden) return;
     resetPacing();
     refreshMusic();
@@ -554,7 +564,7 @@ function armUnlock() {
     resetPacing();
     // Do not start over the loading screen; the release does its own resume,
     // and leaving the unlock disarmed lets the next dropped hit re-arm it.
-    if (ctx?.state === "suspended" && !held) void ctx.resume().catch(() => {});
+    if (isStopped(ctx) && !held) void ctx.resume().catch(() => {});
     refreshMusic();
   };
   document.addEventListener("pointerdown", retry, { once: true });

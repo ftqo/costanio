@@ -21,11 +21,11 @@ msgstr "-2 pontos de vitória, por estar entre os jogadores com menos moedas. So
 msgid "…or build a counter-offer from your hand"
 msgstr "…ou monte uma contraoferta com a sua mão"
 
-#: src/routes/Lobby.tsx:1019
+#: src/routes/Lobby.tsx:1023
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· precisa de {MIN_PLAYERS} para começar"
 
-#: src/routes/MapBuilder.tsx:572
+#: src/routes/MapBuilder.tsx:573
 msgid "\"{name}\" will be removed from your library. This can't be undone."
 msgstr "\"{name}\" será removido da sua biblioteca. Não dá para desfazer."
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "\"Já ocupa\" quer dizer <0>qualquer</0> construção sua já encostando naquela massa de terra, e cada ilha paga a você <1>uma vez</1> por mais vilas que você venha a construir lá."
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6917
+#: src/routes/Game.tsx:6922
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, one {# restante no baralho} other {# restantes no baralho}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, one {# restante no baralho} other {# restantes no baralho}}"
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8270
-#: src/routes/Game.tsx:8426
-#: src/routes/Game.tsx:9588
+#: src/routes/Game.tsx:8275
+#: src/routes/Game.tsx:8431
+#: src/routes/Game.tsx:9593
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, one {# carta} other {# cartas}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr ""
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2129
+#: src/routes/Lobby.tsx:2119
 msgid "{0} (boost the server to unlock)"
 msgstr "{0} (impulsione o servidor para liberar)"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2130
+#: src/routes/Lobby.tsx:2120
 msgid "{0} (support to unlock)"
 msgstr "{0} (apoie para liberar)"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2065
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0} (cor de apoiador)"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2077
+#: src/routes/Lobby.tsx:2067
 msgid "{0} (too close to another player's color)"
 msgstr "{0} (parecida demais com a de outro jogador)"
 
@@ -327,13 +327,13 @@ msgstr "{0} venceu"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9767
+#: src/routes/Game.tsx:9772
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} querem revanche"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9762
+#: src/routes/Game.tsx:9767
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} querem revanche, clique em Revanche para começar"
 
@@ -393,7 +393,7 @@ msgstr "{defense} <0>vs.</0> {cities}"
 msgid "{failures} failing"
 msgstr "{failures} com falha"
 
-#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9072
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, one {# cavaleiro} other {# cavaleiros}}"
 
@@ -448,7 +448,7 @@ msgstr "{hurried, plural, one {mais # lugar por dois peixes} other {mais # lugar
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · {pool} na fila"
 
-#: src/routes/Game.tsx:7576
+#: src/routes/Game.tsx:7581
 msgid "{label}, {total}"
 msgstr ""
 
@@ -456,7 +456,7 @@ msgstr ""
 msgid "{label}: {n}"
 msgstr ""
 
-#: src/routes/MapBuilder.tsx:184
+#: src/routes/MapBuilder.tsx:185
 msgid "{landCount, plural, one {# tile} other {# tiles}}"
 msgstr "{landCount, plural, one {# hexágono} other {# hexágonos}}"
 
@@ -704,12 +704,12 @@ msgstr "Nenhum lugar do tabuleiro é um alvo válido para {name} agora."
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}: casa {pos} de 7, vale {vp} PV"
 
-#: src/routes/Game.tsx:7654
-#: src/routes/Game.tsx:7782
+#: src/routes/Game.tsx:7659
+#: src/routes/Game.tsx:7787
 msgid "{named}, can't play: {reason}"
 msgstr "{named}, não dá para jogar: {reason}"
 
-#: src/routes/Game.tsx:7656
+#: src/routes/Game.tsx:7661
 msgid "{named}, warning: {warn}"
 msgstr "{named}, atenção: {warn}"
 
@@ -717,11 +717,11 @@ msgstr "{named}, atenção: {warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr ""
 
-#: src/routes/Game.tsx:9122
+#: src/routes/Game.tsx:9127
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, one {Construir Estradas: coloque mais # estrada ou navio grátis} other {Construir Estradas: coloque mais # estradas ou navios grátis}}"
 
-#: src/routes/Game.tsx:9128
+#: src/routes/Game.tsx:9133
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, one {Construir Estradas: coloque mais # estrada grátis} other {Construir Estradas: coloque mais # estradas grátis}}"
 
@@ -1881,7 +1881,7 @@ msgstr "A vila <0/> de {player} voltou a ficar de pé <1>(+{vp} PV)</1>"
 msgid "log.rivers.poorest"
 msgstr "{players} têm cada um uma peça Colono mais pobre"
 
-#: src/routes/Lobby.tsx:1926
+#: src/routes/Lobby.tsx:1916
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} vira anfitrião e assume os controles da sala. Você mantém seu lugar, mas perde os poderes de anfitrião."
 
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 qualquer"
 
-#: src/routes/Game.tsx:7605
+#: src/routes/Game.tsx:7610
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, one {# carta dá para jogar agora} other {# cartas dão para jogar agora}}, {locked, plural, one {# comprada neste turno.} other {# compradas neste turno.}}"
 
@@ -1924,7 +1924,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, one {# jogador} other {# jogadores}}"
 
-#: src/routes/Lobby.tsx:1016
+#: src/routes/Lobby.tsx:1020
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} na mesa · {openSeats} livres"
 
@@ -1965,7 +1965,7 @@ msgstr "{thief} tomou <0>{count, plural, one {# de ouro} other {# de ouro}}</0> 
 msgid "log.progressStolen"
 msgstr "{thief} pegou uma carta de progresso de {victim} <0/>"
 
-#: src/routes/MapBuilder.tsx:931
+#: src/routes/MapBuilder.tsx:929
 msgid "{tileCount} · best with {playerRange} players"
 msgstr "{tileCount} · melhor com {playerRange} jogadores"
 
@@ -1982,27 +1982,27 @@ msgstr "{total} PV"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, one {# partida jogada} other {# partidas jogadas}}"
 
-#: src/routes/Game.tsx:7421
+#: src/routes/Game.tsx:7426
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}: nível {lvl} de 5"
 
-#: src/routes/Game.tsx:7420
+#: src/routes/Game.tsx:7425
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}: nível {lvl} de 5, metrópole"
 
-#: src/routes/Game.tsx:7416
+#: src/routes/Game.tsx:7421
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}: nível {lvl} de 5, metrópole. Avançar com o Guindaste."
 
-#: src/routes/Game.tsx:7423
+#: src/routes/Game.tsx:7428
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}: nível {lvl} de 5, metrópole. Avançar."
 
-#: src/routes/Game.tsx:7417
+#: src/routes/Game.tsx:7422
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}: nível {lvl} de 5. Avançar com o Guindaste."
 
-#: src/routes/Game.tsx:7424
+#: src/routes/Game.tsx:7429
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}: nível {lvl} de 5. Avançar."
 
@@ -2050,23 +2050,23 @@ msgstr "{victimName} não tem trigo"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} não tem madeira"
 
-#: src/routes/Game.tsx:8314
+#: src/routes/Game.tsx:8319
 msgid "{vp} VP"
 msgstr "{vp} PV"
 
-#: src/routes/Game.tsx:9843
+#: src/routes/Game.tsx:9848
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} PV · {cards, plural, one {# carta} other {# cartas}}"
 
-#: src/routes/Game.tsx:9076
+#: src/routes/Game.tsx:9081
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} entrega o cavaleiro que quiser"
 
-#: src/routes/Game.tsx:9199
+#: src/routes/Game.tsx:9204
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} jogou o Desertor: toque em um dos seus cavaleiros para entregá-lo"
 
-#: src/routes/Game.tsx:9652
+#: src/routes/Game.tsx:9657
 msgid "{who} wins!"
 msgstr "{who} venceu!"
 
@@ -2693,11 +2693,11 @@ msgstr "<0>Sua carroça nunca bloqueia e nunca é bloqueada.</0> Qualquer númer
 msgid "✓ No issues, looks balanced"
 msgstr "✓ Nenhum problema, parece equilibrado"
 
-#: src/routes/MapBuilder.tsx:927
+#: src/routes/MapBuilder.tsx:925
 msgid "✓ Playable base map"
 msgstr "✓ Mapa base jogável"
 
-#: src/routes/MapBuilder.tsx:925
+#: src/routes/MapBuilder.tsx:923
 msgid "✓ Playable islands map"
 msgstr "✓ Mapa de ilhas jogável"
 
@@ -2798,7 +2798,7 @@ msgstr "13 pontos"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 (7 comuns, 8 específicos)"
 
-#: src/routes/Game.tsx:7077
+#: src/routes/Game.tsx:7082
 msgid "2 gold buys a resource"
 msgstr "2 de ouro compram um recurso"
 
@@ -2923,7 +2923,7 @@ msgstr "Um <0>navio</0> é a sua segunda peça de ligação. Onde uma estrada co
 msgid "A <0>strict majority</0> (more votes than everyone else combined) wins outright. Failing that, <1>a coalition beats the biggest single bidder</1>: any bid may name the placement it wants, and two or more bidders who name the same one pool their votes, provided that pool is <2>a majority of every vote cast</2>. At 4 / 3 / 3 the two threes agreeing take it from the four, and the camel goes straight to the spot they agreed on. At 5 / 2 / 2 the two twos are not a majority, so the five wins."
 msgstr "Uma <0>maioria estrita</0> (mais votos que todos os outros somados) vence direto. Se não houver, <1>uma coalizão vence o maior lance individual</1>: qualquer lance pode indicar a colocação que quer, e dois ou mais jogadores que indiquem a mesma somam seus votos, desde que essa soma seja <2>a maioria de todos os votos dados</2>. Em 4 / 3 / 3, os dois lances de 3 que concordam tiram a vitória do lance de 4, e o camelo vai direto para o lugar combinado. Em 5 / 2 / 2, os dois lances de 2 não são maioria, então o de 5 vence."
 
-#: src/components/lobby/ExpansionShelf.tsx:37
+#: src/components/lobby/ExpansionShelf.tsx:38
 #: src/routes/HowToPlay.tsx:2588
 msgid "A 2 point card for whoever builds most on the harbours, and one more point to win."
 msgstr "Uma carta de 2 pontos para quem mais construir nos portos, e um ponto a mais para vencer."
@@ -2942,7 +2942,7 @@ msgstr "Um bárbaro não pode ficar aí."
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "Um bot está jogando no seu lugar. Retome o lugar antes de jogar."
 
-#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:5949
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "Um bot vai assumir seu lugar e você continua assistindo à mesa. Se ele fizer uma jogada, esta partida não conta para o seu ranking."
 
@@ -3024,7 +3024,7 @@ msgstr "Uma desconexão não pula sua vez na hora. Seu relógio continua corrend
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "Uma partida que se estende por tempo demais é <0>encerrada à força</0>, e a vitória vai para quem lidera em pontos, depois em cidades, vilas, cavaleiros jogados e estrada mais longa."
 
-#: src/routes/Game.tsx:10270
+#: src/routes/Game.tsx:10275
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "Um campo de ouro vizinho às suas construções produziu. O ouro paga nos recursos que você escolher."
 
@@ -3032,11 +3032,11 @@ msgstr "Um campo de ouro vizinho às suas construções produziu. O ouro paga no
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "Um hexágono de ouro paga aos construtores vizinhos a <0>livre escolha de qualquer recurso</0>: um por vila vizinha, dois por cidade vizinha. Um hexágono de ouro <1>debaixo do ladrão</1> não produz nada, como qualquer outro hexágono."
 
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:935
 msgid "A guest is seated; public is Discord-only"
 msgstr "Há um convidado na mesa; pública é só no Discord"
 
-#: src/routes/Lobby.tsx:956
+#: src/routes/Lobby.tsx:958
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "Há um convidado na mesa. Remova essa pessoa para tornar a mesa pública."
 
@@ -3162,7 +3162,7 @@ msgid "log.raiders.landedAt"
 msgstr "Um saqueador desembarcou <0/> <1>no {num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8492
+#: src/routes/Game.tsx:8497
 msgid "raiders.prompt.landingNumber"
 msgstr "Um saqueador está desembarcando num {n}. {count} hexágonos costeiros mostram um {n} e têm igualmente poucos saqueadores, então toque naquele onde ele desembarca."
 
@@ -3267,7 +3267,7 @@ msgstr "Um navio que termina um passo em um dos seus cruzamentos o revela"
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "Um navio com as duas pontas ocupadas costuma ficar travado, mas duas formas são exceções que vale conhecer. Um <0>anel de navios sem nenhuma construção sua nele</0> é inteiramente movível, cada navio dele. E uma rota que sai de uma vila sua e volta para essa mesma vila, sem nenhuma outra construção nela, deixa livres os <1>dois navios que tocam essa vila</1>. Só uma corrente que carrega <2>duas ou mais</2> construções suas está de fato travada."
 
-#: src/routes/Lobby.tsx:2158
+#: src/routes/Lobby.tsx:2148
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "Um brilho para cada forma de apoio: rosa para impulso, azul para Discord, amarelo para Ko-fi."
 
@@ -3306,7 +3306,7 @@ msgstr "Um turno tem <0>três fases em ordem fixa</0>: Produção, Ação e depo
 msgid "A walled city <0>destroyed by barbarians loses its wall</0>, and the +2 with it. If that happens on the same roll as a 7, you have already lost the bonus by the time you discard."
 msgstr "Uma cidade com muralha <0>destruída pelos bárbaros perde a muralha</0>, e o +2 junto. Se isso acontecer na mesma rolagem de um 7, você já perdeu o bônus na hora de descartar."
 
-#: src/components/lobby/ExpansionShelf.tsx:41
+#: src/components/lobby/ExpansionShelf.tsx:42
 msgid "A whole game of its own: a home island, two thirds of the map face down, cargo ships, and three missions to sail for. Plays alone or with Knights."
 msgstr "Um jogo completo por si só: uma ilha de origem, dois terços do mapa virados para baixo, navios de carga e três missões para cumprir. Joga-se sozinho ou com Cavaleiros."
 
@@ -3412,7 +3412,7 @@ msgstr "Cavaleiros ativos somam seu nível à defesa contra os bárbaros. Qualqu
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "Ativo: soma {level} à defesa contra os bárbaros"
 
-#: src/routes/Lobby.tsx:1160
+#: src/routes/Lobby.tsx:1164
 msgid "Add bot"
 msgstr "Adicionar bot"
 
@@ -3474,7 +3474,7 @@ msgstr "Todos os cavaleiros: a soma da força de todos os cavaleiros ativos no t
 msgid "All of it is <0>public</0>: the terms, who accepted, who declined, and what was finally traded."
 msgstr "Tudo isso é <0>público</0>: os termos, quem aceitou, quem recusou e o que foi trocado no final."
 
-#: src/routes/Game.tsx:7038
+#: src/routes/Game.tsx:7043
 msgid "All six of your riders are on the board."
 msgstr "Todos os seus seis ginetes estão no tabuleiro."
 
@@ -3482,7 +3482,7 @@ msgstr "Todos os seus seis ginetes estão no tabuleiro."
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "As três correm ao mesmo tempo, e cada uma tem sua própria <0>trilha</0> com uma casa inicial e mais sete, que valem <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> pontos. Os marcadores só andam para a frente, podem ficar empilhados, e o avanço além da última casa é perdido. Quem estiver <2>mais adiante</2> numa trilha também fica com a peça de bônus dela, que vale <3>1 pt</3>; em caso de empate, fica com ela quem chegou primeiro."
 
-#: src/routes/Game.tsx:8015
+#: src/routes/Game.tsx:8020
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "Todos os seus navios estão no tabuleiro. Escolha um para devolver à reserva e depois escolha onde construir o substituto. A carga dele também volta à reserva. Custo: 1 madeira e 1 ovelha."
 
@@ -3498,7 +3498,7 @@ msgstr "Junto com os outros"
 msgid "Already at the maximum level."
 msgstr "Já está no nível máximo."
 
-#: src/routes/Game.tsx:7587
+#: src/routes/Game.tsx:7592
 msgid "Already scoring, nothing to play."
 msgstr "Já está pontuando, não tem o que jogar."
 
@@ -3541,12 +3541,12 @@ msgid "Another player's road"
 msgstr "A estrada de outro jogador"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8463
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "Responder"
 
-#: src/routes/Lobby.tsx:1696
+#: src/routes/Lobby.tsx:1700
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "Qualquer ilha"
@@ -3564,7 +3564,7 @@ msgstr "Qualquer um dos cinco recursos, se o banco ainda tiver."
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "Qualquer replay que você tenha baixado, de qualquer partida, inclusive um que alguém te mandou."
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Anyone can find and join this table"
 msgstr "Qualquer pessoa pode encontrar e entrar nesta mesa"
 
@@ -3572,7 +3572,7 @@ msgstr "Qualquer pessoa pode encontrar e entrar nesta mesa"
 msgid "Appearance"
 msgstr "Aparência"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Apply to lobby"
 msgstr "Aplicar na sala"
 
@@ -3580,11 +3580,11 @@ msgstr "Aplicar na sala"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "Aqueduto: em uma rolagem diferente de 7 que não produz nada para você, pegue 1 recurso qualquer, e pegue carta com 1-4"
 
-#: src/routes/Game.tsx:8907
+#: src/routes/Game.tsx:8912
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "Aqueduto: pegue 1 recurso qualquer do banco"
 
-#: src/routes/Game.tsx:8906
+#: src/routes/Game.tsx:8911
 msgid "Aqueduct: the bank is empty"
 msgstr "Aqueduto: o banco está vazio"
 
@@ -3639,7 +3639,7 @@ msgstr "Pela sua própria taxa para esse recurso, quantas vezes quiser no seu tu
 msgid "cosmetic.board.aurora"
 msgstr "Tabuleiro Aurora"
 
-#: src/routes/Game.tsx:10143
+#: src/routes/Game.tsx:10148
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "Automático"
@@ -3648,7 +3648,7 @@ msgstr "Automático"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "A jogada automática também resolve <0>uma decisão</0> e para. Ela nunca encadeia: depois de rolar os dados por você, o relógio recomeça do zero para o que você fizer em seguida. Ela nunca vai construir nem trocar em seu nome."
 
-#: src/routes/Lobby.tsx:1196
+#: src/routes/Lobby.tsx:1200
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "Voltar"
@@ -3685,7 +3685,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: src/routes/Lobby.tsx:1590
+#: src/routes/Lobby.tsx:1594
 msgid "Balanced number spread"
 msgstr "Distribuição equilibrada dos números"
 
@@ -3694,13 +3694,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "Banco"
 
-#: src/routes/Game.tsx:6540
+#: src/routes/Game.tsx:6542
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "Banco"
 
-#: src/routes/Game.tsx:5559
-#: src/routes/Game.tsx:5864
+#: src/routes/Game.tsx:5561
+#: src/routes/Game.tsx:5866
 msgid "Bank & table status"
 msgstr "Banco e situação da mesa"
 
@@ -3718,7 +3718,7 @@ msgstr "Bárbaro"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "Invasões bárbaras repelidas: {0}"
 
-#: src/routes/Lobby.tsx:1744
+#: src/routes/Lobby.tsx:1748
 msgid "Barbarian distance"
 msgstr "Distância dos bárbaros"
 
@@ -3757,7 +3757,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "Os bárbaros romperam as defesas: pagar para manter sua cidade?"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9275
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "Os bárbaros passaram. Toque em uma das suas cidades para abrir mão dela (ela vira uma vila)"
 
@@ -3781,7 +3781,7 @@ msgctxt "ranked queue, base ruleset, 4 players"
 msgid "Base (4p)"
 msgstr "Base (4j)"
 
-#: src/routes/MapBuilder.tsx:881
+#: src/routes/MapBuilder.tsx:879
 msgid "Base game"
 msgstr "Jogo base"
 
@@ -3816,12 +3816,12 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "ao lado de {a}"
 
-#: src/routes/Lobby.tsx:1281
+#: src/routes/Lobby.tsx:1285
 msgid "best with {range}"
 msgstr "melhor com {range}"
 
-#: src/components/lobby/ExpansionShelf.tsx:114
-#: src/components/lobby/ExpansionShelf.tsx:223
+#: src/components/lobby/ExpansionShelf.tsx:115
+#: src/components/lobby/ExpansionShelf.tsx:224
 #: src/routes/HowToPlay.tsx:5557
 msgid "Beta"
 msgstr ""
@@ -3832,7 +3832,7 @@ msgid "between {a} and {b}"
 msgstr "entre {a} e {b}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8123
+#: src/routes/Game.tsx:8128
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "Lance"
@@ -3887,11 +3887,11 @@ msgstr "Bispo"
 msgid "cosmetic.decoration.fire_black"
 msgstr "Fogo Negro"
 
-#: src/routes/MapBuilder.tsx:937
+#: src/routes/MapBuilder.tsx:935
 msgid "Blank tiles are filled when the game starts."
 msgstr "Os espaços vazios são preenchidos no início da partida."
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr ""
@@ -3920,7 +3920,7 @@ msgstr "Brilho Azul-claro"
 msgid "Blue-weak"
 msgstr "Azul fraco"
 
-#: src/routes/MapBuilder.tsx:774
+#: src/routes/MapBuilder.tsx:772
 msgctxt "map builder canvas heading"
 msgid "Board"
 msgstr "Tabuleiro"
@@ -3935,7 +3935,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "Tabuleiro"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1579
 msgid "Board numbers"
 msgstr "Números do tabuleiro"
 
@@ -3977,7 +3977,7 @@ msgstr ""
 msgid "terrain.border"
 msgstr "Borda"
 
-#: src/routes/Lobby.tsx:1058
+#: src/routes/Lobby.tsx:1062
 msgid "Bot"
 msgstr ""
 
@@ -4031,7 +4031,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "Ponte"
 
-#: src/routes/Game.tsx:6878
+#: src/routes/Game.tsx:6883
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "Ponte"
@@ -4048,7 +4048,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "Ponte"
 
-#: src/routes/Game.tsx:6874
+#: src/routes/Game.tsx:6879
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "Ponte ({myBridgesLeft} de {bridgeTotal})"
@@ -4290,33 +4290,33 @@ msgstr "Pode deslocar cavaleiros inimigos de força {below} ou menos"
 msgid "can't act this turn"
 msgstr "não pode agir neste turno"
 
-#: src/routes/Game.tsx:7592
-#: src/routes/Game.tsx:7770
+#: src/routes/Game.tsx:7597
+#: src/routes/Game.tsx:7775
 msgid "Can't play: {reason}"
 msgstr "Não dá para jogar: {reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5986
-#: src/routes/Game.tsx:6589
-#: src/routes/Game.tsx:6592
-#: src/routes/Game.tsx:7966
-#: src/routes/Game.tsx:8051
-#: src/routes/Game.tsx:8240
-#: src/routes/Game.tsx:8279
-#: src/routes/Game.tsx:8323
-#: src/routes/Game.tsx:8357
-#: src/routes/Game.tsx:9088
-#: src/routes/Game.tsx:9111
-#: src/routes/Game.tsx:9458
-#: src/routes/Game.tsx:9611
-#: src/routes/Game.tsx:9853
-#: src/routes/Game.tsx:10074
-#: src/routes/Game.tsx:10146
-#: src/routes/Game.tsx:10239
-#: src/routes/Game.tsx:10497
-#: src/routes/Game.tsx:10593
-#: src/routes/Lobby.tsx:1933
+#: src/routes/Game.tsx:5988
+#: src/routes/Game.tsx:6591
+#: src/routes/Game.tsx:6594
+#: src/routes/Game.tsx:7971
+#: src/routes/Game.tsx:8056
+#: src/routes/Game.tsx:8245
+#: src/routes/Game.tsx:8284
+#: src/routes/Game.tsx:8328
+#: src/routes/Game.tsx:8362
+#: src/routes/Game.tsx:9093
+#: src/routes/Game.tsx:9116
+#: src/routes/Game.tsx:9463
+#: src/routes/Game.tsx:9616
+#: src/routes/Game.tsx:9858
+#: src/routes/Game.tsx:10079
+#: src/routes/Game.tsx:10151
+#: src/routes/Game.tsx:10244
+#: src/routes/Game.tsx:10502
+#: src/routes/Game.tsx:10598
+#: src/routes/Lobby.tsx:1923
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -4424,7 +4424,7 @@ msgstr "Cartas na mão"
 msgid "Cargo"
 msgstr "Carga"
 
-#: src/routes/Game.tsx:7157
+#: src/routes/Game.tsx:7162
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "Navio de carga"
@@ -4514,11 +4514,11 @@ msgstr "Afugentar o bárbaro"
 msgid "Chase the barbarian {place}"
 msgstr "Afugentar o bárbaro {place}"
 
-#: src/routes/Game.tsx:9183
+#: src/routes/Game.tsx:9188
 msgid "Chase: tap a land hex to push the robber"
 msgstr "Afugentar: toque em um hexágono de terra para empurrar o ladrão"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9194
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "Afugentar: toque em um hexágono de mar para empurrar o pirata"
 
@@ -4538,7 +4538,7 @@ msgstr "O chat exige uma <0>conta do Discord vinculada</0>. São dois canais, o 
 msgid "Check this game against the seed we committed to"
 msgstr "Confira esta partida contra a semente anunciada de antemão"
 
-#: src/routes/MapBuilder.tsx:919
+#: src/routes/MapBuilder.tsx:917
 msgid "Checking map…"
 msgstr "Verificando mapa…"
 
@@ -4562,7 +4562,7 @@ msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "Escolher um arquivo"
 
-#: src/routes/MapBuilder.tsx:463
+#: src/routes/MapBuilder.tsx:464
 msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
 msgstr "Escolha um porto e clique em uma borda da costa. Mover portos pode alterar o equilíbrio do mapa."
 
@@ -4575,18 +4575,16 @@ msgstr "Escolha um hexágono de onde tirar um saqueador."
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "Escolha um navio e depois um destino destacado. Entregue peixes e especiarias em qualquer um dos ancoradouros do Conselho."
 
-#: src/routes/Game.tsx:6413
+#: src/routes/Game.tsx:6415
 msgid "Choose cards above to ask for."
 msgstr "Escolha acima as cartas que você quer pedir."
 
-#: src/routes/Game.tsx:6290
-#: src/routes/Game.tsx:6462
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:6464
 msgid "Choose cards from your hand."
 msgstr "Escolha as cartas da sua mão."
 
-#: src/routes/Lobby.tsx:1382
-#: src/routes/Lobby.tsx:1814
-#: src/routes/Lobby.tsx:1815
+#: src/routes/Lobby.tsx:1386
 msgid "Choose map"
 msgstr "Escolher mapa"
 
@@ -4600,7 +4598,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "Escolha onde colocar uma compra. Um colono ocupa os dois espaços; uma tripulação ocupa um. Carregue e descarregue navios durante o movimento."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8626
+#: src/routes/Game.tsx:8631
 msgid "wagons.prompt.barbarianChoose"
 msgstr "Escolha qual bárbaro mover e depois toque em uma aresta vazia destacada."
 
@@ -4630,7 +4628,7 @@ msgstr "As cidades estão fracas, mas a primeira invasão é ignorada"
 msgid "Cities lost"
 msgstr "Cidades perdidas"
 
-#: src/routes/Game.tsx:6827
+#: src/routes/Game.tsx:6832
 #: src/routes/HowToPlay.tsx:920
 msgctxt "a city piece"
 msgid "City"
@@ -4651,7 +4649,7 @@ msgstr "Cidade"
 msgid "City improvements"
 msgstr "Melhorias de cidade"
 
-#: src/components/lobby/ExpansionShelf.tsx:33
+#: src/components/lobby/ExpansionShelf.tsx:34
 msgid "City improvements, knights, and barbarian invasions. No development deck, and you play to 13. Longer, heavier games."
 msgstr "Melhorias de cidade, cavaleiros e invasões bárbaras. Sem baralho de desenvolvimento, e a partida vai até 13 pontos. Partidas mais longas e mais densas."
 
@@ -4702,7 +4700,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "Limpar"
 
-#: src/routes/Game.tsx:9979
+#: src/routes/Game.tsx:9984
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "Limpar"
@@ -4723,13 +4721,13 @@ msgstr "Clique em um hexágono para pintar o recurso ou número selecionado. <0>
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "Clique ou arraste para <0>pintar</0> o recurso ou número selecionado nos hexágonos."
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to discard"
 msgstr "Clique para descartar"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to give in a trade"
 msgstr "Clique para dar em uma troca"
 
@@ -4770,8 +4768,8 @@ msgstr "Fechar"
 #: src/components/SiteHeader.tsx:316
 #: src/components/StoreShelves.tsx:1018
 #: src/components/StoreShelves.tsx:1018
-#: src/routes/Lobby.tsx:2024
-#: src/routes/Lobby.tsx:2024
+#: src/routes/Lobby.tsx:2014
+#: src/routes/Lobby.tsx:2014
 msgid "Close"
 msgstr "Fechar"
 
@@ -4829,7 +4827,7 @@ msgstr "Moeda"
 msgid "Coins"
 msgstr "Moedas"
 
-#: src/routes/Game.tsx:7329
+#: src/routes/Game.tsx:7334
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "Moedas"
@@ -4863,7 +4861,7 @@ msgstr "Moedas, ganhas construindo ao longo do rio. Não são recursos: nunca s�
 msgid "bot.character.B"
 msgstr "Coleciona portos e troca a taxas que ninguém mais consegue."
 
-#: src/routes/Lobby.tsx:2056
+#: src/routes/Lobby.tsx:2046
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "Cor"
@@ -4877,7 +4875,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "Porto Comercial"
 
-#: src/routes/Game.tsx:10056
+#: src/routes/Game.tsx:10061
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "Porto Comercial: escolha o que gastar com cada adversário"
 
@@ -4941,8 +4939,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "Mercadorias, melhorias de cidade e cavaleiros que repelem as invasões bárbaras. Corrida até 13."
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6331
-#: src/routes/Game.tsx:10140
+#: src/routes/Game.tsx:6333
+#: src/routes/Game.tsx:10145
 msgid "Confirm"
 msgstr "Confirmar"
 
@@ -4956,7 +4954,7 @@ msgstr "Confirmar"
 msgid "Connected accounts"
 msgstr "Contas conectadas"
 
-#: src/routes/Lobby.tsx:1074
+#: src/routes/Lobby.tsx:1078
 msgid "Connected to the table"
 msgstr "Você já está na mesa"
 
@@ -4968,12 +4966,12 @@ msgstr "Conectando à partida…"
 msgid "Connecting to the table…"
 msgstr "Conectando à mesa…"
 
-#: src/routes/Lobby.tsx:1080
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1084
+#: src/routes/Lobby.tsx:1899
 msgid "Connecting…"
 msgstr "Conectando…"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5724
 msgid "Connection lost"
 msgstr "Conexão perdida"
 
@@ -5021,15 +5019,16 @@ msgstr "Continua as caravanas {n} e {other} como uma só, uma cadeia de {len}."
 msgid "Copied"
 msgstr "Copiado"
 
-#: src/routes/MapBuilder.tsx:670
+#: src/routes/Lobby.tsx:987
+#: src/routes/MapBuilder.tsx:668
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: src/routes/Lobby.tsx:987
+#: src/routes/Lobby.tsx:992
 msgid "Copy link"
 msgstr "Copiar link"
 
-#: src/routes/MapBuilder.tsx:992
+#: src/routes/MapBuilder.tsx:990
 msgid "Copy map code"
 msgstr "Copiar código do mapa"
 
@@ -5053,11 +5052,11 @@ msgstr "Costanio é um jogo de colonizar e negociar em uma ilha de hexágonos. V
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "O Costanio é gratuito. Para sempre.<0/>E nunca pay-to-win."
 
-#: src/routes/Lobby.tsx:796
+#: src/routes/Lobby.tsx:798
 msgid "Could not add bot"
 msgstr "Não foi possível adicionar o bot"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 msgid "Could not apply the map to your lobby"
 msgstr "Não foi possível aplicar o mapa à sua sala"
 
@@ -5090,7 +5089,7 @@ msgstr "Não foi possível abrir esse replay."
 msgid "Could not refresh tables."
 msgstr "Não foi possível atualizar as mesas."
 
-#: src/routes/Lobby.tsx:803
+#: src/routes/Lobby.tsx:805
 msgid "Could not remove that seat"
 msgstr "Não foi possível remover esse lugar"
 
@@ -5098,10 +5097,10 @@ msgstr "Não foi possível remover esse lugar"
 msgid "Could not save name"
 msgstr "Não foi possível salvar o nome"
 
-#: src/routes/Lobby.tsx:437
-#: src/routes/Lobby.tsx:448
-#: src/routes/Lobby.tsx:692
-#: src/routes/Lobby.tsx:764
+#: src/routes/Lobby.tsx:439
+#: src/routes/Lobby.tsx:450
+#: src/routes/Lobby.tsx:694
+#: src/routes/Lobby.tsx:766
 msgid "Could not save that change"
 msgstr "Não foi possível atualizar"
 
@@ -5109,37 +5108,37 @@ msgstr "Não foi possível atualizar"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "Não foi possível enviar seu feedback. Tente de novo em instantes."
 
-#: src/routes/Lobby.tsx:818
+#: src/routes/Lobby.tsx:820
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "Não foi possível definir a cor"
 
-#: src/routes/Lobby.tsx:833
+#: src/routes/Lobby.tsx:835
 msgid "Could not set decoration"
 msgstr "Não foi possível definir a decoração"
 
-#: src/routes/Lobby.tsx:826
+#: src/routes/Lobby.tsx:828
 msgid "Could not set name"
 msgstr "Não foi possível definir o nome"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 #: src/routes/Play.tsx:120
 msgid "Could not start a game"
 msgstr "Não foi possível começar a partida"
 
-#: src/routes/Lobby.tsx:789
+#: src/routes/Lobby.tsx:791
 msgid "Could not start the game"
 msgstr "Não foi possível começar"
 
-#: src/routes/Lobby.tsx:859
+#: src/routes/Lobby.tsx:861
 msgid "Could not switch to spectator"
 msgstr "Não foi possível virar espectador"
 
-#: src/routes/Lobby.tsx:873
+#: src/routes/Lobby.tsx:875
 msgid "Could not take a seat"
 msgstr "Não foi possível ocupar um lugar"
 
-#: src/routes/Lobby.tsx:811
+#: src/routes/Lobby.tsx:813
 msgid "Could not transfer host"
 msgstr "Não foi possível transferir o comando da mesa"
 
@@ -5147,15 +5146,16 @@ msgstr "Não foi possível transferir o comando da mesa"
 msgid "Couldn't cancel the ranked search. Try again."
 msgstr "Não deu para cancelar a busca por uma partida ranqueada. Tente de novo."
 
-#: src/routes/MapBuilder.tsx:802
+#: src/routes/MapBuilder.tsx:800
 msgid "Couldn’t check this map."
 msgstr "Não foi possível verificar o mapa."
 
-#: src/routes/MapBuilder.tsx:672
+#: src/routes/Lobby.tsx:988
+#: src/routes/MapBuilder.tsx:670
 msgid "Couldn't copy"
 msgstr "Não deu para copiar"
 
-#: src/routes/MapBuilder.tsx:581
+#: src/routes/MapBuilder.tsx:582
 msgid "Couldn't delete map"
 msgstr "Não deu para excluir o mapa"
 
@@ -5163,7 +5163,7 @@ msgstr "Não deu para excluir o mapa"
 msgid "Couldn't download the replay."
 msgstr "Não deu para baixar o replay."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't generate"
 msgstr "Não foi possível gerar"
 
@@ -5191,7 +5191,7 @@ msgstr "Não foi possível carregar a loja."
 msgid "Couldn't load this game."
 msgstr "Não deu para carregar esta partida."
 
-#: src/routes/MapBuilder.tsx:560
+#: src/routes/MapBuilder.tsx:561
 msgid "Couldn't place harbours"
 msgstr "Não deu para colocar os portos"
 
@@ -5200,11 +5200,11 @@ msgstr "Não deu para colocar os portos"
 msgid "error.REPLAY_FOLD_FAILED"
 msgstr "Não foi possível reconstruir essa partida. Isso foi registrado."
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't regenerate"
 msgstr "Não foi possível gerar de novo"
 
-#: src/components/Root.tsx:113
+#: src/components/Root.tsx:116
 msgid "Couldn't start the Activity"
 msgstr "Não deu para iniciar a Activity"
 
@@ -5217,7 +5217,7 @@ msgstr "Não deu para começar a revanche."
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "Não deu para sincronizar os cargos. Tente de novo em instantes."
 
-#: src/routes/Game.tsx:6567
+#: src/routes/Game.tsx:6569
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "Contraoferta"
@@ -5235,7 +5235,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "Guindaste"
 
-#: src/routes/Game.tsx:9482
+#: src/routes/Game.tsx:9487
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "Guindaste: escolha uma trilha de melhorias de cidade para avançar por uma mercadoria a menos que o normal."
 
@@ -5288,8 +5288,7 @@ msgstr "Valores que você dá"
 msgid "Currency you request"
 msgstr "Valores que você pede"
 
-#: src/routes/Lobby.tsx:1386
-#: src/routes/Lobby.tsx:1821
+#: src/routes/Lobby.tsx:1390
 msgid "Custom map"
 msgstr "Mapa personalizado"
 
@@ -5329,7 +5328,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "Recusaram: {declinedNames}"
 
-#: src/routes/Lobby.tsx:278
+#: src/routes/Lobby.tsx:279
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "Diminuir"
@@ -5357,7 +5356,7 @@ msgctxt "victory point source"
 msgid "Defender of the Realm"
 msgstr "Defensor do Reino"
 
-#: src/routes/MapBuilder.tsx:573
+#: src/routes/MapBuilder.tsx:574
 msgctxt "confirm deleting a saved map"
 msgid "Delete"
 msgstr "Excluir"
@@ -5368,11 +5367,11 @@ msgid "error.MAP_LIMIT_REACHED"
 msgstr "Exclua um mapa antes de salvar outro."
 
 #. placeholder {0}: m.name
-#: src/routes/MapBuilder.tsx:1038
+#: src/routes/MapBuilder.tsx:1036
 msgid "Delete map {0}"
 msgstr "Excluir o mapa {0}"
 
-#: src/routes/MapBuilder.tsx:571
+#: src/routes/MapBuilder.tsx:572
 msgid "Delete this map?"
 msgstr "Excluir este mapa?"
 
@@ -5413,11 +5412,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "Desertor"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9049
 msgid "Deserter: choose an opponent"
 msgstr "Desertor: escolha um adversário"
 
-#: src/routes/Game.tsx:9226
+#: src/routes/Game.tsx:9231
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "Desertor: toque em um cruzamento das suas estradas para colocar seu cavaleiro substituto de força {deserterLevel}"
 
@@ -5445,7 +5444,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "Desenv."
 
-#: src/routes/Game.tsx:6925
+#: src/routes/Game.tsx:6930
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "Carta desenv."
@@ -5454,7 +5453,7 @@ msgstr "Carta desenv."
 msgid "Dev cards held"
 msgstr "Cartas de desenv. na mão"
 
-#: src/routes/Game.tsx:6902
+#: src/routes/Game.tsx:6907
 #: src/routes/HowToPlay.tsx:930
 msgid "Development Card"
 msgstr "Carta de desenvolvimento"
@@ -5466,7 +5465,7 @@ msgstr "Carta de desenvolvimento"
 msgid "Development cards"
 msgstr "Cartas de desenvolvimento"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1559
 msgid "Dice"
 msgstr "Dados"
 
@@ -5492,20 +5491,20 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr "Diplomata"
 
-#: src/routes/Game.tsx:9151
+#: src/routes/Game.tsx:9156
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "Diplomata: toque em um ponto destacado para mover sua estrada para lá"
 
-#: src/routes/Game.tsx:9096
+#: src/routes/Game.tsx:9101
 msgid "Diplomat: your open road"
 msgstr "Diplomata: sua estrada livre"
 
-#: src/routes/MapBuilder.tsx:268
-#: src/routes/MapBuilder.tsx:747
+#: src/routes/MapBuilder.tsx:269
+#: src/routes/MapBuilder.tsx:745
 msgid "Discard"
 msgstr "Descartar"
 
-#: src/routes/Game.tsx:9374
+#: src/routes/Game.tsx:9379
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "Descartar"
@@ -5525,7 +5524,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "Descarte {discardNeed}"
 
-#: src/routes/Game.tsx:6278
+#: src/routes/Game.tsx:6280
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "Descarte {discardNeed} ({discardSum}/{discardNeed})"
 
@@ -5535,11 +5534,11 @@ msgstr "Descarte {discardNeed} ({discardSum}/{discardNeed})"
 msgid "Discard down to your hand limit first."
 msgstr "Antes, descarte até o seu limite de mão."
 
-#: src/routes/MapBuilder.tsx:266
+#: src/routes/MapBuilder.tsx:267
 msgid "Discard draft?"
 msgstr "Descartar rascunho?"
 
-#: src/routes/Lobby.tsx:1504
+#: src/routes/Lobby.tsx:1508
 msgid "Discard limit"
 msgstr "Limite de descarte"
 
@@ -5616,11 +5615,11 @@ msgstr "Baixe todas as jogadas desta partida em JSON"
 msgid "Download replay"
 msgstr "Baixar replay"
 
-#: src/routes/MapBuilder.tsx:745
+#: src/routes/MapBuilder.tsx:743
 msgid "Draft restored"
 msgstr "Rascunho restaurado"
 
-#: src/routes/MapBuilder.tsx:740
+#: src/routes/MapBuilder.tsx:738
 msgid "Draft storage unavailable. Save before leaving."
 msgstr "Não foi possível armazenar o rascunho. Salve o mapa antes de sair."
 
@@ -5649,7 +5648,7 @@ msgid "fish.spend.progressCard"
 msgstr "Pegar uma carta de progresso"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8334
+#: src/routes/Game.tsx:8339
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "Pegar uma carta de progresso: escolha um baralho"
@@ -5686,7 +5685,7 @@ msgstr "Dirigir a carroça até aqui"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "Dirija até um cruzamento destacado. Entregue uma carga para ganhar 1 ponto de vitória."
 
-#: src/routes/Game.tsx:7241
+#: src/routes/Game.tsx:7246
 msgid "Drive, upgrade, buy, sell"
 msgstr "Dirigir, melhorar, comprar, vender"
 
@@ -5699,7 +5698,7 @@ msgstr "Afugenta com"
 msgid "Driving a barbarian off"
 msgstr "Afugentar um bárbaro"
 
-#: src/routes/Lobby.tsx:893
+#: src/routes/Lobby.tsx:895
 msgid "Drop your seat and watch"
 msgstr "Deixe seu lugar e assista"
 
@@ -5760,7 +5759,7 @@ msgstr "Cada metrópole sua fica em uma <0>cidade diferente</0>, e <1>você esco
 msgid "raiders.riders.rule"
 msgstr "Cada um dos seus ginetes pode se mover uma vez, até três arestas. Com um trigo, um único ginete vai até cinco. Um ginete não pode terminar numa aresta que já tenha um."
 
-#: src/routes/Game.tsx:10087
+#: src/routes/Game.tsx:10092
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "Cada oferta custa um dos seus recursos, então com uma mão de {budget} você pode fazer no máximo {budget} destas {all} ofertas."
 
@@ -5808,21 +5807,21 @@ msgstr "Conquistado jogando. Termine uma partida com mais alguém na mesa."
 msgid "Earned currency, spendable in the store."
 msgstr "Moeda que se ganha jogando, para gastar na loja."
 
-#: src/routes/MapBuilder.tsx:450
+#: src/routes/MapBuilder.tsx:451
 msgctxt "confirm entering the map builder's harbors tab"
 msgid "Edit harbours"
 msgstr "Editar portos"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit harbours by hand?"
 msgstr "Editar os portos à mão?"
 
-#: src/routes/MapBuilder.tsx:449
+#: src/routes/MapBuilder.tsx:450
 msgctxt "confirm entering the map builder's tiles tab"
 msgid "Edit tiles"
 msgstr "Editar hexágonos"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit tiles by hand?"
 msgstr "Editar os hexágonos à mão?"
 
@@ -5844,7 +5843,7 @@ msgstr "Mão vazia"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "Vazia. Dirija até qualquer praça para pegar uma carga."
 
-#: src/routes/Game.tsx:5663
+#: src/routes/Game.tsx:5665
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "Ativar a aceleração de hardware, ou abrir o jogo em outro navegador, costuma resolver."
 
@@ -5855,11 +5854,11 @@ msgid "End"
 msgstr "Fim"
 
 #: src/routes/Game.tsx:3674
-#: src/routes/Game.tsx:6062
+#: src/routes/Game.tsx:6064
 msgid "End the game"
 msgstr "Encerrar a partida"
 
-#: src/routes/Game.tsx:6041
+#: src/routes/Game.tsx:6043
 msgid "End the game?"
 msgstr "Encerrar a partida?"
 
@@ -5922,8 +5921,8 @@ msgid "event die: unrolled"
 msgstr "dado de eventos: não rolado"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5593
-#: src/routes/Game.tsx:5885
+#: src/routes/Game.tsx:5595
+#: src/routes/Game.tsx:5887
 msgid "Event log"
 msgstr "Registro de eventos"
 
@@ -5979,7 +5978,7 @@ msgstr "Cada adversário com pelo menos tantos pontos de vitória quanto você d
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "Todos os outros pares combinam, Ilhas e Cavaleiros incluídos."
 
-#: src/routes/Game.tsx:5978
+#: src/routes/Game.tsx:5980
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "Todos os outros jogadores precisam aceitar. Uma recusa encerra a proposta, e o fim deste turno também. Você tem uma proposta por turno."
 
@@ -5991,7 +5990,7 @@ msgstr "Todos os outros jogadores precisam aceitar. A proposta expira se ningué
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "Todos os outros jogadores podem aceitar, recusar ou fazer uma <0>contraoferta</0> com os termos deles. A resposta <1>não é final</1>: enquanto a oferta estiver de pé você pode mudá-la, trocar uma contraoferta por outros termos ou retirá-la por completo, quantas vezes quiser. Só mandar a mesma resposta duas vezes é recusado."
 
-#: src/routes/Game.tsx:6044
+#: src/routes/Game.tsx:6046
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "Todos os outros lugares são de bots, então esta mesa pode acabar sem a concordância deles. Você só vence se estiver na frente nos pontos que todo mundo vê. Caso contrário, é empate."
 
@@ -6081,7 +6080,7 @@ msgstr "Tudo abaixo foi calculado a partir da semente divulgada, e tudo bate com
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "Tudo acontece na <0>massa de terra principal</0>. O castelo fica no centro dela, os saqueadores desembarcam só nos hexágonos costeiros dela, e os ginetes nunca atravessam a água nem ficam numa ilha externa, Ginete veloz incluído. Se a distribuição deixar essa massa de terra com pouca costa, o tabuleiro é ampliado até ter pelo menos oito hexágonos costeiros numerados."
 
-#: src/routes/Game.tsx:9706
+#: src/routes/Game.tsx:9711
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "Sair"
@@ -6096,7 +6095,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "Escolhas de um toque das expansões"
 
-#: src/routes/Lobby.tsx:1791
+#: src/routes/Lobby.tsx:1795
 msgid "Expansion options"
 msgstr "Opções de expansão"
 
@@ -6105,11 +6104,11 @@ msgctxt "clock table row"
 msgid "Expansion target picks"
 msgstr "Escolhas de alvo das expansões"
 
-#: src/components/lobby/ExpansionShelf.tsx:47
+#: src/components/lobby/ExpansionShelf.tsx:48
 msgid "Expansions"
 msgstr "Expansões"
 
-#: src/routes/MapBuilder.tsx:877
+#: src/routes/MapBuilder.tsx:875
 msgctxt "map builder panel heading"
 msgid "Expansions"
 msgstr "Expansões"
@@ -6215,12 +6214,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "equilibrado"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1589
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "Justo"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1569
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "Justo"
@@ -6331,7 +6330,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "Peixes"
 
-#: src/routes/Game.tsx:7277
+#: src/routes/Game.tsx:7282
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "Peixes"
@@ -6390,7 +6389,7 @@ msgctxt "board piece"
 msgid "Fishing ground"
 msgstr "Pesqueiro"
 
-#: src/components/lobby/ExpansionShelf.tsx:35
+#: src/components/lobby/ExpansionShelf.tsx:36
 msgid "Fishing grounds on the coast and a lake where the desert was, paying fish you spend on a ladder of favours. The robber starts off the board, and whoever lands the old boot needs one more point to win."
 msgstr "Pesqueiros na costa e um lago onde ficava o deserto, que rendem peixes para gastar numa escada de favores. O ladrão começa fora do tabuleiro, e quem fisgar a bota velha precisa de um ponto a mais para vencer."
 
@@ -6398,7 +6397,7 @@ msgstr "Pesqueiros na costa e um lago onde ficava o deserto, que rendem peixes p
 msgid "Fishing now ends the move of the ship you are sailing."
 msgstr "Pescar agora encerra o movimento do navio que você está navegando."
 
-#: src/routes/MapBuilder.tsx:923
+#: src/routes/MapBuilder.tsx:921
 msgid "Fix the errors below to play"
 msgstr "Corrija os erros abaixo para jogar"
 
@@ -6406,7 +6405,7 @@ msgstr "Corrija os erros abaixo para jogar"
 msgid "Fleet"
 msgstr "Frota"
 
-#: src/routes/Game.tsx:7205
+#: src/routes/Game.tsx:7210
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "Frota"
@@ -6445,8 +6444,8 @@ msgstr "Encontrou um bug ou tem uma ideia? Conte o que aconteceu ou o que você 
 
 #: src/routes/Game.tsx:1379
 #: src/routes/Game.tsx:1486
-#: src/routes/Game.tsx:7478
-#: src/routes/Game.tsx:7509
+#: src/routes/Game.tsx:7483
+#: src/routes/Game.tsx:7514
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "Grátis"
@@ -6456,11 +6455,11 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "Grátis e por Pips"
 
-#: src/routes/Lobby.tsx:2098
+#: src/routes/Lobby.tsx:2088
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "Cores gratuitas mais as suas cores de apoiador. As amostras esmaecidas estão bloqueadas ou são parecidas demais com a de outro jogador."
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1612
 msgid "Friendly robber"
 msgstr "Ladrão amigável"
 
@@ -6512,7 +6511,7 @@ msgstr "Fim de jogo"
 msgid "log.gameOver"
 msgstr "Fim de jogo!"
 
-#: src/routes/Lobby.tsx:1356
+#: src/routes/Lobby.tsx:1360
 msgid "Game settings"
 msgstr "Configurações da partida"
 
@@ -6542,11 +6541,11 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "Gerar"
 
-#: src/routes/MapBuilder.tsx:480
+#: src/routes/MapBuilder.tsx:481
 msgid "Generate a new board for preview?"
 msgstr "Gerar um novo tabuleiro para a prévia?"
 
-#: src/routes/MapBuilder.tsx:482
+#: src/routes/MapBuilder.tsx:483
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
 msgstr "Gerar tabuleiro"
@@ -6555,7 +6554,7 @@ msgstr "Gerar tabuleiro"
 msgid "Give"
 msgstr "Dar"
 
-#: src/routes/Game.tsx:10436
+#: src/routes/Game.tsx:10441
 msgid "Give {total}/{target}"
 msgstr "Dar {total}/{target}"
 
@@ -6569,7 +6568,7 @@ msgstr "Dê 2 tecidos"
 msgid "card.giveTwo.coin"
 msgstr "Dê 2 moedas"
 
-#: src/routes/Game.tsx:10173
+#: src/routes/Game.tsx:10178
 msgid "Give 2 of one commodity"
 msgstr "Dê 2 de uma mercadoria"
 
@@ -6701,7 +6700,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "Ouro"
 
-#: src/routes/Game.tsx:7064
+#: src/routes/Game.tsx:7069
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "Ouro"
@@ -6775,7 +6774,7 @@ msgstr "Ouro, o baralho e a meta"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "Ouro: não é recurso, nunca é descartado e nunca é roubado. 2 de ouro compram um recurso do banco."
 
-#: src/routes/Game.tsx:10262
+#: src/routes/Game.tsx:10267
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "Ouro: escolha {count, plural, one {# recurso} other {# recursos}}"
 
@@ -6914,7 +6913,7 @@ msgstr "Pontos de porto para o Capitão do porto: 1 por uma vila aqui, 2 por uma
 msgid "Harbour settlement"
 msgstr "Vila portuária"
 
-#: src/routes/Game.tsx:7127
+#: src/routes/Game.tsx:7132
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "Vila portuária"
@@ -6938,7 +6937,7 @@ msgstr "Portos"
 msgid "Haul cargo between three trade hexes for points. No robber, no longest road."
 msgstr "Transporte cargas entre três hexágonos comerciais para ganhar pontos. Sem ladrão, sem estrada mais longa."
 
-#: src/components/lobby/ExpansionShelf.tsx:40
+#: src/components/lobby/ExpansionShelf.tsx:41
 msgid "Haul cargo between three trade hexes. No robber, no longest road."
 msgstr "Transporte cargas entre três hexágonos comerciais. Sem ladrão, sem estrada mais longa."
 
@@ -6951,7 +6950,7 @@ msgstr "Hexágonos"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "As coisas ocultas (qual carta o ladrão rouba, qual você pega) usam uma <0>segunda semente, separada</0>. Isso é de propósito: assim a primeira pode ser divulgada para conferência sem revelar a mão de ninguém."
 
-#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:971
 msgid "Hide code"
 msgstr "Ocultar código"
 
@@ -6993,7 +6992,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "Início"
 
-#: src/routes/Lobby.tsx:1049
+#: src/routes/Lobby.tsx:1053
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "Anfitrião"
@@ -7020,7 +7019,7 @@ msgstr "Quantas cartas você pode ter na mão antes que um 7 faça você descart
 msgid "How many cards you hold, and how many development cards"
 msgstr "Quantas cartas você tem na mão, e quantas cartas de desenvolvimento"
 
-#: src/routes/Lobby.tsx:1745
+#: src/routes/Lobby.tsx:1749
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "Quantas faces de navio do dado de eventos a frota precisa para chegar à ilha. Mais curto significa invasões mais cedo e mais frequentes."
 
@@ -7093,7 +7092,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "Se você ainda estiver fora depois de <0>uma volta completa da mesa</0>, um bot assume seu lugar e continua jogando. <1>Você sempre pode retomar o lugar</1> voltando."
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9662
+#: src/routes/Game.tsx:9667
 msgid "in {0} rolls"
 msgstr "em {0} rolagens"
 
@@ -7143,7 +7142,7 @@ msgstr "Na ordem dos turnos, cada jogador coloca uma <0>vila portuária</0>, sem
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "Inativo: não soma nada à defesa e não pode agir (ative por 1 trigo)"
 
-#: src/routes/Lobby.tsx:290
+#: src/routes/Lobby.tsx:291
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "Aumentar"
@@ -7163,7 +7162,7 @@ msgid "Intrigue"
 msgstr "Intriga"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8482
+#: src/routes/Game.tsx:8487
 msgid "raiders.prompt.intrigue"
 msgstr "Intriga: toque em um hexágono para tirar um saqueador dele e juntá-lo aos seus prisioneiros."
 
@@ -7172,11 +7171,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr ""
 
-#: src/routes/Game.tsx:9214
+#: src/routes/Game.tsx:9219
 msgid "Inventor: tap the first number token to swap"
 msgstr "Inventor: toque no primeiro número para trocar"
 
-#: src/routes/Game.tsx:9216
+#: src/routes/Game.tsx:9221
 msgid "Inventor: tap the second number token to swap"
 msgstr "Inventor: toque no segundo número para trocar"
 
@@ -7185,7 +7184,7 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "Convidar"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Invite only"
 msgstr "Só com convite"
 
@@ -7209,7 +7208,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "Pontos por ilha"
 
-#: src/routes/Lobby.tsx:1666
+#: src/routes/Lobby.tsx:1670
 msgid "Island bonus VP"
 msgstr "PV extra por ilha"
 
@@ -7251,7 +7250,7 @@ msgstr "Mapas de Ilhas precisam de água aberta. Pinte alguns hexágonos de mar.
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "Ilhas precisa de um mapa com mar aberto. Escolha um mapa de Ilhas ou desative Ilhas."
 
-#: src/routes/Lobby.tsx:1224
+#: src/routes/Lobby.tsx:1228
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "Ilhas precisa de mar aberto. Escolha um destes mapas para ativar, ou use Voltar para deixar Ilhas desligado."
 
@@ -7305,7 +7304,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "Ele é <0>permanente e público</0>. Nada o tira de volta, e os adversários conseguem vê-lo."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8127
+#: src/routes/Game.tsx:8132
 msgid "camel.prompt.bid"
 msgstr "É a sua vez de dar lance pelo próximo camelo."
 
@@ -7315,7 +7314,7 @@ msgid "fish.hint.removeRobber"
 msgstr "Ele sai do jogo por completo, sem roubo, e volta quando alguém rolar um 7 ou jogar um cavaleiro."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8297
+#: src/routes/Game.tsx:8302
 msgid "fish.boot.rule"
 msgstr "Ela só pode ir para um jogador que esteja indo pelo menos tão bem quanto você. Quem estiver com ela precisa de um ponto a mais para vencer."
 
@@ -7327,7 +7326,7 @@ msgstr "Ele muda de mãos <0>no momento em que os pontos mudam</0>, não no fim 
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "Ele paga os pedágios das estradas, e <0>2 de ouro compram um recurso qualquer</0> do banco, no máximo duas vezes por turno. Ele pode entrar em qualquer um dos lados de uma troca com outro jogador."
 
-#: src/routes/Game.tsx:9654
+#: src/routes/Game.tsx:9659
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "Deu empate"
@@ -7388,12 +7387,12 @@ msgstr "Sincronizado agora há pouco. Tente de novo em um momento."
 msgid "Just synced. Try again in a moment."
 msgstr "Acabou de sincronizar. Tente de novo daqui a pouco."
 
-#: src/routes/Game.tsx:6020
-#: src/routes/Game.tsx:6052
+#: src/routes/Game.tsx:6022
+#: src/routes/Game.tsx:6054
 msgid "Keep playing"
 msgstr "Continuar jogando"
 
-#: src/routes/MapBuilder.tsx:454
+#: src/routes/MapBuilder.tsx:455
 msgctxt "decline hand editing a built map"
 msgid "Keep shaping"
 msgstr "Continuar modelando"
@@ -7404,7 +7403,7 @@ msgstr "Continuar modelando"
 msgid "cosmetic.robber.keg"
 msgstr "Barril"
 
-#: src/routes/Game.tsx:6947
+#: src/routes/Game.tsx:6952
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "Cavaleiro"
@@ -7425,7 +7424,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "Cavaleiro"
 
-#: src/routes/Game.tsx:9261
+#: src/routes/Game.tsx:9266
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "Cavaleiro deslocado. Toque em um cruzamento vazio ao longo das suas rotas para realocá-lo"
 
@@ -7645,7 +7644,7 @@ msgstr "Ranking | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "O ranking é atualizado a cada 24 horas · <0>ache uma mesa →</0>"
 
-#: src/routes/Lobby.tsx:885
+#: src/routes/Lobby.tsx:887
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "Sair"
@@ -7655,11 +7654,11 @@ msgid "Leave & continue"
 msgstr "Sair e continuar"
 
 #: src/routes/Game.tsx:3681
-#: src/routes/Game.tsx:5963
+#: src/routes/Game.tsx:5965
 msgid "Leave & Spectate"
 msgstr "Sair e assistir"
 
-#: src/routes/Game.tsx:5944
+#: src/routes/Game.tsx:5946
 msgid "Leave & Spectate?"
 msgstr "Sair e assistir?"
 
@@ -7769,12 +7768,12 @@ msgstr "Vincule sua conta do Discord para denunciar mensagens."
 msgid "Linking failed. Please try again."
 msgstr "Falha ao vincular. Tente de novo."
 
-#: src/routes/MapBuilder.tsx:1008
+#: src/routes/MapBuilder.tsx:1006
 msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "Carregar"
 
-#: src/routes/Lobby.tsx:1341
+#: src/routes/Lobby.tsx:1345
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "Carregar"
@@ -7788,15 +7787,15 @@ msgstr "Carregar {0}"
 msgid "Load more"
 msgstr "Carregar mais"
 
-#: src/routes/MapBuilder.tsx:683
+#: src/routes/MapBuilder.tsx:681
 msgid "Loaded map from code."
 msgstr "Mapa carregado a partir do código."
 
-#: src/routes/MapBuilder.tsx:359
+#: src/routes/MapBuilder.tsx:360
 msgid "Loaded the lobby's current map. Tweak it, then apply it back."
 msgstr "Mapa atual da sala carregado. Ajuste e aplique de volta."
 
-#: src/routes/MapBuilder.tsx:360
+#: src/routes/MapBuilder.tsx:361
 msgid "Loaded the lobby's current map. Tweak it, then save or play."
 msgstr "Mapa atual da sala carregado. Ajuste e depois salve ou jogue."
 
@@ -7865,7 +7864,7 @@ msgstr "Sala | Costanio"
 #: src/components/SiteHeader.tsx:453
 #: src/components/StoreShelves.tsx:825
 #: src/routes/Login.tsx:32
-#: src/routes/MapBuilder.tsx:702
+#: src/routes/MapBuilder.tsx:700
 #: src/routes/Play.tsx:341
 #: src/routes/Profile.tsx:267
 msgid "Log in"
@@ -7883,11 +7882,11 @@ msgstr "Entre para jogar ranqueada"
 msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
 msgstr "Entre para ver cores de assento, conjuntos de peças, ladrões e enfeites de nome."
 
-#: src/routes/MapBuilder.tsx:695
+#: src/routes/MapBuilder.tsx:693
 msgid "Log in to build maps"
 msgstr "Entre para criar mapas"
 
-#: src/routes/MapBuilder.tsx:848
+#: src/routes/MapBuilder.tsx:846
 #: src/routes/Play.tsx:181
 #: src/routes/Play.tsx:192
 msgid "Log in to create a table"
@@ -7977,11 +7976,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "Tamanho da rota mais longa"
 
-#: src/routes/Game.tsx:9847
+#: src/routes/Game.tsx:9852
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "Ver a mão de {who} e pegar 2 cartas"
 
-#: src/routes/Game.tsx:9592
+#: src/routes/Game.tsx:9597
 msgid "Look at {who}'s progress cards"
 msgstr "Ver as cartas de progresso de {who}"
 
@@ -8018,35 +8017,35 @@ msgstr "Perdido para o ladrão"
 msgid "Luck vs table"
 msgstr "Sorte vs. mesa"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1693
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "Ilha principal"
 
-#: src/routes/Lobby.tsx:1680
+#: src/routes/Lobby.tsx:1684
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "Ilha principal: toda vila inicial vai na ilha principal, e as ilhas pequenas são para os navios. Um mapa de ilhas de tamanho parecido não tem ilha principal, então ali qualquer ilha vale. Qualquer ilha: comece onde quiser."
 
-#: src/routes/Game.tsx:10126
+#: src/routes/Game.tsx:10131
 msgid "Make {who} no offer"
 msgstr "Não fazer oferta a {who}"
 
-#: src/routes/Lobby.tsx:1117
-#: src/routes/Lobby.tsx:1118
-#: src/routes/Lobby.tsx:1945
+#: src/routes/Lobby.tsx:1121
+#: src/routes/Lobby.tsx:1122
+#: src/routes/Lobby.tsx:1935
 msgid "Make host"
 msgstr "Tornar anfitrião"
 
-#: src/routes/Lobby.tsx:1923
+#: src/routes/Lobby.tsx:1913
 msgid "Make host?"
 msgstr "Tornar anfitrião?"
 
-#: src/routes/Lobby.tsx:1379
+#: src/routes/Lobby.tsx:1383
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "Mapa"
 
-#: src/routes/MapBuilder.tsx:737
+#: src/routes/MapBuilder.tsx:735
 msgctxt "page title of the map editor"
 msgid "Map builder"
 msgstr "Editor de mapas"
@@ -8056,7 +8055,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "Editor de mapas"
 
-#: src/routes/Lobby.tsx:1216
+#: src/routes/Lobby.tsx:1220
 msgid "Map builder →"
 msgstr "Editor de mapas →"
 
@@ -8068,8 +8067,8 @@ msgstr "Editor de mapas | Costanio"
 msgid "Map editor"
 msgstr "Editor de mapas"
 
-#: src/routes/MapBuilder.tsx:951
-#: src/routes/MapBuilder.tsx:952
+#: src/routes/MapBuilder.tsx:949
+#: src/routes/MapBuilder.tsx:950
 msgid "Map name"
 msgstr "Nome do mapa"
 
@@ -8079,7 +8078,7 @@ msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "Mapa da costa"
 
-#: src/routes/MapBuilder.tsx:921
+#: src/routes/MapBuilder.tsx:919
 msgid "Map unchecked"
 msgstr "Mapa não verificado"
 
@@ -8107,11 +8106,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "Mestre Mercador"
 
-#: src/routes/Game.tsx:9816
+#: src/routes/Game.tsx:9821
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "Mestre Mercador: escolha a mão de quem você vai ver"
 
-#: src/routes/Game.tsx:9888
+#: src/routes/Game.tsx:9893
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "Mestre Mercador: pegue {need, plural, one {# carta} other {# cartas}} de {victimName}"
 
@@ -8127,12 +8126,12 @@ msgstr "confere"
 msgid "max 3 cities"
 msgstr "máx. 3 cidades"
 
-#: src/routes/Game.tsx:7498
+#: src/routes/Game.tsx:7503
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "Nível máximo"
 
-#: src/routes/Lobby.tsx:223
+#: src/routes/Lobby.tsx:224
 msgid "Max players"
 msgstr "Máx. de jogadores"
 
@@ -8154,11 +8153,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "Médio"
 
-#: src/routes/Lobby.tsx:1646
+#: src/routes/Lobby.tsx:1650
 msgid "Memory mode"
 msgstr "Modo memória"
 
-#: src/routes/Lobby.tsx:1633
+#: src/routes/Lobby.tsx:1637
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "O modo memória esconde a reserva do banco. Desligue o modo memória para mudar isso."
 
@@ -8187,7 +8186,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "Frota Mercante"
 
-#: src/routes/Game.tsx:6511
+#: src/routes/Game.tsx:6513
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "Guilda de mercadores → dê 2 de uma mercadoria, pegue 1 qualquer"
 
@@ -8195,7 +8194,7 @@ msgstr "Guilda de mercadores → dê 2 de uma mercadoria, pegue 1 qualquer"
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "Guilda de mercadores: dê 2 de uma mercadoria, pegue 1 outra mercadoria qualquer ou um recurso, e pegue carta com 1-4"
 
-#: src/routes/Game.tsx:10169
+#: src/routes/Game.tsx:10174
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "Guilda de mercadores: dê 2 de uma mercadoria, pegue 1 qualquer"
 
@@ -8215,7 +8214,7 @@ msgstr "Falha ao mesclar. Tente de novo."
 msgid "Merging…"
 msgstr "Mesclando…"
 
-#: src/routes/Game.tsx:7494
+#: src/routes/Game.tsx:7499
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "Metrópole"
@@ -8279,7 +8278,7 @@ msgstr "Monopólio"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "Monopólio, Ano de Fartura e Construir Estradas por inteiro, incluindo quem perdeu o quê"
 
-#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:7951
 msgid "Monopoly: take all of one resource"
 msgstr "Monopólio: pegue tudo de um recurso"
 
@@ -8307,12 +8306,12 @@ msgid "Move"
 msgstr "Mover"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8723
+#: src/routes/Game.tsx:8728
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "Mover"
 
-#: src/routes/Game.tsx:9166
+#: src/routes/Game.tsx:9171
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "Mover cavaleiro: toque em um ponto destacado para movê-lo até lá"
 
@@ -8326,7 +8325,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "Mover"
 
-#: src/routes/Game.tsx:9160
+#: src/routes/Game.tsx:9165
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "Mover navio: toque em uma aresta de mar destacada para navegar até lá"
 
@@ -8336,7 +8335,7 @@ msgid "Move the barbarian here"
 msgstr "Mover o bárbaro para cá"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8646
+#: src/routes/Game.tsx:8651
 msgid "wagons.prompt.barbarian"
 msgstr "Mova o bárbaro para uma aresta vazia destacada."
 
@@ -8419,7 +8418,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "Mover seus ginetes"
 
-#: src/routes/Game.tsx:7106
+#: src/routes/Game.tsx:7111
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "Mover seus ginetes: 3 arestas, ou 5 por um trigo"
 
@@ -8427,16 +8426,16 @@ msgstr "Mover seus ginetes: 3 arestas, ou 5 por um trigo"
 msgid "Move your ships"
 msgstr "Mova os seus navios"
 
-#: src/routes/Game.tsx:5805
+#: src/routes/Game.tsx:5807
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "Mover:"
 
-#: src/routes/Game.tsx:7103
+#: src/routes/Game.tsx:7108
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "Mover: 3 arestas, 5 por um trigo"
 
-#: src/routes/Lobby.tsx:741
+#: src/routes/Lobby.tsx:743
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "Mapa trocado para {mapName}: {fromName} só comporta {fromSeats} jogadores."
 
@@ -8493,13 +8492,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "Convocação"
 
-#: src/routes/Game.tsx:7016
+#: src/routes/Game.tsx:7021
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "Convocação"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8679
+#: src/routes/Game.tsx:8684
 msgid "raiders.prompt.muster"
 msgstr "Convocação: coloque um dos seus ginetes numa aresta livre do castelo."
 
@@ -8512,7 +8511,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "N/d"
 
-#: src/routes/Lobby.tsx:2031
+#: src/routes/Lobby.tsx:2021
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "Nome"
@@ -8529,7 +8528,7 @@ msgstr "Escolha um recurso; todos os outros jogadores entregam a você tudo o qu
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "Escolha um recurso; pegue até 2 dele de cada adversário."
 
-#: src/routes/Lobby.tsx:2105
+#: src/routes/Lobby.tsx:2095
 msgid "Name decoration"
 msgstr "Decoração do nome"
 
@@ -8557,7 +8556,7 @@ msgstr "Faltam <0/>"
 msgid "Neither the pirate nor the robber is in play. The island bonus and the rest of Islands scoring are unchanged, and the target stays <0>12</0>."
 msgstr "Nem o pirata nem o ladrão entram em jogo. Os pontos por ilha e o resto da pontuação de Ilhas não mudam, e a meta continua sendo <0>12</0>."
 
-#: src/components/lobby/ExpansionShelf.tsx:36
+#: src/components/lobby/ExpansionShelf.tsx:37
 msgid "Neutral caravans grow out of an oasis, and the table bids for where each camel goes. Buildings between two camels score."
 msgstr "Caravanas neutras crescem a partir de um oásis, e a mesa dá lances para decidir onde cada camelo vai. Construções entre dois camelos pontuam."
 
@@ -8599,7 +8598,7 @@ msgstr "Não há cidade para amuralhar. A muralha vai em uma cidade que você j�
 msgid "No coast"
 msgstr "Sem costa"
 
-#: src/routes/Game.tsx:7348
+#: src/routes/Game.tsx:7353
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "Nenhuma moeda ainda. Construa ao longo do rio, ou venda para a reserva."
 
@@ -8627,7 +8626,7 @@ msgstr "Nenhum cardume explorado pode receber um pescado ainda."
 msgid "No finished games yet. Play one and it will be here."
 msgstr "Nenhuma partida terminada ainda. Jogue uma e ela aparece aqui."
 
-#: src/routes/Game.tsx:7311
+#: src/routes/Game.tsx:7316
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "Nenhum peixe ainda. Eles vêm do lago e dos pesqueiros."
 
@@ -8635,7 +8634,7 @@ msgstr "Nenhum peixe ainda. Eles vêm do lago e dos pesqueiros."
 msgid "No games played yet. Jump into a table!"
 msgstr "Nenhuma partida jogada ainda. Entre numa mesa!"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7088
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "Nenhum ouro ainda. Ele vem das batalhas, da Traição e da venda de recursos."
 
@@ -8652,21 +8651,21 @@ msgid "No new road or settlement may touch it"
 msgstr "Nenhuma estrada ou vila nova pode tocá-lo"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9047
+#: src/routes/Game.tsx:9052
 msgid "No opponent has a knight to give up."
 msgstr "Nenhum adversário tem cavaleiro para abrir mão."
 
-#: src/routes/Game.tsx:10065
+#: src/routes/Game.tsx:10070
 msgid "No opponent holds a commodity to take."
 msgstr "Nenhum adversário tem mercadoria para pegar."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8264
 msgid "fish.steal.none"
 msgstr "Nenhum adversário tem carta para roubar."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8409
+#: src/routes/Game.tsx:8414
 msgid "raiders.steal.none"
 msgstr "Nenhum adversário tem carta para roubar."
 
@@ -8679,7 +8678,7 @@ msgstr "Nenhum adversário tem mercadoria."
 msgid "No opponent is holding a progress card to take."
 msgstr "Nenhum adversário tem carta de progresso para você pegar."
 
-#: src/routes/Game.tsx:9576
+#: src/routes/Game.tsx:9581
 msgid "No opponent is holding a progress card."
 msgstr "Nenhum adversário tem carta de progresso."
 
@@ -8753,7 +8752,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "Nenhuma mesa com esses filtros. Crie uma!"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8660
+#: src/routes/Game.tsx:8665
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "Não, obrigado"
@@ -8793,7 +8792,7 @@ msgid "camel.place.what.nobody"
 msgstr "Ninguém deu lance, então o camelo fica com você por ter encerrado o turno. Escolha a qual caravana ele se junta: um cruzamento entre quaisquer dois camelos vale um ponto para quem tiver construído nele."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8142
+#: src/routes/Game.tsx:8147
 msgid "camel.prompt.place.nobody"
 msgstr "Ninguém deu lance, então o camelo é seu para colocar por ter encerrado o turno."
 
@@ -8807,7 +8806,7 @@ msgstr "Ninguém deu lance, então o camelo ficou com {player}, que encerrou o t
 msgid "log.rivers.wealthiestNobody"
 msgstr "Ninguém tem o Colono mais rico: a liderança em moedas está empatada"
 
-#: src/routes/Game.tsx:9828
+#: src/routes/Game.tsx:9833
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "Ninguém está à sua frente nos pontos de vitória públicos, então não tem mão para ver."
 
@@ -8817,7 +8816,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "Ninguém está à sua frente em pontos de vitória públicos."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8304
+#: src/routes/Game.tsx:8309
 msgid "fish.boot.none"
 msgstr "Ninguém está indo tão bem quanto você. Ela fica."
 
@@ -8838,7 +8837,7 @@ msgstr "Ninguém produziu"
 msgid "Nobody rolled a die in this game."
 msgstr "Ninguém rolou um dado nesta partida."
 
-#: src/routes/Lobby.tsx:1647
+#: src/routes/Lobby.tsx:1651
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "Ninguém conta por você: sem reserva do banco, sem placar nem contagem de cartas nas fichas dos jogadores, e o registro vai sumindo. Fica o que o tabuleiro não consegue te contar."
 
@@ -8853,7 +8852,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "nenhuma"
 
-#: src/routes/Lobby.tsx:2115
+#: src/routes/Lobby.tsx:2105
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "Nenhuma"
@@ -8884,12 +8883,12 @@ msgstr "Nenhum dos seus ginetes ainda pode se mover neste turno. Compre uma cart
 msgid "error.NO_CHASE"
 msgstr "Nenhum dos seus navios está pronto para afugentar o pirata. Um navio que se moveu neste turno não pode lutar."
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:110
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr ""
 
-#: src/components/SiteFooter.tsx:60
+#: src/components/SiteFooter.tsx:59
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "Sem vínculo com Catan GmbH / Catan Studio / Asmodee, e sem endosso delas."
@@ -8913,7 +8912,7 @@ msgstr "Não se compra com Pips"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "Este jogador não tem: vale +2 para quem pegar."
 
-#: src/routes/Game.tsx:6578
+#: src/routes/Game.tsx:6580
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8990,7 +8989,7 @@ msgstr "Número"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "As fichas numeradas vêm do saco padrão de 18 fichas: um 2, um 12, dois de cada número de 3 a 6 e de 8 a 11, e nenhum 7. Um tabuleiro de 19 hexágonos é exatamente esse saco. Tabuleiros maiores mantêm as mesmas <0>proporções</0> em vez de repetir o saco, então o <1>2 e o 12 continuam metade tão comuns</1> quanto qualquer outro número, por maior que a ilha fique. As fichas que sobram depois da divisão vão para os números que estiverem mais longe da cota deles."
 
-#: src/routes/Lobby.tsx:1598
+#: src/routes/Lobby.tsx:1602
 msgid "Numbers may clump; some spots get hot"
 msgstr "Os números podem se agrupar; alguns pontos ficam quentes"
 
@@ -9016,22 +9015,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "desligado"
 
-#: src/routes/Lobby.tsx:1715
+#: src/routes/Lobby.tsx:1719
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "Desligado: um 7 sempre move o ladrão de terra, e não há pirata no mar."
 
-#: src/routes/Game.tsx:6571
+#: src/routes/Game.tsx:6573
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "Oferecer"
 
 #: src/routes/Game.tsx:3667
-#: src/routes/Game.tsx:5997
+#: src/routes/Game.tsx:5999
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "Propor empate"
 
-#: src/routes/Game.tsx:5975
+#: src/routes/Game.tsx:5977
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "Propor empate?"
@@ -9134,7 +9133,7 @@ msgid "fish.hint.steal"
 msgstr "Uma carta ao acaso, de um jogador que você indicar."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8402
+#: src/routes/Game.tsx:8407
 msgid "raiders.steal.rule"
 msgstr "Uma carta aleatória. Nada é movido e nenhum hexágono é bloqueado: este cenário não tem ladrão."
 
@@ -9220,7 +9219,7 @@ msgstr "Só quem sentou a uma mesa pode divulgar a semente dela, então a confer
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "Só a faixa costeira corre risco. O castelo, o deserto e (junto com Pescadores) o lago não têm um número único e nunca podem ser conquistados, e o mesmo vale para qualquer hexágono do interior."
 
-#: src/routes/Lobby.tsx:1362
+#: src/routes/Lobby.tsx:1366
 msgid "Only the host can change settings."
 msgstr "Só o anfitrião pode mudar as configurações."
 
@@ -9249,7 +9248,7 @@ msgstr "Abrir o Discord"
 msgid "Open Ko-fi"
 msgstr "Abrir o Ko-fi"
 
-#: src/routes/Lobby.tsx:1149
+#: src/routes/Lobby.tsx:1153
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "Lugar livre"
@@ -9345,12 +9344,12 @@ msgstr "Visão geral"
 msgid "cosmetic.pieces.pagoda"
 msgstr "Conjunto Pagode"
 
-#: src/routes/MapBuilder.tsx:783
-#: src/routes/MapBuilder.tsx:917
+#: src/routes/MapBuilder.tsx:781
+#: src/routes/MapBuilder.tsx:915
 msgid "Paint at least 3 land tiles"
 msgstr "Pinte pelo menos 3 hexágonos de terra"
 
-#: src/routes/MapBuilder.tsx:458
+#: src/routes/MapBuilder.tsx:459
 msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
 msgstr "Pinte recursos e números ou arraste para trocá-los. As edições manuais podem alterar o equilíbrio do mapa."
 
@@ -9399,13 +9398,13 @@ msgid "fish.panel.passBoot"
 msgstr "Passar a bota velha"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8289
+#: src/routes/Game.tsx:8294
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "Passar a bota velha"
 
-#: src/routes/Lobby.tsx:1329
-#: src/routes/MapBuilder.tsx:998
+#: src/routes/Lobby.tsx:1333
+#: src/routes/MapBuilder.tsx:996
 msgid "Paste a map code"
 msgstr "Cole um código de mapa"
 
@@ -9434,12 +9433,12 @@ msgid "rivers.pillage.rule"
 msgstr "Pague {PILLAGE_BUYOUT_COINS} moedas e a cidade fica de pé. Ou entregue uma: toque em uma das suas cidades no tabuleiro e ela volta a ser uma vila (1 ponto)."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8709
+#: src/routes/Game.tsx:8714
 msgid "raiders.prompt.payFish"
 msgstr "Pagar com dois peixes em vez disso"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8712
 msgid "raiders.prompt.payGrain"
 msgstr "Pagar com trigo em vez disso"
 
@@ -9501,7 +9500,7 @@ msgstr "Escolha uma face em cada dado."
 msgid "error.NAME_REQUIRED"
 msgstr "Escolha um nome."
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9825
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "Escolha um jogador à sua frente nos pontos de vitória públicos; você vê a mão dessa pessoa e pega 2 cartas."
 
@@ -9510,11 +9509,11 @@ msgstr "Escolha um jogador à sua frente nos pontos de vitória públicos; você
 msgid "error.SLOT_REQUIRED"
 msgstr "Escolha um espaço primeiro."
 
-#: src/routes/Lobby.tsx:1203
+#: src/routes/Lobby.tsx:1207
 msgid "Pick a standard map"
 msgstr "Escolha um mapa padrão"
 
-#: src/routes/Lobby.tsx:1201
+#: src/routes/Lobby.tsx:1205
 msgid "Pick an Islands map"
 msgstr "Escolha um mapa de Ilhas"
 
@@ -9547,7 +9546,7 @@ msgstr "Conjuntos de peças"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1714
+#: src/routes/Lobby.tsx:1718
 msgid "Pirate"
 msgstr "Pirata"
 
@@ -9568,7 +9567,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "Pirata"
 
-#: src/routes/Game.tsx:5816
+#: src/routes/Game.tsx:5818
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "Pirata"
@@ -9583,7 +9582,7 @@ msgid "Pirate lairs"
 msgstr "Covis piratas"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8133
+#: src/routes/Game.tsx:8138
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "Colocar"
@@ -9670,7 +9669,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "Coloque o mercador em um hexágono que produz recurso ao lado de uma construção sua: vale 1 PV enquanto ele for seu, e você troca o recurso desse hexágono com o banco a 2:1. Hexágonos de ouro, deserto e lago não produzem recurso, então não podem recebê-lo."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8671
+#: src/routes/Game.tsx:8676
 msgid "raiders.prompt.path"
 msgstr "Coloque o saqueador numa aresta destacada do hexágono dele."
 
@@ -9688,7 +9687,7 @@ msgstr "Colocar a estrada e o navio"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "Coloque o seu navio, com o colono, ao lado da sua vila portuária"
 
-#: src/routes/Game.tsx:5830
+#: src/routes/Game.tsx:5832
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "Colocar:"
@@ -9723,8 +9722,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "Jogar"
 
-#: src/routes/Game.tsx:7677
-#: src/routes/Game.tsx:7793
+#: src/routes/Game.tsx:7682
+#: src/routes/Game.tsx:7798
 msgctxt "play this card now"
 msgid "Play"
 msgstr "Jogar"
@@ -9745,7 +9744,7 @@ msgstr "Jogar {0} aqui"
 msgid "Play | Costanio"
 msgstr "Jogar | Costanio"
 
-#: src/routes/Game.tsx:9359
+#: src/routes/Game.tsx:9364
 msgid "Play a card instead"
 msgstr "Jogar uma carta em vez disso"
 
@@ -9753,7 +9752,7 @@ msgstr "Jogar uma carta em vez disso"
 msgid "Play a Swift Journey"
 msgstr "Jogar uma Jornada veloz"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1554
 msgid "Play in seating order"
 msgstr "Jogar na ordem dos lugares"
 
@@ -9761,7 +9760,7 @@ msgstr "Jogar na ordem dos lugares"
 msgid "Play the replay"
 msgstr "Reproduzir o replay"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Play this map"
 msgstr "Jogar este mapa"
 
@@ -9813,7 +9812,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "Jogadores"
 
-#: src/routes/Lobby.tsx:1609
+#: src/routes/Lobby.tsx:1613
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "Jogadores ainda com a pontuação inicial (2 pontos, ou 3 quando se começa com uma cidade) não podem ser roubados"
 
@@ -9845,7 +9844,7 @@ msgstr "Entre na sua conta de novo."
 msgid "error.UNAUTHENTICATED"
 msgstr "Entre na sua conta."
 
-#: src/routes/Lobby.tsx:1667
+#: src/routes/Lobby.tsx:1671
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "Pontos pela primeira vila de um jogador em cada ilha que alcança depois do posicionamento inicial. 0 desliga a pontuação de exploração."
 
@@ -9925,7 +9924,7 @@ msgctxt "fullscreen board preview heading"
 msgid "Preview"
 msgstr "Prévia"
 
-#: src/routes/MapBuilder.tsx:841
+#: src/routes/MapBuilder.tsx:839
 msgid "Preview in 3D"
 msgstr "Prévia em 3D"
 
@@ -9944,7 +9943,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "Prisioneiros"
 
-#: src/routes/Game.tsx:7109
+#: src/routes/Game.tsx:7114
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "Prisioneiros: {myPrisoners}. Dois valem um ponto; um sozinho não vale nada."
 
@@ -9953,7 +9952,7 @@ msgctxt "post-game stats row: raiders captured"
 msgid "Prisoners taken"
 msgstr "Prisioneiros feitos"
 
-#: src/components/SiteFooter.tsx:53
+#: src/components/SiteFooter.tsx:52
 msgctxt "footer link to the Privacy Policy"
 msgid "Privacy"
 msgstr "Privacidade"
@@ -9966,8 +9965,8 @@ msgstr "Política de privacidade"
 msgid "Privacy Policy | Costanio"
 msgstr "Política de privacidade | Costanio"
 
-#: src/routes/Lobby.tsx:927
-#: src/routes/Lobby.tsx:944
+#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:946
 msgctxt "table privacy"
 msgid "Private"
 msgstr "Privada"
@@ -10068,8 +10067,8 @@ msgstr "Protanopia / protanomalia (o outro tipo vermelho-verde)"
 msgid "Provisional rating"
 msgstr "Pontuação provisória"
 
-#: src/routes/Lobby.tsx:929
-#: src/routes/Lobby.tsx:946
+#: src/routes/Lobby.tsx:931
+#: src/routes/Lobby.tsx:948
 msgctxt "table privacy"
 msgid "Public"
 msgstr "Pública"
@@ -10181,8 +10180,8 @@ msgid "Quarry"
 msgstr "Pedreira"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1305
-#: src/routes/MapBuilder.tsx:1031
+#: src/routes/Lobby.tsx:1309
+#: src/routes/MapBuilder.tsx:1029
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
 msgstr ""
@@ -10221,7 +10220,7 @@ msgstr "Saqueadores junto com o resto"
 msgid "Raiders and riders: two different figures"
 msgstr "Saqueadores e ginetes: duas figuras diferentes"
 
-#: src/components/lobby/ExpansionShelf.tsx:39
+#: src/components/lobby/ExpansionShelf.tsx:40
 #: src/routes/HowToPlay.tsx:5295
 msgid "Raiders land on the coast every time anybody builds. No robber, and no development deck: you answer with riders, and defending is a joint effort."
 msgstr "Saqueadores desembarcam na costa toda vez que alguém constrói. Sem ladrão e sem baralho de desenvolvimento: você responde com ginetes, e defender é um esforço conjunto."
@@ -10249,7 +10248,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "aleatório"
 
-#: src/routes/Lobby.tsx:1593
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Random"
 msgstr "Aleatório"
@@ -10259,12 +10258,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "Aleatório"
 
-#: src/routes/Lobby.tsx:1569
+#: src/routes/Lobby.tsx:1573
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "Aleatório"
 
-#: src/routes/Lobby.tsx:1540
+#: src/routes/Lobby.tsx:1544
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "Aleatória"
@@ -10326,29 +10325,29 @@ msgstr "Alcançar o outro lado da água recompensa você: a <0>primeira vila que
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "Leia <0>O objetivo</0> e <1>Seu turno</1> na aba Jogo base e você já sabe o bastante para jogar. Todo o resto está aqui para quando a partida fizer algo que você queira entender."
 
-#: src/routes/Lobby.tsx:1076
+#: src/routes/Lobby.tsx:1080
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "Conectado"
 
-#: src/routes/Lobby.tsx:1085
+#: src/routes/Lobby.tsx:1089
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "Pronto"
 
-#: src/routes/Lobby.tsx:1757
+#: src/routes/Lobby.tsx:1761
 msgid "recommended: {recBarbDist}"
 msgstr "recomendado: {recBarbDist}"
 
-#: src/routes/Lobby.tsx:1517
+#: src/routes/Lobby.tsx:1521
 msgid "recommended: {recDiscard}"
 msgstr "recomendado: {recDiscard}"
 
-#: src/routes/Lobby.tsx:1400
+#: src/routes/Lobby.tsx:1404
 msgid "recommended: {recMapName}"
 msgstr "recomendado: {recMapName}"
 
-#: src/routes/Lobby.tsx:1492
+#: src/routes/Lobby.tsx:1496
 msgid "recommended: {recVP}"
 msgstr "recomendado: {recVP}"
 
@@ -10374,7 +10373,7 @@ msgstr "Brilho Vermelho"
 msgid "Red-weak"
 msgstr "Vermelho fraco"
 
-#: src/routes/MapBuilder.tsx:780
+#: src/routes/MapBuilder.tsx:778
 msgid "Redo"
 msgstr "Refazer"
 
@@ -10391,13 +10390,13 @@ msgstr "Recusar"
 msgid "Rejoin"
 msgstr "Retomar o lugar"
 
-#: src/routes/Game.tsx:5788
-#: src/routes/Game.tsx:6214
+#: src/routes/Game.tsx:5790
+#: src/routes/Game.tsx:6216
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "Retomar o lugar"
 
-#: src/routes/Lobby.tsx:108
+#: src/routes/Lobby.tsx:109
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "Relaxado"
@@ -10406,7 +10405,7 @@ msgstr "Relaxado"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "Relaxado 120s, Normal 60s ou Blitz 30s. Todos os outros relógios são ajustados para caber dentro dele."
 
-#: src/routes/Game.tsx:9108
+#: src/routes/Game.tsx:9113
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "Realocar"
@@ -10415,11 +10414,11 @@ msgstr "Realocar"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "Realocar um navio <0>pode</0> piorar, porque o título é recalculado a cada navio construído e a cada navio movido."
 
-#: src/routes/Game.tsx:9694
+#: src/routes/Game.tsx:9699
 msgid "Rematch"
 msgstr "Revanche"
 
-#: src/routes/Game.tsx:9105
+#: src/routes/Game.tsx:9110
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "Remover"
@@ -10443,8 +10442,8 @@ msgstr "Remova uma ovelha"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "Remova qualquer estrada de ponta aberta; se ela for sua, você pode reconstruí-la em outro lugar."
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove bot"
 msgstr "Remover bot"
 
@@ -10469,8 +10468,8 @@ msgstr "Remova um minério"
 msgid "card.remove.paper"
 msgstr "Remova um papel"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove player"
 msgstr "Expulsar jogador"
 
@@ -10489,29 +10488,29 @@ msgstr "Remova trigo"
 msgid "card.remove.wood"
 msgstr "Remova madeira"
 
-#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:221
 msgid "Replace"
 msgstr "Substituir"
 
-#: src/routes/MapBuilder.tsx:523
+#: src/routes/MapBuilder.tsx:524
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "Substituir"
 
-#: src/routes/Game.tsx:8011
+#: src/routes/Game.tsx:8016
 msgid "Replace a cargo ship"
 msgstr "Substituir um navio de carga"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8043
+#: src/routes/Game.tsx:8048
 msgid "Replace ship {0}"
 msgstr "Substituir o navio {0}"
 
-#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:219
 msgid "Replace this map?"
 msgstr "Substituir este mapa?"
 
-#: src/routes/Game.tsx:9235
+#: src/routes/Game.tsx:9240
 msgid "Replacement knight strength"
 msgstr "Força do cavaleiro substituto"
 
@@ -10546,12 +10545,12 @@ msgid "Report a translation problem on Discord"
 msgstr "Relatar um erro de tradução no Discord"
 
 #: src/routes/Game.tsx:5425
-#: src/routes/Lobby.tsx:1873
+#: src/routes/Lobby.tsx:1861
 msgid "Report message"
 msgstr "Denunciar mensagem"
 
-#: src/routes/Game.tsx:5429
-#: src/routes/Lobby.tsx:1877
+#: src/routes/Game.tsx:5431
+#: src/routes/Lobby.tsx:1867
 msgid "Report submitted"
 msgstr "Denúncia enviada"
 
@@ -10559,7 +10558,7 @@ msgstr "Denúncia enviada"
 msgid "Request"
 msgstr "Pedir"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6364
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "Pedir"
@@ -10604,7 +10603,7 @@ msgstr "Peça trigo"
 msgid "card.request.wood"
 msgstr "Peça madeira"
 
-#: src/routes/Game.tsx:9455
+#: src/routes/Game.tsx:9460
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "Voltar"
@@ -10618,7 +10617,7 @@ msgstr "Restaurar mapa padrão"
 msgid "Reset to lobby"
 msgstr "Voltar para a sala"
 
-#: src/routes/Game.tsx:9442
+#: src/routes/Game.tsx:9447
 msgid "Reset to lobby?"
 msgstr "Voltar para a sala?"
 
@@ -10629,8 +10628,8 @@ msgstr "Voltar para a sala?"
 msgid "Reset view"
 msgstr "Centralizar"
 
-#: src/routes/Game.tsx:5920
-#: src/routes/Game.tsx:5921
+#: src/routes/Game.tsx:5922
+#: src/routes/Game.tsx:5923
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "Centralizar"
@@ -10674,14 +10673,14 @@ msgstr "Recursos e mercadorias juntos, que é o que um 7 conta."
 msgid "Result"
 msgstr "Resultado"
 
-#: src/routes/Game.tsx:5777
+#: src/routes/Game.tsx:5779
 msgid "Results"
 msgstr "Resultados"
 
 #: src/components/StoreShelves.tsx:843
 #: src/routes/Leaderboard.tsx:129
-#: src/routes/MapBuilder.tsx:793
-#: src/routes/MapBuilder.tsx:804
+#: src/routes/MapBuilder.tsx:791
+#: src/routes/MapBuilder.tsx:802
 #: src/routes/Play.tsx:372
 msgid "Retry"
 msgstr "Tentar novamente"
@@ -10729,7 +10728,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "Ginetes"
 
-#: src/routes/Game.tsx:7092
+#: src/routes/Game.tsx:7097
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "Ginetes"
@@ -10757,7 +10756,7 @@ msgctxt "scenario name"
 msgid "Rivers"
 msgstr "Rios"
 
-#: src/components/lobby/ExpansionShelf.tsx:38
+#: src/components/lobby/ExpansionShelf.tsx:39
 msgid "Rivers only a bridge may cross, and coins for building along the water."
 msgstr "Rios que só uma ponte atravessa, e moedas por construir junto à água."
 
@@ -10766,8 +10765,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "estrada"
 
-#: src/routes/Game.tsx:5836
-#: src/routes/Game.tsx:6784
+#: src/routes/Game.tsx:5838
+#: src/routes/Game.tsx:6789
 #: src/routes/HowToPlay.tsx:900
 #: src/routes/HowToPlay.tsx:3844
 msgctxt "a road piece"
@@ -10826,7 +10825,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "Ladrão"
 
-#: src/routes/Game.tsx:5811
+#: src/routes/Game.tsx:5813
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "Ladrão"
@@ -10950,7 +10949,7 @@ msgstr "Navegar até aqui"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "Navegue até qualquer um dos dois ancoradouros do hexágono do Conselho para entregar."
 
-#: src/routes/Game.tsx:7219
+#: src/routes/Game.tsx:7224
 msgid "Sail, explore, deliver"
 msgstr "Navegar, explorar, entregar"
 
@@ -10976,7 +10975,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "areia"
 
-#: src/routes/Lobby.tsx:2051
+#: src/routes/Lobby.tsx:2041
 msgid "Save"
 msgstr "Salvar"
 
@@ -10985,20 +10984,20 @@ msgctxt "save the display name typed beside this button"
 msgid "Save"
 msgstr "Salvar"
 
-#: src/routes/MapBuilder.tsx:961
+#: src/routes/MapBuilder.tsx:959
 msgctxt "save the map to your library"
 msgid "Save"
 msgstr "Salvar"
 
-#: src/routes/MapBuilder.tsx:596
+#: src/routes/MapBuilder.tsx:597
 msgid "Save failed"
 msgstr "Falha ao salvar"
 
-#: src/routes/Lobby.tsx:1291
+#: src/routes/Lobby.tsx:1295
 msgid "Saved maps"
 msgstr "Mapas salvos"
 
-#: src/routes/MapBuilder.tsx:593
+#: src/routes/MapBuilder.tsx:594
 msgid "Saved to your library."
 msgstr "Salvo na sua biblioteca."
 
@@ -11007,7 +11006,7 @@ msgstr "Salvo na sua biblioteca."
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "Muitos mapas sendo salvos. Espere um momento."
 
-#: src/routes/Lobby.tsx:1840
+#: src/routes/Lobby.tsx:1828
 msgid "Say hi to your table…"
 msgstr "Diga oi para a sua mesa…"
 
@@ -11015,8 +11014,8 @@ msgstr "Diga oi para a sua mesa…"
 msgid "Say something to the table…"
 msgstr "Fale alguma coisa com a mesa…"
 
-#: src/routes/Game.tsx:10667
-#: src/routes/Lobby.tsx:2200
+#: src/routes/Game.tsx:10672
+#: src/routes/Lobby.tsx:2190
 msgid "Say something…"
 msgstr "Fale alguma coisa…"
 
@@ -11029,7 +11028,7 @@ msgstr "Variantes de cenário"
 msgid "module.tab"
 msgstr "Cenários"
 
-#: src/components/lobby/ExpansionShelf.tsx:48
+#: src/components/lobby/ExpansionShelf.tsx:49
 msgid "Scenarios"
 msgstr "Cenários"
 
@@ -11134,11 +11133,11 @@ msgstr "Cor do lugar"
 msgid "Seat colors"
 msgstr "Cores dos lugares"
 
-#: src/routes/Lobby.tsx:2012
+#: src/routes/Lobby.tsx:2002
 msgid "Seat cosmetics"
 msgstr "Aparência do lugar"
 
-#: src/routes/Lobby.tsx:1545
+#: src/routes/Lobby.tsx:1549
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "Lugares"
@@ -11187,7 +11186,7 @@ msgstr "Vender 3 por 1 de ouro"
 msgid "rivers.coins.goods.title"
 msgstr "Vender uma mercadoria por uma moeda"
 
-#: src/routes/Game.tsx:7342
+#: src/routes/Game.tsx:7347
 msgid "Sell for coins, or buy with them"
 msgstr "Venda por moedas, ou compre com elas"
 
@@ -11196,7 +11195,7 @@ msgstr "Venda por moedas, ou compre com elas"
 msgid "raiders.gold.sellFor"
 msgstr "Vender recursos iguais por 1 de ouro"
 
-#: src/routes/Game.tsx:7345
+#: src/routes/Game.tsx:7350
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "Venda recursos por moedas, ou compre um recurso com moedas"
 
@@ -11221,8 +11220,8 @@ msgstr "Vender ao banco paga em ouro à taxa que seus portos oferecem: 4 iguais 
 msgid "Send"
 msgstr "Enviar"
 
-#: src/routes/Game.tsx:10672
-#: src/routes/Lobby.tsx:2205
+#: src/routes/Game.tsx:10677
+#: src/routes/Lobby.tsx:2195
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "Enviar"
@@ -11279,7 +11278,7 @@ msgstr "Preparando o tabuleiro"
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/routes/Lobby.tsx:1360
+#: src/routes/Lobby.tsx:1364
 msgid "Settings update live."
 msgstr "As configurações valem na hora."
 
@@ -11289,7 +11288,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "Vila"
 
-#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6813
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "Vila"
@@ -11391,7 +11390,7 @@ msgctxt "map builder tool mode"
 msgid "shape"
 msgstr "formato"
 
-#: src/routes/MapBuilder.tsx:980
+#: src/routes/MapBuilder.tsx:978
 msgctxt "map builder panel heading"
 msgid "Share a code"
 msgstr "Compartilhar código"
@@ -11429,9 +11428,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "navio"
 
-#: src/routes/Game.tsx:5841
-#: src/routes/Game.tsx:6848
-#: src/routes/Game.tsx:6850
+#: src/routes/Game.tsx:5843
+#: src/routes/Game.tsx:6853
+#: src/routes/Game.tsx:6855
 #: src/routes/HowToPlay.tsx:1348
 #: src/routes/HowToPlay.tsx:3870
 msgctxt "a ship piece"
@@ -11445,7 +11444,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "Navio"
 
-#: src/routes/Game.tsx:6847
+#: src/routes/Game.tsx:6852
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "Navio ({left})"
@@ -11495,7 +11494,7 @@ msgstr "Os navios navegam pelo mar, os hexágonos de ouro pagam o recurso que vo
 msgid "Ships settle new land"
 msgstr "Navios colonizam novas terras"
 
-#: src/components/lobby/ExpansionShelf.tsx:34
+#: src/components/lobby/ExpansionShelf.tsx:35
 msgid "Ships, sea routes, and bonus points for settling new islands. Needs a map with sea."
 msgstr "Navios, rotas marítimas e pontos extras por colonizar novas ilhas. Precisa de um mapa com mar."
 
@@ -11524,24 +11523,24 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "Mostrar banco"
 
-#: src/routes/Lobby.tsx:1630
+#: src/routes/Lobby.tsx:1634
 msgid "Show bank supply"
 msgstr "Mostrar a reserva do banco"
 
-#: src/routes/Lobby.tsx:1771
+#: src/routes/Lobby.tsx:1775
 msgid "Show city improvements"
 msgstr "Mostrar melhorias de cidade"
 
-#: src/routes/Lobby.tsx:969
-#: src/routes/Lobby.tsx:974
+#: src/routes/Lobby.tsx:971
+#: src/routes/Lobby.tsx:976
 msgid "Show code"
 msgstr "Mostrar código"
 
-#: src/routes/Lobby.tsx:1772
+#: src/routes/Lobby.tsx:1776
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "Mostra os níveis de Comércio / Política / Ciência de cada jogador no card dele, na barra de jogadores. Desligue para manter a corrida por cada metrópole em segredo."
 
-#: src/routes/Lobby.tsx:1634
+#: src/routes/Lobby.tsx:1638
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "Mostra quanto o banco ainda tem de cada recurso. Desligue para uma partida mais difícil, em que os jogadores acompanham o banco por conta própria."
 
@@ -11563,7 +11562,7 @@ msgstr "Mostrar mais sobre cada jogador"
 msgid "Showing the last available rankings."
 msgstr "Exibindo a última classificação disponível."
 
-#: src/routes/Lobby.tsx:1542
+#: src/routes/Lobby.tsx:1546
 msgid "Shuffle turn order at start"
 msgstr "Embaralhar a ordem dos turnos no início"
 
@@ -11608,13 +11607,13 @@ msgstr "Como as caravanas só crescem, um cruzamento que uma vez fica entre dois
 msgid "Six figures, and how they march"
 msgstr "Seis figuras, e como elas marcham"
 
-#: src/routes/Game.tsx:10129
+#: src/routes/Game.tsx:10134
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "Pular"
 
 #: src/routes/HowToPlay.tsx:4340
-#: src/routes/Lobby.tsx:1731
+#: src/routes/Lobby.tsx:1735
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "Pular a primeira invasão"
@@ -11720,7 +11719,7 @@ msgstr "Efeitos sonoros"
 msgid "Special cards"
 msgstr "Cartas especiais"
 
-#: src/routes/Lobby.tsx:895
+#: src/routes/Lobby.tsx:897
 msgid "Spectate"
 msgstr "Assistir"
 
@@ -11760,15 +11759,15 @@ msgid "Spend fish on a road here"
 msgstr "Gastar peixes numa estrada aqui"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7296
-#: src/routes/Game.tsx:7306
+#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7311
 msgid "Spend fish: {0}"
 msgstr "Gastar peixes: {0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7298
-#: src/routes/Game.tsx:7307
+#: src/routes/Game.tsx:7303
+#: src/routes/Game.tsx:7312
 msgid "Spend fish: {0} to {1}"
 msgstr "Gastar peixes: {0} a {1}"
 
@@ -11777,7 +11776,7 @@ msgstr "Gastar peixes: {0} a {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "Gastar ouro"
 
-#: src/routes/Game.tsx:7080
+#: src/routes/Game.tsx:7085
 msgid "Spend gold: 2 for a resource"
 msgstr "Gastar ouro: 2 por um recurso"
 
@@ -11831,7 +11830,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "Espião"
 
-#: src/routes/Game.tsx:8961
+#: src/routes/Game.tsx:8966
 msgid "Spy: take a card from {who}"
 msgstr "Espião: pegue uma carta de {who}"
 
@@ -11845,16 +11844,16 @@ msgstr "Equipe"
 msgid "Stands on a {rate} harbour"
 msgstr "Está em um porto {rate}"
 
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1899
 msgid "Start game"
 msgstr "Começar partida"
 
-#: src/routes/MapBuilder.tsx:539
+#: src/routes/MapBuilder.tsx:540
 msgctxt "confirm clearing the map builder"
 msgid "Start over"
 msgstr "Recomeçar"
 
-#: src/routes/MapBuilder.tsx:537
+#: src/routes/MapBuilder.tsx:538
 msgid "Start over?"
 msgstr "Recomeçar?"
 
@@ -11891,11 +11890,11 @@ msgstr "Começar uma partida só contra bots é um benefício de apoiador."
 msgid "Starting game…"
 msgstr "Começando a partida…"
 
-#: src/routes/Lobby.tsx:1679
+#: src/routes/Lobby.tsx:1683
 msgid "Starting island"
 msgstr "Ilha inicial"
 
-#: src/routes/Game.tsx:9680
+#: src/routes/Game.tsx:9685
 msgid "Starting rematch…"
 msgstr "Começando a revanche…"
 
@@ -11904,7 +11903,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "Estatística"
 
-#: src/routes/Game.tsx:5955
+#: src/routes/Game.tsx:5957
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "Ficar"
@@ -11930,13 +11929,13 @@ msgid "Steal a card from {who}"
 msgstr "Roube uma carta de {who}"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8255
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "Roubar uma carta: escolha um adversário"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8394
+#: src/routes/Game.tsx:8399
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "Roubar uma carta: escolha um adversário"
@@ -11953,7 +11952,7 @@ msgstr "Voltar uma jogada"
 msgid "Step forward one move"
 msgstr "Avançar uma jogada"
 
-#: src/routes/Lobby.tsx:1079
+#: src/routes/Lobby.tsx:1083
 msgid "Still connecting to the table"
 msgstr "Ainda conectando à mesa"
 
@@ -11990,7 +11989,7 @@ msgstr "Direto do topo do monte."
 msgid "Strength {level} of 3"
 msgstr "Força {level} de 3"
 
-#: src/routes/Game.tsx:9250
+#: src/routes/Game.tsx:9255
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "Força {n}"
@@ -12030,7 +12029,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "Apoiar"
 
-#: src/routes/Lobby.tsx:2165
+#: src/routes/Lobby.tsx:2155
 msgid "Support →"
 msgstr "Apoiar →"
 
@@ -12072,11 +12071,11 @@ msgid "Supporting is set up on the website."
 msgstr "O apoio é configurado no site."
 
 #: src/routes/Game.tsx:3689
-#: src/routes/Game.tsx:6030
+#: src/routes/Game.tsx:6032
 msgid "Surrender"
 msgstr "Desistir"
 
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:6011
 msgid "Surrender?"
 msgstr "Desistir?"
 
@@ -12133,15 +12132,15 @@ msgid "Swift Rider"
 msgstr "Ginete veloz"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8675
+#: src/routes/Game.tsx:8680
 msgid "raiders.prompt.swift"
 msgstr "Ginete veloz: você pode colocar um dos seus ginetes em qualquer aresta livre do tabuleiro."
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch back to a base map?"
 msgstr "Voltar para um mapa básico?"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch to an islands map?"
 msgstr "Mudar para um mapa de ilhas?"
 
@@ -12155,7 +12154,7 @@ msgstr "Mudar para o tema escuro"
 msgid "Switch to light mode"
 msgstr "Mudar para o tema claro"
 
-#: src/routes/MapBuilder.tsx:903
+#: src/routes/MapBuilder.tsx:901
 msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
 msgstr "Alterar o modo Ilhas substitui o tabuleiro. Escolha as outras regras na sala."
 
@@ -12172,9 +12171,9 @@ msgid "System"
 msgstr "Sistema"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5599
-#: src/routes/Game.tsx:5888
-#: src/routes/Lobby.tsx:1835
+#: src/routes/Game.tsx:5601
+#: src/routes/Game.tsx:5890
+#: src/routes/Lobby.tsx:1819
 msgid "Table chat"
 msgstr "Chat da mesa"
 
@@ -12187,19 +12186,19 @@ msgstr "Limite da mesa:"
 msgid "Table settings"
 msgstr "Configurações da mesa"
 
-#: src/routes/Game.tsx:10323
+#: src/routes/Game.tsx:10328
 msgid "Take {total}/{count}"
 msgstr "Pegar {total}/{count}"
 
-#: src/routes/Game.tsx:9982
+#: src/routes/Game.tsx:9987
 msgid "Take {total}/{need}"
 msgstr "Pegar {total}/{need}"
 
-#: src/routes/Game.tsx:10590
+#: src/routes/Game.tsx:10595
 msgid "Take {total}/2"
 msgstr "Pegar {total}/2"
 
-#: src/routes/Game.tsx:10207
+#: src/routes/Game.tsx:10212
 msgid "Take 1"
 msgstr "Pegue 1"
 
@@ -12271,12 +12270,12 @@ msgid "fish.spend.takeResource"
 msgstr "Pegar um recurso do banco"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8210
+#: src/routes/Game.tsx:8215
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "Pegar um recurso do banco"
 
-#: src/routes/Lobby.tsx:900
+#: src/routes/Lobby.tsx:902
 msgid "Take a seat"
 msgstr "Ocupar um lugar"
 
@@ -12319,12 +12318,12 @@ msgstr "Pegue todos os tijolos em jogo"
 msgid "card.takeEvery.sheep"
 msgstr "Pegue todas as ovelhas em jogo"
 
-#: src/routes/Game.tsx:8949
+#: src/routes/Game.tsx:8954
 msgid "Take nothing"
 msgstr "Não pegar nada"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8446
+#: src/routes/Game.tsx:8451
 msgid "raiders.steal.skip"
 msgstr "Não tomar nada"
 
@@ -12421,7 +12420,7 @@ msgid "Takes tools"
 msgstr "Recebe ferramentas"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8781
+#: src/routes/Game.tsx:8786
 msgid "fish.prompt.bridge"
 msgstr "Toque em um local de ponte para construir uma ponte ali por 6 peixes. Você continua recebendo as moedas da ponte."
 
@@ -12429,22 +12428,22 @@ msgstr "Toque em um local de ponte para construir uma ponte ali por 6 peixes. Vo
 msgid "tap a hex to move the robber to"
 msgstr "toque no hexágono para onde mover o ladrão"
 
-#: src/routes/Game.tsx:9144
+#: src/routes/Game.tsx:9149
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "Toque em um hexágono de terra para mover o ladrão e depois escolha de quem roubar"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8547
+#: src/routes/Game.tsx:8552
 msgid "explorers.prompt.sail"
 msgstr "Toque em uma aresta acesa para navegar um passo. O navio continua selecionado até ficar sem movimento ou descobrir um hexágono."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8592
+#: src/routes/Game.tsx:8597
 msgid "wagons.prompt.drive"
 msgstr "Toque em um cruzamento aceso para dirigir até lá. Movimento restante: {wagonMpLeft}."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8566
 msgid "explorers.prompt.found"
 msgstr "Toque em um cruzamento aceso para desembarcar o colono ali."
 
@@ -12456,7 +12455,7 @@ msgstr "Toque em um jogador para fechar negócio"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "toque em um hexágono que produz recurso ao lado de uma construção sua"
 
-#: src/routes/Game.tsx:9142
+#: src/routes/Game.tsx:9147
 msgid "Tap a sea hex to move the pirate"
 msgstr "Toque em um hexágono de mar para mover o pirata"
 
@@ -12486,46 +12485,46 @@ msgstr "Toque em qualquer coisa para descobrir o que ela faz"
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "toque em uma das suas vilas para melhorá-la por 2 minérios e 1 trigo"
 
-#: src/routes/Game.tsx:9175
+#: src/routes/Game.tsx:9180
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "Toque na cidade que vai receber a muralha. A muralha segura duas cartas a mais e absorve o primeiro golpe dos bárbaros"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8565
+#: src/routes/Game.tsx:8570
 msgid "explorers.prompt.landCrew"
 msgstr "Toque no cruzamento aceso para desembarcar uma tripulação."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8569
+#: src/routes/Game.tsx:8574
 msgid "explorers.prompt.takeCrew"
 msgstr "Toque no cruzamento aceso para trazer uma tripulação de volta a bordo."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8573
+#: src/routes/Game.tsx:8578
 msgid "explorers.prompt.loadHaul"
 msgstr "Toque no cruzamento aceso para embarcar o pescado."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8694
+#: src/routes/Game.tsx:8699
 msgid "raiders.prompt.riderMove"
 msgstr "Toque onde esse ginete deve terminar. As arestas além de três custam um trigo, e o trigo é pago só por esse ginete."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8689
+#: src/routes/Game.tsx:8694
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "Toque onde esse ginete deve terminar. As arestas além de três custam dois peixes, pagos só por esse ginete em fichas inteiras: uma ficha de 3 peixes é gasta inteira."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8793
+#: src/routes/Game.tsx:8798
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "Toque onde a estrada ou o navio deve ir. Construir ali custa 5 peixes."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8797
+#: src/routes/Game.tsx:8802
 msgid "fish.prompt.freeRoad.placed"
 msgstr "Toque onde a estrada deve ir. Ela é construída ali por 5 peixes."
 
-#: src/routes/Lobby.tsx:1479
+#: src/routes/Lobby.tsx:1483
 msgid "Target VP"
 msgstr "PV para vencer"
 
@@ -12541,7 +12540,7 @@ msgstr "Fogo Turquesa"
 msgid "cosmetic.decoration.sparkle_teal"
 msgstr "Brilho Turquesa"
 
-#: src/components/SiteFooter.tsx:50
+#: src/components/SiteFooter.tsx:49
 msgctxt "footer link to the Terms of Service"
 msgid "Terms"
 msgstr "Termos"
@@ -12710,8 +12709,8 @@ msgstr "Esse é todo o trigo que restava"
 msgid "card.allTheirs.wood"
 msgstr "Essa é toda a madeira que restava"
 
-#: src/routes/Lobby.tsx:1347
-#: src/routes/MapBuilder.tsx:685
+#: src/routes/Lobby.tsx:1351
+#: src/routes/MapBuilder.tsx:683
 msgid "That isn't a valid map code."
 msgstr "Esse não é um código de mapa válido."
 
@@ -12838,7 +12837,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "Essa página está no nosso site, então ela prova menos do que parece. A mesma conferência é um único arquivo sem dependências, que dá para baixar naquela página e rodar você mesmo no registro de partida que você salvou."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8601
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.hex"
 msgstr "Essa aresta faz divisa com dois hexágonos. Escolha a qual deles o bárbaro se junta."
 
@@ -12892,7 +12891,7 @@ msgstr "Esse ginete já se moveu neste turno. Cada um dos seus ginetes se move u
 msgid "error.NO_OPEN_ROAD"
 msgstr "Essa estrada não é uma ponta aberta."
 
-#: src/routes/Game.tsx:8913
+#: src/routes/Game.tsx:8918
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "Essa rolagem não rendeu nada para você, então seu Aqueduto paga uma carta no lugar."
 
@@ -13003,7 +13002,7 @@ msgstr "A <0>segunda</0> vila paga na hora um recurso para cada hexágono produt
 msgid "The 7-roll discard"
 msgstr "O descarte no 7"
 
-#: src/components/Root.tsx:94
+#: src/components/Root.tsx:97
 msgid "The Activity couldn't reach the server."
 msgstr "A Activity não conseguiu falar com o servidor."
 
@@ -13062,7 +13061,7 @@ msgstr "Os bárbaros só podem arrasar uma cidade sua."
 msgid "The barbarians, and rolling a 7"
 msgstr "Os bárbaros, e rolar um 7"
 
-#: src/routes/Lobby.tsx:1732
+#: src/routes/Lobby.tsx:1736
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "O primeiro desembarque dos bárbaros não causa dano: nenhuma cidade é arrasada e nenhum defensor é recompensado."
 
@@ -13092,7 +13091,7 @@ msgstr "O tabuleiro cresce conforme a quantidade. Veja Jogo base → Preparando 
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "O tabuleiro é um hexágono feito de hexágonos, e ele <0>cresce com a mesa</0>. Costanio comporta de 2 a 10 jogadores, então a ilha clássica de 19 hexágonos é só o tamanho pequeno."
 
-#: src/routes/Game.tsx:5657
+#: src/routes/Game.tsx:5659
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "O tabuleiro precisa de WebGL, que este navegador desativou ou não suporta. O resto da mesa continua funcionando, mas você não vai conseguir ver nem clicar no mapa."
 
@@ -13123,7 +13122,7 @@ msgstr "O camelo entrou na caravana {n}"
 msgid "The Caravans"
 msgstr "As Caravanas"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7053
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "A carta é revelada e resolvida na hora. Nada fica na mão."
 
@@ -13221,7 +13220,7 @@ msgstr "A paleta completa de 64 cores"
 msgid "log.gameDrawn"
 msgstr "A partida terminou em empate"
 
-#: src/routes/Game.tsx:6012
+#: src/routes/Game.tsx:6014
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "A partida acaba agora e seu adversário vence. Não tem punição por abrir mão de uma partida que você já considera decidida."
 
@@ -13576,7 +13575,7 @@ msgstr "O relógio do turno mede a inatividade, não o turno"
 msgid "the turn timer"
 msgstr "o tempo de turno"
 
-#: src/routes/Game.tsx:9363
+#: src/routes/Game.tsx:9368
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "O tempo de turno resolve isso por você se não fizer nenhum dos dois."
 
@@ -13598,7 +13597,7 @@ msgid "camel.place.what.tie"
 msgstr "A votação empatou, então o camelo cabe a você por encerrar o turno. Escolha a qual caravana ele se junta: um cruzamento entre quaisquer dois camelos vale um ponto para quem construiu nele."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8146
+#: src/routes/Game.tsx:8151
 msgid "camel.prompt.place.tie"
 msgstr "A votação empatou, então o camelo é seu para colocar por ter encerrado o turno."
 
@@ -13616,7 +13615,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "A carroça já encerrou o movimento neste turno."
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7266
+#: src/routes/Game.tsx:7271
 msgid "The wagon is at the top level."
 msgstr "A carroça está no nível máximo."
 
@@ -13727,11 +13726,11 @@ msgstr "Eles pausam cerca de um segundo e meio entre as ações, para dar para a
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "Eles jogam o jogo base e Cavaleiros direito, e recorrem a um jogo mais simples com os navios de Ilhas e as peças dos cenários."
 
-#: src/routes/Game.tsx:5654
+#: src/routes/Game.tsx:5656
 msgid "This browser can't draw the board"
 msgstr "Este navegador não consegue desenhar o tabuleiro"
 
-#: src/routes/Game.tsx:7671
+#: src/routes/Game.tsx:7676
 msgid "This card is never played. It already counts toward your score."
 msgstr "Esta carta nunca é jogada. Ela já conta no seu placar."
 
@@ -13748,7 +13747,7 @@ msgstr "Esta escolha tem relógio. Se ele acabar, o camelo é colocado no seu lu
 msgid "This city already has a wall."
 msgstr "Esta cidade já tem muralha."
 
-#: src/routes/MapBuilder.tsx:538
+#: src/routes/MapBuilder.tsx:539
 msgid "This clears the shape and everything painted on it."
 msgstr "Isso apaga o formato e tudo o que foi pintado nele."
 
@@ -13760,7 +13759,7 @@ msgstr "Este mapa personalizado é uma massa de terra só, sem mar, e Ilhas prec
 msgid "This document is in English, the version that applies."
 msgstr "Este documento está em inglês, a versão que prevalece."
 
-#: src/routes/Game.tsx:9445
+#: src/routes/Game.tsx:9450
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "Isso encerra a partida para todo mundo e devolve a mesa para a sala."
 
@@ -13871,7 +13870,7 @@ msgstr "Este mapa não comporta tantos jogadores. Escolha um mapa maior."
 msgid "mapIssue.fallback"
 msgstr "Este mapa tem um problema que o editor ainda não sabe descrever."
 
-#: src/routes/Lobby.tsx:1707
+#: src/routes/Lobby.tsx:1711
 msgid "This map has no main island, so any island is allowed"
 msgstr "Este mapa não tem ilha principal, então qualquer ilha vale"
 
@@ -13879,7 +13878,7 @@ msgstr "Este mapa não tem ilha principal, então qualquer ilha vale"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "Este mapa tem só um porto, e Capitão do porto precisa de pelo menos 2 portos para que a carta dele possa ser ganha. A partida não vai começar. Escolha outro mapa ou desative Capitão do porto."
 
-#: src/routes/MapBuilder.tsx:481
+#: src/routes/MapBuilder.tsx:482
 msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
 msgstr "Há peças incompletas. Gerar o tabuleiro substitui recursos, números e portos. Você pode desfazer isso após fechar a prévia."
 
@@ -13888,7 +13887,7 @@ msgstr "Há peças incompletas. Gerar o tabuleiro substitui recursos, números e
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "Este mapa precisa de um continente maior com terreno interior produtivo para Saqueadores."
 
-#: src/routes/Lobby.tsx:746
+#: src/routes/Lobby.tsx:748
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "Este mapa comporta até {seatsN} jogadores. Escolha um mapa maior para acomodar mais."
 
@@ -13910,7 +13909,7 @@ msgstr "Este pedido de mesclagem é inválido ou expirou."
 msgid "This page is not on the map"
 msgstr "Esta página não está no mapa"
 
-#: src/routes/MapBuilder.tsx:522
+#: src/routes/MapBuilder.tsx:523
 msgid "This replaces the board you have now."
 msgstr "Isso substitui o tabuleiro que você tem agora."
 
@@ -14002,7 +14001,7 @@ msgstr "Três avisos, e o próximo é um banimento permanente."
 msgid "log.barb.tied"
 msgstr "Empate como defensor mais forte, cada um pegando uma carta de progresso: {players}"
 
-#: src/routes/Game.tsx:9295
+#: src/routes/Game.tsx:9300
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "Empate como defensor mais forte: pegue uma carta de progresso do baralho que quiser"
 
@@ -14102,11 +14101,11 @@ msgid "Timing"
 msgstr "Quando jogar"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5615
+#: src/routes/Game.tsx:5617
 msgid "hud.targetWithBoot"
 msgstr "para {bootTargetVp} (a bota velha)"
 
-#: src/routes/Game.tsx:5617
+#: src/routes/Game.tsx:5619
 msgid "to {targetVp}"
 msgstr "até {targetVp}"
 
@@ -14114,12 +14113,12 @@ msgstr "até {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "Para mover um, <0>toque no navio</0> no tabuleiro e escolha Mover navio, depois toque em uma das arestas marítimas destacadas. Cancelar o põe de volta onde estava."
 
-#: src/routes/Game.tsx:6576
+#: src/routes/Game.tsx:6578
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "para aquele jogador"
 
-#: src/routes/Game.tsx:6582
+#: src/routes/Game.tsx:6584
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "para a mesa"
@@ -14371,7 +14370,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "Traição não pode mover os saqueadores assim. Ela pega dois de hexágonos diferentes e os coloca em outros dois hexágonos costeiros não conquistados."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8467
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.treason"
 msgstr "Cabe a você planejar a Traição."
 
@@ -14383,7 +14382,7 @@ msgstr "Tritanopia / tritanomalia (raro)"
 msgid "Trouble reaching this table. Still trying…"
 msgstr "Problema para alcançar esta mesa. Ainda tentando…"
 
-#: src/components/Root.tsx:120
+#: src/components/Root.tsx:123
 msgid "Trying again…"
 msgstr "Tentando de novo…"
 
@@ -14392,7 +14391,7 @@ msgstr "Tentando de novo…"
 msgid "Turn {0}"
 msgstr "Turno {0}"
 
-#: src/routes/Lobby.tsx:1528
+#: src/routes/Lobby.tsx:1532
 msgid "Turn order"
 msgstr "Ordem dos turnos"
 
@@ -14405,7 +14404,7 @@ msgstr "Ordem dos turnos"
 msgid "Turn the sound on"
 msgstr "Ligar o som"
 
-#: src/routes/Lobby.tsx:1461
+#: src/routes/Lobby.tsx:1465
 msgid "Turn timer"
 msgstr "Tempo de turno"
 
@@ -14456,7 +14455,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "Dois portos ficariam com o cais no mesmo hexágono de água."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8497
+#: src/routes/Game.tsx:8502
 msgid "raiders.prompt.landing"
 msgstr "Dois hexágonos têm esse número e a mesma quantidade de saqueadores, então você escolhe em qual deles o saqueador desembarca."
 
@@ -14485,7 +14484,7 @@ msgid "camel.bid.coalition"
 msgstr "Dois ou mais licitantes que indicam a mesma colocação somam seus votos, e uma maioria entre eles vence o maior licitante individual. É para isso que serve indicar uma."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8511
+#: src/routes/Game.tsx:8516
 msgid "explorers.prompt.pirateVictim"
 msgstr "Dois jogadores têm navios ao lado desse hexágono. Quem o pirata rouba?"
 
@@ -14523,7 +14522,7 @@ msgctxt "the toll is not changed"
 msgid "unchanged"
 msgstr "inalterado"
 
-#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:775
 msgid "Undo"
 msgstr "Desfazer"
 
@@ -14573,7 +14572,7 @@ msgid "Unplayed development cards."
 msgstr "Cartas de desenvolvimento não jogadas."
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1092
+#: src/routes/Lobby.tsx:1096
 msgid "Unrated"
 msgstr "Sem pontuação"
 
@@ -14585,7 +14584,7 @@ msgstr "Enquanto os bárbaros não atacarem <0>uma vez</0>, o 7 não faz nada al
 msgid "Upgrade"
 msgstr "Melhorar"
 
-#: src/routes/Game.tsx:7251
+#: src/routes/Game.tsx:7256
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "Melhorar"
@@ -14598,7 +14597,7 @@ msgstr "Melhore uma vila para cidade por 2 minérios e 1 trigo, em vez dos 3 e 2
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "Melhore antes de dirigir: {woodCost} madeira, 1 ovelha e 1 minério."
 
-#: src/routes/Game.tsx:7268
+#: src/routes/Game.tsx:7273
 msgid "Upgrade before the wagon starts moving."
 msgstr "Melhore antes de a carroça começar a andar."
 
@@ -14621,7 +14620,7 @@ msgstr "Melhorar para o nível {0}, antes de dirigir"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "As melhorias são compradas <0>enquanto você constrói</0>, não enquanto dirige. Um nível por vez, sem pular nenhum e sem volta."
 
-#: src/routes/Lobby.tsx:306
+#: src/routes/Lobby.tsx:307
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "usar"
@@ -14647,7 +14646,7 @@ msgstr "Verificar uma partida"
 msgid "Verify a Game | Costanio"
 msgstr "Verificar uma partida | Costanio"
 
-#: src/routes/Game.tsx:9752
+#: src/routes/Game.tsx:9757
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "Verificar os dados"
@@ -14691,7 +14690,7 @@ msgstr "Pontos de vitória pelas construções deste lugar entre dois camelos, 1
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "Pontos de vitória nas construções deste lugar que ficam em portos: 1 por vila, 2 por cidade. O Capitão do porto vai para quem lidera sozinho, e só a partir de três."
 
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9716
 msgid "View board"
 msgstr "Ver o tabuleiro"
 
@@ -14703,11 +14702,11 @@ msgstr "Ver perfil"
 msgid "Volume"
 msgstr ""
 
-#: src/routes/Game.tsx:9698
+#: src/routes/Game.tsx:9703
 msgid "Vote rematch"
 msgstr "Votar revanche"
 
-#: src/routes/Game.tsx:9696
+#: src/routes/Game.tsx:9701
 msgid "Voted ✓"
 msgstr "Votou ✓"
 
@@ -14747,7 +14746,7 @@ msgstr "PV dos seus três marcadores de missão e das peças de bônus"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "contra as 10 predefinições gratuitas, para a cor do seu lugar."
 
-#: src/routes/Game.tsx:7228
+#: src/routes/Game.tsx:7233
 msgid "Wagon"
 msgstr "Carroça"
 
@@ -14756,7 +14755,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "Carroça"
 
-#: src/routes/Game.tsx:8585
+#: src/routes/Game.tsx:8590
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "Carroça"
@@ -14841,7 +14840,7 @@ msgstr "esperando"
 msgid "Waiting for {waitingNames}…"
 msgstr "Esperando {waitingNames}…"
 
-#: src/routes/Lobby.tsx:1913
+#: src/routes/Lobby.tsx:1903
 msgid "Waiting for host…"
 msgstr "Esperando o anfitrião…"
 
@@ -14856,11 +14855,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "Esperando os jogadores descartarem."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8414
+#: src/routes/Game.tsx:8419
 msgid "raiders.steal.waiting"
 msgstr "Esperando os outros jogadores descartarem. Depois escolha."
 
-#: src/routes/Game.tsx:6966
+#: src/routes/Game.tsx:6971
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "Muralha"
@@ -14914,7 +14913,7 @@ msgid "Watch replay"
 msgstr "Ver o replay"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9733
+#: src/routes/Game.tsx:9738
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "Ver o replay"
@@ -14928,7 +14927,7 @@ msgstr "Rever esta partida, jogada a jogada"
 msgid "bot.character.Moriarty"
 msgstr "Vigia quem está na frente, e põe o ladrão onde dói."
 
-#: src/routes/Lobby.tsx:1170
+#: src/routes/Lobby.tsx:1174
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "Assistindo:"
@@ -14950,7 +14949,7 @@ msgstr "Formas de apoiar"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "Somos nós que servimos esta página, então ela prova menos do que parece. A mesma conferência é um único arquivo, sem dependências e sem instalação. Salve ele, salve o registro da sua partida e rode você mesmo."
 
-#: src/routes/Game.tsx:9069
+#: src/routes/Game.tsx:9074
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "o mais fraco: {weakest}"
@@ -14969,7 +14968,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "Casamento"
 
-#: src/routes/Game.tsx:10360
+#: src/routes/Game.tsx:10365
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "Casamento: dê {target, plural, one {# carta} other {# cartas}} a {recipient}"
 
@@ -15200,7 +15199,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "Retirar proposta"
 
-#: src/routes/Lobby.tsx:1229
+#: src/routes/Lobby.tsx:1233
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "Sem Ilhas não há navios, então a terra de fora deste mapa fica inalcançável. Escolha um destes mapas para desligar, ou use Voltar para deixar Ilhas ligado."
 
@@ -15278,7 +15277,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "Ano de Fartura"
 
-#: src/routes/Game.tsx:10550
+#: src/routes/Game.tsx:10555
 msgid "Year of Plenty: pick 2 resources"
 msgstr "Ano de Fartura: escolha 2 recursos"
 
@@ -15564,12 +15563,12 @@ msgstr "Você tirou esta carta"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "Você ganha 3 por cada ginete seu perdido numa batalha, 3 por disputar a divisão de prisioneiros nos dados e sair sem nada, 2 com a Traição, e com o comércio marítimo."
 
-#: src/routes/Game.tsx:6406
+#: src/routes/Game.tsx:6408
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "Você recebe"
 
-#: src/routes/Game.tsx:6455
+#: src/routes/Game.tsx:6457
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "Você dá"
@@ -15638,8 +15637,8 @@ msgstr "Você já construiu as suas três pontes. Não há mais nenhuma."
 msgid "You have cards to discard"
 msgstr "Você tem cartas para descartar"
 
-#: src/routes/Game.tsx:10388
-#: src/routes/Game.tsx:10422
+#: src/routes/Game.tsx:10393
+#: src/routes/Game.tsx:10427
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "Você já escolheu {target, plural, one {# carta} other {# cartas}}"
 
@@ -15757,16 +15756,16 @@ msgstr "Você não tem mais navios."
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "Você não tem navios na água. Construa um ao lado de uma vila portuária sua."
 
-#: src/routes/Game.tsx:10298
+#: src/routes/Game.tsx:10303
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "{count, plural, one {Você já escolheu # carta} other {Você já escolheu todas as # cartas}}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10580
 msgid "You have picked both cards"
 msgstr "Você já escolheu as duas cartas"
 
-#: src/routes/Game.tsx:9917
-#: src/routes/Game.tsx:9954
+#: src/routes/Game.tsx:9922
+#: src/routes/Game.tsx:9959
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "{need, plural, one {Você já pegou # carta} other {Você já pegou todas as # cartas}}"
 
@@ -15815,7 +15814,7 @@ msgstr "Você não tem minérios"
 msgid "card.holdNone.paper"
 msgstr "Você não tem papéis"
 
-#: src/routes/Game.tsx:10069
+#: src/routes/Game.tsx:10074
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "Você não tem recursos para oferecer, então isso não obrigaria ninguém."
 
@@ -15856,11 +15855,11 @@ msgstr "Você pode ter no máximo {FISH_TILE_CAP} fichas. No limite, você não 
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "Você pode ter <0>no máximo sete fichas</0>. É uma contagem de fichas, não de peixes: sete fichas de 3 peixes são vinte e um peixes e é perfeitamente permitido. Um jogador já no limite <1>não pega mais nada</1>; em vez disso, uma pescaria pode trocar uma das suas fichas de 1 peixe por uma nova, uma vez por turno. A bota velha não é uma ficha e não conta para as sete."
 
-#: src/routes/Game.tsx:9337
+#: src/routes/Game.tsx:9342
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "Você pode ter no máximo 4 cartas de progresso. Descarte uma, ou feche isto e jogue uma, o que dá no mesmo."
 
-#: src/routes/Game.tsx:9342
+#: src/routes/Game.tsx:9347
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "Você pode ter no máximo 4 cartas de progresso. Descarte uma. Jogar uma carta também conta, mas só no seu turno, depois da rolagem."
 
@@ -15984,12 +15983,12 @@ msgid "reveal.you.played"
 msgstr "Você jogou esta carta"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8469
+#: src/routes/Game.tsx:8474
 msgid "raiders.prompt.steal"
 msgstr "Você rolou um 7. Escolha de quem roubar uma carta."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8529
+#: src/routes/Game.tsx:8534
 msgid "explorers.prompt.pirate"
 msgstr "Você rolou um 7. Coloque seu navio pirata em um hexágono de mar destacado: ele rouba uma carta de um jogador cujo navio esteja ao lado e cobra tributo dos navios que passam."
 
@@ -16020,7 +16019,7 @@ msgid "camel.place.what"
 msgstr "Você venceu a votação. Escolha a qual caravana o camelo se junta: um cruzamento entre quaisquer dois camelos vale um ponto para quem construiu nele."
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8150
+#: src/routes/Game.tsx:8155
 msgid "camel.prompt.place"
 msgstr "Você venceu a votação. O camelo é seu para colocar."
 
@@ -16191,16 +16190,16 @@ msgstr "Seu limite:"
 msgid "your load"
 msgstr "sua carga"
 
-#: src/routes/MapBuilder.tsx:1017
+#: src/routes/MapBuilder.tsx:1015
 msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "Seus mapas"
 
-#: src/routes/Game.tsx:5725
+#: src/routes/Game.tsx:5727
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "Suas jogadas não estão chegando à mesa. Reconectando; seu lugar está guardado, então nada se perde."
 
-#: src/routes/Lobby.tsx:2041
+#: src/routes/Lobby.tsx:2031
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "Seu nome"
@@ -16210,7 +16209,7 @@ msgstr "Seu nome"
 msgid "error.NAME_LOCKED"
 msgstr "Seu nome está bloqueado. Fale com um moderador."
 
-#: src/routes/Lobby.tsx:2011
+#: src/routes/Lobby.tsx:2001
 msgid "Your name, color & decoration"
 msgstr "Seu nome, cor e decoração"
 
@@ -16227,11 +16226,11 @@ msgstr "Sua oferta"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "Seu próprio navio pirata precisa ir para um lugar novo."
 
-#: src/routes/Game.tsx:9332
+#: src/routes/Game.tsx:9337
 msgid "Your progress hand is full"
 msgstr "Sua mão de progresso está cheia"
 
-#: src/routes/Game.tsx:9378
+#: src/routes/Game.tsx:9383
 msgid "Your progress hand is over the limit."
 msgstr "Sua mão de progresso passou do limite."
 
@@ -16252,7 +16251,7 @@ msgstr "Seus ginetes"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "A sua pontuação é a <0>melhor</0> entre a sua melhor rota só de estradas e a sua melhor rota mista, então acrescentar navios nunca pode piorar a sua pontuação."
 
-#: src/routes/Lobby.tsx:2020
+#: src/routes/Lobby.tsx:2010
 msgid "Your seat"
 msgstr "Seu lugar"
 
@@ -16265,7 +16264,7 @@ msgstr "A sua sessão expirou. Entre na sua conta de novo."
 msgid "Your ships do not reach this edge yet."
 msgstr "Seus navios ainda não chegam a esta aresta."
 
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7227
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "Seus navios, as missões e a fase de movimento"
 
@@ -16293,7 +16292,7 @@ msgid "Your turn · {vp} VP"
 msgstr "Seu turno · {vp} PV"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8731
+#: src/routes/Game.tsx:8736
 msgid "raiders.prompt.mustLeave"
 msgstr "Seu turno não pode terminar enquanto um ginete que poderia sair do castelo ainda estiver lá."
 
@@ -16301,8 +16300,8 @@ msgstr "Seu turno não pode terminar enquanto um ginete que poderia sair do cast
 msgid "Your turn, step by step"
 msgstr "Seu turno, passo a passo"
 
-#: src/routes/MapBuilder.tsx:219
-#: src/routes/MapBuilder.tsx:267
+#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:268
 msgid "Your unsaved changes will be lost."
 msgstr "As alterações não salvas serão perdidas."
 
@@ -16330,7 +16329,7 @@ msgstr "Sua carroça não está no tabuleiro."
 msgid "error.WAGON_LEVEL"
 msgstr "Sua carroça não está melhorada o bastante para isso."
 
-#: src/routes/Game.tsx:7234
+#: src/routes/Game.tsx:7239
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "Sua carroça pode se mover neste turno. Encerrar o turno a deixa onde está."
 

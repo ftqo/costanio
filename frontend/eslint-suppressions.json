@@ -526,7 +526,7 @@
   },
   "src/routes/Game.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 158
+      "count": 156
     },
     "shadcn/no-inline-styles": {
       "count": 30
@@ -555,7 +555,7 @@
   },
   "src/routes/Lobby.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 43
+      "count": 42
     },
     "shadcn/no-restyle": {
       "count": 2

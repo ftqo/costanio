@@ -3,7 +3,7 @@ import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { useAuth } from "@/lib/auth";
-import { gameSocket, useGameSocket } from "@/lib/ws";
+import { gameSocket, useGameSocket, wakeOnReturn } from "@/lib/ws";
 import { GameDock } from "@/components/GameDock";
 import { ConnectionIndicator } from "@/components/ConnectionIndicator";
 import { UpdateNotice } from "@/components/UpdateNotice";
@@ -56,6 +56,9 @@ export function Root() {
     if (me) gameSocket.ensureOpen();
     else gameSocket.disconnect();
   }, [me?.id, loading]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A phone kills the socket of a page it puts in the background.
+  React.useEffect(() => wakeOnReturn(gameSocket), []);
 
   // The server rejected the session (see markSessionGone), so the socket stops
   // retrying. Re-ask who we are: the probe 401s, `me` goes null, the effect

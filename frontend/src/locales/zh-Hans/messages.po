@@ -21,11 +21,11 @@ msgstr "-2 胜利点：你属于金币最少的玩家之一。一旦有人比你
 msgid "…or build a counter-offer from your hand"
 msgstr "…或用手牌拟一份还价"
 
-#: src/routes/Lobby.tsx:1019
+#: src/routes/Lobby.tsx:1023
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· 需要 {MIN_PLAYERS} 人才能开始"
 
-#: src/routes/MapBuilder.tsx:572
+#: src/routes/MapBuilder.tsx:573
 msgid "\"{name}\" will be removed from your library. This can't be undone."
 msgstr "“{name}”将从你的地图库中移除，此操作无法撤销。"
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "“已占据”是指该陆块上已有你的<0>任意</0>建筑；无论你之后在那里建多少村庄，每座岛屿只支付<1>一次</1>。"
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6917
+#: src/routes/Game.tsx:6922
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, other {牌堆还剩 # 张}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, other {牌堆还剩 # 张}}"
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8270
-#: src/routes/Game.tsx:8426
-#: src/routes/Game.tsx:9588
+#: src/routes/Game.tsx:8275
+#: src/routes/Game.tsx:8431
+#: src/routes/Game.tsx:9593
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, other {# 张卡}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr "{0}（{1} Pips）"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2129
+#: src/routes/Lobby.tsx:2119
 msgid "{0} (boost the server to unlock)"
 msgstr "{0}（助力服务器解锁）"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2130
+#: src/routes/Lobby.tsx:2120
 msgid "{0} (support to unlock)"
 msgstr "{0}（支持者解锁）"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2065
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0}（支持者配色）"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2077
+#: src/routes/Lobby.tsx:2067
 msgid "{0} (too close to another player's color)"
 msgstr "{0}（与其他玩家的颜色过于相近）"
 
@@ -327,13 +327,13 @@ msgstr "{0} 获胜"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9767
+#: src/routes/Game.tsx:9772
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1} 人想再来一局"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9762
+#: src/routes/Game.tsx:9767
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1} 人想再来一局，点击“再来一局”开始"
 
@@ -393,7 +393,7 @@ msgstr "{defense} <0>对</0> {cities}"
 msgid "{failures} failing"
 msgstr "{failures} 项未通过"
 
-#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9072
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, other {# 名骑士}}"
 
@@ -448,7 +448,7 @@ msgstr "{hurried, plural, other {花 2 条鱼可多 # 处}}"
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · 排队 {pool} 人"
 
-#: src/routes/Game.tsx:7576
+#: src/routes/Game.tsx:7581
 msgid "{label}, {total}"
 msgstr "{label}，{total}"
 
@@ -456,7 +456,7 @@ msgstr "{label}，{total}"
 msgid "{label}: {n}"
 msgstr "{label}：{n}"
 
-#: src/routes/MapBuilder.tsx:184
+#: src/routes/MapBuilder.tsx:185
 msgid "{landCount, plural, one {# tile} other {# tiles}}"
 msgstr "{landCount, plural, other {# 块地块}}"
 
@@ -704,12 +704,12 @@ msgstr "目前棋盘上没有 {name} 的合法目标。"
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}：第 {pos}/7 格，值 {vp} 胜点"
 
-#: src/routes/Game.tsx:7654
-#: src/routes/Game.tsx:7782
+#: src/routes/Game.tsx:7659
+#: src/routes/Game.tsx:7787
 msgid "{named}, can't play: {reason}"
 msgstr "{named}，无法打出：{reason}"
 
-#: src/routes/Game.tsx:7656
+#: src/routes/Game.tsx:7661
 msgid "{named}, warning: {warn}"
 msgstr "{named}，注意：{warn}"
 
@@ -717,11 +717,11 @@ msgstr "{named}，注意：{warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr "{nextReward}。{nextCost}"
 
-#: src/routes/Game.tsx:9122
+#: src/routes/Game.tsx:9127
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, other {道路建设：还可免费放置 # 条道路或船}}"
 
-#: src/routes/Game.tsx:9128
+#: src/routes/Game.tsx:9133
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, other {道路建设：还可免费放置 # 条道路}}"
 
@@ -1881,7 +1881,7 @@ msgstr "{player} 的村庄 <0/> 重新屹立 <1>（+{vp} 胜点）</1>"
 msgid "log.rivers.poorest"
 msgstr "{players} 各持有一块最穷移民板"
 
-#: src/routes/Lobby.tsx:1926
+#: src/routes/Lobby.tsx:1916
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName} 将成为房主并接管大厅设置。你保留座位，但失去房主权限。"
 
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 任意"
 
-#: src/routes/Game.tsx:7605
+#: src/routes/Game.tsx:7610
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, other {# 张可用}}，{locked, plural, other {# 张本回合刚买。}}"
 
@@ -1924,7 +1924,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, other {# 名玩家}}"
 
-#: src/routes/Lobby.tsx:1016
+#: src/routes/Lobby.tsx:1020
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "{seatedCount} 人已入座 · {openSeats} 个空位"
 
@@ -1965,7 +1965,7 @@ msgstr "{thief} 从 {victim} 处拿走 <0>{count, plural, other {# 黄金}}</0>"
 msgid "log.progressStolen"
 msgstr "{thief} 从 {victim} 处拿走一张进步卡 <0/>"
 
-#: src/routes/MapBuilder.tsx:931
+#: src/routes/MapBuilder.tsx:929
 msgid "{tileCount} · best with {playerRange} players"
 msgstr "{tileCount} · 推荐 {playerRange} 人"
 
@@ -1982,27 +1982,27 @@ msgstr "{total} 胜点"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, other {已玩 # 局}}"
 
-#: src/routes/Game.tsx:7421
+#: src/routes/Game.tsx:7426
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}：等级 {lvl}/5"
 
-#: src/routes/Game.tsx:7420
+#: src/routes/Game.tsx:7425
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}：等级 {lvl}/5，大都会"
 
-#: src/routes/Game.tsx:7416
+#: src/routes/Game.tsx:7421
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}：5 级中的第 {lvl} 级，大都会。用起重机升级。"
 
-#: src/routes/Game.tsx:7423
+#: src/routes/Game.tsx:7428
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}：5 级中的第 {lvl} 级，大都会。升级。"
 
-#: src/routes/Game.tsx:7417
+#: src/routes/Game.tsx:7422
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}：5 级中的第 {lvl} 级。用起重机升级。"
 
-#: src/routes/Game.tsx:7424
+#: src/routes/Game.tsx:7429
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}：5 级中的第 {lvl} 级。升级。"
 
@@ -2050,23 +2050,23 @@ msgstr "{victimName} 没有 小麦"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName} 没有 木材"
 
-#: src/routes/Game.tsx:8314
+#: src/routes/Game.tsx:8319
 msgid "{vp} VP"
 msgstr "{vp} 胜点"
 
-#: src/routes/Game.tsx:9843
+#: src/routes/Game.tsx:9848
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp} 胜点 · {cards, plural, other {# 张牌}}"
 
-#: src/routes/Game.tsx:9076
+#: src/routes/Game.tsx:9081
 msgid "{who} gives up a knight of their choice"
 msgstr "{who} 自选放弃一名骑士"
 
-#: src/routes/Game.tsx:9199
+#: src/routes/Game.tsx:9204
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who} 打出了逃兵：点击你的一名骑士将其交出"
 
-#: src/routes/Game.tsx:9652
+#: src/routes/Game.tsx:9657
 msgid "{who} wins!"
 msgstr "{who} 获胜！"
 
@@ -2693,11 +2693,11 @@ msgstr "<0>你的马车从不阻挡，也从不被阻挡。</0>任意数量的�
 msgid "✓ No issues, looks balanced"
 msgstr "✓ 没有问题，看起来均衡"
 
-#: src/routes/MapBuilder.tsx:927
+#: src/routes/MapBuilder.tsx:925
 msgid "✓ Playable base map"
 msgstr "✓ 可用的基础地图"
 
-#: src/routes/MapBuilder.tsx:925
+#: src/routes/MapBuilder.tsx:923
 msgid "✓ Playable islands map"
 msgstr "✓ 可用的群岛地图"
 
@@ -2798,7 +2798,7 @@ msgstr "13 分"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15 座（7 座通用，8 座专用）"
 
-#: src/routes/Game.tsx:7077
+#: src/routes/Game.tsx:7082
 msgid "2 gold buys a resource"
 msgstr "2 黄金可买 1 张资源"
 
@@ -2923,7 +2923,7 @@ msgstr "<0>船</0>是你的第二种连接棋子。道路走陆地，船走水�
 msgid "A <0>strict majority</0> (more votes than everyone else combined) wins outright. Failing that, <1>a coalition beats the biggest single bidder</1>: any bid may name the placement it wants, and two or more bidders who name the same one pool their votes, provided that pool is <2>a majority of every vote cast</2>. At 4 / 3 / 3 the two threes agreeing take it from the four, and the camel goes straight to the spot they agreed on. At 5 / 2 / 2 the two twos are not a majority, so the five wins."
 msgstr "<0>绝对多数</0>（票数多于其他所有人之和）直接获胜。否则，<1>联合出价胜过最大的单独出价者</1>：任何出价都可以指定想要的放置位置，两名或以上指定同一位置的出价者合并票数，前提是合并后的票数<2>占全部投票的多数</2>。在 4 / 3 / 3 时，两个意见一致的 3 从 4 手中夺走放置权，骆驼直接放到他们商定的位置。在 5 / 2 / 2 时，两个 2 合起来不是多数，所以 5 获胜。"
 
-#: src/components/lobby/ExpansionShelf.tsx:37
+#: src/components/lobby/ExpansionShelf.tsx:38
 #: src/routes/HowToPlay.tsx:2588
 msgid "A 2 point card for whoever builds most on the harbours, and one more point to win."
 msgstr "一张 2 分卡，给在港口上建造最多的玩家；获胜所需分数加 1。"
@@ -2942,7 +2942,7 @@ msgstr "蛮族不能站在那里。"
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "机器人正在替你行动，先重新入座再操作。"
 
-#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:5949
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "机器人会接管你的座位，你将继续观战。若它行动过，本局不计入排名。"
 
@@ -3024,7 +3024,7 @@ msgstr "掉线不会立刻跳过你。你的计时继续走，重新连上时接
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "对局若拖得异常之久会被<0>强制结束</0>，胜利判给领先者，依次比较分数、城市数、村庄数、已打出的骑士数和最长道路。"
 
-#: src/routes/Game.tsx:10270
+#: src/routes/Game.tsx:10275
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "与你相邻的金矿地产出了。黄金可换成你选择的任意资源。"
 
@@ -3032,11 +3032,11 @@ msgstr "与你相邻的金矿地产出了。黄金可换成你选择的任意资
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "黄金地块付给相邻的建造者<0>自由选择的任意资源</0>：每座相邻村庄 1 张，每座相邻城市 2 张。位于<1>强盗之下</1>的黄金地块和其他任何地块一样，什么也不产出。"
 
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:935
 msgid "A guest is seated; public is Discord-only"
 msgstr "有访客入座，公开牌桌仅限 Discord 用户"
 
-#: src/routes/Lobby.tsx:956
+#: src/routes/Lobby.tsx:958
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "有访客入座，移除后才能公开此牌桌。"
 
@@ -3162,7 +3162,7 @@ msgid "log.raiders.landedAt"
 msgstr "一名袭掠者登陆 <0/> <1>{num} 点</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8492
+#: src/routes/Game.tsx:8497
 msgid "raiders.prompt.landingNumber"
 msgstr "一名袭掠者将在数字为 {n} 的地块登陆。有 {count} 个沿海地块显示 {n}，且袭掠者同样少，请点击它登陆的那一个。"
 
@@ -3267,7 +3267,7 @@ msgstr "在它的某个路口结束一步的船会将它翻开"
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "两端都被占住的船通常动弹不得，但有两种形状值得知道，它们是例外。<0>一个没有你任何建筑在其上的船只环</0>整体都是可移动的，环上每艘船都是。而一条从你的某座村庄出发、又绕回同一座村庄、路上没有其他建筑的航线，会让<1>接触那座村庄的两艘船</1>保持自由。只有承载着你<2>两处或更多</2>建筑的链条才是真正锁死的。"
 
-#: src/routes/Lobby.tsx:2158
+#: src/routes/Lobby.tsx:2148
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "每种支持方式对应一颗闪光：粉色为助力、蓝色为 Discord、黄色为 Ko-fi。"
 
@@ -3306,7 +3306,7 @@ msgstr "一个回合有<0>三个固定顺序的阶段</0>：产出、行动，�
 msgid "A walled city <0>destroyed by barbarians loses its wall</0>, and the +2 with it. If that happens on the same roll as a 7, you have already lost the bonus by the time you discard."
 msgstr "<0>被蛮族摧毁的带墙城市会失去城墙</0>，+2 的加成也随之消失。如果这与掷出 7 点发生在同一次掷骰上，那么轮到你弃牌时加成已经没了。"
 
-#: src/components/lobby/ExpansionShelf.tsx:41
+#: src/components/lobby/ExpansionShelf.tsx:42
 msgid "A whole game of its own: a home island, two thirds of the map face down, cargo ships, and three missions to sail for. Plays alone or with Knights."
 msgstr "一整套独立的游戏：一座本岛、三分之二背面朝上的地图、货船，以及三项要航行完成的任务。可以单独玩，也可以搭配骑士扩展。"
 
@@ -3412,7 +3412,7 @@ msgstr "已激活的骑士把自己的等级加进蛮族防御。任何骑士，
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "已激活：为蛮族防御提供 {level} 点"
 
-#: src/routes/Lobby.tsx:1160
+#: src/routes/Lobby.tsx:1164
 msgid "Add bot"
 msgstr "添加机器人"
 
@@ -3474,7 +3474,7 @@ msgstr "全部骑士：棋盘上所有已激活骑士的等级之和，是全桌
 msgid "All of it is <0>public</0>: the terms, who accepted, who declined, and what was finally traded."
 msgstr "全过程都是<0>公开的</0>：条件、谁接受了、谁拒绝了，以及最终成交的内容。"
 
-#: src/routes/Game.tsx:7038
+#: src/routes/Game.tsx:7043
 msgid "All six of your riders are on the board."
 msgstr "你的六名骑兵都已在棋盘上。"
 
@@ -3482,7 +3482,7 @@ msgstr "你的六名骑兵都已在棋盘上。"
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "三项任务同时进行，每项都有自己的<0>任务轨</0>，由一个起点格和另外七格组成，分值为 <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> 分。标记只会前进，可以叠放，超过最后一格的进度作废。在某条任务轨上<2>走得最远</2>的玩家还持有该任务的奖励板，值 <3>1 分</3>；并列时先到达的玩家保留它。"
 
-#: src/routes/Game.tsx:8015
+#: src/routes/Game.tsx:8020
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "你所有的船都已在棋盘上。选择一艘退回存量，然后选择在哪里建造替代的船。它的货物也退回存量。花费：1 张木材和 1 张羊毛。"
 
@@ -3498,7 +3498,7 @@ msgstr "搭配其他扩展"
 msgid "Already at the maximum level."
 msgstr "已是最高等级。"
 
-#: src/routes/Game.tsx:7587
+#: src/routes/Game.tsx:7592
 msgid "Already scoring, nothing to play."
 msgstr "已在计分，无需打出。"
 
@@ -3541,12 +3541,12 @@ msgid "Another player's road"
 msgstr "其他玩家的道路"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8463
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "回应"
 
-#: src/routes/Lobby.tsx:1696
+#: src/routes/Lobby.tsx:1700
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "任意岛屿"
@@ -3564,7 +3564,7 @@ msgstr "五种资源中的任意一种，只要银行还有。"
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "你下载过的任何回放，来自任何一局对局，包括别人发给你的。"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Anyone can find and join this table"
 msgstr "任何人都能找到并加入此牌桌"
 
@@ -3572,7 +3572,7 @@ msgstr "任何人都能找到并加入此牌桌"
 msgid "Appearance"
 msgstr "外观"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Apply to lobby"
 msgstr "应用到大厅"
 
@@ -3580,11 +3580,11 @@ msgstr "应用到大厅"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "引水渠：非 7 点且你无产出时，任取 1 种资源，1–4 点时抽卡"
 
-#: src/routes/Game.tsx:8907
+#: src/routes/Game.tsx:8912
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "引水渠：从银行任取 1 种资源"
 
-#: src/routes/Game.tsx:8906
+#: src/routes/Game.tsx:8911
 msgid "Aqueduct: the bank is empty"
 msgstr "引水渠：银行已空"
 
@@ -3639,7 +3639,7 @@ msgstr "按你自己该资源的兑换比例，在你的回合内次数不限。
 msgid "cosmetic.board.aurora"
 msgstr "极光棋盘"
 
-#: src/routes/Game.tsx:10143
+#: src/routes/Game.tsx:10148
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "自动"
@@ -3648,7 +3648,7 @@ msgstr "自动"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "自动出牌同样只解决<0>一个决定</0>然后停下。它绝不会连锁：替你掷完骰之后，计时会为你接下来的行动重新开始。它永远不会替你建造或交易。"
 
-#: src/routes/Lobby.tsx:1196
+#: src/routes/Lobby.tsx:1200
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "返回"
@@ -3685,7 +3685,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "均衡"
 
-#: src/routes/Lobby.tsx:1590
+#: src/routes/Lobby.tsx:1594
 msgid "Balanced number spread"
 msgstr "数字分布均衡"
 
@@ -3694,13 +3694,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "银行"
 
-#: src/routes/Game.tsx:6540
+#: src/routes/Game.tsx:6542
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "与银行交易"
 
-#: src/routes/Game.tsx:5559
-#: src/routes/Game.tsx:5864
+#: src/routes/Game.tsx:5561
+#: src/routes/Game.tsx:5866
 msgid "Bank & table status"
 msgstr "银行与牌桌状态"
 
@@ -3718,7 +3718,7 @@ msgstr "蛮族"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "击退的蛮族进攻：{0}"
 
-#: src/routes/Lobby.tsx:1744
+#: src/routes/Lobby.tsx:1748
 msgid "Barbarian distance"
 msgstr "蛮族距离"
 
@@ -3757,7 +3757,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "蛮族攻破防线：付金币保住你的城市？"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9275
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "蛮族攻破防线，点击你的一座城市放弃它（降为村庄）"
 
@@ -3781,7 +3781,7 @@ msgctxt "ranked queue, base ruleset, 4 players"
 msgid "Base (4p)"
 msgstr "基础（4 人）"
 
-#: src/routes/MapBuilder.tsx:881
+#: src/routes/MapBuilder.tsx:879
 msgid "Base game"
 msgstr "基础游戏"
 
@@ -3816,12 +3816,12 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "{a}旁"
 
-#: src/routes/Lobby.tsx:1281
+#: src/routes/Lobby.tsx:1285
 msgid "best with {range}"
 msgstr "最适合 {range}"
 
-#: src/components/lobby/ExpansionShelf.tsx:114
-#: src/components/lobby/ExpansionShelf.tsx:223
+#: src/components/lobby/ExpansionShelf.tsx:115
+#: src/components/lobby/ExpansionShelf.tsx:224
 #: src/routes/HowToPlay.tsx:5557
 msgid "Beta"
 msgstr "公测"
@@ -3832,7 +3832,7 @@ msgid "between {a} and {b}"
 msgstr "{a}与{b}之间"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8123
+#: src/routes/Game.tsx:8128
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "出价"
@@ -3887,11 +3887,11 @@ msgstr "主教"
 msgid "cosmetic.decoration.fire_black"
 msgstr "黑焰"
 
-#: src/routes/MapBuilder.tsx:937
+#: src/routes/MapBuilder.tsx:935
 msgid "Blank tiles are filled when the game starts."
 msgstr "游戏开始时会填充空白地块。"
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "闪电"
@@ -3920,7 +3920,7 @@ msgstr "浅蓝闪光"
 msgid "Blue-weak"
 msgstr "蓝色弱"
 
-#: src/routes/MapBuilder.tsx:774
+#: src/routes/MapBuilder.tsx:772
 msgctxt "map builder canvas heading"
 msgid "Board"
 msgstr "棋盘"
@@ -3935,7 +3935,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "棋盘"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1579
 msgid "Board numbers"
 msgstr "棋盘数字"
 
@@ -3977,7 +3977,7 @@ msgstr "助力者"
 msgid "terrain.border"
 msgstr "边界"
 
-#: src/routes/Lobby.tsx:1058
+#: src/routes/Lobby.tsx:1062
 msgid "Bot"
 msgstr "机器人"
 
@@ -4031,7 +4031,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "桥"
 
-#: src/routes/Game.tsx:6878
+#: src/routes/Game.tsx:6883
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "桥"
@@ -4048,7 +4048,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "桥"
 
-#: src/routes/Game.tsx:6874
+#: src/routes/Game.tsx:6879
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "桥（剩 {myBridgesLeft}/{bridgeTotal}）"
@@ -4290,33 +4290,33 @@ msgstr "可驱逐强度 {below} 及以下的敌方骑士"
 msgid "can't act this turn"
 msgstr "本回合无法行动"
 
-#: src/routes/Game.tsx:7592
-#: src/routes/Game.tsx:7770
+#: src/routes/Game.tsx:7597
+#: src/routes/Game.tsx:7775
 msgid "Can't play: {reason}"
 msgstr "无法打出：{reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5986
-#: src/routes/Game.tsx:6589
-#: src/routes/Game.tsx:6592
-#: src/routes/Game.tsx:7966
-#: src/routes/Game.tsx:8051
-#: src/routes/Game.tsx:8240
-#: src/routes/Game.tsx:8279
-#: src/routes/Game.tsx:8323
-#: src/routes/Game.tsx:8357
-#: src/routes/Game.tsx:9088
-#: src/routes/Game.tsx:9111
-#: src/routes/Game.tsx:9458
-#: src/routes/Game.tsx:9611
-#: src/routes/Game.tsx:9853
-#: src/routes/Game.tsx:10074
-#: src/routes/Game.tsx:10146
-#: src/routes/Game.tsx:10239
-#: src/routes/Game.tsx:10497
-#: src/routes/Game.tsx:10593
-#: src/routes/Lobby.tsx:1933
+#: src/routes/Game.tsx:5988
+#: src/routes/Game.tsx:6591
+#: src/routes/Game.tsx:6594
+#: src/routes/Game.tsx:7971
+#: src/routes/Game.tsx:8056
+#: src/routes/Game.tsx:8245
+#: src/routes/Game.tsx:8284
+#: src/routes/Game.tsx:8328
+#: src/routes/Game.tsx:8362
+#: src/routes/Game.tsx:9093
+#: src/routes/Game.tsx:9116
+#: src/routes/Game.tsx:9463
+#: src/routes/Game.tsx:9616
+#: src/routes/Game.tsx:9858
+#: src/routes/Game.tsx:10079
+#: src/routes/Game.tsx:10151
+#: src/routes/Game.tsx:10244
+#: src/routes/Game.tsx:10502
+#: src/routes/Game.tsx:10598
+#: src/routes/Lobby.tsx:1923
 msgid "Cancel"
 msgstr "取消"
 
@@ -4424,7 +4424,7 @@ msgstr "手牌数"
 msgid "Cargo"
 msgstr "货物"
 
-#: src/routes/Game.tsx:7157
+#: src/routes/Game.tsx:7162
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "货船"
@@ -4514,11 +4514,11 @@ msgstr "驱赶蛮族"
 msgid "Chase the barbarian {place}"
 msgstr "驱赶{place}的蛮族"
 
-#: src/routes/Game.tsx:9183
+#: src/routes/Game.tsx:9188
 msgid "Chase: tap a land hex to push the robber"
 msgstr "驱赶：点击陆地地块推动强盗"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9194
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "驱赶：点击一个海洋地块以赶走海盗"
 
@@ -4538,7 +4538,7 @@ msgstr "聊天需要<0>已关联的 Discord 账号</0>。共有两个房间：�
 msgid "Check this game against the seed we committed to"
 msgstr "用我们事先承诺的种子核对这局对局"
 
-#: src/routes/MapBuilder.tsx:919
+#: src/routes/MapBuilder.tsx:917
 msgid "Checking map…"
 msgstr "正在检查地图…"
 
@@ -4562,7 +4562,7 @@ msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "选择文件"
 
-#: src/routes/MapBuilder.tsx:463
+#: src/routes/MapBuilder.tsx:464
 msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
 msgstr "选择港口，然后点击海岸边线。移动港口可能影响地图平衡。"
 
@@ -4575,18 +4575,16 @@ msgstr "选择要从哪个地块拿走一名袭掠者。"
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "选择一艘船，再选择一个高亮的目的地。在议会的任一锚位交付鱼货和香料。"
 
-#: src/routes/Game.tsx:6413
+#: src/routes/Game.tsx:6415
 msgid "Choose cards above to ask for."
 msgstr "在上方选择要索取的牌。"
 
-#: src/routes/Game.tsx:6290
-#: src/routes/Game.tsx:6462
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:6464
 msgid "Choose cards from your hand."
 msgstr "从手牌中选择牌。"
 
-#: src/routes/Lobby.tsx:1382
-#: src/routes/Lobby.tsx:1814
-#: src/routes/Lobby.tsx:1815
+#: src/routes/Lobby.tsx:1386
 msgid "Choose map"
 msgstr "选择地图"
 
@@ -4600,7 +4598,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "选择把买到的棋子放在哪里。移民占两格；船员占一格。在移动阶段装卸船只。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8626
+#: src/routes/Game.tsx:8631
 msgid "wagons.prompt.barbarianChoose"
 msgstr "选择要移动的蛮族，然后点击一个高亮的空路段。"
 
@@ -4630,7 +4628,7 @@ msgstr "城市防御不足，但首次入侵会被忽略"
 msgid "Cities lost"
 msgstr "失去的城市"
 
-#: src/routes/Game.tsx:6827
+#: src/routes/Game.tsx:6832
 #: src/routes/HowToPlay.tsx:920
 msgctxt "a city piece"
 msgid "City"
@@ -4651,7 +4649,7 @@ msgstr "城市"
 msgid "City improvements"
 msgstr "城市升级"
 
-#: src/components/lobby/ExpansionShelf.tsx:33
+#: src/components/lobby/ExpansionShelf.tsx:34
 msgid "City improvements, knights, and barbarian invasions. No development deck, and you play to 13. Longer, heavier games."
 msgstr "城市升级、骑士与蛮族入侵。没有发展卡，打到 13 分。对局更长、更有分量。"
 
@@ -4702,7 +4700,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "清空"
 
-#: src/routes/Game.tsx:9979
+#: src/routes/Game.tsx:9984
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "清空"
@@ -4723,13 +4721,13 @@ msgstr "点击地块以涂上所选资源或数字。<0>拖动</0>地块可与�
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "点击或拖动，在地块上<0>涂刷</0>所选资源或数字。"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to discard"
 msgstr "点击弃牌"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to give in a trade"
 msgstr "点击以在交易中给出"
 
@@ -4770,8 +4768,8 @@ msgstr "关闭"
 #: src/components/SiteHeader.tsx:316
 #: src/components/StoreShelves.tsx:1018
 #: src/components/StoreShelves.tsx:1018
-#: src/routes/Lobby.tsx:2024
-#: src/routes/Lobby.tsx:2024
+#: src/routes/Lobby.tsx:2014
+#: src/routes/Lobby.tsx:2014
 msgid "Close"
 msgstr "关闭"
 
@@ -4829,7 +4827,7 @@ msgstr "金币"
 msgid "Coins"
 msgstr "金币"
 
-#: src/routes/Game.tsx:7329
+#: src/routes/Game.tsx:7334
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "金币"
@@ -4863,7 +4861,7 @@ msgstr "金币，沿河建造获得。不是资源：掷出 7 点时从不弃掉
 msgid "bot.character.B"
 msgstr "收集港口，用别人拿不到的比例交易。"
 
-#: src/routes/Lobby.tsx:2056
+#: src/routes/Lobby.tsx:2046
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "颜色"
@@ -4877,7 +4875,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "商业港口"
 
-#: src/routes/Game.tsx:10056
+#: src/routes/Game.tsx:10061
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "商业港口：选择对每位对手付出什么"
 
@@ -4941,8 +4939,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "商品、城市升级，以及击退蛮族袭击的骑士。冲向 13 分。"
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6331
-#: src/routes/Game.tsx:10140
+#: src/routes/Game.tsx:6333
+#: src/routes/Game.tsx:10145
 msgid "Confirm"
 msgstr "确认"
 
@@ -4956,7 +4954,7 @@ msgstr "确认"
 msgid "Connected accounts"
 msgstr "已关联账号"
 
-#: src/routes/Lobby.tsx:1074
+#: src/routes/Lobby.tsx:1078
 msgid "Connected to the table"
 msgstr "已连接到牌桌"
 
@@ -4968,12 +4966,12 @@ msgstr "正在连接对局…"
 msgid "Connecting to the table…"
 msgstr "正在连接牌桌…"
 
-#: src/routes/Lobby.tsx:1080
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1084
+#: src/routes/Lobby.tsx:1899
 msgid "Connecting…"
 msgstr "连接中…"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5724
 msgid "Connection lost"
 msgstr "连接已断开"
 
@@ -5021,15 +5019,16 @@ msgstr "把商队 {n} 和 {other} 连成一支，长度为 {len}。"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/routes/MapBuilder.tsx:670
+#: src/routes/Lobby.tsx:987
+#: src/routes/MapBuilder.tsx:668
 msgid "Copied!"
 msgstr "已复制！"
 
-#: src/routes/Lobby.tsx:987
+#: src/routes/Lobby.tsx:992
 msgid "Copy link"
 msgstr "复制链接"
 
-#: src/routes/MapBuilder.tsx:992
+#: src/routes/MapBuilder.tsx:990
 msgid "Copy map code"
 msgstr "复制地图代码"
 
@@ -5053,11 +5052,11 @@ msgstr "Costanio 是一款在六边形岛屿上定居与贸易的游戏。你收
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanio 永远免费。<0/>并且绝不付费变强。"
 
-#: src/routes/Lobby.tsx:796
+#: src/routes/Lobby.tsx:798
 msgid "Could not add bot"
 msgstr "无法添加机器人"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 msgid "Could not apply the map to your lobby"
 msgstr "无法将地图应用到你的大厅"
 
@@ -5090,7 +5089,7 @@ msgstr "无法打开该回放。"
 msgid "Could not refresh tables."
 msgstr "无法刷新牌桌。"
 
-#: src/routes/Lobby.tsx:803
+#: src/routes/Lobby.tsx:805
 msgid "Could not remove that seat"
 msgstr "无法移除该座位"
 
@@ -5098,10 +5097,10 @@ msgstr "无法移除该座位"
 msgid "Could not save name"
 msgstr "无法保存名称"
 
-#: src/routes/Lobby.tsx:437
-#: src/routes/Lobby.tsx:448
-#: src/routes/Lobby.tsx:692
-#: src/routes/Lobby.tsx:764
+#: src/routes/Lobby.tsx:439
+#: src/routes/Lobby.tsx:450
+#: src/routes/Lobby.tsx:694
+#: src/routes/Lobby.tsx:766
 msgid "Could not save that change"
 msgstr "无法保存该更改"
 
@@ -5109,37 +5108,37 @@ msgstr "无法保存该更改"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "反馈发送失败，请稍后再试。"
 
-#: src/routes/Lobby.tsx:818
+#: src/routes/Lobby.tsx:820
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "无法设置颜色"
 
-#: src/routes/Lobby.tsx:833
+#: src/routes/Lobby.tsx:835
 msgid "Could not set decoration"
 msgstr "无法设置装饰"
 
-#: src/routes/Lobby.tsx:826
+#: src/routes/Lobby.tsx:828
 msgid "Could not set name"
 msgstr "无法设置名称"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 #: src/routes/Play.tsx:120
 msgid "Could not start a game"
 msgstr "无法开始游戏"
 
-#: src/routes/Lobby.tsx:789
+#: src/routes/Lobby.tsx:791
 msgid "Could not start the game"
 msgstr "无法开始对局"
 
-#: src/routes/Lobby.tsx:859
+#: src/routes/Lobby.tsx:861
 msgid "Could not switch to spectator"
 msgstr "无法切换为观战者"
 
-#: src/routes/Lobby.tsx:873
+#: src/routes/Lobby.tsx:875
 msgid "Could not take a seat"
 msgstr "无法入座"
 
-#: src/routes/Lobby.tsx:811
+#: src/routes/Lobby.tsx:813
 msgid "Could not transfer host"
 msgstr "无法转让房主"
 
@@ -5147,15 +5146,16 @@ msgstr "无法转让房主"
 msgid "Couldn't cancel the ranked search. Try again."
 msgstr "无法取消排位赛匹配。请重试。"
 
-#: src/routes/MapBuilder.tsx:802
+#: src/routes/MapBuilder.tsx:800
 msgid "Couldn’t check this map."
 msgstr "无法检查此地图。"
 
-#: src/routes/MapBuilder.tsx:672
+#: src/routes/Lobby.tsx:988
+#: src/routes/MapBuilder.tsx:670
 msgid "Couldn't copy"
 msgstr "复制失败"
 
-#: src/routes/MapBuilder.tsx:581
+#: src/routes/MapBuilder.tsx:582
 msgid "Couldn't delete map"
 msgstr "删除地图失败"
 
@@ -5163,7 +5163,7 @@ msgstr "删除地图失败"
 msgid "Couldn't download the replay."
 msgstr "下载回放失败。"
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't generate"
 msgstr "无法生成"
 
@@ -5191,7 +5191,7 @@ msgstr "无法加载商店。"
 msgid "Couldn't load this game."
 msgstr "加载该对局失败。"
 
-#: src/routes/MapBuilder.tsx:560
+#: src/routes/MapBuilder.tsx:561
 msgid "Couldn't place harbours"
 msgstr "放置港口失败"
 
@@ -5200,11 +5200,11 @@ msgstr "放置港口失败"
 msgid "error.REPLAY_FOLD_FAILED"
 msgstr "无法重建那局对局。问题已记录。"
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't regenerate"
 msgstr "无法重新生成"
 
-#: src/components/Root.tsx:113
+#: src/components/Root.tsx:116
 msgid "Couldn't start the Activity"
 msgstr "无法启动 Activity"
 
@@ -5217,7 +5217,7 @@ msgstr "无法开始再来一局。"
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "无法同步身份组。请稍后重试。"
 
-#: src/routes/Game.tsx:6567
+#: src/routes/Game.tsx:6569
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "还价"
@@ -5235,7 +5235,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "起重机"
 
-#: src/routes/Game.tsx:9482
+#: src/routes/Game.tsx:9487
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "起重机：选择一条城市升级路线，以比平常少一个商品的价格升级。"
 
@@ -5288,8 +5288,7 @@ msgstr "你给出的货币"
 msgid "Currency you request"
 msgstr "你索取的货币"
 
-#: src/routes/Lobby.tsx:1386
-#: src/routes/Lobby.tsx:1821
+#: src/routes/Lobby.tsx:1390
 msgid "Custom map"
 msgstr "自定义地图"
 
@@ -5329,7 +5328,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "已拒绝：{declinedNames}"
 
-#: src/routes/Lobby.tsx:278
+#: src/routes/Lobby.tsx:279
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "减少"
@@ -5357,7 +5356,7 @@ msgctxt "victory point source"
 msgid "Defender of the Realm"
 msgstr "王国守护者"
 
-#: src/routes/MapBuilder.tsx:573
+#: src/routes/MapBuilder.tsx:574
 msgctxt "confirm deleting a saved map"
 msgid "Delete"
 msgstr "删除"
@@ -5368,11 +5367,11 @@ msgid "error.MAP_LIMIT_REACHED"
 msgstr "请先删除一张地图，再保存新的。"
 
 #. placeholder {0}: m.name
-#: src/routes/MapBuilder.tsx:1038
+#: src/routes/MapBuilder.tsx:1036
 msgid "Delete map {0}"
 msgstr "删除地图 {0}"
 
-#: src/routes/MapBuilder.tsx:571
+#: src/routes/MapBuilder.tsx:572
 msgid "Delete this map?"
 msgstr "删除这张地图？"
 
@@ -5413,11 +5412,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "逃兵"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9049
 msgid "Deserter: choose an opponent"
 msgstr "逃兵：选择一位对手"
 
-#: src/routes/Game.tsx:9226
+#: src/routes/Game.tsx:9231
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "逃兵：点击你道路上的一个路口，放置你的强度 {deserterLevel} 替补骑士"
 
@@ -5445,7 +5444,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "发展卡"
 
-#: src/routes/Game.tsx:6925
+#: src/routes/Game.tsx:6930
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "发展卡"
@@ -5454,7 +5453,7 @@ msgstr "发展卡"
 msgid "Dev cards held"
 msgstr "持有发展卡"
 
-#: src/routes/Game.tsx:6902
+#: src/routes/Game.tsx:6907
 #: src/routes/HowToPlay.tsx:930
 msgid "Development Card"
 msgstr "发展卡"
@@ -5466,7 +5465,7 @@ msgstr "发展卡"
 msgid "Development cards"
 msgstr "发展卡"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1559
 msgid "Dice"
 msgstr "骰子"
 
@@ -5492,20 +5491,20 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr "外交官"
 
-#: src/routes/Game.tsx:9151
+#: src/routes/Game.tsx:9156
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "外交官：点击高亮位置，把你的道路移到那里"
 
-#: src/routes/Game.tsx:9096
+#: src/routes/Game.tsx:9101
 msgid "Diplomat: your open road"
 msgstr "外交官：你的开放道路"
 
-#: src/routes/MapBuilder.tsx:268
-#: src/routes/MapBuilder.tsx:747
+#: src/routes/MapBuilder.tsx:269
+#: src/routes/MapBuilder.tsx:745
 msgid "Discard"
 msgstr "丢弃"
 
-#: src/routes/Game.tsx:9374
+#: src/routes/Game.tsx:9379
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "弃牌"
@@ -5525,7 +5524,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "弃 {discardNeed} 张"
 
-#: src/routes/Game.tsx:6278
+#: src/routes/Game.tsx:6280
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "弃 {discardNeed} 张（{discardSum}/{discardNeed}）"
 
@@ -5535,11 +5534,11 @@ msgstr "弃 {discardNeed} 张（{discardSum}/{discardNeed}）"
 msgid "Discard down to your hand limit first."
 msgstr "请先弃牌至手牌上限。"
 
-#: src/routes/MapBuilder.tsx:266
+#: src/routes/MapBuilder.tsx:267
 msgid "Discard draft?"
 msgstr "丢弃草稿？"
 
-#: src/routes/Lobby.tsx:1504
+#: src/routes/Lobby.tsx:1508
 msgid "Discard limit"
 msgstr "弃牌上限"
 
@@ -5616,11 +5615,11 @@ msgstr "以 JSON 下载本局所有操作"
 msgid "Download replay"
 msgstr "下载录像"
 
-#: src/routes/MapBuilder.tsx:745
+#: src/routes/MapBuilder.tsx:743
 msgid "Draft restored"
 msgstr "已恢复草稿"
 
-#: src/routes/MapBuilder.tsx:740
+#: src/routes/MapBuilder.tsx:738
 msgid "Draft storage unavailable. Save before leaving."
 msgstr "无法存储草稿。请在离开前保存地图。"
 
@@ -5649,7 +5648,7 @@ msgid "fish.spend.progressCard"
 msgstr "抽一张进步卡"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8334
+#: src/routes/Game.tsx:8339
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "抽一张进步卡：选择牌堆"
@@ -5686,7 +5685,7 @@ msgstr "把马车驶到这里"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "驶向一个高亮路口。交付一份货物可得 1 胜利点。"
 
-#: src/routes/Game.tsx:7241
+#: src/routes/Game.tsx:7246
 msgid "Drive, upgrade, buy, sell"
 msgstr "驾驶、升级、买入、卖出"
 
@@ -5699,7 +5698,7 @@ msgstr "驱赶所需点数"
 msgid "Driving a barbarian off"
 msgstr "驱赶蛮族"
 
-#: src/routes/Lobby.tsx:893
+#: src/routes/Lobby.tsx:895
 msgid "Drop your seat and watch"
 msgstr "离座观战"
 
@@ -5760,7 +5759,7 @@ msgstr "你的每座大都会都坐落在<0>不同的城市</0>上，而且<1>�
 msgid "raiders.riders.rule"
 msgstr "你的每名骑兵可以移动一次，最多三条路段。一张小麦可让一名骑兵最多移动五条路段。骑兵不能停在已有骑兵的路段上。"
 
-#: src/routes/Game.tsx:10087
+#: src/routes/Game.tsx:10092
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "每份提议都要花掉你一张资源，所以手牌为 {budget} 张时，这 {all} 份提议中你最多只能发出 {budget} 份。"
 
@@ -5808,21 +5807,21 @@ msgstr "通过游戏获得。与其他玩家同桌完成一局。"
 msgid "Earned currency, spendable in the store."
 msgstr "游戏中赚取的货币，可在商店消费。"
 
-#: src/routes/MapBuilder.tsx:450
+#: src/routes/MapBuilder.tsx:451
 msgctxt "confirm entering the map builder's harbors tab"
 msgid "Edit harbours"
 msgstr "编辑港口"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit harbours by hand?"
 msgstr "手动编辑港口？"
 
-#: src/routes/MapBuilder.tsx:449
+#: src/routes/MapBuilder.tsx:450
 msgctxt "confirm entering the map builder's tiles tab"
 msgid "Edit tiles"
 msgstr "编辑地块"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit tiles by hand?"
 msgstr "手动编辑地块？"
 
@@ -5844,7 +5843,7 @@ msgstr "手牌为空"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "空载。驶到任意广场装载货物。"
 
-#: src/routes/Game.tsx:5663
+#: src/routes/Game.tsx:5665
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "开启硬件加速，或换个浏览器打开游戏，通常就能解决。"
 
@@ -5855,11 +5854,11 @@ msgid "End"
 msgstr "结束"
 
 #: src/routes/Game.tsx:3674
-#: src/routes/Game.tsx:6062
+#: src/routes/Game.tsx:6064
 msgid "End the game"
 msgstr "结束对局"
 
-#: src/routes/Game.tsx:6041
+#: src/routes/Game.tsx:6043
 msgid "End the game?"
 msgstr "结束对局？"
 
@@ -5922,8 +5921,8 @@ msgid "event die: unrolled"
 msgstr "事件骰：未掷"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5593
-#: src/routes/Game.tsx:5885
+#: src/routes/Game.tsx:5595
+#: src/routes/Game.tsx:5887
 msgid "Event log"
 msgstr "事件日志"
 
@@ -5979,7 +5978,7 @@ msgstr "胜利点不低于你的每位对手弃掉一半手牌。"
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "其余所有组合都可以搭配，包括群岛与骑士扩展。"
 
-#: src/routes/Game.tsx:5978
+#: src/routes/Game.tsx:5980
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "需所有其他玩家接受。任一人拒绝即取消，本回合结束也会取消。每回合只能发起一次。"
 
@@ -5991,7 +5990,7 @@ msgstr "需所有其他玩家接受。无人应答时报价将过期。"
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "其他每位玩家都可以接受、拒绝，或用自己的条件<0>还价</0>。回应<1>不是最终的</1>：只要报价还在，你就可以更改它、用不同的条件替换还价，或者完全收回，次数不限。只有重复送出同样的回应才会被拒绝。"
 
-#: src/routes/Game.tsx:6044
+#: src/routes/Game.tsx:6046
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "其他座位都由机器人接管，因此本桌无需他们同意即可结束。只有当你在公开胜点上领先时才算获胜，否则为平局。"
 
@@ -6081,7 +6080,7 @@ msgstr "下面每一项都是用公开的种子推算出来的，而且每一项
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "一切都发生在<0>主大陆</0>上。城堡位于其中心，袭掠者只在主大陆的沿海地块登陆，骑兵从不渡水，也从不站在外围岛屿上，疾行骑兵也不例外。如果发牌后主大陆的海岸不够，棋盘会扩大，直到至少有 8 块带数字的沿海地块。"
 
-#: src/routes/Game.tsx:9706
+#: src/routes/Game.tsx:9711
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "退出"
@@ -6096,7 +6095,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "扩展单击选择"
 
-#: src/routes/Lobby.tsx:1791
+#: src/routes/Lobby.tsx:1795
 msgid "Expansion options"
 msgstr "扩展选项"
 
@@ -6105,11 +6104,11 @@ msgctxt "clock table row"
 msgid "Expansion target picks"
 msgstr "扩展目标选择"
 
-#: src/components/lobby/ExpansionShelf.tsx:47
+#: src/components/lobby/ExpansionShelf.tsx:48
 msgid "Expansions"
 msgstr "扩展"
 
-#: src/routes/MapBuilder.tsx:877
+#: src/routes/MapBuilder.tsx:875
 msgctxt "map builder panel heading"
 msgid "Expansions"
 msgstr "扩展"
@@ -6215,12 +6214,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "公平"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1589
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "均衡"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1569
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "均衡"
@@ -6331,7 +6330,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "渔获"
 
-#: src/routes/Game.tsx:7277
+#: src/routes/Game.tsx:7282
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "渔获"
@@ -6390,7 +6389,7 @@ msgctxt "board piece"
 msgid "Fishing ground"
 msgstr "渔场"
 
-#: src/components/lobby/ExpansionShelf.tsx:35
+#: src/components/lobby/ExpansionShelf.tsx:36
 msgid "Fishing grounds on the coast and a lake where the desert was, paying fish you spend on a ladder of favours. The robber starts off the board, and whoever lands the old boot needs one more point to win."
 msgstr "海岸上的渔场，以及沙漠变成的湖泊，产出渔获，可按档位兑换各种好处。强盗一开始不在棋盘上，捞到破靴的人需要多 1 分才能获胜。"
 
@@ -6398,7 +6397,7 @@ msgstr "海岸上的渔场，以及沙漠变成的湖泊，产出渔获，可按
 msgid "Fishing now ends the move of the ship you are sailing."
 msgstr "捕鱼现在会结束你正在航行的船的移动。"
 
-#: src/routes/MapBuilder.tsx:923
+#: src/routes/MapBuilder.tsx:921
 msgid "Fix the errors below to play"
 msgstr "修正下列错误后才能开始"
 
@@ -6406,7 +6405,7 @@ msgstr "修正下列错误后才能开始"
 msgid "Fleet"
 msgstr "舰队"
 
-#: src/routes/Game.tsx:7205
+#: src/routes/Game.tsx:7210
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "舰队"
@@ -6445,8 +6444,8 @@ msgstr "发现了问题，或者有什么想法？告诉我们发生了什么，
 
 #: src/routes/Game.tsx:1379
 #: src/routes/Game.tsx:1486
-#: src/routes/Game.tsx:7478
-#: src/routes/Game.tsx:7509
+#: src/routes/Game.tsx:7483
+#: src/routes/Game.tsx:7514
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "免费"
@@ -6456,11 +6455,11 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "免费以及用 Pips 购买"
 
-#: src/routes/Lobby.tsx:2098
+#: src/routes/Lobby.tsx:2088
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "免费颜色，以及你的支持者颜色。暗淡色块表示未解锁，或与其他玩家的颜色过于接近。"
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1612
 msgid "Friendly robber"
 msgstr "友善强盗"
 
@@ -6512,7 +6511,7 @@ msgstr "游戏结束"
 msgid "log.gameOver"
 msgstr "游戏结束！"
 
-#: src/routes/Lobby.tsx:1356
+#: src/routes/Lobby.tsx:1360
 msgid "Game settings"
 msgstr "游戏设置"
 
@@ -6542,11 +6541,11 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "生成"
 
-#: src/routes/MapBuilder.tsx:480
+#: src/routes/MapBuilder.tsx:481
 msgid "Generate a new board for preview?"
 msgstr "生成新棋盘用于预览？"
 
-#: src/routes/MapBuilder.tsx:482
+#: src/routes/MapBuilder.tsx:483
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
 msgstr "生成棋盘"
@@ -6555,7 +6554,7 @@ msgstr "生成棋盘"
 msgid "Give"
 msgstr "交出"
 
-#: src/routes/Game.tsx:10436
+#: src/routes/Game.tsx:10441
 msgid "Give {total}/{target}"
 msgstr "交出 {total}/{target}"
 
@@ -6569,7 +6568,7 @@ msgstr "交出 2 个 布匹"
 msgid "card.giveTwo.coin"
 msgstr "交出 2 个 金币"
 
-#: src/routes/Game.tsx:10173
+#: src/routes/Game.tsx:10178
 msgid "Give 2 of one commodity"
 msgstr "交出 2 张同种商品"
 
@@ -6701,7 +6700,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "黄金"
 
-#: src/routes/Game.tsx:7064
+#: src/routes/Game.tsx:7069
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "黄金"
@@ -6775,7 +6774,7 @@ msgstr "黄金、牌堆与目标分数"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "黄金：不是资源，从不弃掉，也从不被偷取。2 黄金可向银行购买 1 张资源。"
 
-#: src/routes/Game.tsx:10262
+#: src/routes/Game.tsx:10267
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "黄金：选择 {count, plural, other {# 个资源}}"
 
@@ -6914,7 +6913,7 @@ msgstr "争夺港务长的港口分：此处村庄得 1 分，城市得 2 分"
 msgid "Harbour settlement"
 msgstr "港口村庄"
 
-#: src/routes/Game.tsx:7127
+#: src/routes/Game.tsx:7132
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "港口村庄"
@@ -6938,7 +6937,7 @@ msgstr "港口"
 msgid "Haul cargo between three trade hexes for points. No robber, no longest road."
 msgstr "在三个贸易地块之间运送货物得分。没有强盗，没有最长道路。"
 
-#: src/components/lobby/ExpansionShelf.tsx:40
+#: src/components/lobby/ExpansionShelf.tsx:41
 msgid "Haul cargo between three trade hexes. No robber, no longest road."
 msgstr "在三个贸易地块之间运送货物。没有强盗，没有最长道路。"
 
@@ -6951,7 +6950,7 @@ msgstr "地块数"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "隐藏的东西（强盗偷到哪张牌、你抽到哪张牌）由<0>第二个独立的种子</0>决定。这是刻意为之：这样第一个种子可以公开供人核对，而不会同时泄露任何人的手牌。"
 
-#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:971
 msgid "Hide code"
 msgstr "隐藏代码"
 
@@ -6993,7 +6992,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "首页"
 
-#: src/routes/Lobby.tsx:1049
+#: src/routes/Lobby.tsx:1053
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "房主"
@@ -7020,7 +7019,7 @@ msgstr "在掷出 7 点让你弃牌之前你能持有多少张牌。5 到 15。"
 msgid "How many cards you hold, and how many development cards"
 msgstr "你持有多少张牌，以及多少张发展卡"
 
-#: src/routes/Lobby.tsx:1745
+#: src/routes/Lobby.tsx:1749
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "蛮族舰队抵达岛屿所需的事件骰船面次数。越短，入侵来得越早、越频繁。"
 
@@ -7093,7 +7092,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "如果<0>一整圈轮转</0>过去你仍未回来，机器人会接管你的座位继续玩。<1>你随时可以拿回来</1>，只要回来即可。"
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9662
+#: src/routes/Game.tsx:9667
 msgid "in {0} rolls"
 msgstr "在 {0} 次掷骰中"
 
@@ -7143,7 +7142,7 @@ msgstr "按回合顺序，每位玩家在本岛任意沿海路口放置一座<0>
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "未激活：不提供防御力，也无法行动（花 1 小麦激活）"
 
-#: src/routes/Lobby.tsx:290
+#: src/routes/Lobby.tsx:291
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "增加"
@@ -7163,7 +7162,7 @@ msgid "Intrigue"
 msgstr "阴谋"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8482
+#: src/routes/Game.tsx:8487
 msgid "raiders.prompt.intrigue"
 msgstr "阴谋：点击一个地块，从中取走 1 名袭掠者并加入你的俘虏。"
 
@@ -7172,11 +7171,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "发明家"
 
-#: src/routes/Game.tsx:9214
+#: src/routes/Game.tsx:9219
 msgid "Inventor: tap the first number token to swap"
 msgstr "发明家：点击要交换的第一个数字标记"
 
-#: src/routes/Game.tsx:9216
+#: src/routes/Game.tsx:9221
 msgid "Inventor: tap the second number token to swap"
 msgstr "发明家：点击要交换的第二个数字标记"
 
@@ -7185,7 +7184,7 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "邀请"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Invite only"
 msgstr "仅限邀请"
 
@@ -7209,7 +7208,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "岛屿奖励"
 
-#: src/routes/Lobby.tsx:1666
+#: src/routes/Lobby.tsx:1670
 msgid "Island bonus VP"
 msgstr "岛屿奖励胜点"
 
@@ -7251,7 +7250,7 @@ msgstr "群岛地图需要开放水域。请绘制一些海洋地块。"
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "群岛需要带有开阔海域的地图。请选择群岛地图，或关闭群岛。"
 
-#: src/routes/Lobby.tsx:1224
+#: src/routes/Lobby.tsx:1228
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "群岛需要开放海域。请选择下列地图之一来开启群岛，或返回以关闭群岛。"
 
@@ -7305,7 +7304,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "它是<0>永久且公开的</0>。没有什么能收回它，对手也能看到。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8127
+#: src/routes/Game.tsx:8132
 msgid "camel.prompt.bid"
 msgstr "轮到你为下一头骆驼出价了。"
 
@@ -7315,7 +7314,7 @@ msgid "fish.hint.removeRobber"
 msgstr "它完全离场，不偷取任何东西，直到有人下次掷出 7 点或打出骑士卡时才回来。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8297
+#: src/routes/Game.tsx:8302
 msgid "fish.boot.rule"
 msgstr "它只能给至少和你做得一样好的玩家。持有它的人需要多一分才能获胜。"
 
@@ -7327,7 +7326,7 @@ msgstr "它在<0>分数变化的那一刻</0>就会转移，而不是在回合�
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "它用来支付道路过路费，<0>2 黄金可向银行购买任意 1 张资源</0>，每回合最多两次。与其他玩家交易时，它可以出现在交易的任意一方。"
 
-#: src/routes/Game.tsx:9654
+#: src/routes/Game.tsx:9659
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "平局"
@@ -7388,12 +7387,12 @@ msgstr "刚刚同步过，请稍后再试。"
 msgid "Just synced. Try again in a moment."
 msgstr "刚刚同步过，请稍后再试。"
 
-#: src/routes/Game.tsx:6020
-#: src/routes/Game.tsx:6052
+#: src/routes/Game.tsx:6022
+#: src/routes/Game.tsx:6054
 msgid "Keep playing"
 msgstr "继续游戏"
 
-#: src/routes/MapBuilder.tsx:454
+#: src/routes/MapBuilder.tsx:455
 msgctxt "decline hand editing a built map"
 msgid "Keep shaping"
 msgstr "继续塑形"
@@ -7404,7 +7403,7 @@ msgstr "继续塑形"
 msgid "cosmetic.robber.keg"
 msgstr "酒桶"
 
-#: src/routes/Game.tsx:6947
+#: src/routes/Game.tsx:6952
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "骑士"
@@ -7425,7 +7424,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "骑士"
 
-#: src/routes/Game.tsx:9261
+#: src/routes/Game.tsx:9266
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "骑士被驱逐。点击你路线上的空路口安置它"
 
@@ -7645,7 +7644,7 @@ msgstr "排行榜 | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "排行榜每 24 小时更新 · <0>找一桌 →</0>"
 
-#: src/routes/Lobby.tsx:885
+#: src/routes/Lobby.tsx:887
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "离开"
@@ -7655,11 +7654,11 @@ msgid "Leave & continue"
 msgstr "离开并继续"
 
 #: src/routes/Game.tsx:3681
-#: src/routes/Game.tsx:5963
+#: src/routes/Game.tsx:5965
 msgid "Leave & Spectate"
 msgstr "离开并观战"
 
-#: src/routes/Game.tsx:5944
+#: src/routes/Game.tsx:5946
 msgid "Leave & Spectate?"
 msgstr "离开并观战？"
 
@@ -7769,12 +7768,12 @@ msgstr "关联 Discord 账号才能举报消息。"
 msgid "Linking failed. Please try again."
 msgstr "关联失败，请重试。"
 
-#: src/routes/MapBuilder.tsx:1008
+#: src/routes/MapBuilder.tsx:1006
 msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "载入"
 
-#: src/routes/Lobby.tsx:1341
+#: src/routes/Lobby.tsx:1345
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "载入"
@@ -7788,15 +7787,15 @@ msgstr "装载{0}"
 msgid "Load more"
 msgstr "加载更多"
 
-#: src/routes/MapBuilder.tsx:683
+#: src/routes/MapBuilder.tsx:681
 msgid "Loaded map from code."
 msgstr "已从代码载入地图。"
 
-#: src/routes/MapBuilder.tsx:359
+#: src/routes/MapBuilder.tsx:360
 msgid "Loaded the lobby's current map. Tweak it, then apply it back."
 msgstr "已载入大厅当前地图。调整后可应用回去。"
 
-#: src/routes/MapBuilder.tsx:360
+#: src/routes/MapBuilder.tsx:361
 msgid "Loaded the lobby's current map. Tweak it, then save or play."
 msgstr "已载入大厅当前地图。调整后可保存或开始游戏。"
 
@@ -7865,7 +7864,7 @@ msgstr "大厅 | Costanio"
 #: src/components/SiteHeader.tsx:453
 #: src/components/StoreShelves.tsx:825
 #: src/routes/Login.tsx:32
-#: src/routes/MapBuilder.tsx:702
+#: src/routes/MapBuilder.tsx:700
 #: src/routes/Play.tsx:341
 #: src/routes/Profile.tsx:267
 msgid "Log in"
@@ -7883,11 +7882,11 @@ msgstr "登录后可玩排位"
 msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
 msgstr "登录后即可浏览座位颜色、棋子套装、强盗和昵称装饰。"
 
-#: src/routes/MapBuilder.tsx:695
+#: src/routes/MapBuilder.tsx:693
 msgid "Log in to build maps"
 msgstr "登录后可制作地图"
 
-#: src/routes/MapBuilder.tsx:848
+#: src/routes/MapBuilder.tsx:846
 #: src/routes/Play.tsx:181
 #: src/routes/Play.tsx:192
 msgid "Log in to create a table"
@@ -7977,11 +7976,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "最长贸易路线长度"
 
-#: src/routes/Game.tsx:9847
+#: src/routes/Game.tsx:9852
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "查看 {who} 的手牌并拿 2 张"
 
-#: src/routes/Game.tsx:9592
+#: src/routes/Game.tsx:9597
 msgid "Look at {who}'s progress cards"
 msgstr "查看 {who} 的进步卡"
 
@@ -8018,35 +8017,35 @@ msgstr "被强盗夺走"
 msgid "Luck vs table"
 msgstr "运气对比全桌"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1693
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "主岛"
 
-#: src/routes/Lobby.tsx:1680
+#: src/routes/Lobby.tsx:1684
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "主岛：所有起始村庄都放在主岛上，小岛是留给船去争取的。由大小相近的岛屿组成的地图没有主岛，因此在那里任何岛屿都可以。任意岛屿：想从哪里开始都行。"
 
-#: src/routes/Game.tsx:10126
+#: src/routes/Game.tsx:10131
 msgid "Make {who} no offer"
 msgstr "不向{who}提议"
 
-#: src/routes/Lobby.tsx:1117
-#: src/routes/Lobby.tsx:1118
-#: src/routes/Lobby.tsx:1945
+#: src/routes/Lobby.tsx:1121
+#: src/routes/Lobby.tsx:1122
+#: src/routes/Lobby.tsx:1935
 msgid "Make host"
 msgstr "转让房主"
 
-#: src/routes/Lobby.tsx:1923
+#: src/routes/Lobby.tsx:1913
 msgid "Make host?"
 msgstr "转让房主？"
 
-#: src/routes/Lobby.tsx:1379
+#: src/routes/Lobby.tsx:1383
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "地图"
 
-#: src/routes/MapBuilder.tsx:737
+#: src/routes/MapBuilder.tsx:735
 msgctxt "page title of the map editor"
 msgid "Map builder"
 msgstr "地图编辑器"
@@ -8056,7 +8055,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "地图编辑器"
 
-#: src/routes/Lobby.tsx:1216
+#: src/routes/Lobby.tsx:1220
 msgid "Map builder →"
 msgstr "地图编辑器 →"
 
@@ -8068,8 +8067,8 @@ msgstr "地图编辑器 | Costanio"
 msgid "Map editor"
 msgstr "地图编辑器"
 
-#: src/routes/MapBuilder.tsx:951
-#: src/routes/MapBuilder.tsx:952
+#: src/routes/MapBuilder.tsx:949
+#: src/routes/MapBuilder.tsx:950
 msgid "Map name"
 msgstr "地图名称"
 
@@ -8079,7 +8078,7 @@ msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "海岸地图"
 
-#: src/routes/MapBuilder.tsx:921
+#: src/routes/MapBuilder.tsx:919
 msgid "Map unchecked"
 msgstr "地图尚未检查"
 
@@ -8107,11 +8106,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "大商人"
 
-#: src/routes/Game.tsx:9816
+#: src/routes/Game.tsx:9821
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "大商人：选择要查看谁的手牌"
 
-#: src/routes/Game.tsx:9888
+#: src/routes/Game.tsx:9893
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "大商人：从 {victimName} 处拿 {need, plural, other {# 张牌}}"
 
@@ -8127,12 +8126,12 @@ msgstr "吻合"
 msgid "max 3 cities"
 msgstr "最多 3 座城市"
 
-#: src/routes/Game.tsx:7498
+#: src/routes/Game.tsx:7503
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "已满级"
 
-#: src/routes/Lobby.tsx:223
+#: src/routes/Lobby.tsx:224
 msgid "Max players"
 msgstr "最大人数"
 
@@ -8154,11 +8153,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "中型"
 
-#: src/routes/Lobby.tsx:1646
+#: src/routes/Lobby.tsx:1650
 msgid "Memory mode"
 msgstr "记忆模式"
 
-#: src/routes/Lobby.tsx:1633
+#: src/routes/Lobby.tsx:1637
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "记忆模式会隐藏银行供应。关掉记忆模式才能更改这一项。"
 
@@ -8187,7 +8186,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "商船队"
 
-#: src/routes/Game.tsx:6511
+#: src/routes/Game.tsx:6513
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "商人公会 → 交 2 张同种商品，任取 1 张"
 
@@ -8195,7 +8194,7 @@ msgstr "商人公会 → 交 2 张同种商品，任取 1 张"
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "商人公会：交出 2 张同种商品，换取任意 1 张其他商品或资源，并在 1–4 时抽卡"
 
-#: src/routes/Game.tsx:10169
+#: src/routes/Game.tsx:10174
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "商人公会：交 2 张同种商品，任取 1 张"
 
@@ -8215,7 +8214,7 @@ msgstr "合并失败，请重试。"
 msgid "Merging…"
 msgstr "正在合并…"
 
-#: src/routes/Game.tsx:7494
+#: src/routes/Game.tsx:7499
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "大都会"
@@ -8279,7 +8278,7 @@ msgstr "垄断"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "垄断、丰收和道路建设的完整内容，包括谁失去了什么"
 
-#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:7951
 msgid "Monopoly: take all of one resource"
 msgstr "垄断：拿走一种资源的全部"
 
@@ -8307,12 +8306,12 @@ msgid "Move"
 msgstr "移动"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8723
+#: src/routes/Game.tsx:8728
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "移动"
 
-#: src/routes/Game.tsx:9166
+#: src/routes/Game.tsx:9171
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "移动骑士：点击高亮位置把它移过去"
 
@@ -8326,7 +8325,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "移船"
 
-#: src/routes/Game.tsx:9160
+#: src/routes/Game.tsx:9165
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "移船：点击高亮的海上边让船驶过去"
 
@@ -8336,7 +8335,7 @@ msgid "Move the barbarian here"
 msgstr "把蛮族移到这里"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8646
+#: src/routes/Game.tsx:8651
 msgid "wagons.prompt.barbarian"
 msgstr "把蛮族移到一个高亮的空路段。"
 
@@ -8419,7 +8418,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "移动你的骑兵"
 
-#: src/routes/Game.tsx:7106
+#: src/routes/Game.tsx:7111
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "移动骑兵：3 个路段，花 1 张小麦则为 5 个"
 
@@ -8427,16 +8426,16 @@ msgstr "移动骑兵：3 个路段，花 1 张小麦则为 5 个"
 msgid "Move your ships"
 msgstr "移动你的船"
 
-#: src/routes/Game.tsx:5805
+#: src/routes/Game.tsx:5807
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "移动："
 
-#: src/routes/Game.tsx:7103
+#: src/routes/Game.tsx:7108
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "移动：3 个路段，花 1 张小麦则为 5 个"
 
-#: src/routes/Lobby.tsx:741
+#: src/routes/Lobby.tsx:743
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "已换到 {mapName} 地图：{fromName} 最多只能容纳 {fromSeats} 人。"
 
@@ -8493,13 +8492,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "征召"
 
-#: src/routes/Game.tsx:7016
+#: src/routes/Game.tsx:7021
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "征召"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8679
+#: src/routes/Game.tsx:8684
 msgid "raiders.prompt.muster"
 msgstr "征召：把你的 1 名骑兵放到城堡处一个空闲的路段上。"
 
@@ -8512,7 +8511,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "不适用"
 
-#: src/routes/Lobby.tsx:2031
+#: src/routes/Lobby.tsx:2021
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "名称"
@@ -8529,7 +8528,7 @@ msgstr "指定一种资源，其他玩家须交出全部。"
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "指定一种资源，从每名对手处最多各拿 2 张。"
 
-#: src/routes/Lobby.tsx:2105
+#: src/routes/Lobby.tsx:2095
 msgid "Name decoration"
 msgstr "名称装饰"
 
@@ -8557,7 +8556,7 @@ msgstr "还需 <0/>"
 msgid "Neither the pirate nor the robber is in play. The island bonus and the rest of Islands scoring are unchanged, and the target stays <0>12</0>."
 msgstr "海盗和强盗都不在场。岛屿奖励和群岛的其余计分都不变，目标仍为<0>12</0>。"
 
-#: src/components/lobby/ExpansionShelf.tsx:36
+#: src/components/lobby/ExpansionShelf.tsx:37
 msgid "Neutral caravans grow out of an oasis, and the table bids for where each camel goes. Buildings between two camels score."
 msgstr "中立商队从绿洲中延伸而出，全桌通过出价决定每头骆驼放在哪里。位于两头骆驼之间的建筑可以得分。"
 
@@ -8599,7 +8598,7 @@ msgstr "没有可筑墙的城市。城墙要建在你已经拥有的城市上，
 msgid "No coast"
 msgstr "无海岸"
 
-#: src/routes/Game.tsx:7348
+#: src/routes/Game.tsx:7353
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "还没有金币。沿河建造，或卖给供应区。"
 
@@ -8627,7 +8626,7 @@ msgstr "还没有已探索的鱼群可以放置鱼货。"
 msgid "No finished games yet. Play one and it will be here."
 msgstr "还没有已结束的对局。玩一局，它就会出现在这里。"
 
-#: src/routes/Game.tsx:7311
+#: src/routes/Game.tsx:7316
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "还没有渔获。它们来自湖泊和渔场。"
 
@@ -8635,7 +8634,7 @@ msgstr "还没有渔获。它们来自湖泊和渔场。"
 msgid "No games played yet. Jump into a table!"
 msgstr "还没有对局记录，快去开一局吧！"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7088
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "还没有黄金。黄金来自战斗、叛变以及出售资源。"
 
@@ -8652,21 +8651,21 @@ msgid "No new road or settlement may touch it"
 msgstr "不得有新的道路或村庄与之相邻"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9047
+#: src/routes/Game.tsx:9052
 msgid "No opponent has a knight to give up."
 msgstr "没有对手有骑士可交出。"
 
-#: src/routes/Game.tsx:10065
+#: src/routes/Game.tsx:10070
 msgid "No opponent holds a commodity to take."
 msgstr "没有对手持有可拿的商品。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8264
 msgid "fish.steal.none"
 msgstr "没有对手持有可以偷的牌。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8409
+#: src/routes/Game.tsx:8414
 msgid "raiders.steal.none"
 msgstr "没有对手持有可以偷的牌。"
 
@@ -8679,7 +8678,7 @@ msgstr "没有对手持有商品。"
 msgid "No opponent is holding a progress card to take."
 msgstr "没有对手持有可拿的进步卡。"
 
-#: src/routes/Game.tsx:9576
+#: src/routes/Game.tsx:9581
 msgid "No opponent is holding a progress card."
 msgstr "没有对手持有进步卡。"
 
@@ -8753,7 +8752,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "没有符合筛选的牌桌。开一桌吧！"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8660
+#: src/routes/Game.tsx:8665
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "不用了"
@@ -8793,7 +8792,7 @@ msgid "camel.place.what.nobody"
 msgstr "没有人出价，因为是你结束了回合，这头骆驼由你来放置。选择它加入哪支商队：任意两头骆驼之间的路口，都会给在那里建造的玩家带来 1 分。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8142
+#: src/routes/Game.tsx:8147
 msgid "camel.prompt.place.nobody"
 msgstr "无人出价，骆驼由结束了回合的你放置。"
 
@@ -8807,7 +8806,7 @@ msgstr "无人出价，骆驼归结束了回合的 {player}"
 msgid "log.rivers.wealthiestNobody"
 msgstr "无人持有最富移民：金币数量并列领先"
 
-#: src/routes/Game.tsx:9828
+#: src/routes/Game.tsx:9833
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "没有人的公开胜利点高于你，因此没有可查看的对象。"
 
@@ -8817,7 +8816,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "在公开胜利点上没有人领先于你。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8304
+#: src/routes/Game.tsx:8309
 msgid "fish.boot.none"
 msgstr "没有人和你做得一样好。它留在原处。"
 
@@ -8838,7 +8837,7 @@ msgstr "无人产出"
 msgid "Nobody rolled a die in this game."
 msgstr "这局对局中没有人掷过骰子。"
 
-#: src/routes/Lobby.tsx:1647
+#: src/routes/Lobby.tsx:1651
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "没有人替你数：没有银行供应，玩家卡片上没有得分和手牌数，事件日志也会随着进行而淡去。留下来的，正是棋盘无法告诉你的东西。"
 
@@ -8853,7 +8852,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "无"
 
-#: src/routes/Lobby.tsx:2115
+#: src/routes/Lobby.tsx:2105
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "无"
@@ -8884,12 +8883,12 @@ msgstr "你的骑兵本回合都已无法再移动。购买一张卡，让另一
 msgid "error.NO_CHASE"
 msgstr "你没有船可以驱赶海盗。本回合已移动过的船不能战斗。"
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:110
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "普通"
 
-#: src/components/SiteFooter.tsx:60
+#: src/components/SiteFooter.tsx:59
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "与 Catan GmbH / Catan Studio / Asmodee 无关联，也未获其认可。"
@@ -8913,7 +8912,7 @@ msgstr "不可用 Pips 购买"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "此玩家未持有：谁拿到它就值 +2。"
 
-#: src/routes/Game.tsx:6578
+#: src/routes/Game.tsx:6580
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8990,7 +8989,7 @@ msgstr "数字"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "数字标记来自标准的 18 枚标记袋：1 个 2、1 个 12，3–6 和 8–11 各 2 个，没有 7。19 格的棋盘正好就是这一袋。更大的棋盘保持相同<0>比例</0>，而不是重复整袋，所以无论岛屿变得多大，<1>2 和 12 的出现频率始终只有其他数字的一半</1>。拆分之后剩下的标记，会分给离应得份额最远的那些数字。"
 
-#: src/routes/Lobby.tsx:1598
+#: src/routes/Lobby.tsx:1602
 msgid "Numbers may clump; some spots get hot"
 msgstr "数字可能扎堆，有些位置会很热门"
 
@@ -9016,22 +9015,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "关"
 
-#: src/routes/Lobby.tsx:1715
+#: src/routes/Lobby.tsx:1719
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "关闭：掷出 7 点时总是移动陆上的强盗，海上没有海盗。"
 
-#: src/routes/Game.tsx:6571
+#: src/routes/Game.tsx:6573
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "报价"
 
 #: src/routes/Game.tsx:3667
-#: src/routes/Game.tsx:5997
+#: src/routes/Game.tsx:5999
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "提议平局"
 
-#: src/routes/Game.tsx:5975
+#: src/routes/Game.tsx:5977
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "提议平局？"
@@ -9134,7 +9133,7 @@ msgid "fish.hint.steal"
 msgstr "从你指定的一位玩家手中随机拿一张牌。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8402
+#: src/routes/Game.tsx:8407
 msgid "raiders.steal.rule"
 msgstr "随机 1 张牌。不移动任何东西，也不封锁任何地块：这个剧本没有强盗。"
 
@@ -9220,7 +9219,7 @@ msgstr "只有在牌桌上落过座的人才能公开它的种子，所以这项
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "只有沿海边缘地带才会有危险。城堡、沙漠以及（与渔夫同玩时的）湖泊都没有单一数字，永远不会被占领，内陆地块也同样不会。"
 
-#: src/routes/Lobby.tsx:1362
+#: src/routes/Lobby.tsx:1366
 msgid "Only the host can change settings."
 msgstr "只有房主能修改设置。"
 
@@ -9249,7 +9248,7 @@ msgstr "打开 Discord"
 msgid "Open Ko-fi"
 msgstr "打开 Ko-fi"
 
-#: src/routes/Lobby.tsx:1149
+#: src/routes/Lobby.tsx:1153
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "空位"
@@ -9345,12 +9344,12 @@ msgstr "总览"
 msgid "cosmetic.pieces.pagoda"
 msgstr "宝塔套装"
 
-#: src/routes/MapBuilder.tsx:783
-#: src/routes/MapBuilder.tsx:917
+#: src/routes/MapBuilder.tsx:781
+#: src/routes/MapBuilder.tsx:915
 msgid "Paint at least 3 land tiles"
 msgstr "至少绘制 3 块陆地地块"
 
-#: src/routes/MapBuilder.tsx:458
+#: src/routes/MapBuilder.tsx:459
 msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
 msgstr "绘制资源和数字，或拖动交换位置。手动修改可能影响地图平衡。"
 
@@ -9399,13 +9398,13 @@ msgid "fish.panel.passBoot"
 msgstr "传递破靴"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8289
+#: src/routes/Game.tsx:8294
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "传递破靴"
 
-#: src/routes/Lobby.tsx:1329
-#: src/routes/MapBuilder.tsx:998
+#: src/routes/Lobby.tsx:1333
+#: src/routes/MapBuilder.tsx:996
 msgid "Paste a map code"
 msgstr "粘贴地图代码"
 
@@ -9434,12 +9433,12 @@ msgid "rivers.pillage.rule"
 msgstr "支付 {PILLAGE_BUYOUT_COINS} 枚金币，城市得以保全。或者放弃一座城市：点击你在棋盘上的一座城市，它会变回村庄（1 分）。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8709
+#: src/routes/Game.tsx:8714
 msgid "raiders.prompt.payFish"
 msgstr "改用 2 条鱼支付"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8712
 msgid "raiders.prompt.payGrain"
 msgstr "改用小麦支付"
 
@@ -9501,7 +9500,7 @@ msgstr "为每颗骰子选一面。"
 msgid "error.NAME_REQUIRED"
 msgstr "请取个名字。"
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9825
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "选择一名公开胜利点高于你的玩家；查看其手牌并取走 2 张。"
 
@@ -9510,11 +9509,11 @@ msgstr "选择一名公开胜利点高于你的玩家；查看其手牌并取走
 msgid "error.SLOT_REQUIRED"
 msgstr "请先选择一个槽位。"
 
-#: src/routes/Lobby.tsx:1203
+#: src/routes/Lobby.tsx:1207
 msgid "Pick a standard map"
 msgstr "选择标准地图"
 
-#: src/routes/Lobby.tsx:1201
+#: src/routes/Lobby.tsx:1205
 msgid "Pick an Islands map"
 msgstr "选择群岛地图"
 
@@ -9547,7 +9546,7 @@ msgstr "棋子套装"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1714
+#: src/routes/Lobby.tsx:1718
 msgid "Pirate"
 msgstr "海盗"
 
@@ -9568,7 +9567,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "海盗"
 
-#: src/routes/Game.tsx:5816
+#: src/routes/Game.tsx:5818
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "海盗"
@@ -9583,7 +9582,7 @@ msgid "Pirate lairs"
 msgstr "海盗巢穴"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8133
+#: src/routes/Game.tsx:8138
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "放置"
@@ -9670,7 +9669,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "把商人放到你某处建筑旁边、会产出资源的地块上：持有期间值 1 胜点，而且你可以按 2:1 与银行交易该地块的资源。黄金、沙漠和湖泊地块不产出资源，因此放不了。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8671
+#: src/routes/Game.tsx:8676
 msgid "raiders.prompt.path"
 msgstr "把袭掠者放到其所在地块的一个高亮路段上。"
 
@@ -9688,7 +9687,7 @@ msgstr "放置道路和船"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "在你的港口村庄旁放置你的船及其所载的移民"
 
-#: src/routes/Game.tsx:5830
+#: src/routes/Game.tsx:5832
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "放置："
@@ -9723,8 +9722,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "开始游戏"
 
-#: src/routes/Game.tsx:7677
-#: src/routes/Game.tsx:7793
+#: src/routes/Game.tsx:7682
+#: src/routes/Game.tsx:7798
 msgctxt "play this card now"
 msgid "Play"
 msgstr "打出"
@@ -9745,7 +9744,7 @@ msgstr "在这里打出 {0}"
 msgid "Play | Costanio"
 msgstr "开始游戏 | Costanio"
 
-#: src/routes/Game.tsx:9359
+#: src/routes/Game.tsx:9364
 msgid "Play a card instead"
 msgstr "改为打出一张卡"
 
@@ -9753,7 +9752,7 @@ msgstr "改为打出一张卡"
 msgid "Play a Swift Journey"
 msgstr "打出急行"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1554
 msgid "Play in seating order"
 msgstr "按座位顺序进行"
 
@@ -9761,7 +9760,7 @@ msgstr "按座位顺序进行"
 msgid "Play the replay"
 msgstr "播放回放"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Play this map"
 msgstr "用这张地图开始"
 
@@ -9813,7 +9812,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "人数"
 
-#: src/routes/Lobby.tsx:1609
+#: src/routes/Lobby.tsx:1613
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "仍停留在起始分数（2 分，以城市开局时为 3 分）的玩家不会被抢"
 
@@ -9845,7 +9844,7 @@ msgstr "请重新登录。"
 msgid "error.UNAUTHENTICATED"
 msgstr "请登录。"
 
-#: src/routes/Lobby.tsx:1667
+#: src/routes/Lobby.tsx:1671
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "布局阶段之后，玩家在每座新抵达岛屿上的第一座村庄所得的分数。设为 0 即关闭岛屿奖励。"
 
@@ -9925,7 +9924,7 @@ msgctxt "fullscreen board preview heading"
 msgid "Preview"
 msgstr "预览"
 
-#: src/routes/MapBuilder.tsx:841
+#: src/routes/MapBuilder.tsx:839
 msgid "Preview in 3D"
 msgstr "3D 预览"
 
@@ -9944,7 +9943,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "俘虏"
 
-#: src/routes/Game.tsx:7109
+#: src/routes/Game.tsx:7114
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "持有俘虏：{myPrisoners}。每 2 名值 1 分；只有 1 名则不计分。"
 
@@ -9953,7 +9952,7 @@ msgctxt "post-game stats row: raiders captured"
 msgid "Prisoners taken"
 msgstr "获得的俘虏"
 
-#: src/components/SiteFooter.tsx:53
+#: src/components/SiteFooter.tsx:52
 msgctxt "footer link to the Privacy Policy"
 msgid "Privacy"
 msgstr "隐私"
@@ -9966,8 +9965,8 @@ msgstr "隐私政策"
 msgid "Privacy Policy | Costanio"
 msgstr "隐私政策 | Costanio"
 
-#: src/routes/Lobby.tsx:927
-#: src/routes/Lobby.tsx:944
+#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:946
 msgctxt "table privacy"
 msgid "Private"
 msgstr "私密"
@@ -10068,8 +10067,8 @@ msgstr "红色盲／红色弱（另一种红绿类型）"
 msgid "Provisional rating"
 msgstr "临时评分"
 
-#: src/routes/Lobby.tsx:929
-#: src/routes/Lobby.tsx:946
+#: src/routes/Lobby.tsx:931
+#: src/routes/Lobby.tsx:948
 msgctxt "table privacy"
 msgid "Public"
 msgstr "公开"
@@ -10181,8 +10180,8 @@ msgid "Quarry"
 msgstr "采石场"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1305
-#: src/routes/MapBuilder.tsx:1031
+#: src/routes/Lobby.tsx:1309
+#: src/routes/MapBuilder.tsx:1029
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
 msgstr "半径{0}"
@@ -10221,7 +10220,7 @@ msgstr "袭掠者与其他扩展同玩"
 msgid "Raiders and riders: two different figures"
 msgstr "袭掠者与骑兵：两种不同的棋子"
 
-#: src/components/lobby/ExpansionShelf.tsx:39
+#: src/components/lobby/ExpansionShelf.tsx:40
 #: src/routes/HowToPlay.tsx:5295
 msgid "Raiders land on the coast every time anybody builds. No robber, and no development deck: you answer with riders, and defending is a joint effort."
 msgstr "每当有人建造，袭掠者就会在海岸登陆。没有强盗，也没有发展卡牌堆：你用骑兵应对，防守需要大家合作。"
@@ -10249,7 +10248,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "随机"
 
-#: src/routes/Lobby.tsx:1593
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Random"
 msgstr "随机"
@@ -10259,12 +10258,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "随机"
 
-#: src/routes/Lobby.tsx:1569
+#: src/routes/Lobby.tsx:1573
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "随机"
 
-#: src/routes/Lobby.tsx:1540
+#: src/routes/Lobby.tsx:1544
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "随机"
@@ -10326,29 +10325,29 @@ msgstr "跨越海洋会带来回报：<0>玩家在自己尚未占据的岛上建
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "读一读「基础游戏」标签页的<0>目标</0>和<1>你的回合</1>，你就懂得足够开始玩了。其余内容都放在这里，供对局里出现你想弄明白的情况时查阅。"
 
-#: src/routes/Lobby.tsx:1076
+#: src/routes/Lobby.tsx:1080
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "已连接"
 
-#: src/routes/Lobby.tsx:1085
+#: src/routes/Lobby.tsx:1089
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "已准备"
 
-#: src/routes/Lobby.tsx:1757
+#: src/routes/Lobby.tsx:1761
 msgid "recommended: {recBarbDist}"
 msgstr "推荐：{recBarbDist}"
 
-#: src/routes/Lobby.tsx:1517
+#: src/routes/Lobby.tsx:1521
 msgid "recommended: {recDiscard}"
 msgstr "推荐：{recDiscard}"
 
-#: src/routes/Lobby.tsx:1400
+#: src/routes/Lobby.tsx:1404
 msgid "recommended: {recMapName}"
 msgstr "推荐：{recMapName}"
 
-#: src/routes/Lobby.tsx:1492
+#: src/routes/Lobby.tsx:1496
 msgid "recommended: {recVP}"
 msgstr "推荐：{recVP}"
 
@@ -10374,7 +10373,7 @@ msgstr "红色闪光"
 msgid "Red-weak"
 msgstr "红色弱"
 
-#: src/routes/MapBuilder.tsx:780
+#: src/routes/MapBuilder.tsx:778
 msgid "Redo"
 msgstr "重做"
 
@@ -10391,13 +10390,13 @@ msgstr "拒绝"
 msgid "Rejoin"
 msgstr "重新加入"
 
-#: src/routes/Game.tsx:5788
-#: src/routes/Game.tsx:6214
+#: src/routes/Game.tsx:5790
+#: src/routes/Game.tsx:6216
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "重新加入"
 
-#: src/routes/Lobby.tsx:108
+#: src/routes/Lobby.tsx:109
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "悠闲"
@@ -10406,7 +10405,7 @@ msgstr "悠闲"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "悠闲 120 秒、普通 60 秒，或闪电 30 秒。其他所有计时都会按比例缩放以放进它里面。"
 
-#: src/routes/Game.tsx:9108
+#: src/routes/Game.tsx:9113
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "移位"
@@ -10415,11 +10414,11 @@ msgstr "移位"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "重新调度一艘船<0>有可能</0>让情况变糟，因为每次建造船只和每次移动船只都会重新计算这个头衔。"
 
-#: src/routes/Game.tsx:9694
+#: src/routes/Game.tsx:9699
 msgid "Rematch"
 msgstr "再来一局"
 
-#: src/routes/Game.tsx:9105
+#: src/routes/Game.tsx:9110
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "移除"
@@ -10443,8 +10442,8 @@ msgstr "移除 羊毛"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "移除任意一条开放端的道路；如果那是你自己的，你可以在别处重建它。"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove bot"
 msgstr "移除机器人"
 
@@ -10469,8 +10468,8 @@ msgstr "移除 矿石"
 msgid "card.remove.paper"
 msgstr "移除 纸张"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove player"
 msgstr "移除玩家"
 
@@ -10489,29 +10488,29 @@ msgstr "移除 小麦"
 msgid "card.remove.wood"
 msgstr "移除 木材"
 
-#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:221
 msgid "Replace"
 msgstr "替换"
 
-#: src/routes/MapBuilder.tsx:523
+#: src/routes/MapBuilder.tsx:524
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "替换"
 
-#: src/routes/Game.tsx:8011
+#: src/routes/Game.tsx:8016
 msgid "Replace a cargo ship"
 msgstr "替换一艘货船"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8043
+#: src/routes/Game.tsx:8048
 msgid "Replace ship {0}"
 msgstr "替换第 {0} 艘船"
 
-#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:219
 msgid "Replace this map?"
 msgstr "替换此地图？"
 
-#: src/routes/Game.tsx:9235
+#: src/routes/Game.tsx:9240
 msgid "Replacement knight strength"
 msgstr "替补骑士的强度"
 
@@ -10546,12 +10545,12 @@ msgid "Report a translation problem on Discord"
 msgstr "在 Discord 上报告翻译问题"
 
 #: src/routes/Game.tsx:5425
-#: src/routes/Lobby.tsx:1873
+#: src/routes/Lobby.tsx:1861
 msgid "Report message"
 msgstr "举报消息"
 
-#: src/routes/Game.tsx:5429
-#: src/routes/Lobby.tsx:1877
+#: src/routes/Game.tsx:5431
+#: src/routes/Lobby.tsx:1867
 msgid "Report submitted"
 msgstr "举报已提交"
 
@@ -10559,7 +10558,7 @@ msgstr "举报已提交"
 msgid "Request"
 msgstr "索要"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6364
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "索要"
@@ -10604,7 +10603,7 @@ msgstr "索要 小麦"
 msgid "card.request.wood"
 msgstr "索要 木材"
 
-#: src/routes/Game.tsx:9455
+#: src/routes/Game.tsx:9460
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "重置"
@@ -10618,7 +10617,7 @@ msgstr "恢复默认地图"
 msgid "Reset to lobby"
 msgstr "返回大厅"
 
-#: src/routes/Game.tsx:9442
+#: src/routes/Game.tsx:9447
 msgid "Reset to lobby?"
 msgstr "返回大厅？"
 
@@ -10629,8 +10628,8 @@ msgstr "返回大厅？"
 msgid "Reset view"
 msgstr "重置视角"
 
-#: src/routes/Game.tsx:5920
-#: src/routes/Game.tsx:5921
+#: src/routes/Game.tsx:5922
+#: src/routes/Game.tsx:5923
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "重置视角"
@@ -10674,14 +10673,14 @@ msgstr "资源和商品合计，这正是掷出 7 点时计算的数量。"
 msgid "Result"
 msgstr "结果"
 
-#: src/routes/Game.tsx:5777
+#: src/routes/Game.tsx:5779
 msgid "Results"
 msgstr "结果"
 
 #: src/components/StoreShelves.tsx:843
 #: src/routes/Leaderboard.tsx:129
-#: src/routes/MapBuilder.tsx:793
-#: src/routes/MapBuilder.tsx:804
+#: src/routes/MapBuilder.tsx:791
+#: src/routes/MapBuilder.tsx:802
 #: src/routes/Play.tsx:372
 msgid "Retry"
 msgstr "重试"
@@ -10729,7 +10728,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "骑兵"
 
-#: src/routes/Game.tsx:7092
+#: src/routes/Game.tsx:7097
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "骑兵"
@@ -10757,7 +10756,7 @@ msgctxt "scenario name"
 msgid "Rivers"
 msgstr "河流"
 
-#: src/components/lobby/ExpansionShelf.tsx:38
+#: src/components/lobby/ExpansionShelf.tsx:39
 msgid "Rivers only a bridge may cross, and coins for building along the water."
 msgstr "只有桥才能跨越的河流，以及沿水建造可得的金币。"
 
@@ -10766,8 +10765,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "道路"
 
-#: src/routes/Game.tsx:5836
-#: src/routes/Game.tsx:6784
+#: src/routes/Game.tsx:5838
+#: src/routes/Game.tsx:6789
 #: src/routes/HowToPlay.tsx:900
 #: src/routes/HowToPlay.tsx:3844
 msgctxt "a road piece"
@@ -10826,7 +10825,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "强盗"
 
-#: src/routes/Game.tsx:5811
+#: src/routes/Game.tsx:5813
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "强盗"
@@ -10950,7 +10949,7 @@ msgstr "航行到这里"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "驶到议会地块的任一锚位即可交付。"
 
-#: src/routes/Game.tsx:7219
+#: src/routes/Game.tsx:7224
 msgid "Sail, explore, deliver"
 msgstr "航行、探索、交付"
 
@@ -10976,7 +10975,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "沙子"
 
-#: src/routes/Lobby.tsx:2051
+#: src/routes/Lobby.tsx:2041
 msgid "Save"
 msgstr "保存"
 
@@ -10985,20 +10984,20 @@ msgctxt "save the display name typed beside this button"
 msgid "Save"
 msgstr "保存"
 
-#: src/routes/MapBuilder.tsx:961
+#: src/routes/MapBuilder.tsx:959
 msgctxt "save the map to your library"
 msgid "Save"
 msgstr "保存"
 
-#: src/routes/MapBuilder.tsx:596
+#: src/routes/MapBuilder.tsx:597
 msgid "Save failed"
 msgstr "保存失败"
 
-#: src/routes/Lobby.tsx:1291
+#: src/routes/Lobby.tsx:1295
 msgid "Saved maps"
 msgstr "已保存的地图"
 
-#: src/routes/MapBuilder.tsx:593
+#: src/routes/MapBuilder.tsx:594
 msgid "Saved to your library."
 msgstr "已保存到你的地图库。"
 
@@ -11007,7 +11006,7 @@ msgstr "已保存到你的地图库。"
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "保存地图太频繁，请稍候。"
 
-#: src/routes/Lobby.tsx:1840
+#: src/routes/Lobby.tsx:1828
 msgid "Say hi to your table…"
 msgstr "和牌桌打个招呼…"
 
@@ -11015,8 +11014,8 @@ msgstr "和牌桌打个招呼…"
 msgid "Say something to the table…"
 msgstr "对牌桌说点什么…"
 
-#: src/routes/Game.tsx:10667
-#: src/routes/Lobby.tsx:2200
+#: src/routes/Game.tsx:10672
+#: src/routes/Lobby.tsx:2190
 msgid "Say something…"
 msgstr "说点什么…"
 
@@ -11029,7 +11028,7 @@ msgstr "剧本变体"
 msgid "module.tab"
 msgstr "剧本"
 
-#: src/components/lobby/ExpansionShelf.tsx:48
+#: src/components/lobby/ExpansionShelf.tsx:49
 msgid "Scenarios"
 msgstr "剧本"
 
@@ -11134,11 +11133,11 @@ msgstr "座位颜色"
 msgid "Seat colors"
 msgstr "座位颜色"
 
-#: src/routes/Lobby.tsx:2012
+#: src/routes/Lobby.tsx:2002
 msgid "Seat cosmetics"
 msgstr "座位外观"
 
-#: src/routes/Lobby.tsx:1545
+#: src/routes/Lobby.tsx:1549
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "按座位"
@@ -11187,7 +11186,7 @@ msgstr "卖 3 张换 1 黄金"
 msgid "rivers.coins.goods.title"
 msgstr "出售 1 张商品换 1 枚金币"
 
-#: src/routes/Game.tsx:7342
+#: src/routes/Game.tsx:7347
 msgid "Sell for coins, or buy with them"
 msgstr "出售换金币，或用金币购买"
 
@@ -11196,7 +11195,7 @@ msgstr "出售换金币，或用金币购买"
 msgid "raiders.gold.sellFor"
 msgstr "出售相同资源换 1 黄金"
 
-#: src/routes/Game.tsx:7345
+#: src/routes/Game.tsx:7350
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "出售资源换金币，或用金币购买资源"
 
@@ -11221,8 +11220,8 @@ msgstr "卖给银行按你的港口所给的比率换得黄金：通常 4 张同
 msgid "Send"
 msgstr "发送"
 
-#: src/routes/Game.tsx:10672
-#: src/routes/Lobby.tsx:2205
+#: src/routes/Game.tsx:10677
+#: src/routes/Lobby.tsx:2195
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "发送"
@@ -11279,7 +11278,7 @@ msgstr "布置棋盘"
 msgid "Settings"
 msgstr "设置"
 
-#: src/routes/Lobby.tsx:1360
+#: src/routes/Lobby.tsx:1364
 msgid "Settings update live."
 msgstr "设置即时生效。"
 
@@ -11289,7 +11288,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "村庄"
 
-#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6813
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "村庄"
@@ -11391,7 +11390,7 @@ msgctxt "map builder tool mode"
 msgid "shape"
 msgstr "形状"
 
-#: src/routes/MapBuilder.tsx:980
+#: src/routes/MapBuilder.tsx:978
 msgctxt "map builder panel heading"
 msgid "Share a code"
 msgstr "分享代码"
@@ -11429,9 +11428,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "船"
 
-#: src/routes/Game.tsx:5841
-#: src/routes/Game.tsx:6848
-#: src/routes/Game.tsx:6850
+#: src/routes/Game.tsx:5843
+#: src/routes/Game.tsx:6853
+#: src/routes/Game.tsx:6855
 #: src/routes/HowToPlay.tsx:1348
 #: src/routes/HowToPlay.tsx:3870
 msgctxt "a ship piece"
@@ -11445,7 +11444,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "船"
 
-#: src/routes/Game.tsx:6847
+#: src/routes/Game.tsx:6852
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "船（{left}）"
@@ -11495,7 +11494,7 @@ msgstr "船只扬帆出海，黄金地块任你挑选资源，海盗四处游弋
 msgid "Ships settle new land"
 msgstr "船只开拓新陆地"
 
-#: src/components/lobby/ExpansionShelf.tsx:34
+#: src/components/lobby/ExpansionShelf.tsx:35
 msgid "Ships, sea routes, and bonus points for settling new islands. Needs a map with sea."
 msgstr "船、海上路线，以及开拓新岛屿的奖励分。需要带海洋的地图。"
 
@@ -11524,24 +11523,24 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "显示银行"
 
-#: src/routes/Lobby.tsx:1630
+#: src/routes/Lobby.tsx:1634
 msgid "Show bank supply"
 msgstr "显示银行供应"
 
-#: src/routes/Lobby.tsx:1771
+#: src/routes/Lobby.tsx:1775
 msgid "Show city improvements"
 msgstr "显示城市升级"
 
-#: src/routes/Lobby.tsx:969
-#: src/routes/Lobby.tsx:974
+#: src/routes/Lobby.tsx:971
+#: src/routes/Lobby.tsx:976
 msgid "Show code"
 msgstr "显示代码"
 
-#: src/routes/Lobby.tsx:1772
+#: src/routes/Lobby.tsx:1776
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "在玩家栏的卡片上显示每位玩家的贸易、政治、科学等级。关闭后，大都会的争夺进度互相保密。"
 
-#: src/routes/Lobby.tsx:1634
+#: src/routes/Lobby.tsx:1638
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "显示银行各种资源的剩余数量。关闭会更难，玩家需自己记牌。"
 
@@ -11563,7 +11562,7 @@ msgstr "多显示每位玩家的信息"
 msgid "Showing the last available rankings."
 msgstr "正在显示最近一次获取的排行榜。"
 
-#: src/routes/Lobby.tsx:1542
+#: src/routes/Lobby.tsx:1546
 msgid "Shuffle turn order at start"
 msgstr "开局打乱回合顺序"
 
@@ -11608,13 +11607,13 @@ msgstr "由于商队只会生长，一个曾经夹在两头骆驼之间的路口
 msgid "Six figures, and how they march"
 msgstr "六名骑兵，以及他们如何行进"
 
-#: src/routes/Game.tsx:10129
+#: src/routes/Game.tsx:10134
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "跳过"
 
 #: src/routes/HowToPlay.tsx:4340
-#: src/routes/Lobby.tsx:1731
+#: src/routes/Lobby.tsx:1735
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "跳过首次进攻"
@@ -11720,7 +11719,7 @@ msgstr "音效"
 msgid "Special cards"
 msgstr "特殊卡"
 
-#: src/routes/Lobby.tsx:895
+#: src/routes/Lobby.tsx:897
 msgid "Spectate"
 msgstr "观战"
 
@@ -11760,15 +11759,15 @@ msgid "Spend fish on a road here"
 msgstr "在这里花鱼建道路"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7296
-#: src/routes/Game.tsx:7306
+#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7311
 msgid "Spend fish: {0}"
 msgstr "花费渔获：{0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7298
-#: src/routes/Game.tsx:7307
+#: src/routes/Game.tsx:7303
+#: src/routes/Game.tsx:7312
 msgid "Spend fish: {0} to {1}"
 msgstr "花费渔获：{0} 至 {1}"
 
@@ -11777,7 +11776,7 @@ msgstr "花费渔获：{0} 至 {1}"
 msgid "raiders.riders.goldOpen"
 msgstr "花黄金"
 
-#: src/routes/Game.tsx:7080
+#: src/routes/Game.tsx:7085
 msgid "Spend gold: 2 for a resource"
 msgstr "花黄金：2 黄金换 1 张资源"
 
@@ -11831,7 +11830,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "间谍"
 
-#: src/routes/Game.tsx:8961
+#: src/routes/Game.tsx:8966
 msgid "Spy: take a card from {who}"
 msgstr "间谍：从 {who} 处拿一张卡"
 
@@ -11845,16 +11844,16 @@ msgstr "工作人员"
 msgid "Stands on a {rate} harbour"
 msgstr "位于 {rate} 港口上"
 
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1899
 msgid "Start game"
 msgstr "开始游戏"
 
-#: src/routes/MapBuilder.tsx:539
+#: src/routes/MapBuilder.tsx:540
 msgctxt "confirm clearing the map builder"
 msgid "Start over"
 msgstr "重新开始"
 
-#: src/routes/MapBuilder.tsx:537
+#: src/routes/MapBuilder.tsx:538
 msgid "Start over?"
 msgstr "重新开始？"
 
@@ -11891,11 +11890,11 @@ msgstr "纯机器人对局是支持者专属。"
 msgid "Starting game…"
 msgstr "正在开始对局…"
 
-#: src/routes/Lobby.tsx:1679
+#: src/routes/Lobby.tsx:1683
 msgid "Starting island"
 msgstr "起始岛屿"
 
-#: src/routes/Game.tsx:9680
+#: src/routes/Game.tsx:9685
 msgid "Starting rematch…"
 msgstr "正在开始新一局…"
 
@@ -11904,7 +11903,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "项目"
 
-#: src/routes/Game.tsx:5955
+#: src/routes/Game.tsx:5957
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "留下"
@@ -11930,13 +11929,13 @@ msgid "Steal a card from {who}"
 msgstr "从 {who} 处偷一张卡"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8255
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "偷一张牌：选择一位对手"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8394
+#: src/routes/Game.tsx:8399
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "偷一张牌：选择一名对手"
@@ -11953,7 +11952,7 @@ msgstr "后退一步"
 msgid "Step forward one move"
 msgstr "前进一步"
 
-#: src/routes/Lobby.tsx:1079
+#: src/routes/Lobby.tsx:1083
 msgid "Still connecting to the table"
 msgstr "仍在连接牌桌"
 
@@ -11990,7 +11989,7 @@ msgstr "直接从牌堆顶抽取。"
 msgid "Strength {level} of 3"
 msgstr "强度 {level}/3"
 
-#: src/routes/Game.tsx:9250
+#: src/routes/Game.tsx:9255
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "强度 {n}"
@@ -12030,7 +12029,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "支持"
 
-#: src/routes/Lobby.tsx:2165
+#: src/routes/Lobby.tsx:2155
 msgid "Support →"
 msgstr "支持 →"
 
@@ -12072,11 +12071,11 @@ msgid "Supporting is set up on the website."
 msgstr "支持在网站上设置。"
 
 #: src/routes/Game.tsx:3689
-#: src/routes/Game.tsx:6030
+#: src/routes/Game.tsx:6032
 msgid "Surrender"
 msgstr "认输"
 
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:6011
 msgid "Surrender?"
 msgstr "确定认输？"
 
@@ -12133,15 +12132,15 @@ msgid "Swift Rider"
 msgstr "疾行骑兵"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8675
+#: src/routes/Game.tsx:8680
 msgid "raiders.prompt.swift"
 msgstr "疾行骑兵：你可以把自己的一名骑兵放到棋盘上任意一条空闲路段上。"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch back to a base map?"
 msgstr "切换回基础地图？"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch to an islands map?"
 msgstr "切换为群岛地图？"
 
@@ -12155,7 +12154,7 @@ msgstr "切换到深色模式"
 msgid "Switch to light mode"
 msgstr "切换到浅色模式"
 
-#: src/routes/MapBuilder.tsx:903
+#: src/routes/MapBuilder.tsx:901
 msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
 msgstr "切换群岛模式会替换棋盘。其他规则可在大厅选择。"
 
@@ -12172,9 +12171,9 @@ msgid "System"
 msgstr "跟随系统"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5599
-#: src/routes/Game.tsx:5888
-#: src/routes/Lobby.tsx:1835
+#: src/routes/Game.tsx:5601
+#: src/routes/Game.tsx:5890
+#: src/routes/Lobby.tsx:1819
 msgid "Table chat"
 msgstr "牌桌聊天"
 
@@ -12187,19 +12186,19 @@ msgstr "牌桌上限："
 msgid "Table settings"
 msgstr "牌桌设置"
 
-#: src/routes/Game.tsx:10323
+#: src/routes/Game.tsx:10328
 msgid "Take {total}/{count}"
 msgstr "拿取 {total}/{count}"
 
-#: src/routes/Game.tsx:9982
+#: src/routes/Game.tsx:9987
 msgid "Take {total}/{need}"
 msgstr "拿取 {total}/{need}"
 
-#: src/routes/Game.tsx:10590
+#: src/routes/Game.tsx:10595
 msgid "Take {total}/2"
 msgstr "拿取 {total}/2"
 
-#: src/routes/Game.tsx:10207
+#: src/routes/Game.tsx:10212
 msgid "Take 1"
 msgstr "拿 1 张"
 
@@ -12271,12 +12270,12 @@ msgid "fish.spend.takeResource"
 msgstr "从银行取一张资源"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8210
+#: src/routes/Game.tsx:8215
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "从银行取一张资源"
 
-#: src/routes/Lobby.tsx:900
+#: src/routes/Lobby.tsx:902
 msgid "Take a seat"
 msgstr "入座"
 
@@ -12319,12 +12318,12 @@ msgstr "拿走场上所有 砖块"
 msgid "card.takeEvery.sheep"
 msgstr "拿走场上所有 羊毛"
 
-#: src/routes/Game.tsx:8949
+#: src/routes/Game.tsx:8954
 msgid "Take nothing"
 msgstr "什么都不拿"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8446
+#: src/routes/Game.tsx:8451
 msgid "raiders.steal.skip"
 msgstr "什么都不拿"
 
@@ -12421,7 +12420,7 @@ msgid "Takes tools"
 msgstr "收工具"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8781
+#: src/routes/Game.tsx:8786
 msgid "fish.prompt.bridge"
 msgstr "点击一个桥位，花 6 条鱼在那里建桥。你照样获得这座桥的金币。"
 
@@ -12429,22 +12428,22 @@ msgstr "点击一个桥位，花 6 条鱼在那里建桥。你照样获得这座
 msgid "tap a hex to move the robber to"
 msgstr "点击要移动强盗到的地块"
 
-#: src/routes/Game.tsx:9144
+#: src/routes/Game.tsx:9149
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "点击陆地地块移动强盗，再选择抢谁"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8547
+#: src/routes/Game.tsx:8552
 msgid "explorers.prompt.sail"
 msgstr "点击一条亮起的边，航行一步。这艘船会保持选中，直到移动力用完或发现一个地块。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8592
+#: src/routes/Game.tsx:8597
 msgid "wagons.prompt.drive"
 msgstr "点击一个亮起的路口，驶往那里。剩余移动力：{wagonMpLeft}。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8566
 msgid "explorers.prompt.found"
 msgstr "点击一个亮起的路口，让移民在那里登陆。"
 
@@ -12456,7 +12455,7 @@ msgstr "点击玩家完成交易"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "点击你某处建筑旁边、会产出资源的地块"
 
-#: src/routes/Game.tsx:9142
+#: src/routes/Game.tsx:9147
 msgid "Tap a sea hex to move the pirate"
 msgstr "点击海洋地块移动海盗"
 
@@ -12486,46 +12485,46 @@ msgstr "点击任意元素，了解它的作用"
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "点击你的一座村庄，花 2 矿石 1 小麦升级"
 
-#: src/routes/Game.tsx:9175
+#: src/routes/Game.tsx:9180
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "点击城市建造城墙。城墙可多存两张手牌，并挡下蛮族的第一次攻击"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8565
+#: src/routes/Game.tsx:8570
 msgid "explorers.prompt.landCrew"
 msgstr "点击亮起的路口，让一名船员上岸。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8569
+#: src/routes/Game.tsx:8574
 msgid "explorers.prompt.takeCrew"
 msgstr "点击亮起的路口，把一名船员接回船上。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8573
+#: src/routes/Game.tsx:8578
 msgid "explorers.prompt.loadHaul"
 msgstr "点击亮起的路口，把鱼货装上船。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8694
+#: src/routes/Game.tsx:8699
 msgid "raiders.prompt.riderMove"
 msgstr "点击这名骑兵要停下的位置。超过三条之后的路段需花 1 张小麦，这张小麦只为这一名骑兵支付。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8689
+#: src/routes/Game.tsx:8694
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "点击这名骑兵要停下的位置。超过三条之后的路段需花 2 条鱼，只为这一名骑兵支付，并按整张渔获牌支付：3 条鱼的渔获牌会整张花掉。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8793
+#: src/routes/Game.tsx:8798
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "点击道路或船要放的位置。它会以 5 条鱼的代价建在那里。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8797
+#: src/routes/Game.tsx:8802
 msgid "fish.prompt.freeRoad.placed"
 msgstr "点击道路要放的位置。它会以 5 条鱼的代价建在那里。"
 
-#: src/routes/Lobby.tsx:1479
+#: src/routes/Lobby.tsx:1483
 msgid "Target VP"
 msgstr "目标胜点"
 
@@ -12541,7 +12540,7 @@ msgstr "蓝绿焰"
 msgid "cosmetic.decoration.sparkle_teal"
 msgstr "蓝绿闪光"
 
-#: src/components/SiteFooter.tsx:50
+#: src/components/SiteFooter.tsx:49
 msgctxt "footer link to the Terms of Service"
 msgid "Terms"
 msgstr "条款"
@@ -12710,8 +12709,8 @@ msgstr "这是他们全部的 小麦"
 msgid "card.allTheirs.wood"
 msgstr "这是他们全部的 木材"
 
-#: src/routes/Lobby.tsx:1347
-#: src/routes/MapBuilder.tsx:685
+#: src/routes/Lobby.tsx:1351
+#: src/routes/MapBuilder.tsx:683
 msgid "That isn't a valid map code."
 msgstr "这不是有效的地图代码。"
 
@@ -12838,7 +12837,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "那个页面在我们自己的站点上，所以它能证明的东西比看上去要少。同样的核对只是一个没有任何依赖的文件，可以从那个页面下载，你可以自己拿它对着你保存的对局日志运行。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8601
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.hex"
 msgstr "那条路段与两个地块相邻。选择蛮族加入哪一个。"
 
@@ -12892,7 +12891,7 @@ msgstr "这名骑兵本回合已经移动过了。你的每名骑兵只能移动
 msgid "error.NO_OPEN_ROAD"
 msgstr "该道路不是开放端。"
 
-#: src/routes/Game.tsx:8913
+#: src/routes/Game.tsx:8918
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "这次掷骰没有给你任何产出，因此你的引水渠改为给你 1 张卡。"
 
@@ -13003,7 +13002,7 @@ msgstr "<0>第二座</0>村庄立即为每块相邻的产出地块支付一张�
 msgid "The 7-roll discard"
 msgstr "掷出 7 点时的弃牌"
 
-#: src/components/Root.tsx:94
+#: src/components/Root.tsx:97
 msgid "The Activity couldn't reach the server."
 msgstr "该 Activity 无法连接服务器。"
 
@@ -13062,7 +13061,7 @@ msgstr "蛮族只能摧毁你自己的城市。"
 msgid "The barbarians, and rolling a 7"
 msgstr "蛮族，以及掷出 7 点"
 
-#: src/routes/Lobby.tsx:1732
+#: src/routes/Lobby.tsx:1736
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "蛮族的第一次入侵不造成伤害：不会摧毁城市，也没有防卫者获得奖励。"
 
@@ -13092,7 +13091,7 @@ msgstr "棋盘随人数增长。见「基础游戏 → 布置棋盘」。"
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "棋盘是由地块拼成的六边形，而且它<0>随牌桌规模增长</0>。Costanio 可容纳 2 到 10 名玩家，所以经典的 19 格岛屿只是其中最小的规模。"
 
-#: src/routes/Game.tsx:5657
+#: src/routes/Game.tsx:5659
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "棋盘需要 WebGL，而此浏览器已关闭或不支持它。牌桌其余功能仍可用，但你看不到也点不了地图。"
 
@@ -13123,7 +13122,7 @@ msgstr "骆驼加入了商队 {n}"
 msgid "The Caravans"
 msgstr "商队"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7053
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "这张卡会立即翻开并结算。不会留在手中。"
 
@@ -13221,7 +13220,7 @@ msgstr "完整的 64 色调色板"
 msgid "log.gameDrawn"
 msgstr "对局以平局结束"
 
-#: src/routes/Game.tsx:6012
+#: src/routes/Game.tsx:6014
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "对局立即结束，对手获胜。认输一局你已认定结束的对局不会有惩罚。"
 
@@ -13576,7 +13575,7 @@ msgstr "回合计时衡量的是不活动，而不是回合本身"
 msgid "the turn timer"
 msgstr "回合计时"
 
-#: src/routes/Game.tsx:9363
+#: src/routes/Game.tsx:9368
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "你两样都不做的话，回合计时器仍会替你结算。"
 
@@ -13598,7 +13597,7 @@ msgid "camel.place.what.tie"
 msgstr "投票平局，所以骆驼由结束回合的你来放。选择它加入哪一支商队：任意两头骆驼之间的路口，对在那里建造的玩家值 1 分。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8146
+#: src/routes/Game.tsx:8151
 msgid "camel.prompt.place.tie"
 msgstr "投票打平，骆驼由结束了回合的你放置。"
 
@@ -13616,7 +13615,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "马车本回合已结束移动。"
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7266
+#: src/routes/Game.tsx:7271
 msgid "The wagon is at the top level."
 msgstr "马车已是最高等级。"
 
@@ -13727,11 +13726,11 @@ msgstr "它们在两次行动之间会停顿约一秒半，好让回合看得清
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "它们能像模像样地玩基础对局和骑士扩展，遇到群岛的船只和剧本棋子则退回更简单的下法。"
 
-#: src/routes/Game.tsx:5654
+#: src/routes/Game.tsx:5656
 msgid "This browser can't draw the board"
 msgstr "此浏览器无法绘制棋盘"
 
-#: src/routes/Game.tsx:7671
+#: src/routes/Game.tsx:7676
 msgid "This card is never played. It already counts toward your score."
 msgstr "这张牌永远不用打出。它已经计入你的得分。"
 
@@ -13748,7 +13747,7 @@ msgstr "这个选择有时间限制。时间用完时，系统会替你放置骆
 msgid "This city already has a wall."
 msgstr "这座城市已经有城墙了。"
 
-#: src/routes/MapBuilder.tsx:538
+#: src/routes/MapBuilder.tsx:539
 msgid "This clears the shape and everything painted on it."
 msgstr "这会清除形状以及上面绘制的所有内容。"
 
@@ -13760,7 +13759,7 @@ msgstr "这张自定义地图是一整块陆地，没有海，而群岛需要开
 msgid "This document is in English, the version that applies."
 msgstr "本文件以英文撰写，以英文版本为准。"
 
-#: src/routes/Game.tsx:9445
+#: src/routes/Game.tsx:9450
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "这会为所有人结束对局，并把牌桌送回大厅。"
 
@@ -13871,7 +13870,7 @@ msgstr "这张地图容纳不了这么多玩家。请选择更大的地图。"
 msgid "mapIssue.fallback"
 msgstr "这张地图有个编辑器还说不清的问题。"
 
-#: src/routes/Lobby.tsx:1707
+#: src/routes/Lobby.tsx:1711
 msgid "This map has no main island, so any island is allowed"
 msgstr "这张地图没有主岛，因此任何岛屿都可以"
 
@@ -13879,7 +13878,7 @@ msgstr "这张地图没有主岛，因此任何岛屿都可以"
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "这张地图只有一个港口，而港务长需要至少 2 个港口才能赢得它的卡。游戏无法开始。请换一张地图，或关闭港务长。"
 
-#: src/routes/MapBuilder.tsx:481
+#: src/routes/MapBuilder.tsx:482
 msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
 msgstr "部分地块尚未完成。生成棋盘将替换现有资源、数字和港口。关闭预览后可撤销此操作。"
 
@@ -13888,7 +13887,7 @@ msgstr "部分地块尚未完成。生成棋盘将替换现有资源、数字和
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "这张地图需要更大的大陆，并且内陆要有能产出的地形，才能进行袭掠者剧本。"
 
-#: src/routes/Lobby.tsx:746
+#: src/routes/Lobby.tsx:748
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "这张地图最多容纳 {seatsN} 名玩家。选择更大的地图才能容纳更多人。"
 
@@ -13910,7 +13909,7 @@ msgstr "此合并请求无效或已过期。"
 msgid "This page is not on the map"
 msgstr "这个页面不在地图上"
 
-#: src/routes/MapBuilder.tsx:522
+#: src/routes/MapBuilder.tsx:523
 msgid "This replaces the board you have now."
 msgstr "这会替换你现在的棋盘。"
 
@@ -14002,7 +14001,7 @@ msgstr "三次警告，再下一次就是永久封禁。"
 msgid "log.barb.tied"
 msgstr "并列最强防卫者，各抽一张进步卡：{players}"
 
-#: src/routes/Game.tsx:9295
+#: src/routes/Game.tsx:9300
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "并列最强防卫者：从你选择的牌堆抽一张进步卡"
 
@@ -14102,11 +14101,11 @@ msgid "Timing"
 msgstr "时机"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5615
+#: src/routes/Game.tsx:5617
 msgid "hud.targetWithBoot"
 msgstr "改为 {bootTargetVp}（破靴）"
 
-#: src/routes/Game.tsx:5617
+#: src/routes/Game.tsx:5619
 msgid "to {targetVp}"
 msgstr "至 {targetVp}"
 
@@ -14114,12 +14113,12 @@ msgstr "至 {targetVp}"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "要移动一艘船，<0>点击棋盘上的船</0>并选择「移船」，然后点击一条高亮的海上边。取消会把它放回原处。"
 
-#: src/routes/Game.tsx:6576
+#: src/routes/Game.tsx:6578
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "给该玩家"
 
-#: src/routes/Game.tsx:6582
+#: src/routes/Game.tsx:6584
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "给全桌"
@@ -14371,7 +14370,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "叛变不能这样移动袭掠者。它要从两个不同的地块各取一名，放到另外两个未被占领的沿岸地块上。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8467
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.treason"
 msgstr "由你来安排叛变。"
 
@@ -14383,7 +14382,7 @@ msgstr "蓝色盲 / 蓝色弱（罕见）"
 msgid "Trouble reaching this table. Still trying…"
 msgstr "连接这张牌桌时出了问题。仍在尝试…"
 
-#: src/components/Root.tsx:120
+#: src/components/Root.tsx:123
 msgid "Trying again…"
 msgstr "正在重试…"
 
@@ -14392,7 +14391,7 @@ msgstr "正在重试…"
 msgid "Turn {0}"
 msgstr "第 {0} 回合"
 
-#: src/routes/Lobby.tsx:1528
+#: src/routes/Lobby.tsx:1532
 msgid "Turn order"
 msgstr "回合顺序"
 
@@ -14405,7 +14404,7 @@ msgstr "回合顺序"
 msgid "Turn the sound on"
 msgstr "打开声音"
 
-#: src/routes/Lobby.tsx:1461
+#: src/routes/Lobby.tsx:1465
 msgid "Turn timer"
 msgstr "回合计时器"
 
@@ -14456,7 +14455,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "两个港口的码头会落在同一块水域地块上。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8497
+#: src/routes/Game.tsx:8502
 msgid "raiders.prompt.landing"
 msgstr "有两个地块带有这个数字，而且袭掠者数量一样少，所以由你选择袭掠者登陆哪一个。"
 
@@ -14485,7 +14484,7 @@ msgid "camel.bid.coalition"
 msgstr "两名或以上指定同一放置位置的出价者会合并票数，只要他们合计过半，就能胜过单独出价最高者。这就是指定位置的用处。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8511
+#: src/routes/Game.tsx:8516
 msgid "explorers.prompt.pirateVictim"
 msgstr "有两名玩家的船在那个地块旁边。海盗要偷谁的牌？"
 
@@ -14523,7 +14522,7 @@ msgctxt "the toll is not changed"
 msgid "unchanged"
 msgstr "不变"
 
-#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:775
 msgid "Undo"
 msgstr "撤销"
 
@@ -14573,7 +14572,7 @@ msgid "Unplayed development cards."
 msgstr "未打出的发展卡。"
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1092
+#: src/routes/Lobby.tsx:1096
 msgid "Unrated"
 msgstr "非排位"
 
@@ -14585,7 +14584,7 @@ msgstr "在蛮族发动过<0>一次</0>进攻之前，掷出 7 点只会触发�
 msgid "Upgrade"
 msgstr "升级"
 
-#: src/routes/Game.tsx:7251
+#: src/routes/Game.tsx:7256
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "升级"
@@ -14598,7 +14597,7 @@ msgstr "将村庄升级为城市只需 2 矿石 1 小麦，而非通常的 3 和
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "驾驶前先升级：{woodCost} 张木材、1 张羊毛和 1 张矿石。"
 
-#: src/routes/Game.tsx:7268
+#: src/routes/Game.tsx:7273
 msgid "Upgrade before the wagon starts moving."
 msgstr "请在马车开始移动前升级。"
 
@@ -14621,7 +14620,7 @@ msgstr "升级到 {0} 级，须在驾驶前"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "升级要在<0>建造时</0>购买，而不是驾驶时。一次一级，不能跳级，也不能降级。"
 
-#: src/routes/Lobby.tsx:306
+#: src/routes/Lobby.tsx:307
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "采用"
@@ -14647,7 +14646,7 @@ msgstr "验证一局对局"
 msgid "Verify a Game | Costanio"
 msgstr "验证对局 | Costanio"
 
-#: src/routes/Game.tsx:9752
+#: src/routes/Game.tsx:9757
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "验证骰子"
@@ -14691,7 +14690,7 @@ msgstr "来自该座位位于两头骆驼之间的建筑的胜利点，每座 1 
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "这个座位位于港口上的建筑的胜利点：村庄 1 分，城市 2 分。港务长归单独领先者所有，并且至少要 3 分。"
 
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9716
 msgid "View board"
 msgstr "查看棋盘"
 
@@ -14703,11 +14702,11 @@ msgstr "查看资料"
 msgid "Volume"
 msgstr "音量"
 
-#: src/routes/Game.tsx:9698
+#: src/routes/Game.tsx:9703
 msgid "Vote rematch"
 msgstr "投票再来一局"
 
-#: src/routes/Game.tsx:9696
+#: src/routes/Game.tsx:9701
 msgid "Voted ✓"
 msgstr "已投票 ✓"
 
@@ -14747,7 +14746,7 @@ msgstr "你的 3 个任务标记和奖励板带来的胜点"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "相对于 10 种免费预设，用于你的座位配色。"
 
-#: src/routes/Game.tsx:7228
+#: src/routes/Game.tsx:7233
 msgid "Wagon"
 msgstr "马车"
 
@@ -14756,7 +14755,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "马车"
 
-#: src/routes/Game.tsx:8585
+#: src/routes/Game.tsx:8590
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "马车"
@@ -14841,7 +14840,7 @@ msgstr "等待中"
 msgid "Waiting for {waitingNames}…"
 msgstr "正在等待 {waitingNames}…"
 
-#: src/routes/Lobby.tsx:1913
+#: src/routes/Lobby.tsx:1903
 msgid "Waiting for host…"
 msgstr "等待房主…"
 
@@ -14856,11 +14855,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "等待玩家弃牌。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8414
+#: src/routes/Game.tsx:8419
 msgid "raiders.steal.waiting"
 msgstr "等待其他玩家弃牌，然后再选择。"
 
-#: src/routes/Game.tsx:6966
+#: src/routes/Game.tsx:6971
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "城墙"
@@ -14914,7 +14913,7 @@ msgid "Watch replay"
 msgstr "观看回放"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9733
+#: src/routes/Game.tsx:9738
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "观看回放"
@@ -14928,7 +14927,7 @@ msgstr "把这局对局一步一步回看"
 msgid "bot.character.Moriarty"
 msgstr "盯住领先的人，把强盗放在最疼的地方。"
 
-#: src/routes/Lobby.tsx:1170
+#: src/routes/Lobby.tsx:1174
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "观战中："
@@ -14950,7 +14949,7 @@ msgstr "支持方式"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "这个页面是我们提供的，所以它能证明的东西比看上去要少。同样的核对只是一个没有依赖、也不需要安装的文件。把它存下来，把你的对局日志存下来，自己跑一遍。"
 
-#: src/routes/Game.tsx:9069
+#: src/routes/Game.tsx:9074
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "最弱：{weakest}"
@@ -14969,7 +14968,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "婚礼"
 
-#: src/routes/Game.tsx:10360
+#: src/routes/Game.tsx:10365
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "婚礼：将 {target, plural, other {# 张卡}} 交给 {recipient}"
 
@@ -15200,7 +15199,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "撤回提议"
 
-#: src/routes/Lobby.tsx:1229
+#: src/routes/Lobby.tsx:1233
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "没有群岛扩展就没有船，这张地图的外围陆地将无法到达。选择下面的地图之一来关闭群岛，或点返回保留群岛扩展。"
 
@@ -15278,7 +15277,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "丰收"
 
-#: src/routes/Game.tsx:10550
+#: src/routes/Game.tsx:10555
 msgid "Year of Plenty: pick 2 resources"
 msgstr "丰收：选取 2 个资源"
 
@@ -15564,12 +15563,12 @@ msgstr "你抽到了这张牌"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "你每在战斗中失去一名骑兵就获得 3 黄金；俘虏分配掷骰落空时获得 3 黄金；叛变获得 2 黄金；海上交易也能获得。"
 
-#: src/routes/Game.tsx:6406
+#: src/routes/Game.tsx:6408
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "你获得"
 
-#: src/routes/Game.tsx:6455
+#: src/routes/Game.tsx:6457
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "你付出"
@@ -15638,8 +15637,8 @@ msgstr "你的 3 座桥都已经建完了。没有更多了。"
 msgid "You have cards to discard"
 msgstr "你有需要弃掉的卡"
 
-#: src/routes/Game.tsx:10388
-#: src/routes/Game.tsx:10422
+#: src/routes/Game.tsx:10393
+#: src/routes/Game.tsx:10427
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "你已选满 {target, plural, other {# 张牌}}"
 
@@ -15757,16 +15756,16 @@ msgstr "你的船已用完。"
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "你在水上没有船。在你的一座港口村庄旁建造一艘。"
 
-#: src/routes/Game.tsx:10298
+#: src/routes/Game.tsx:10303
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "{count, plural, other {你已选满 # 张牌}}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10580
 msgid "You have picked both cards"
 msgstr "两张牌都已选好"
 
-#: src/routes/Game.tsx:9917
-#: src/routes/Game.tsx:9954
+#: src/routes/Game.tsx:9922
+#: src/routes/Game.tsx:9959
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "{need, plural, other {你已取满 # 张牌}}"
 
@@ -15815,7 +15814,7 @@ msgstr "你没有矿石"
 msgid "card.holdNone.paper"
 msgstr "你没有纸张"
 
-#: src/routes/Game.tsx:10069
+#: src/routes/Game.tsx:10074
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "你没有可提供的资源，这样不会强制任何人。"
 
@@ -15856,11 +15855,11 @@ msgstr "你最多可以持有 {FISH_TILE_CAP} 张渔获牌。达到上限时不�
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "你最多可以持有 <0>7 张渔获牌</0>。计算的是牌的张数而不是鱼的条数：7 张 3 条鱼的渔获牌就是 21 条鱼，完全合法。已经达到上限的玩家<1>不再抽取</1>；改为捕鱼时可以把一张 1 条鱼的渔获牌换成新的，每回合一次。破靴不是渔获牌，不计入这 7 张。"
 
-#: src/routes/Game.tsx:9337
+#: src/routes/Game.tsx:9342
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "进步卡最多只能持有 4 张。弃掉一张，或关掉这里改为打出一张，效果相同。"
 
-#: src/routes/Game.tsx:9342
+#: src/routes/Game.tsx:9347
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "进步卡最多只能持有 4 张。弃掉一张。打出一张也算，但只能在你自己回合掷骰之后。"
 
@@ -15984,12 +15983,12 @@ msgid "reveal.you.played"
 msgstr "你打出了这张牌"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8469
+#: src/routes/Game.tsx:8474
 msgid "raiders.prompt.steal"
 msgstr "你掷出了 7 点。选择要从谁那里偷一张牌。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8529
+#: src/routes/Game.tsx:8534
 msgid "explorers.prompt.pirate"
 msgstr "你掷出了 7 点。把你的海盗船放到一个高亮的海洋地块上：它会从船在旁边的玩家那里偷一张牌，并向驶过的船收取贡金。"
 
@@ -16020,7 +16019,7 @@ msgid "camel.place.what"
 msgstr "你赢得了投票。选择骆驼加入哪一支商队：任意两头骆驼之间的路口，对在那里建造的玩家值 1 分。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8150
+#: src/routes/Game.tsx:8155
 msgid "camel.prompt.place"
 msgstr "你赢得了投票。这头骆驼由你放置。"
 
@@ -16191,16 +16190,16 @@ msgstr "你的上限："
 msgid "your load"
 msgstr "你的货物"
 
-#: src/routes/MapBuilder.tsx:1017
+#: src/routes/MapBuilder.tsx:1015
 msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "我的地图"
 
-#: src/routes/Game.tsx:5725
+#: src/routes/Game.tsx:5727
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "你的操作没有送达牌桌。正在重新连接；你的座位会保留，所以不会有任何损失。"
 
-#: src/routes/Lobby.tsx:2041
+#: src/routes/Lobby.tsx:2031
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "你的名字"
@@ -16210,7 +16209,7 @@ msgstr "你的名字"
 msgid "error.NAME_LOCKED"
 msgstr "你的名字已被锁定，请联系管理员。"
 
-#: src/routes/Lobby.tsx:2011
+#: src/routes/Lobby.tsx:2001
 msgid "Your name, color & decoration"
 msgstr "你的名字、颜色与装饰"
 
@@ -16227,11 +16226,11 @@ msgstr "你的报价"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "你自己的海盗船必须移到新的位置。"
 
-#: src/routes/Game.tsx:9332
+#: src/routes/Game.tsx:9337
 msgid "Your progress hand is full"
 msgstr "你的进步卡手牌已满"
 
-#: src/routes/Game.tsx:9378
+#: src/routes/Game.tsx:9383
 msgid "Your progress hand is over the limit."
 msgstr "你的进步卡手牌超出上限。"
 
@@ -16252,7 +16251,7 @@ msgstr "你的骑兵"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "你的分数取你最佳的纯道路路线与最佳的混合路线中<0>较高的那个</0>，所以加入船只绝不会让你的分数变差。"
 
-#: src/routes/Lobby.tsx:2020
+#: src/routes/Lobby.tsx:2010
 msgid "Your seat"
 msgstr "你的座位"
 
@@ -16265,7 +16264,7 @@ msgstr "登录已过期，请重新登录。"
 msgid "Your ships do not reach this edge yet."
 msgstr "你的船还到不了这条边。"
 
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7227
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "你的船、任务和移动阶段"
 
@@ -16293,7 +16292,7 @@ msgid "Your turn · {vp} VP"
 msgstr "你的回合 · {vp} 胜点"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8731
+#: src/routes/Game.tsx:8736
 msgid "raiders.prompt.mustLeave"
 msgstr "只要还有能离开城堡的骑兵站在那里，你的回合就不能结束。"
 
@@ -16301,8 +16300,8 @@ msgstr "只要还有能离开城堡的骑兵站在那里，你的回合就不能
 msgid "Your turn, step by step"
 msgstr "你的回合，逐步拆解"
 
-#: src/routes/MapBuilder.tsx:219
-#: src/routes/MapBuilder.tsx:267
+#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:268
 msgid "Your unsaved changes will be lost."
 msgstr "未保存的更改将丢失。"
 
@@ -16330,7 +16329,7 @@ msgstr "你的马车不在棋盘上。"
 msgid "error.WAGON_LEVEL"
 msgstr "你的马车升级不够，无法这样做。"
 
-#: src/routes/Game.tsx:7234
+#: src/routes/Game.tsx:7239
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "你的马车本回合可以移动。结束回合会让它留在原地。"
 

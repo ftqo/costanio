@@ -5457,7 +5457,7 @@ export function HowToPlay() {
               <Trans>Chapters</Trans>
             </span>
             <select
-              className="min-w-0 flex-1 rounded-control bg-elev px-2 py-2"
+              className="min-w-0 flex-1 h-9 rounded-control bg-elev px-2"
               value={active}
               onChange={(event) => go(event.target.value)}
             >

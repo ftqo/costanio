@@ -1859,6 +1859,15 @@ export const Board3D = React.memo(function Board3D({
      * 'change' and resize all fire faster than the display.
      */
     const requestDraw = () => ticker.invalidate();
+    // iOS drops the GL context of a backgrounded page. three rebuilds its own
+    // state on restore but nobody redraws, and under reduced motion no water
+    // tick does either, which left the board blank for good.
+    const onContextRestored = () => {
+      oceanPass.invalidate();
+      invalidateShadows(renderer);
+      requestDraw();
+    };
+    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
 
     /**
      * Follow the site's theme or the viewer's style into the scene. Everything
@@ -3564,6 +3573,7 @@ export const Board3D = React.memo(function Board3D({
         disposeMarkers(f.objects);
       }
       fadingMarkers.current = [];
+      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       renderer.dispose();
       // dispose() leaves the GL context alive. Browsers cap live contexts per
       // page (~16) and kill the oldest, so repeated navigation would blank the

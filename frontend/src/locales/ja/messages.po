@@ -21,11 +21,11 @@ msgstr "最も硬貨が少ないプレイヤーの1人であるため、勝利�
 msgid "…or build a counter-offer from your hand"
 msgstr "…または手札から逆提案を作成"
 
-#: src/routes/Lobby.tsx:1019
+#: src/routes/Lobby.tsx:1023
 msgid "· need {MIN_PLAYERS} to start"
 msgstr "· 開始には{MIN_PLAYERS}人必要"
 
-#: src/routes/MapBuilder.tsx:572
+#: src/routes/MapBuilder.tsx:573
 msgid "\"{name}\" will be removed from your library. This can't be undone."
 msgstr "「{name}」をライブラリから削除します。元に戻せません。"
 
@@ -34,7 +34,7 @@ msgid "\"Already occupy\" means <0>any</0> building of yours already touching th
 msgstr "「すでに入植している」とは、その陸塊に接する自分の建物が<0>1つでも</0>ある状態を指します。各島が得点を払うのは<1>1回だけ</1>で、その後いくつ開拓地を建てても増えません。"
 
 #. placeholder {0}: view.dev_deck_count
-#: src/routes/Game.tsx:6917
+#: src/routes/Game.tsx:6922
 msgid "{0, plural, one {# card left in the deck} other {# cards left in the deck}}"
 msgstr "{0, plural, other {山札に残り#枚}}"
 
@@ -42,9 +42,9 @@ msgstr "{0, plural, other {山札に残り#枚}}"
 #. placeholder {0}: cardsHeld(v)
 #. placeholder {0}: knState?.players?.[seat]?.progress_count ?? 0
 #: src/components/game/StealPicker.tsx:43
-#: src/routes/Game.tsx:8270
-#: src/routes/Game.tsx:8426
-#: src/routes/Game.tsx:9588
+#: src/routes/Game.tsx:8275
+#: src/routes/Game.tsx:8431
+#: src/routes/Game.tsx:9593
 msgid "{0, plural, one {# card} other {# cards}}"
 msgstr "{0, plural, other {#枚}}"
 
@@ -217,24 +217,24 @@ msgid "{0} ({1} Pips)"
 msgstr "{0}（{1} Pips）"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2129
+#: src/routes/Lobby.tsx:2119
 msgid "{0} (boost the server to unlock)"
 msgstr "{0}（サーバーブーストで解放）"
 
 #. placeholder {0}: d.name
-#: src/routes/Lobby.tsx:2130
+#: src/routes/Lobby.tsx:2120
 msgid "{0} (support to unlock)"
 msgstr "{0}（支援で解放）"
 
 #. placeholder {0}: c.name
 #: src/components/StoreShelves.tsx:448
-#: src/routes/Lobby.tsx:2075
+#: src/routes/Lobby.tsx:2065
 #: src/routes/Profile.tsx:122
 msgid "{0} (supporter color)"
 msgstr "{0}（サポーターカラー）"
 
 #. placeholder {0}: c.name
-#: src/routes/Lobby.tsx:2077
+#: src/routes/Lobby.tsx:2067
 msgid "{0} (too close to another player's color)"
 msgstr "{0}（他のプレイヤーの色に近すぎます）"
 
@@ -327,13 +327,13 @@ msgstr "{0}の勝ち"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9767
+#: src/routes/Game.tsx:9772
 msgid "{0}/{1} want a rematch"
 msgstr "{0}/{1}人が再戦を希望"
 
 #. placeholder {0}: pgRematch.want
 #. placeholder {1}: pgRematch.eligible
-#: src/routes/Game.tsx:9762
+#: src/routes/Game.tsx:9767
 msgid "{0}/{1} want a rematch, click Rematch to start"
 msgstr "{0}/{1}人が再戦を希望。開始するには「再戦」を押してください"
 
@@ -393,7 +393,7 @@ msgstr "{defense} <0>対</0> {cities}"
 msgid "{failures} failing"
 msgstr "不合格{failures}件"
 
-#: src/routes/Game.tsx:9067
+#: src/routes/Game.tsx:9072
 msgid "{fielded, plural, one {# knight} other {# knights}}"
 msgstr "{fielded, plural, other {騎士#体}}"
 
@@ -448,7 +448,7 @@ msgstr "{hurried, plural, other {魚2匹でさらに#か所}}"
 msgid "{label} · {elapsed} · {pool} in queue"
 msgstr "{label} · {elapsed} · 待機{pool}人"
 
-#: src/routes/Game.tsx:7576
+#: src/routes/Game.tsx:7581
 msgid "{label}, {total}"
 msgstr "{label}、{total}"
 
@@ -456,7 +456,7 @@ msgstr "{label}、{total}"
 msgid "{label}: {n}"
 msgstr "{label}：{n}"
 
-#: src/routes/MapBuilder.tsx:184
+#: src/routes/MapBuilder.tsx:185
 msgid "{landCount, plural, one {# tile} other {# tiles}}"
 msgstr "{landCount, plural, other {タイル#枚}}"
 
@@ -704,12 +704,12 @@ msgstr "現在、{name}の対象になる場所が盤上にありません。"
 msgid "{name}: space {pos} of 7, worth {vp} VP"
 msgstr "{name}：7マス中{pos}マス目、{vp}点"
 
-#: src/routes/Game.tsx:7654
-#: src/routes/Game.tsx:7782
+#: src/routes/Game.tsx:7659
+#: src/routes/Game.tsx:7787
 msgid "{named}, can't play: {reason}"
 msgstr "{named}、使用できません：{reason}"
 
-#: src/routes/Game.tsx:7656
+#: src/routes/Game.tsx:7661
 msgid "{named}, warning: {warn}"
 msgstr "{named}、注意：{warn}"
 
@@ -717,11 +717,11 @@ msgstr "{named}、注意：{warn}"
 msgid "{nextReward}. {nextCost}"
 msgstr "{nextReward}。{nextCost}"
 
-#: src/routes/Game.tsx:9122
+#: src/routes/Game.tsx:9127
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road or ship} other {Road Building: place # more free roads or ships}}"
 msgstr "{owedFreeRoads, plural, other {街道建設：あと#本の道か船を配置}}"
 
-#: src/routes/Game.tsx:9128
+#: src/routes/Game.tsx:9133
 msgid "{owedFreeRoads, plural, one {Road Building: place # more free road} other {Road Building: place # more free roads}}"
 msgstr "{owedFreeRoads, plural, other {街道建設：あと#本の道を配置}}"
 
@@ -1881,7 +1881,7 @@ msgstr "{player}の開拓地<0/>が復活した<1>（勝利点+{vp}）</1>"
 msgid "log.rivers.poorest"
 msgstr "{players}がそれぞれ最貧開拓者タイルを持っている"
 
-#: src/routes/Lobby.tsx:1926
+#: src/routes/Lobby.tsx:1916
 msgid "{promoteName} will become the host and take over the lobby controls. You'll keep your seat but lose host powers."
 msgstr "{promoteName}がホストになり、ロビー操作を引き継ぎます。席は残りますが、ホスト権限は失います。"
 
@@ -1906,7 +1906,7 @@ msgstr "{resource} {ratio}:1"
 msgid "{ratio}:1 any"
 msgstr "{ratio}:1 全資源"
 
-#: src/routes/Game.tsx:7605
+#: src/routes/Game.tsx:7610
 msgid "{ready, plural, one {# card playable now} other {# cards playable now}}, {locked, plural, one {# bought this turn.} other {# bought this turn.}}"
 msgstr "{ready, plural, other {#枚が使用可能}}、{locked, plural, other {#枚はこの手番に購入。}}"
 
@@ -1924,7 +1924,7 @@ msgctxt "Discord Rich Presence: ruleset and table size"
 msgid "{ruleset} · {n, plural, one {# player} other {# players}}"
 msgstr "{ruleset} · {n, plural, other {#人}}"
 
-#: src/routes/Lobby.tsx:1016
+#: src/routes/Lobby.tsx:1020
 msgid "{seatedCount} seated · {openSeats} open"
 msgstr "着席{seatedCount}人 · 空席{openSeats}"
 
@@ -1965,7 +1965,7 @@ msgstr "{thief}が{victim}から<0>{count, plural, other {金#枚}}</0>を奪っ
 msgid "log.progressStolen"
 msgstr "{thief}が{victim}から進歩カード<0/>を取った"
 
-#: src/routes/MapBuilder.tsx:931
+#: src/routes/MapBuilder.tsx:929
 msgid "{tileCount} · best with {playerRange} players"
 msgstr "{tileCount} · 推奨{playerRange}人"
 
@@ -1982,27 +1982,27 @@ msgstr "{total}点"
 msgid "{totalGames, plural, one {# game played} other {# games played}}"
 msgstr "{totalGames, plural, other {#戦プレイ}}"
 
-#: src/routes/Game.tsx:7421
+#: src/routes/Game.tsx:7426
 msgid "{track}: level {lvl} of 5"
 msgstr "{track}：レベル{lvl}/5"
 
-#: src/routes/Game.tsx:7420
+#: src/routes/Game.tsx:7425
 msgid "{track}: level {lvl} of 5, metropolis"
 msgstr "{track}：レベル{lvl}/5、大都市"
 
-#: src/routes/Game.tsx:7416
+#: src/routes/Game.tsx:7421
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade with the Crane."
 msgstr "{track}：レベル{lvl}/5、大都市。クレーンで強化。"
 
-#: src/routes/Game.tsx:7423
+#: src/routes/Game.tsx:7428
 msgid "{track}: level {lvl} of 5, metropolis. Upgrade."
 msgstr "{track}：レベル{lvl}/5、大都市。強化。"
 
-#: src/routes/Game.tsx:7417
+#: src/routes/Game.tsx:7422
 msgid "{track}: level {lvl} of 5. Upgrade with the Crane."
 msgstr "{track}：レベル{lvl}/5。クレーンで強化。"
 
-#: src/routes/Game.tsx:7424
+#: src/routes/Game.tsx:7429
 msgid "{track}: level {lvl} of 5. Upgrade."
 msgstr "{track}：レベル{lvl}/5。強化。"
 
@@ -2050,23 +2050,23 @@ msgstr "{victimName}は小麦を持っていません"
 msgid "card.victimHoldsNone.wood"
 msgstr "{victimName}は木材を持っていません"
 
-#: src/routes/Game.tsx:8314
+#: src/routes/Game.tsx:8319
 msgid "{vp} VP"
 msgstr "{vp}点"
 
-#: src/routes/Game.tsx:9843
+#: src/routes/Game.tsx:9848
 msgid "{vp} VP · {cards, plural, one {# card} other {# cards}}"
 msgstr "{vp}点 · {cards, plural, other {#枚}}"
 
-#: src/routes/Game.tsx:9076
+#: src/routes/Game.tsx:9081
 msgid "{who} gives up a knight of their choice"
 msgstr "{who}が騎士を1体選んで失います"
 
-#: src/routes/Game.tsx:9199
+#: src/routes/Game.tsx:9204
 msgid "{who} played the Deserter: tap one of your knights to surrender it"
 msgstr "{who}が脱走兵を使用しました：手放す騎士を1体タップしてください"
 
-#: src/routes/Game.tsx:9652
+#: src/routes/Game.tsx:9657
 msgid "{who} wins!"
 msgstr "{who}の勝利！"
 
@@ -2693,11 +2693,11 @@ msgstr "<0>荷馬車は他を塞がず、塞がれることもありません。
 msgid "✓ No issues, looks balanced"
 msgstr "✓ 問題なし、バランス良好"
 
-#: src/routes/MapBuilder.tsx:927
+#: src/routes/MapBuilder.tsx:925
 msgid "✓ Playable base map"
 msgstr "✓ 基本ルールでプレイ可能なマップ"
 
-#: src/routes/MapBuilder.tsx:925
+#: src/routes/MapBuilder.tsx:923
 msgid "✓ Playable islands map"
 msgstr "✓ 島ルールでプレイ可能なマップ"
 
@@ -2798,7 +2798,7 @@ msgstr "13点"
 msgid "15 (7 generic, 8 specific)"
 msgstr "15（一般7、専用8）"
 
-#: src/routes/Game.tsx:7077
+#: src/routes/Game.tsx:7082
 msgid "2 gold buys a resource"
 msgstr "金2枚で資源1枚を購入"
 
@@ -2923,7 +2923,7 @@ msgstr "<0>船</0>は2種類目の接続用の駒です。道が陸を通るの�
 msgid "A <0>strict majority</0> (more votes than everyone else combined) wins outright. Failing that, <1>a coalition beats the biggest single bidder</1>: any bid may name the placement it wants, and two or more bidders who name the same one pool their votes, provided that pool is <2>a majority of every vote cast</2>. At 4 / 3 / 3 the two threes agreeing take it from the four, and the camel goes straight to the spot they agreed on. At 5 / 2 / 2 the two twos are not a majority, so the five wins."
 msgstr "<0>単独過半数</0>（他の全員の合計より多い票）なら、そのまま勝ちます。そうでなければ、<1>連合が最大の単独入札者に勝ちます</1>。入札では希望する配置場所を指定でき、同じ場所を指定した2人以上の入札者は票を合算できます。ただし、その合計が<2>投じられた全票の過半数</2>である場合に限ります。4／3／3なら、同意した3票の2人が4票の人に勝ち、ラクダは2人が合意した場所にそのまま置かれます。5／2／2なら、2票の2人は過半数ではないので、5票の人が勝ちます。"
 
-#: src/components/lobby/ExpansionShelf.tsx:37
+#: src/components/lobby/ExpansionShelf.tsx:38
 #: src/routes/HowToPlay.tsx:2588
 msgid "A 2 point card for whoever builds most on the harbours, and one more point to win."
 msgstr "港に最も多く建てたプレイヤーに2点のカード。勝利に必要な点数も1点増えます。"
@@ -2942,7 +2942,7 @@ msgstr "蛮族はそこに立てません。"
 msgid "error.SEAT_BOT_CONTROLLED"
 msgstr "あなたの席はボットが操作中です。行動する前に復帰してください。"
 
-#: src/routes/Game.tsx:5947
+#: src/routes/Game.tsx:5949
 msgid "A bot will take over your seat and you'll keep watching the table. If it makes a move, this game won't count toward your ranking."
 msgstr "ボットが席を引き継ぎ、あなたは観戦を続けます。ボットが行動した場合、このゲームはレーティングに反映されません。"
 
@@ -3024,7 +3024,7 @@ msgstr "切断してもすぐに飛ばされるわけではありません。持
 msgid "A game that runs extraordinarily long is <0>force-finished</0>, and the win goes to the leader by most points, then most cities, most settlements, most knights played, and longest road."
 msgstr "極端に長引いたゲームは<0>強制終了</0>となり、勝者は点数、都市の数、開拓地の数、使用した騎士カードの数、道の長さの順で決まります。"
 
-#: src/routes/Game.tsx:10270
+#: src/routes/Game.tsx:10275
 msgid "A gold field you border produced. Gold pays in whichever resources you pick."
 msgstr "隣接する金鉱地が産出しました。金は好きな資源で受け取れます。"
 
@@ -3032,11 +3032,11 @@ msgstr "隣接する金鉱地が産出しました。金は好きな資源で受
 msgid "A gold hex pays its adjacent builders <0>resources of their own free choice</0>: one per adjacent settlement, two per adjacent city. A gold hex sitting <1>under the robber</1> produces nothing, like any other hex."
 msgstr "金ヘクスは、隣接する建物の持ち主に<0>好きな資源</0>を払います。隣接する開拓地は1枚、都市は2枚です。<1>盗賊のいる</1>金ヘクスは、他のヘクスと同じく何も産みません。"
 
-#: src/routes/Lobby.tsx:933
+#: src/routes/Lobby.tsx:935
 msgid "A guest is seated; public is Discord-only"
 msgstr "ゲストが着席中です。公開卓はDiscordログイン者のみです"
 
-#: src/routes/Lobby.tsx:956
+#: src/routes/Lobby.tsx:958
 msgid "A guest is seated. Remove them to make this table public."
 msgstr "ゲストが着席中です。公開するには退席させてください。"
 
@@ -3162,7 +3162,7 @@ msgid "log.raiders.landedAt"
 msgstr "襲撃者が上陸した<0/> <1>数字{num}</1>"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8492
+#: src/routes/Game.tsx:8497
 msgid "raiders.prompt.landingNumber"
 msgstr "襲撃者が{n}に上陸します。{n}の海岸ヘクスが{count}つあり、どれも襲撃者が同じく最少なので、上陸するヘクスをタップしてください。"
 
@@ -3267,7 +3267,7 @@ msgstr "いずれかの頂点で1歩を終えた船が、このヘクスを公�
 msgid "A ship whose ends are both busy is usually frozen, but two shapes are exceptions worth knowing. A <0>ring of ships with no building of yours on it</0> is entirely movable, every ship in it. And a route that leaves one of your settlements and loops back to that same settlement, with no other building on it, leaves the <1>two ships touching that settlement</1> free. Only a chain carrying <2>two or more</2> of your buildings is genuinely locked."
 msgstr "両端が塞がった船は普通は動かせませんが、知っておく価値のある例外が2つあります。<0>自分の建物が1つも乗っていない船の輪</0>は、その中のどの船も動かせます。また、自分の開拓地から出て同じ開拓地に戻る経路で、途中に他の建物がない場合は、<1>その開拓地に接する2隻</1>が動かせます。本当に固定されるのは、自分の建物を<2>2つ以上</2>抱えた連なりだけです。"
 
-#: src/routes/Lobby.tsx:2158
+#: src/routes/Lobby.tsx:2148
 msgid "A sparkle per way you support: pink for boosting, blue for Discord, yellow for Ko-fi."
 msgstr "支援方法ごとにきらめきが1つ：ブーストはピンク、Discordは青、Ko-fiは黄色。"
 
@@ -3306,7 +3306,7 @@ msgstr "手番には<0>決まった順の3つのフェイズ</0>があります�
 msgid "A walled city <0>destroyed by barbarians loses its wall</0>, and the +2 with it. If that happens on the same roll as a 7, you have already lost the bonus by the time you discard."
 msgstr "城壁のある都市が<0>蛮族に破壊されると城壁も失われ</0>、+2枚の余裕も一緒になくなります。同じ7のロールでそれが起きた場合、カードを捨てる時点ではすでに余裕を失っています。"
 
-#: src/components/lobby/ExpansionShelf.tsx:41
+#: src/components/lobby/ExpansionShelf.tsx:42
 msgid "A whole game of its own: a home island, two thirds of the map face down, cargo ships, and three missions to sail for. Plays alone or with Knights."
 msgstr "それだけで1つのゲームです。本島、裏向きのマップの3分の2、貨物船、そして目指す3つの任務。単独でも騎士と一緒でも遊べます。"
 
@@ -3412,7 +3412,7 @@ msgstr "起動中の騎士は、そのレベルの分だけ蛮族への防衛力
 msgid "Active: adds {level} to the barbarian defense"
 msgstr "起動中：蛮族への防衛力に{level}を加算"
 
-#: src/routes/Lobby.tsx:1160
+#: src/routes/Lobby.tsx:1164
 msgid "Add bot"
 msgstr "ボットを追加"
 
@@ -3474,7 +3474,7 @@ msgstr "全騎士：盤上で起動している騎士のレベルの合計です
 msgid "All of it is <0>public</0>: the terms, who accepted, who declined, and what was finally traded."
 msgstr "すべて<0>公開</0>されます。条件、承諾した人、辞退した人、最終的に成立した内容のすべてです。"
 
-#: src/routes/Game.tsx:7038
+#: src/routes/Game.tsx:7043
 msgid "All six of your riders are on the board."
 msgstr "騎兵6体がすべて盤上に出ています。"
 
@@ -3482,7 +3482,7 @@ msgstr "騎兵6体がすべて盤上に出ています。"
 msgid "All three run at once, and each has its own <0>track</0> of a start space and seven more, worth <1>0 / 1 / 1 / 2 / 2 / 2 / 3 / 3</1> points. Markers only ever move forward, they stack, and progress past the last space is discarded. Whoever is <2>farthest along</2> a track also holds its bonus tile, worth <3>1 pt</3>; on a tie the player who arrived first keeps it."
 msgstr "3つの任務は同時に進行し、それぞれに開始マスとその先の7マスからなる<0>トラック</0>があります。得点は<1>0／1／1／2／2／2／3／3</1>点です。マーカーは前にしか進まず、重ねて置けます。最後のマスを越えた進行は捨てられます。トラックで<2>最も先に進んでいる</2>プレイヤーはそのボーナスタイル（<3>1点</3>）も持ちます。同じマスの場合は先に着いたプレイヤーが保持します。"
 
-#: src/routes/Game.tsx:8015
+#: src/routes/Game.tsx:8020
 msgid "All your ships are on the board. Choose one to return to supply, then choose where to build its replacement. Its cargo returns to supply too. Cost: 1 wood and 1 sheep."
 msgstr "船がすべて盤上に出ています。供給に戻す船を1隻選び、次に代わりの船を建てる場所を選んでください。積荷も供給に戻ります。コスト：木材1枚と羊1枚。"
 
@@ -3498,7 +3498,7 @@ msgstr "他の拡張と一緒の場合"
 msgid "Already at the maximum level."
 msgstr "すでに最大レベルです。"
 
-#: src/routes/Game.tsx:7587
+#: src/routes/Game.tsx:7592
 msgid "Already scoring, nothing to play."
 msgstr "すでに得点済みで、使う必要はありません。"
 
@@ -3541,12 +3541,12 @@ msgid "Another player's road"
 msgstr "他のプレイヤーの道"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8458
+#: src/routes/Game.tsx:8463
 msgctxt "reopen a Raiders decision that was stood down"
 msgid "raiders.reopen"
 msgstr "回答"
 
-#: src/routes/Lobby.tsx:1696
+#: src/routes/Lobby.tsx:1700
 msgctxt "starting island setting"
 msgid "Any island"
 msgstr "どの島でも"
@@ -3564,7 +3564,7 @@ msgstr "5種類の資源のうち任意の1枚。銀行に在庫があれば。"
 msgid "Any replay you have downloaded, from any game, including one somebody sent you."
 msgstr "ダウンロード済みのリプレイなら、どのゲームのものでも、誰かから送られたものでも開けます。"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Anyone can find and join this table"
 msgstr "誰でもこの卓を見つけて参加できます"
 
@@ -3572,7 +3572,7 @@ msgstr "誰でもこの卓を見つけて参加できます"
 msgid "Appearance"
 msgstr "外観"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Apply to lobby"
 msgstr "ロビーに適用"
 
@@ -3580,11 +3580,11 @@ msgstr "ロビーに適用"
 msgid "Aqueduct: on a non-7 roll that gives you nothing, take any 1 resource, and draw on 1–4"
 msgstr "水道橋：7以外の出目で何も得られなかったとき、好きな資源を1つ獲得。1〜4で引けます"
 
-#: src/routes/Game.tsx:8907
+#: src/routes/Game.tsx:8912
 msgid "Aqueduct: take any 1 resource from the bank"
 msgstr "水道橋：銀行から好きな資源を1つ獲得"
 
-#: src/routes/Game.tsx:8906
+#: src/routes/Game.tsx:8911
 msgid "Aqueduct: the bank is empty"
 msgstr "水道橋：銀行が空です"
 
@@ -3639,7 +3639,7 @@ msgstr "その資源の自分の交換比率で。自分の手番中なら何回
 msgid "cosmetic.board.aurora"
 msgstr "オーロラの盤面"
 
-#: src/routes/Game.tsx:10143
+#: src/routes/Game.tsx:10148
 msgctxt "let the game allocate for you"
 msgid "Auto"
 msgstr "自動"
@@ -3648,7 +3648,7 @@ msgstr "自動"
 msgid "Auto-play also resolves <0>one decision</0> and stops. It never chains: after it rolls for you, the clock restarts fresh for what you do next. It will never build or trade on your behalf."
 msgstr "自動処理も<0>1つの判断</0>だけを解決して止まります。連続しては動きません。代わりにダイスを振ったあとは、次の行動のために持ち時間が新しく始まります。あなたの代わりに建設や取引をすることはありません。"
 
-#: src/routes/Lobby.tsx:1196
+#: src/routes/Lobby.tsx:1200
 msgctxt "return to the settings panel"
 msgid "Back"
 msgstr "戻る"
@@ -3685,7 +3685,7 @@ msgctxt "board roll mode"
 msgid "Balanced"
 msgstr "バランス"
 
-#: src/routes/Lobby.tsx:1590
+#: src/routes/Lobby.tsx:1594
 msgid "Balanced number spread"
 msgstr "数字の配分は均等"
 
@@ -3694,13 +3694,13 @@ msgctxt "the resource supply everyone draws from"
 msgid "Bank"
 msgstr "銀行"
 
-#: src/routes/Game.tsx:6540
+#: src/routes/Game.tsx:6542
 msgctxt "trade with the bank"
 msgid "Bank"
 msgstr "銀行と取引"
 
-#: src/routes/Game.tsx:5559
-#: src/routes/Game.tsx:5864
+#: src/routes/Game.tsx:5561
+#: src/routes/Game.tsx:5866
 msgid "Bank & table status"
 msgstr "銀行と卓の状況"
 
@@ -3718,7 +3718,7 @@ msgstr "蛮族"
 msgid "Barbarian attacks repelled: {0}"
 msgstr "蛮族の撃退回数：{0}"
 
-#: src/routes/Lobby.tsx:1744
+#: src/routes/Lobby.tsx:1748
 msgid "Barbarian distance"
 msgstr "蛮族の距離"
 
@@ -3757,7 +3757,7 @@ msgctxt "Rivers alongside Knights: 5 coins instead of losing a city"
 msgid "rivers.pillage.title"
 msgstr "蛮族が突破しました。硬貨を払って都市を守りますか？"
 
-#: src/routes/Game.tsx:9270
+#: src/routes/Game.tsx:9275
 msgid "Barbarians broke through. Tap one of your cities to give up (it becomes a settlement)"
 msgstr "蛮族が突破しました。手放す都市をタップしてください（開拓地に戻ります）"
 
@@ -3781,7 +3781,7 @@ msgctxt "ranked queue, base ruleset, 4 players"
 msgid "Base (4p)"
 msgstr "基本（4人）"
 
-#: src/routes/MapBuilder.tsx:881
+#: src/routes/MapBuilder.tsx:879
 msgid "Base game"
 msgstr "基本ゲーム"
 
@@ -3816,12 +3816,12 @@ msgctxt "where a Wagons barbarian stands: a coastal path beside one hex"
 msgid "beside {a}"
 msgstr "{a}の隣"
 
-#: src/routes/Lobby.tsx:1281
+#: src/routes/Lobby.tsx:1285
 msgid "best with {range}"
 msgstr "推奨{range}"
 
-#: src/components/lobby/ExpansionShelf.tsx:114
-#: src/components/lobby/ExpansionShelf.tsx:223
+#: src/components/lobby/ExpansionShelf.tsx:115
+#: src/components/lobby/ExpansionShelf.tsx:224
 #: src/routes/HowToPlay.tsx:5557
 msgid "Beta"
 msgstr "ベータ"
@@ -3832,7 +3832,7 @@ msgid "between {a} and {b}"
 msgstr "{a}と{b}の間"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8123
+#: src/routes/Game.tsx:8128
 msgctxt "reopen the camel vote"
 msgid "camel.reopen.bid"
 msgstr "入札"
@@ -3887,11 +3887,11 @@ msgstr "司教"
 msgid "cosmetic.decoration.fire_black"
 msgstr "黒の炎"
 
-#: src/routes/MapBuilder.tsx:937
+#: src/routes/MapBuilder.tsx:935
 msgid "Blank tiles are filled when the game starts."
 msgstr "空きタイルはゲーム開始時に埋まります。"
 
-#: src/routes/Lobby.tsx:110
+#: src/routes/Lobby.tsx:111
 msgctxt "turn timer preset"
 msgid "Blitz"
 msgstr "電撃戦"
@@ -3920,7 +3920,7 @@ msgstr "水色のきらめき"
 msgid "Blue-weak"
 msgstr "青色弱"
 
-#: src/routes/MapBuilder.tsx:774
+#: src/routes/MapBuilder.tsx:772
 msgctxt "map builder canvas heading"
 msgid "Board"
 msgstr "盤面"
@@ -3935,7 +3935,7 @@ msgctxt "table setting: how the board is generated"
 msgid "Board"
 msgstr "盤面"
 
-#: src/routes/Lobby.tsx:1575
+#: src/routes/Lobby.tsx:1579
 msgid "Board numbers"
 msgstr "盤面の数字"
 
@@ -3977,7 +3977,7 @@ msgstr "ブースター"
 msgid "terrain.border"
 msgstr "外周"
 
-#: src/routes/Lobby.tsx:1058
+#: src/routes/Lobby.tsx:1062
 msgid "Bot"
 msgstr "ボット"
 
@@ -4031,7 +4031,7 @@ msgctxt "a bridge piece"
 msgid "Bridge"
 msgstr "橋"
 
-#: src/routes/Game.tsx:6878
+#: src/routes/Game.tsx:6883
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge"
 msgstr "橋"
@@ -4048,7 +4048,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.bridge"
 msgstr "橋"
 
-#: src/routes/Game.tsx:6874
+#: src/routes/Game.tsx:6879
 msgctxt "a bridge piece (Rivers)"
 msgid "Bridge ({myBridgesLeft} of {bridgeTotal})"
 msgstr "橋（残り{myBridgesLeft}／{bridgeTotal}本）"
@@ -4290,33 +4290,33 @@ msgstr "強さ{below}以下の敵の騎士を追い出せます"
 msgid "can't act this turn"
 msgstr "この手番は行動できません"
 
-#: src/routes/Game.tsx:7592
-#: src/routes/Game.tsx:7770
+#: src/routes/Game.tsx:7597
+#: src/routes/Game.tsx:7775
 msgid "Can't play: {reason}"
 msgstr "使用できません：{reason}"
 
 #: src/components/FeedbackDialog.tsx:126
 #: src/components/ui/confirm.tsx:94
-#: src/routes/Game.tsx:5986
-#: src/routes/Game.tsx:6589
-#: src/routes/Game.tsx:6592
-#: src/routes/Game.tsx:7966
-#: src/routes/Game.tsx:8051
-#: src/routes/Game.tsx:8240
-#: src/routes/Game.tsx:8279
-#: src/routes/Game.tsx:8323
-#: src/routes/Game.tsx:8357
-#: src/routes/Game.tsx:9088
-#: src/routes/Game.tsx:9111
-#: src/routes/Game.tsx:9458
-#: src/routes/Game.tsx:9611
-#: src/routes/Game.tsx:9853
-#: src/routes/Game.tsx:10074
-#: src/routes/Game.tsx:10146
-#: src/routes/Game.tsx:10239
-#: src/routes/Game.tsx:10497
-#: src/routes/Game.tsx:10593
-#: src/routes/Lobby.tsx:1933
+#: src/routes/Game.tsx:5988
+#: src/routes/Game.tsx:6591
+#: src/routes/Game.tsx:6594
+#: src/routes/Game.tsx:7971
+#: src/routes/Game.tsx:8056
+#: src/routes/Game.tsx:8245
+#: src/routes/Game.tsx:8284
+#: src/routes/Game.tsx:8328
+#: src/routes/Game.tsx:8362
+#: src/routes/Game.tsx:9093
+#: src/routes/Game.tsx:9116
+#: src/routes/Game.tsx:9463
+#: src/routes/Game.tsx:9616
+#: src/routes/Game.tsx:9858
+#: src/routes/Game.tsx:10079
+#: src/routes/Game.tsx:10151
+#: src/routes/Game.tsx:10244
+#: src/routes/Game.tsx:10502
+#: src/routes/Game.tsx:10598
+#: src/routes/Lobby.tsx:1923
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -4424,7 +4424,7 @@ msgstr "手札"
 msgid "Cargo"
 msgstr "積荷"
 
-#: src/routes/Game.tsx:7157
+#: src/routes/Game.tsx:7162
 msgctxt "a ship piece (Explorers)"
 msgid "Cargo Ship"
 msgstr "貨物船"
@@ -4514,11 +4514,11 @@ msgstr "蛮族を追い払う"
 msgid "Chase the barbarian {place}"
 msgstr "{place}の蛮族を追い払う"
 
-#: src/routes/Game.tsx:9183
+#: src/routes/Game.tsx:9188
 msgid "Chase: tap a land hex to push the robber"
 msgstr "追跡：陸地ヘクスをタップして盗賊を押し出します"
 
-#: src/routes/Game.tsx:9189
+#: src/routes/Game.tsx:9194
 msgid "Chase: tap a sea hex to push the pirate"
 msgstr "追跡：海のヘクスをタップして海賊を押し出します"
 
@@ -4538,7 +4538,7 @@ msgstr "チャットには<0>連携済みのDiscordアカウント</0>が必要�
 msgid "Check this game against the seed we committed to"
 msgstr "事前に公開したシードとこのゲームを照合します"
 
-#: src/routes/MapBuilder.tsx:919
+#: src/routes/MapBuilder.tsx:917
 msgid "Checking map…"
 msgstr "マップを確認中…"
 
@@ -4562,7 +4562,7 @@ msgctxt "open a replay file from disk"
 msgid "Choose a file"
 msgstr "ファイルを選択"
 
-#: src/routes/MapBuilder.tsx:463
+#: src/routes/MapBuilder.tsx:464
 msgid "Choose a harbour and click a coastal edge. Moving harbours can change the balance of the map."
 msgstr "港を選んで海岸の辺をクリックします。港を動かすとマップのバランスが変わることがあります。"
 
@@ -4575,18 +4575,16 @@ msgstr "襲撃者を取り除くヘクスを選んでください。"
 msgid "Choose a ship, then a highlighted destination. Deliver fish and spices at either Council anchor."
 msgstr "船を選び、次にハイライトされた目的地を選んでください。魚と香辛料は評議会のどちらの停泊地でも届けられます。"
 
-#: src/routes/Game.tsx:6413
+#: src/routes/Game.tsx:6415
 msgid "Choose cards above to ask for."
 msgstr "求めるカードを上で選んでください。"
 
-#: src/routes/Game.tsx:6290
-#: src/routes/Game.tsx:6462
+#: src/routes/Game.tsx:6292
+#: src/routes/Game.tsx:6464
 msgid "Choose cards from your hand."
 msgstr "手札からカードを選んでください。"
 
-#: src/routes/Lobby.tsx:1382
-#: src/routes/Lobby.tsx:1814
-#: src/routes/Lobby.tsx:1815
+#: src/routes/Lobby.tsx:1386
 msgid "Choose map"
 msgstr "マップを選択"
 
@@ -4600,7 +4598,7 @@ msgid "Choose where to place a purchase. A settler fills both spaces; a crew fil
 msgstr "購入品を置く場所を選んでください。入植者は2枠、乗組員は1枠を使います。船への積み下ろしは移動中に行います。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8626
+#: src/routes/Game.tsx:8631
 msgid "wagons.prompt.barbarianChoose"
 msgstr "動かす蛮族を選び、ハイライトされた空いている辺をタップしてください。"
 
@@ -4630,7 +4628,7 @@ msgstr "防衛力は不足していますが、最初の襲撃は無視されま
 msgid "Cities lost"
 msgstr "失った都市"
 
-#: src/routes/Game.tsx:6827
+#: src/routes/Game.tsx:6832
 #: src/routes/HowToPlay.tsx:920
 msgctxt "a city piece"
 msgid "City"
@@ -4651,7 +4649,7 @@ msgstr "都市の駒"
 msgid "City improvements"
 msgstr "都市の発展"
 
-#: src/components/lobby/ExpansionShelf.tsx:33
+#: src/components/lobby/ExpansionShelf.tsx:34
 msgid "City improvements, knights, and barbarian invasions. No development deck, and you play to 13. Longer, heavier games."
 msgstr "都市の発展、騎士、蛮族の侵攻。発展カードの山札はなく、13点を目指します。長く重いゲームです。"
 
@@ -4702,7 +4700,7 @@ msgctxt "clear the active table filters"
 msgid "Clear"
 msgstr "選択解除"
 
-#: src/routes/Game.tsx:9979
+#: src/routes/Game.tsx:9984
 msgctxt "empty the staged pick"
 msgid "Clear"
 msgstr "選択解除"
@@ -4723,13 +4721,13 @@ msgstr "タイルをクリックすると選択中の資源か数字を塗りま
 msgid "Click or drag to <0>paint</0> the selected resource or number across tiles."
 msgstr "クリックまたはドラッグで、選択中の資源や数字をタイルに<0>塗れます</0>。"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to discard"
 msgstr "クリックで捨てる"
 
-#: src/routes/Game.tsx:6686
-#: src/routes/Game.tsx:6735
+#: src/routes/Game.tsx:6689
+#: src/routes/Game.tsx:6738
 msgid "Click to give in a trade"
 msgstr "クリックで取引に出す"
 
@@ -4770,8 +4768,8 @@ msgstr "閉じる"
 #: src/components/SiteHeader.tsx:316
 #: src/components/StoreShelves.tsx:1018
 #: src/components/StoreShelves.tsx:1018
-#: src/routes/Lobby.tsx:2024
-#: src/routes/Lobby.tsx:2024
+#: src/routes/Lobby.tsx:2014
+#: src/routes/Lobby.tsx:2014
 msgid "Close"
 msgstr "閉じる"
 
@@ -4829,7 +4827,7 @@ msgstr "硬貨"
 msgid "Coins"
 msgstr "硬貨"
 
-#: src/routes/Game.tsx:7329
+#: src/routes/Game.tsx:7334
 msgctxt "shelf tile: trade coins (Rivers)"
 msgid "Coins"
 msgstr "硬貨"
@@ -4863,7 +4861,7 @@ msgstr "硬貨。川沿いに建てると手に入ります。資源ではない
 msgid "bot.character.B"
 msgstr "港を集め、他の誰にも得られない比率で交換します。"
 
-#: src/routes/Lobby.tsx:2056
+#: src/routes/Lobby.tsx:2046
 msgctxt "the player's piece color"
 msgid "Color"
 msgstr "色"
@@ -4877,7 +4875,7 @@ msgctxt "progress card"
 msgid "Commercial Harbor"
 msgstr "商業港"
 
-#: src/routes/Game.tsx:10056
+#: src/routes/Game.tsx:10061
 msgid "Commercial Harbor: choose what to spend on each opponent"
 msgstr "商業港：各対戦相手に渡すものを選びます"
 
@@ -4941,8 +4939,8 @@ msgid "Commodities, city improvements, and knights that repel barbarian raids. R
 msgstr "交易品、都市の発展、そして蛮族の襲撃を退ける騎士。13点を目指します。"
 
 #: src/components/ui/confirm.tsx:101
-#: src/routes/Game.tsx:6331
-#: src/routes/Game.tsx:10140
+#: src/routes/Game.tsx:6333
+#: src/routes/Game.tsx:10145
 msgid "Confirm"
 msgstr "確定"
 
@@ -4956,7 +4954,7 @@ msgstr "購入する"
 msgid "Connected accounts"
 msgstr "連携アカウント"
 
-#: src/routes/Lobby.tsx:1074
+#: src/routes/Lobby.tsx:1078
 msgid "Connected to the table"
 msgstr "卓に接続しました"
 
@@ -4968,12 +4966,12 @@ msgstr "ゲームに接続中…"
 msgid "Connecting to the table…"
 msgstr "卓に接続中…"
 
-#: src/routes/Lobby.tsx:1080
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1084
+#: src/routes/Lobby.tsx:1899
 msgid "Connecting…"
 msgstr "接続中…"
 
-#: src/routes/Game.tsx:5722
+#: src/routes/Game.tsx:5724
 msgid "Connection lost"
 msgstr "接続が切れました"
 
@@ -5021,15 +5019,16 @@ msgstr "隊商{n}と{other}をつなげて1つにし、長さ{len}の鎖にな�
 msgid "Copied"
 msgstr "コピーしました"
 
-#: src/routes/MapBuilder.tsx:670
+#: src/routes/Lobby.tsx:987
+#: src/routes/MapBuilder.tsx:668
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/routes/Lobby.tsx:987
+#: src/routes/Lobby.tsx:992
 msgid "Copy link"
 msgstr "リンクをコピー"
 
-#: src/routes/MapBuilder.tsx:992
+#: src/routes/MapBuilder.tsx:990
 msgid "Copy map code"
 msgstr "マップコードをコピー"
 
@@ -5053,11 +5052,11 @@ msgstr "Costanioは、六角形のタイルでできた島を開拓し交易す�
 msgid "Costanio is free. Forever.<0/>And never pay-to-win."
 msgstr "Costanioは無料です。ずっと。<0/>そして、課金で強くなることもありません。"
 
-#: src/routes/Lobby.tsx:796
+#: src/routes/Lobby.tsx:798
 msgid "Could not add bot"
 msgstr "ボットを追加できませんでした"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 msgid "Could not apply the map to your lobby"
 msgstr "マップをロビーに適用できませんでした"
 
@@ -5090,7 +5089,7 @@ msgstr "そのリプレイを開けませんでした。"
 msgid "Could not refresh tables."
 msgstr "テーブルを更新できませんでした。"
 
-#: src/routes/Lobby.tsx:803
+#: src/routes/Lobby.tsx:805
 msgid "Could not remove that seat"
 msgstr "その席を削除できませんでした"
 
@@ -5098,10 +5097,10 @@ msgstr "その席を削除できませんでした"
 msgid "Could not save name"
 msgstr "名前を保存できませんでした"
 
-#: src/routes/Lobby.tsx:437
-#: src/routes/Lobby.tsx:448
-#: src/routes/Lobby.tsx:692
-#: src/routes/Lobby.tsx:764
+#: src/routes/Lobby.tsx:439
+#: src/routes/Lobby.tsx:450
+#: src/routes/Lobby.tsx:694
+#: src/routes/Lobby.tsx:766
 msgid "Could not save that change"
 msgstr "その変更を保存できませんでした"
 
@@ -5109,37 +5108,37 @@ msgstr "その変更を保存できませんでした"
 msgid "Could not send your feedback. Try again in a moment."
 msgstr "フィードバックを送信できませんでした。少し待ってからもう一度お試しください。"
 
-#: src/routes/Lobby.tsx:818
+#: src/routes/Lobby.tsx:820
 #: src/routes/Profile.tsx:70
 msgid "Could not set color"
 msgstr "色を変更できませんでした"
 
-#: src/routes/Lobby.tsx:833
+#: src/routes/Lobby.tsx:835
 msgid "Could not set decoration"
 msgstr "装飾を変更できませんでした"
 
-#: src/routes/Lobby.tsx:826
+#: src/routes/Lobby.tsx:828
 msgid "Could not set name"
 msgstr "名前を変更できませんでした"
 
-#: src/routes/MapBuilder.tsx:649
+#: src/routes/MapBuilder.tsx:650
 #: src/routes/Play.tsx:120
 msgid "Could not start a game"
 msgstr "ゲームを開始できませんでした"
 
-#: src/routes/Lobby.tsx:789
+#: src/routes/Lobby.tsx:791
 msgid "Could not start the game"
 msgstr "ゲームを開始できませんでした"
 
-#: src/routes/Lobby.tsx:859
+#: src/routes/Lobby.tsx:861
 msgid "Could not switch to spectator"
 msgstr "観戦に切り替えられませんでした"
 
-#: src/routes/Lobby.tsx:873
+#: src/routes/Lobby.tsx:875
 msgid "Could not take a seat"
 msgstr "着席できませんでした"
 
-#: src/routes/Lobby.tsx:811
+#: src/routes/Lobby.tsx:813
 msgid "Could not transfer host"
 msgstr "ホストを移譲できませんでした"
 
@@ -5147,15 +5146,16 @@ msgstr "ホストを移譲できませんでした"
 msgid "Couldn't cancel the ranked search. Try again."
 msgstr "ランク戦の検索をキャンセルできませんでした。もう一度お試しください。"
 
-#: src/routes/MapBuilder.tsx:802
+#: src/routes/MapBuilder.tsx:800
 msgid "Couldn’t check this map."
 msgstr "マップを確認できませんでした。"
 
-#: src/routes/MapBuilder.tsx:672
+#: src/routes/Lobby.tsx:988
+#: src/routes/MapBuilder.tsx:670
 msgid "Couldn't copy"
 msgstr "コピーできませんでした"
 
-#: src/routes/MapBuilder.tsx:581
+#: src/routes/MapBuilder.tsx:582
 msgid "Couldn't delete map"
 msgstr "マップを削除できませんでした"
 
@@ -5163,7 +5163,7 @@ msgstr "マップを削除できませんでした"
 msgid "Couldn't download the replay."
 msgstr "リプレイをダウンロードできませんでした。"
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't generate"
 msgstr "生成できませんでした"
 
@@ -5191,7 +5191,7 @@ msgstr "ストアを読み込めませんでした。"
 msgid "Couldn't load this game."
 msgstr "このゲームを読み込めませんでした。"
 
-#: src/routes/MapBuilder.tsx:560
+#: src/routes/MapBuilder.tsx:561
 msgid "Couldn't place harbours"
 msgstr "港を配置できませんでした"
 
@@ -5200,11 +5200,11 @@ msgstr "港を配置できませんでした"
 msgid "error.REPLAY_FOLD_FAILED"
 msgstr "そのゲームを再構成できませんでした。記録に残しました。"
 
-#: src/routes/MapBuilder.tsx:404
+#: src/routes/MapBuilder.tsx:405
 msgid "Couldn't regenerate"
 msgstr "再生成できませんでした"
 
-#: src/components/Root.tsx:113
+#: src/components/Root.tsx:116
 msgid "Couldn't start the Activity"
 msgstr "アクティビティを開始できませんでした"
 
@@ -5217,7 +5217,7 @@ msgstr "再戦を開始できませんでした。"
 msgid "Couldn't sync roles. Try again shortly."
 msgstr "ロールを同期できませんでした。しばらくしてからお試しください。"
 
-#: src/routes/Game.tsx:6567
+#: src/routes/Game.tsx:6569
 msgctxt "answer a standing trade offer with your own"
 msgid "Counter"
 msgstr "逆提案"
@@ -5235,7 +5235,7 @@ msgctxt "progress card"
 msgid "Crane"
 msgstr "クレーン"
 
-#: src/routes/Game.tsx:9482
+#: src/routes/Game.tsx:9487
 msgid "Crane: choose a city-improvement track to upgrade for one fewer commodity than normal."
 msgstr "クレーン：強化する都市発展の系統を選んでください。必要な交易品が通常より1枚少なくなります。"
 
@@ -5288,8 +5288,7 @@ msgstr "渡す通貨"
 msgid "Currency you request"
 msgstr "求める通貨"
 
-#: src/routes/Lobby.tsx:1386
-#: src/routes/Lobby.tsx:1821
+#: src/routes/Lobby.tsx:1390
 msgid "Custom map"
 msgstr "カスタムマップ"
 
@@ -5329,7 +5328,7 @@ msgctxt "the seats that turned down your trade offer"
 msgid "Declined: {declinedNames}"
 msgstr "辞退：{declinedNames}"
 
-#: src/routes/Lobby.tsx:278
+#: src/routes/Lobby.tsx:279
 msgctxt "lobby number setting"
 msgid "Decrease"
 msgstr "減らす"
@@ -5357,7 +5356,7 @@ msgctxt "victory point source"
 msgid "Defender of the Realm"
 msgstr "国の守護者"
 
-#: src/routes/MapBuilder.tsx:573
+#: src/routes/MapBuilder.tsx:574
 msgctxt "confirm deleting a saved map"
 msgid "Delete"
 msgstr "削除"
@@ -5368,11 +5367,11 @@ msgid "error.MAP_LIMIT_REACHED"
 msgstr "別のマップを保存する前に1つ削除してください。"
 
 #. placeholder {0}: m.name
-#: src/routes/MapBuilder.tsx:1038
+#: src/routes/MapBuilder.tsx:1036
 msgid "Delete map {0}"
 msgstr "マップ{0}を削除"
 
-#: src/routes/MapBuilder.tsx:571
+#: src/routes/MapBuilder.tsx:572
 msgid "Delete this map?"
 msgstr "このマップを削除しますか？"
 
@@ -5413,11 +5412,11 @@ msgctxt "progress card"
 msgid "Deserter"
 msgstr "脱走兵"
 
-#: src/routes/Game.tsx:9044
+#: src/routes/Game.tsx:9049
 msgid "Deserter: choose an opponent"
 msgstr "脱走兵：対戦相手を選びます"
 
-#: src/routes/Game.tsx:9226
+#: src/routes/Game.tsx:9231
 msgid "Deserter: tap an intersection on your roads to place your strength {deserterLevel} replacement knight"
 msgstr "脱走兵：自分の道に接する頂点をタップして、強さ{deserterLevel}の代わりの騎士を配置します"
 
@@ -5445,7 +5444,7 @@ msgctxt "fish ladder rung"
 msgid "fish.rung.devCard"
 msgstr "発展カード"
 
-#: src/routes/Game.tsx:6925
+#: src/routes/Game.tsx:6930
 msgctxt "short build-tile label for a development card"
 msgid "Dev card"
 msgstr "発展カード"
@@ -5454,7 +5453,7 @@ msgstr "発展カード"
 msgid "Dev cards held"
 msgstr "所持している発展カード"
 
-#: src/routes/Game.tsx:6902
+#: src/routes/Game.tsx:6907
 #: src/routes/HowToPlay.tsx:930
 msgid "Development Card"
 msgstr "発展カード"
@@ -5466,7 +5465,7 @@ msgstr "発展カード"
 msgid "Development cards"
 msgstr "発展カード"
 
-#: src/routes/Lobby.tsx:1555
+#: src/routes/Lobby.tsx:1559
 msgid "Dice"
 msgstr "ダイス"
 
@@ -5492,20 +5491,20 @@ msgctxt "progress card"
 msgid "Diplomat"
 msgstr "外交官"
 
-#: src/routes/Game.tsx:9151
+#: src/routes/Game.tsx:9156
 msgid "Diplomat: tap a highlighted spot to move your road there"
 msgstr "外交官：ハイライトされた場所をタップして、自分の道をそこへ移動します"
 
-#: src/routes/Game.tsx:9096
+#: src/routes/Game.tsx:9101
 msgid "Diplomat: your open road"
 msgstr "外交官：接続のない自分の道"
 
-#: src/routes/MapBuilder.tsx:268
-#: src/routes/MapBuilder.tsx:747
+#: src/routes/MapBuilder.tsx:269
+#: src/routes/MapBuilder.tsx:745
 msgid "Discard"
 msgstr "破棄"
 
-#: src/routes/Game.tsx:9374
+#: src/routes/Game.tsx:9379
 msgctxt "reopen the discard picker"
 msgid "Discard"
 msgstr "捨てる"
@@ -5525,7 +5524,7 @@ msgctxt "how many cards you owe"
 msgid "Discard {discardNeed}"
 msgstr "{discardNeed}枚捨てる"
 
-#: src/routes/Game.tsx:6278
+#: src/routes/Game.tsx:6280
 msgid "Discard {discardNeed} ({discardSum}/{discardNeed})"
 msgstr "{discardNeed}枚捨てる（{discardSum}/{discardNeed}）"
 
@@ -5535,11 +5534,11 @@ msgstr "{discardNeed}枚捨てる（{discardSum}/{discardNeed}）"
 msgid "Discard down to your hand limit first."
 msgstr "先に手札上限まで捨ててください。"
 
-#: src/routes/MapBuilder.tsx:266
+#: src/routes/MapBuilder.tsx:267
 msgid "Discard draft?"
 msgstr "下書きを破棄しますか？"
 
-#: src/routes/Lobby.tsx:1504
+#: src/routes/Lobby.tsx:1508
 msgid "Discard limit"
 msgstr "手札上限"
 
@@ -5616,11 +5615,11 @@ msgstr "このゲームの全手をJSONでダウンロード"
 msgid "Download replay"
 msgstr "リプレイをダウンロード"
 
-#: src/routes/MapBuilder.tsx:745
+#: src/routes/MapBuilder.tsx:743
 msgid "Draft restored"
 msgstr "下書きを復元しました"
 
-#: src/routes/MapBuilder.tsx:740
+#: src/routes/MapBuilder.tsx:738
 msgid "Draft storage unavailable. Save before leaving."
 msgstr "下書きを保存できません。移動する前にマップを保存してください。"
 
@@ -5649,7 +5648,7 @@ msgid "fish.spend.progressCard"
 msgstr "進歩カードを引く"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8334
+#: src/routes/Game.tsx:8339
 msgctxt "the 7-fish Fishermen spend, in a ruleset with no development deck"
 msgid "fish.progress.title"
 msgstr "進歩カードを引く：山札を選択"
@@ -5686,7 +5685,7 @@ msgstr "ここへ荷馬車を走らせる"
 msgid "Drive to a highlighted intersection. Deliver a load to earn 1 victory point."
 msgstr "ハイライトされた頂点へ走らせてください。積荷を配達すると勝利点1点を得ます。"
 
-#: src/routes/Game.tsx:7241
+#: src/routes/Game.tsx:7246
 msgid "Drive, upgrade, buy, sell"
 msgstr "走行、強化、購入、売却"
 
@@ -5699,7 +5698,7 @@ msgstr "追い払える出目"
 msgid "Driving a barbarian off"
 msgstr "蛮族を追い払う"
 
-#: src/routes/Lobby.tsx:893
+#: src/routes/Lobby.tsx:895
 msgid "Drop your seat and watch"
 msgstr "席を離れて観戦する"
 
@@ -5760,7 +5759,7 @@ msgstr "自分の大都市はそれぞれ<0>別の都市</0>に建ち、<1>ど�
 msgid "raiders.riders.rule"
 msgstr "自分の騎兵はそれぞれ1回、3辺まで移動できます。小麦1枚で騎兵1体の移動を5辺まで伸ばせます。すでに騎兵のいる辺で移動を終えることはできません。"
 
-#: src/routes/Game.tsx:10087
+#: src/routes/Game.tsx:10092
 msgid "Each offer costs one of your resources, so with a hand of {budget} you can make at most {budget} of these {all} offers."
 msgstr "提案1件ごとに自分の資源を1枚使うため、手札が{budget}枚なら、この{all}件の提案のうち最大{budget}件までしか出せません。"
 
@@ -5808,21 +5807,21 @@ msgstr "プレイで獲得できます。他のプレイヤーがいる卓でゲ
 msgid "Earned currency, spendable in the store."
 msgstr "獲得した通貨で、ストアで使えます。"
 
-#: src/routes/MapBuilder.tsx:450
+#: src/routes/MapBuilder.tsx:451
 msgctxt "confirm entering the map builder's harbors tab"
 msgid "Edit harbours"
 msgstr "港を編集"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit harbours by hand?"
 msgstr "港を手動で編集しますか？"
 
-#: src/routes/MapBuilder.tsx:449
+#: src/routes/MapBuilder.tsx:450
 msgctxt "confirm entering the map builder's tiles tab"
 msgid "Edit tiles"
 msgstr "タイルを編集"
 
-#: src/routes/MapBuilder.tsx:455
+#: src/routes/MapBuilder.tsx:456
 msgid "Edit tiles by hand?"
 msgstr "タイルを手動で編集しますか？"
 
@@ -5844,7 +5843,7 @@ msgstr "手札なし"
 msgid "Empty. Drive to any plaza to pick up a load."
 msgstr "空です。積荷を受け取るには、どこかの広場へ走らせてください。"
 
-#: src/routes/Game.tsx:5663
+#: src/routes/Game.tsx:5665
 msgid "Enabling hardware acceleration, or opening the game in a different browser, usually fixes it."
 msgstr "ハードウェアアクセラレーションを有効にするか、別のブラウザで開くと解決することが多いです。"
 
@@ -5855,11 +5854,11 @@ msgid "End"
 msgstr "終了"
 
 #: src/routes/Game.tsx:3674
-#: src/routes/Game.tsx:6062
+#: src/routes/Game.tsx:6064
 msgid "End the game"
 msgstr "ゲームを終了する"
 
-#: src/routes/Game.tsx:6041
+#: src/routes/Game.tsx:6043
 msgid "End the game?"
 msgstr "ゲームを終了しますか？"
 
@@ -5922,8 +5921,8 @@ msgid "event die: unrolled"
 msgstr "イベントダイス：未ロール"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5593
-#: src/routes/Game.tsx:5885
+#: src/routes/Game.tsx:5595
+#: src/routes/Game.tsx:5887
 msgid "Event log"
 msgstr "イベントログ"
 
@@ -5979,7 +5978,7 @@ msgstr "あなた以上の勝利点を持つ各対戦相手は、手札の半分
 msgid "Every other pair composes, Islands and Knights included."
 msgstr "それ以外の組み合わせはすべて一緒に使えます。島と騎士も含みます。"
 
-#: src/routes/Game.tsx:5978
+#: src/routes/Game.tsx:5980
 msgid "Every other player has to accept. One refusal ends the offer, and so does the end of this turn. You get one offer per turn."
 msgstr "他の全員の同意が必要です。1人でも断れば提案は終了し、この手番が終わっても終了します。提案は1手番に1回だけです。"
 
@@ -5991,7 +5990,7 @@ msgstr "他の全員の同意が必要です。回答がなければ提案は失
 msgid "Every other player may accept, decline, or <0>counter</0> with terms of their own. An answer is <1>not final</1>: while the offer stands you can change it, replace a counter with different terms, or take it back entirely, as often as you like. Only sending the same answer twice is refused."
 msgstr "他のプレイヤーは、承諾、辞退、または自分の条件での<0>逆提案</0>のいずれかを返せます。回答は<1>最終的なものではありません</1>。提案が有効な間は、回答を変えることも、逆提案を別の条件に差し替えることも、まるごと取り下げることも、何度でもできます。断られるのは、同じ回答を二度送ったときだけです。"
 
-#: src/routes/Game.tsx:6044
+#: src/routes/Game.tsx:6046
 msgid "Every other seat is played by a bot, so this table can end without their agreement. You win only if you're ahead on points everyone can see. Otherwise it's a draw."
 msgstr "他の席はすべてボットなので、この卓は同意なしで終了できます。全員に見える点数で上回っている場合のみ勝利となり、それ以外は引き分けです。"
 
@@ -6081,7 +6080,7 @@ msgstr "以下はすべて公開されたシードから計算したもので、
 msgid "Everything happens on the <0>main landmass</0>. The castle sits at its centre, raiders land only on its coastal hexes, and riders never cross water or stand on an outer island, Swift Rider included. If the deal leaves that landmass short of coast, the board is grown until it carries at least eight numbered coastal hexes."
 msgstr "すべては<0>本土</0>で起こります。城は本土の中央にあり、襲撃者は本土の海岸ヘクスにだけ上陸し、騎兵は快速騎兵であっても水を渡らず、外側の島にも立ちません。配置の結果として本土の海岸が足りない場合は、数字のついた海岸ヘクスが少なくとも8つになるまで盤面が広げられます。"
 
-#: src/routes/Game.tsx:9706
+#: src/routes/Game.tsx:9711
 msgctxt "leave the finished table"
 msgid "Exit"
 msgstr "退出"
@@ -6096,7 +6095,7 @@ msgctxt "clock table row"
 msgid "Expansion one-tap picks"
 msgstr "拡張のワンタップ選択"
 
-#: src/routes/Lobby.tsx:1791
+#: src/routes/Lobby.tsx:1795
 msgid "Expansion options"
 msgstr "拡張の設定"
 
@@ -6105,11 +6104,11 @@ msgctxt "clock table row"
 msgid "Expansion target picks"
 msgstr "拡張の対象選択"
 
-#: src/components/lobby/ExpansionShelf.tsx:47
+#: src/components/lobby/ExpansionShelf.tsx:48
 msgid "Expansions"
 msgstr "拡張"
 
-#: src/routes/MapBuilder.tsx:877
+#: src/routes/MapBuilder.tsx:875
 msgctxt "map builder panel heading"
 msgid "Expansions"
 msgstr "拡張"
@@ -6215,12 +6214,12 @@ msgctxt "table setting value: balanced board generation"
 msgid "fair"
 msgstr "均等"
 
-#: src/routes/Lobby.tsx:1585
+#: src/routes/Lobby.tsx:1589
 msgctxt "board number placement"
 msgid "Fair"
 msgstr "均等な出目"
 
-#: src/routes/Lobby.tsx:1565
+#: src/routes/Lobby.tsx:1569
 msgctxt "dice roll distribution"
 msgid "Fair"
 msgstr "均等な出目"
@@ -6331,7 +6330,7 @@ msgctxt "post-game stats section: the Fishermen expansion"
 msgid "Fish"
 msgstr "魚"
 
-#: src/routes/Game.tsx:7277
+#: src/routes/Game.tsx:7282
 msgctxt "shelf tile: spend fish (Fishermen)"
 msgid "Fish"
 msgstr "魚"
@@ -6390,7 +6389,7 @@ msgctxt "board piece"
 msgid "Fishing ground"
 msgstr "漁場"
 
-#: src/components/lobby/ExpansionShelf.tsx:35
+#: src/components/lobby/ExpansionShelf.tsx:36
 msgid "Fishing grounds on the coast and a lake where the desert was, paying fish you spend on a ladder of favours. The robber starts off the board, and whoever lands the old boot needs one more point to win."
 msgstr "海岸の漁場と、砂漠だった場所の湖から魚が手に入り、段階的な特典に使えます。盗賊は盤外から始まり、古い靴を引き当てた人は勝利に1点多く必要になります。"
 
@@ -6398,7 +6397,7 @@ msgstr "海岸の漁場と、砂漠だった場所の湖から魚が手に入り
 msgid "Fishing now ends the move of the ship you are sailing."
 msgstr "漁をすると、航行中の船の移動は終わります。"
 
-#: src/routes/MapBuilder.tsx:923
+#: src/routes/MapBuilder.tsx:921
 msgid "Fix the errors below to play"
 msgstr "プレイするには下のエラーを修正してください"
 
@@ -6406,7 +6405,7 @@ msgstr "プレイするには下のエラーを修正してください"
 msgid "Fleet"
 msgstr "船団"
 
-#: src/routes/Game.tsx:7205
+#: src/routes/Game.tsx:7210
 msgctxt "shelf tile: ships and the Movement phase (Explorers)"
 msgid "Fleet"
 msgstr "船団"
@@ -6445,8 +6444,8 @@ msgstr "バグを見つけた、またはアイデアがありますか？何が
 
 #: src/routes/Game.tsx:1379
 #: src/routes/Game.tsx:1486
-#: src/routes/Game.tsx:7478
-#: src/routes/Game.tsx:7509
+#: src/routes/Game.tsx:7483
+#: src/routes/Game.tsx:7514
 msgctxt "this build costs nothing"
 msgid "Free"
 msgstr "無料"
@@ -6456,11 +6455,11 @@ msgctxt "store shelf: the colors any player can have"
 msgid "Free and for Pips"
 msgstr "無料とPips"
 
-#: src/routes/Lobby.tsx:2098
+#: src/routes/Lobby.tsx:2088
 msgid "Free colors plus your supporter colors. Faded swatches are locked, or too close to another player's color."
 msgstr "無料の色と、サポーター用の色です。薄い色は未解放か、他のプレイヤーの色に近すぎます。"
 
-#: src/routes/Lobby.tsx:1608
+#: src/routes/Lobby.tsx:1612
 msgid "Friendly robber"
 msgstr "やさしい盗賊"
 
@@ -6512,7 +6511,7 @@ msgstr "ゲーム終了"
 msgid "log.gameOver"
 msgstr "ゲーム終了！"
 
-#: src/routes/Lobby.tsx:1356
+#: src/routes/Lobby.tsx:1360
 msgid "Game settings"
 msgstr "ゲーム設定"
 
@@ -6542,11 +6541,11 @@ msgctxt "map builder panel heading"
 msgid "Generate"
 msgstr "生成"
 
-#: src/routes/MapBuilder.tsx:480
+#: src/routes/MapBuilder.tsx:481
 msgid "Generate a new board for preview?"
 msgstr "プレビュー用に新しい盤面を生成しますか？"
 
-#: src/routes/MapBuilder.tsx:482
+#: src/routes/MapBuilder.tsx:483
 #: src/routes/mapbuilder/GeneratePanel.tsx:33
 msgid "Generate board"
 msgstr "盤面を生成"
@@ -6555,7 +6554,7 @@ msgstr "盤面を生成"
 msgid "Give"
 msgstr "渡す"
 
-#: src/routes/Game.tsx:10436
+#: src/routes/Game.tsx:10441
 msgid "Give {total}/{target}"
 msgstr "渡す {total}/{target}"
 
@@ -6569,7 +6568,7 @@ msgstr "布を2つ渡す"
 msgid "card.giveTwo.coin"
 msgstr "硬貨を2つ渡す"
 
-#: src/routes/Game.tsx:10173
+#: src/routes/Game.tsx:10178
 msgid "Give 2 of one commodity"
 msgstr "同じ交易品を2枚渡す"
 
@@ -6701,7 +6700,7 @@ msgctxt "a seat's gold counter (Raiders, Wagons)"
 msgid "Gold"
 msgstr "金"
 
-#: src/routes/Game.tsx:7064
+#: src/routes/Game.tsx:7069
 msgctxt "shelf tile: spend Raiders gold"
 msgid "Gold"
 msgstr "金"
@@ -6775,7 +6774,7 @@ msgstr "金、山札、目標点"
 msgid "Gold: not a resource, never discarded and never stolen. 2 gold buys a resource from the bank."
 msgstr "金：資源ではなく、捨てることも奪われることもありません。金2枚で銀行から資源を1枚買えます。"
 
-#: src/routes/Game.tsx:10262
+#: src/routes/Game.tsx:10267
 msgid "Gold: pick {count, plural, one {# resource} other {# resources}}"
 msgstr "金：{count, plural, other {資源を#個選択}}"
 
@@ -6914,7 +6913,7 @@ msgstr "港湾長に向けた港湾点：ここに開拓地があれば1点、�
 msgid "Harbour settlement"
 msgstr "港湾開拓地"
 
-#: src/routes/Game.tsx:7127
+#: src/routes/Game.tsx:7132
 msgctxt "a building that upgrades a settlement (Explorers)"
 msgid "Harbour Settle­ment"
 msgstr "港湾開拓地"
@@ -6938,7 +6937,7 @@ msgstr "港"
 msgid "Haul cargo between three trade hexes for points. No robber, no longest road."
 msgstr "3つの交易ヘクスの間で積荷を運んで得点します。盗賊も最長交易路もありません。"
 
-#: src/components/lobby/ExpansionShelf.tsx:40
+#: src/components/lobby/ExpansionShelf.tsx:41
 msgid "Haul cargo between three trade hexes. No robber, no longest road."
 msgstr "3つの交易ヘクスの間で積荷を運びます。盗賊も最長交易路もありません。"
 
@@ -6951,7 +6950,7 @@ msgstr "ヘクス"
 msgid "Hidden things (which card a robber steals, which card you draw) run on a <0>second, separate seed</0>. That is deliberate: it means the first seed can be released for checking without also revealing anybody's hand."
 msgstr "隠された事柄（盗賊がどのカードを奪うか、どのカードを引くか）は<0>2つ目の別のシード</0>で動きます。これは意図的なもので、そのおかげで1つ目のシードを検証のために公開しても、誰の手札も明かさずに済みます。"
 
-#: src/routes/Lobby.tsx:969
+#: src/routes/Lobby.tsx:971
 msgid "Hide code"
 msgstr "コードを隠す"
 
@@ -6993,7 +6992,7 @@ msgctxt "site navigation"
 msgid "Home"
 msgstr "ホーム"
 
-#: src/routes/Lobby.tsx:1049
+#: src/routes/Lobby.tsx:1053
 msgctxt "the player who owns the table"
 msgid "Host"
 msgstr "ホスト"
@@ -7020,7 +7019,7 @@ msgstr "7が出たときに捨てずに持っていられる枚数です。5〜1
 msgid "How many cards you hold, and how many development cards"
 msgstr "手札の枚数と、発展カードの枚数"
 
-#: src/routes/Lobby.tsx:1745
+#: src/routes/Lobby.tsx:1749
 msgid "How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks."
 msgstr "蛮族の船団が島に着くまでに必要な、イベントダイスの船の面の回数です。短いほど襲来が早く、頻繁になります。"
 
@@ -7093,7 +7092,7 @@ msgid "If you are still gone after <0>a full lap of the table</0>, a bot takes y
 msgstr "<0>卓を一周する</0>間戻らなかった場合、ボットが席に入ってプレイを続けます。戻れば<1>いつでも席を取り戻せます</1>。"
 
 #. placeholder {0}: formatNumber(pgRollCount)
-#: src/routes/Game.tsx:9662
+#: src/routes/Game.tsx:9667
 msgid "in {0} rolls"
 msgstr "{0}回のロールで"
 
@@ -7143,7 +7142,7 @@ msgstr "手番順に、各プレイヤーは本島の好きな海岸の頂点に
 msgid "Inactive: adds nothing to the defense and cannot act (activate for 1 wheat)"
 msgstr "非起動：防衛力に加算されず、行動もできません（小麦1で起動）"
 
-#: src/routes/Lobby.tsx:290
+#: src/routes/Lobby.tsx:291
 msgctxt "lobby number setting"
 msgid "Increase"
 msgstr "増やす"
@@ -7163,7 +7162,7 @@ msgid "Intrigue"
 msgstr "策略"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8482
+#: src/routes/Game.tsx:8487
 msgid "raiders.prompt.intrigue"
 msgstr "策略：ヘクスをタップして襲撃者を1体取り除き、捕虜に加えてください。"
 
@@ -7172,11 +7171,11 @@ msgctxt "progress card"
 msgid "Inventor"
 msgstr "発明家"
 
-#: src/routes/Game.tsx:9214
+#: src/routes/Game.tsx:9219
 msgid "Inventor: tap the first number token to swap"
 msgstr "発明家：入れ替える1つ目の数字チップをタップします"
 
-#: src/routes/Game.tsx:9216
+#: src/routes/Game.tsx:9221
 msgid "Inventor: tap the second number token to swap"
 msgstr "発明家：入れ替える2つ目の数字チップをタップします"
 
@@ -7185,7 +7184,7 @@ msgctxt "invite a friend to a table"
 msgid "Invite"
 msgstr "招待"
 
-#: src/routes/Lobby.tsx:940
+#: src/routes/Lobby.tsx:942
 msgid "Invite only"
 msgstr "招待制"
 
@@ -7209,7 +7208,7 @@ msgctxt "victory point source"
 msgid "Island bonus"
 msgstr "島ボーナス"
 
-#: src/routes/Lobby.tsx:1666
+#: src/routes/Lobby.tsx:1670
 msgid "Island bonus VP"
 msgstr "島ボーナス勝利点"
 
@@ -7251,7 +7250,7 @@ msgstr "島マップには水域が必要です。海タイルを塗ってくだ
 msgid "error.ISLANDS_NEEDS_SEA"
 msgstr "島ルールには外洋のあるマップが必要です。島用のマップを選ぶか、島ルールをオフにしてください。"
 
-#: src/routes/Lobby.tsx:1224
+#: src/routes/Lobby.tsx:1228
 msgid "Islands needs open sea. Choose one of these maps to turn Islands on, or go Back to leave Islands off."
 msgstr "島ルールには海が必要です。有効にするには以下のマップを選ぶか、「戻る」で島ルールを無効のままにします。"
 
@@ -7305,7 +7304,7 @@ msgid "It is <0>permanent and public</0>. Nothing takes it back, and opponents c
 msgstr "<0>永続かつ公開</0>です。取り消されることはなく、相手にも見えます。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8127
+#: src/routes/Game.tsx:8132
 msgid "camel.prompt.bid"
 msgstr "次のラクダへの入札の番です。"
 
@@ -7315,7 +7314,7 @@ msgid "fish.hint.removeRobber"
 msgstr "盗賊はゲームから完全に取り除かれ、何も奪いません。次に誰かが7を出すか騎士カードを使うと戻ってきます。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8297
+#: src/routes/Game.tsx:8302
 msgid "fish.boot.rule"
 msgstr "渡せるのは、自分と同等以上の成績のプレイヤーだけです。持っている人は勝つのに1点多く必要になります。"
 
@@ -7327,7 +7326,7 @@ msgstr "港湾長は手番の終わりではなく<0>点数が変わった瞬間
 msgid "It pays road tolls, and <0>2 gold buy any one resource</0> from the bank, at most twice a turn. It can sit on either side of a trade with another player."
 msgstr "金は道の通行料の支払いに使え、<0>金2枚で好きな資源1枚</0>を銀行から買えます（1手番2回まで）。他のプレイヤーとの取引では、どちら側にも入れられます。"
 
-#: src/routes/Game.tsx:9654
+#: src/routes/Game.tsx:9659
 msgctxt "the game ended level"
 msgid "It's a draw"
 msgstr "引き分けです"
@@ -7388,12 +7387,12 @@ msgstr "同期したばかりです。少し待ってからお試しください
 msgid "Just synced. Try again in a moment."
 msgstr "同期したばかりです。少し待ってからお試しください。"
 
-#: src/routes/Game.tsx:6020
-#: src/routes/Game.tsx:6052
+#: src/routes/Game.tsx:6022
+#: src/routes/Game.tsx:6054
 msgid "Keep playing"
 msgstr "プレイを続ける"
 
-#: src/routes/MapBuilder.tsx:454
+#: src/routes/MapBuilder.tsx:455
 msgctxt "decline hand editing a built map"
 msgid "Keep shaping"
 msgstr "形の編集を続ける"
@@ -7404,7 +7403,7 @@ msgstr "形の編集を続ける"
 msgid "cosmetic.robber.keg"
 msgstr "酒樽"
 
-#: src/routes/Game.tsx:6947
+#: src/routes/Game.tsx:6952
 msgctxt "a knight piece"
 msgid "Knight"
 msgstr "騎士"
@@ -7425,7 +7424,7 @@ msgctxt "development card"
 msgid "Knight"
 msgstr "騎士カード"
 
-#: src/routes/Game.tsx:9261
+#: src/routes/Game.tsx:9266
 msgid "Knight displaced. Tap an empty intersection along your routes to relocate it"
 msgstr "騎士が追い出されました。自分の交易路沿いの空いている交差点をタップして移動させてください"
 
@@ -7645,7 +7644,7 @@ msgstr "ランキング | Costanio"
 msgid "Leaderboard updates every 24 hours · <0>find a table →</0>"
 msgstr "ランキングは24時間ごとに更新されます · <0>卓を探す →</0>"
 
-#: src/routes/Lobby.tsx:885
+#: src/routes/Lobby.tsx:887
 msgctxt "leave the table"
 msgid "Leave"
 msgstr "退席"
@@ -7655,11 +7654,11 @@ msgid "Leave & continue"
 msgstr "退席して続行"
 
 #: src/routes/Game.tsx:3681
-#: src/routes/Game.tsx:5963
+#: src/routes/Game.tsx:5965
 msgid "Leave & Spectate"
 msgstr "退席して観戦"
 
-#: src/routes/Game.tsx:5944
+#: src/routes/Game.tsx:5946
 msgid "Leave & Spectate?"
 msgstr "退席して観戦しますか？"
 
@@ -7769,12 +7768,12 @@ msgstr "メッセージを報告するにはDiscordアカウントを連携し�
 msgid "Linking failed. Please try again."
 msgstr "連携に失敗しました。もう一度お試しください。"
 
-#: src/routes/MapBuilder.tsx:1008
+#: src/routes/MapBuilder.tsx:1006
 msgctxt "load a map from a pasted code"
 msgid "Load"
 msgstr "コードを読み込む"
 
-#: src/routes/Lobby.tsx:1341
+#: src/routes/Lobby.tsx:1345
 msgctxt "load a pasted map code"
 msgid "Load"
 msgstr "コードを読み込む"
@@ -7788,15 +7787,15 @@ msgstr "{0}を積む"
 msgid "Load more"
 msgstr "もっと見る"
 
-#: src/routes/MapBuilder.tsx:683
+#: src/routes/MapBuilder.tsx:681
 msgid "Loaded map from code."
 msgstr "コードからマップを読み込みました。"
 
-#: src/routes/MapBuilder.tsx:359
+#: src/routes/MapBuilder.tsx:360
 msgid "Loaded the lobby's current map. Tweak it, then apply it back."
 msgstr "ロビーの現在のマップを読み込みました。調整して適用し直せます。"
 
-#: src/routes/MapBuilder.tsx:360
+#: src/routes/MapBuilder.tsx:361
 msgid "Loaded the lobby's current map. Tweak it, then save or play."
 msgstr "ロビーの現在のマップを読み込みました。調整して保存またはプレイできます。"
 
@@ -7865,7 +7864,7 @@ msgstr "ロビー | Costanio"
 #: src/components/SiteHeader.tsx:453
 #: src/components/StoreShelves.tsx:825
 #: src/routes/Login.tsx:32
-#: src/routes/MapBuilder.tsx:702
+#: src/routes/MapBuilder.tsx:700
 #: src/routes/Play.tsx:341
 #: src/routes/Profile.tsx:267
 msgid "Log in"
@@ -7883,11 +7882,11 @@ msgstr "ランク戦にはログイン"
 msgid "Log in to browse seat colors, piece sets, robbers and name decorations."
 msgstr "ログインすると席の色、コマのセット、盗賊、名前の装飾を閲覧できます。"
 
-#: src/routes/MapBuilder.tsx:695
+#: src/routes/MapBuilder.tsx:693
 msgid "Log in to build maps"
 msgstr "マップ作成にはログイン"
 
-#: src/routes/MapBuilder.tsx:848
+#: src/routes/MapBuilder.tsx:846
 #: src/routes/Play.tsx:181
 #: src/routes/Play.tsx:192
 msgid "Log in to create a table"
@@ -7977,11 +7976,11 @@ msgctxt "post-game stats row"
 msgid "Longest trade route length"
 msgstr "最長交易路の長さ"
 
-#: src/routes/Game.tsx:9847
+#: src/routes/Game.tsx:9852
 msgid "Look at {who}'s hand and take 2 cards"
 msgstr "{who}の手札を見て、カードを2枚取ります"
 
-#: src/routes/Game.tsx:9592
+#: src/routes/Game.tsx:9597
 msgid "Look at {who}'s progress cards"
 msgstr "{who}の進歩カードを見ます"
 
@@ -8018,35 +8017,35 @@ msgstr "盗賊に奪われた数"
 msgid "Luck vs table"
 msgstr "卓内での運の差"
 
-#: src/routes/Lobby.tsx:1689
+#: src/routes/Lobby.tsx:1693
 msgctxt "starting island setting"
 msgid "Main island"
 msgstr "本島"
 
-#: src/routes/Lobby.tsx:1680
+#: src/routes/Lobby.tsx:1684
 msgid "Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like."
 msgstr "本島：初期の開拓地はすべて本島に置き、小さな島々へは船で向かいます。同じくらいの大きさの島が並ぶマップには本島がないので、どの島でも構いません。どの島でも：好きな場所から始められます。"
 
-#: src/routes/Game.tsx:10126
+#: src/routes/Game.tsx:10131
 msgid "Make {who} no offer"
 msgstr "{who}には提案しない"
 
-#: src/routes/Lobby.tsx:1117
-#: src/routes/Lobby.tsx:1118
-#: src/routes/Lobby.tsx:1945
+#: src/routes/Lobby.tsx:1121
+#: src/routes/Lobby.tsx:1122
+#: src/routes/Lobby.tsx:1935
 msgid "Make host"
 msgstr "ホストにする"
 
-#: src/routes/Lobby.tsx:1923
+#: src/routes/Lobby.tsx:1913
 msgid "Make host?"
 msgstr "ホストにしますか？"
 
-#: src/routes/Lobby.tsx:1379
+#: src/routes/Lobby.tsx:1383
 msgctxt "the board a table plays on"
 msgid "Map"
 msgstr "マップ"
 
-#: src/routes/MapBuilder.tsx:737
+#: src/routes/MapBuilder.tsx:735
 msgctxt "page title of the map editor"
 msgid "Map builder"
 msgstr "マップ作成"
@@ -8056,7 +8055,7 @@ msgctxt "site navigation"
 msgid "Map builder"
 msgstr "マップ作成"
 
-#: src/routes/Lobby.tsx:1216
+#: src/routes/Lobby.tsx:1220
 msgid "Map builder →"
 msgstr "マップビルダー →"
 
@@ -8068,8 +8067,8 @@ msgstr "マップビルダー | Costanio"
 msgid "Map editor"
 msgstr "マップエディター"
 
-#: src/routes/MapBuilder.tsx:951
-#: src/routes/MapBuilder.tsx:952
+#: src/routes/MapBuilder.tsx:949
+#: src/routes/MapBuilder.tsx:950
 msgid "Map name"
 msgstr "マップ名"
 
@@ -8079,7 +8078,7 @@ msgctxt "accessible name of the small Raiders map in the Treason planner"
 msgid "raiders.map.label"
 msgstr "海岸のマップ"
 
-#: src/routes/MapBuilder.tsx:921
+#: src/routes/MapBuilder.tsx:919
 msgid "Map unchecked"
 msgstr "未確認のマップ"
 
@@ -8107,11 +8106,11 @@ msgctxt "progress card"
 msgid "Master Merchant"
 msgstr "大商人"
 
-#: src/routes/Game.tsx:9816
+#: src/routes/Game.tsx:9821
 msgid "Master Merchant: choose whose hand to look at"
 msgstr "大商人：手札を見る相手を選びます"
 
-#: src/routes/Game.tsx:9888
+#: src/routes/Game.tsx:9893
 msgid "Master Merchant: take {need, plural, one {# card} other {# cards}} from {victimName}"
 msgstr "大商人：{victimName}から{need, plural, other {#枚}}取ります"
 
@@ -8127,12 +8126,12 @@ msgstr "一致"
 msgid "max 3 cities"
 msgstr "都市3つまで"
 
-#: src/routes/Game.tsx:7498
+#: src/routes/Game.tsx:7503
 msgctxt "this track is fully upgraded"
 msgid "Max level"
 msgstr "最大レベル"
 
-#: src/routes/Lobby.tsx:223
+#: src/routes/Lobby.tsx:224
 msgid "Max players"
 msgstr "最大人数"
 
@@ -8154,11 +8153,11 @@ msgctxt "map name"
 msgid "Medium"
 msgstr "中"
 
-#: src/routes/Lobby.tsx:1646
+#: src/routes/Lobby.tsx:1650
 msgid "Memory mode"
 msgstr "記憶モード"
 
-#: src/routes/Lobby.tsx:1633
+#: src/routes/Lobby.tsx:1637
 msgid "Memory mode hides the bank supply. Turn memory mode off to change this."
 msgstr "記憶モードでは銀行の在庫が隠れます。変更するには記憶モードをオフにしてください。"
 
@@ -8187,7 +8186,7 @@ msgctxt "progress card"
 msgid "Merchant Fleet"
 msgstr "商船隊"
 
-#: src/routes/Game.tsx:6511
+#: src/routes/Game.tsx:6513
 msgid "Merchant Guild → give 2 of a commodity, take any 1"
 msgstr "商人ギルド → 交易品を2枚渡して、好きな1枚を得ます"
 
@@ -8195,7 +8194,7 @@ msgstr "商人ギルド → 交易品を2枚渡して、好きな1枚を得ま�
 msgid "Merchant Guild: give 2 of a commodity, take any 1 other commodity or a resource, and draw on 1–4"
 msgstr "商人ギルド：同じ交易品2枚を渡して、別の交易品1枚か資源1枚を受け取り、1〜4で引く"
 
-#: src/routes/Game.tsx:10169
+#: src/routes/Game.tsx:10174
 msgid "Merchant Guild: give 2 of one commodity, take any 1"
 msgstr "商人ギルド：同じ交易品を2枚渡して、好きな1枚を得ます"
 
@@ -8215,7 +8214,7 @@ msgstr "統合に失敗しました。もう一度お試しください。"
 msgid "Merging…"
 msgstr "統合中…"
 
-#: src/routes/Game.tsx:7494
+#: src/routes/Game.tsx:7499
 msgctxt "this track holds the metropolis"
 msgid "Metropolis"
 msgstr "大都市"
@@ -8279,7 +8278,7 @@ msgstr "独占"
 msgid "Monopoly, Year of Plenty and Road Building in full, including who lost what"
 msgstr "独占、収穫、街道建設の全内容。誰が何を失ったかも含みます"
 
-#: src/routes/Game.tsx:7946
+#: src/routes/Game.tsx:7951
 msgid "Monopoly: take all of one resource"
 msgstr "独占：1種類の資源をすべて取ります"
 
@@ -8307,12 +8306,12 @@ msgid "Move"
 msgstr "移動"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8723
+#: src/routes/Game.tsx:8728
 msgctxt "open the Raiders rider panel"
 msgid "raiders.riders.open"
 msgstr "移動"
 
-#: src/routes/Game.tsx:9166
+#: src/routes/Game.tsx:9171
 msgid "Move knight: tap a highlighted spot to move it there"
 msgstr "騎士の移動：ハイライトされた場所をタップして移動させてください"
 
@@ -8326,7 +8325,7 @@ msgctxt "board action, short label"
 msgid "Move ship"
 msgstr "船移動"
 
-#: src/routes/Game.tsx:9160
+#: src/routes/Game.tsx:9165
 msgid "Move ship: tap a highlighted sea edge to sail it there"
 msgstr "船の移動：ハイライトされた海の辺をタップして航行させてください"
 
@@ -8336,7 +8335,7 @@ msgid "Move the barbarian here"
 msgstr "ここへ蛮族を移動"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8646
+#: src/routes/Game.tsx:8651
 msgid "wagons.prompt.barbarian"
 msgstr "蛮族をハイライトされた空いている辺へ移動してください。"
 
@@ -8419,7 +8418,7 @@ msgctxt "title of the Raiders panel that picks which rider to move"
 msgid "raiders.riders.title"
 msgstr "騎兵を移動"
 
-#: src/routes/Game.tsx:7106
+#: src/routes/Game.tsx:7111
 msgid "Move your riders: 3 paths, or 5 for a wheat"
 msgstr "騎兵の移動：3辺、小麦を払えば5辺"
 
@@ -8427,16 +8426,16 @@ msgstr "騎兵の移動：3辺、小麦を払えば5辺"
 msgid "Move your ships"
 msgstr "船を移動"
 
-#: src/routes/Game.tsx:5805
+#: src/routes/Game.tsx:5807
 msgctxt "label before the robber/pirate choice"
 msgid "Move:"
 msgstr "移動："
 
-#: src/routes/Game.tsx:7103
+#: src/routes/Game.tsx:7108
 msgid "Move: 3 paths, 5 for a wheat"
 msgstr "移動：3辺、小麦で5辺"
 
-#: src/routes/Lobby.tsx:741
+#: src/routes/Lobby.tsx:743
 msgid "Moved to the {mapName} map: {fromName} only seats {fromSeats}."
 msgstr "{mapName}マップに変更しました：{fromName}の定員は{fromSeats}人までです。"
 
@@ -8493,13 +8492,13 @@ msgctxt "Raiders card"
 msgid "Muster"
 msgstr "召集"
 
-#: src/routes/Game.tsx:7016
+#: src/routes/Game.tsx:7021
 msgctxt "shelf tile: buy a Raiders card"
 msgid "Muster"
 msgstr "召集"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8679
+#: src/routes/Game.tsx:8684
 msgid "raiders.prompt.muster"
 msgstr "召集：自分の騎兵1体を城の空いている辺に置いてください。"
 
@@ -8512,7 +8511,7 @@ msgctxt "not applicable"
 msgid "N/A"
 msgstr "対象外"
 
-#: src/routes/Lobby.tsx:2031
+#: src/routes/Lobby.tsx:2021
 msgctxt "the player's display name"
 msgid "Name"
 msgstr "名前"
@@ -8529,7 +8528,7 @@ msgstr "資源を1種類指定し、他の全員が持っている分をすべ�
 msgid "Name a resource; take up to 2 of it from every opponent."
 msgstr "資源を1種類指定し、各対戦相手から最大2つずつ取ります。"
 
-#: src/routes/Lobby.tsx:2105
+#: src/routes/Lobby.tsx:2095
 msgid "Name decoration"
 msgstr "名前の装飾"
 
@@ -8557,7 +8556,7 @@ msgstr "あと<0/>必要"
 msgid "Neither the pirate nor the robber is in play. The island bonus and the rest of Islands scoring are unchanged, and the target stays <0>12</0>."
 msgstr "海賊も盗賊も登場しません。島ボーナスをはじめ島ルールの得点は変わらず、目標点は<0>12</0>のままです。"
 
-#: src/components/lobby/ExpansionShelf.tsx:36
+#: src/components/lobby/ExpansionShelf.tsx:37
 msgid "Neutral caravans grow out of an oasis, and the table bids for where each camel goes. Buildings between two camels score."
 msgstr "中立の隊商がオアシスから伸び、各ラクダの置き場所を卓全体で入札します。2頭のラクダの間にある建物が得点になります。"
 
@@ -8599,7 +8598,7 @@ msgstr "城壁を置ける都市がありません。城壁は自分の都市に
 msgid "No coast"
 msgstr "海岸なし"
 
-#: src/routes/Game.tsx:7348
+#: src/routes/Game.tsx:7353
 msgid "No coins yet. Build along the river, or sell to the supply."
 msgstr "硬貨はまだありません。川沿いに建設するか、供給に売ってください。"
 
@@ -8627,7 +8626,7 @@ msgstr "漁獲を置ける探索済みの魚群がまだありません。"
 msgid "No finished games yet. Play one and it will be here."
 msgstr "終了したゲームはまだありません。1戦遊べばここに表示されます。"
 
-#: src/routes/Game.tsx:7311
+#: src/routes/Game.tsx:7316
 msgid "No fish yet. They come from the lake and the fishing grounds."
 msgstr "魚はまだありません。湖と漁場から手に入ります。"
 
@@ -8635,7 +8634,7 @@ msgstr "魚はまだありません。湖と漁場から手に入ります。"
 msgid "No games played yet. Jump into a table!"
 msgstr "まだプレイ記録がありません。卓に参加しましょう！"
 
-#: src/routes/Game.tsx:7083
+#: src/routes/Game.tsx:7088
 msgid "No gold yet. It comes from battles, from Treason, and from selling resources."
 msgstr "金はまだありません。戦い、裏切り、資源の売却で手に入ります。"
 
@@ -8652,21 +8651,21 @@ msgid "No new road or settlement may touch it"
 msgstr "新しい道や開拓地はここに接して置けません"
 
 #: src/lib/reachability.ts:416
-#: src/routes/Game.tsx:9047
+#: src/routes/Game.tsx:9052
 msgid "No opponent has a knight to give up."
 msgstr "騎士を手放せる対戦相手がいません。"
 
-#: src/routes/Game.tsx:10065
+#: src/routes/Game.tsx:10070
 msgid "No opponent holds a commodity to take."
 msgstr "取れる交易品を持つ対戦相手がいません。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8259
+#: src/routes/Game.tsx:8264
 msgid "fish.steal.none"
 msgstr "奪えるカードを持っている対戦相手がいません。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8409
+#: src/routes/Game.tsx:8414
 msgid "raiders.steal.none"
 msgstr "奪えるカードを持っている対戦相手がいません。"
 
@@ -8679,7 +8678,7 @@ msgstr "交易品を持っている対戦相手がいません。"
 msgid "No opponent is holding a progress card to take."
 msgstr "取れる進歩カードを持つ対戦相手がいません。"
 
-#: src/routes/Game.tsx:9576
+#: src/routes/Game.tsx:9581
 msgid "No opponent is holding a progress card."
 msgstr "進歩カードを持つ対戦相手がいません。"
 
@@ -8753,7 +8752,7 @@ msgid "No tables match these filters. Start one!"
 msgstr "条件に合う卓がありません。卓を立てましょう！"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8660
+#: src/routes/Game.tsx:8665
 msgctxt "decline the optional Raiders Swift Rider card"
 msgid "raiders.decline"
 msgstr "辞退"
@@ -8793,7 +8792,7 @@ msgid "camel.place.what.nobody"
 msgstr "誰も入札しなかったので、手番を終えた自分にラクダが回ってきました。どの隊商に加えるかを選んでください。任意の2頭のラクダの間にある頂点は、そこに建設した人に1点をもたらします。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8142
+#: src/routes/Game.tsx:8147
 msgid "camel.prompt.place.nobody"
 msgstr "誰も入札しなかったので、手番を終えたあなたがラクダを置きます。"
 
@@ -8807,7 +8806,7 @@ msgstr "誰も入札しなかったので、手番を終えた{player}にラク�
 msgid "log.rivers.wealthiestNobody"
 msgstr "最富裕開拓者は誰の手にもない：硬貨の最多が同数"
 
-#: src/routes/Game.tsx:9828
+#: src/routes/Game.tsx:9833
 msgid "Nobody is ahead of you in public victory points, so there is nobody to look at."
 msgstr "公開勝利点であなたより上のプレイヤーがいないため、見る相手がいません。"
 
@@ -8817,7 +8816,7 @@ msgid "Nobody is ahead of you in public victory points."
 msgstr "公開勝利点で自分より先行しているプレイヤーがいません。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8304
+#: src/routes/Game.tsx:8309
 msgid "fish.boot.none"
 msgstr "自分と同等以上の成績のプレイヤーがいません。古い靴はそのままです。"
 
@@ -8838,7 +8837,7 @@ msgstr "誰も産出しなかった"
 msgid "Nobody rolled a die in this game."
 msgstr "このゲームでは誰もダイスを振りませんでした。"
 
-#: src/routes/Lobby.tsx:1647
+#: src/routes/Lobby.tsx:1651
 msgid "Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you."
 msgstr "代わりに数えてくれるものはありません。銀行の在庫も、プレイヤーカードの得点やカード枚数も表示されず、イベントログは進むにつれて薄れていきます。残るのは、盤面からは読み取れないものだけです。"
 
@@ -8853,7 +8852,7 @@ msgctxt "table setting value: no expansions"
 msgid "none"
 msgstr "なし"
 
-#: src/routes/Lobby.tsx:2115
+#: src/routes/Lobby.tsx:2105
 msgctxt "no name decoration equipped"
 msgid "None"
 msgstr "なし"
@@ -8884,12 +8883,12 @@ msgstr "この手番に移動できる騎兵が残っていません。カード
 msgid "error.NO_CHASE"
 msgstr "海賊を追える船がありません。この手番に移動した船は戦えません。"
 
-#: src/routes/Lobby.tsx:109
+#: src/routes/Lobby.tsx:110
 msgctxt "turn timer preset"
 msgid "Normal"
 msgstr "標準"
 
-#: src/components/SiteFooter.tsx:60
+#: src/components/SiteFooter.tsx:59
 #: src/routes/Login.tsx:65
 msgid "Not affiliated with or endorsed by Catan GmbH / Catan Studio / Asmodee."
 msgstr "Catan GmbH／Catan Studio／Asmodeeとは無関係であり、承認も受けていません。"
@@ -8913,7 +8912,7 @@ msgstr "Pipsでは買えません"
 msgid "Not held by this player: worth +2 to whoever takes it."
 msgstr "このプレイヤーは未所持。獲得した人に勝利点+2。"
 
-#: src/routes/Game.tsx:6578
+#: src/routes/Game.tsx:6580
 msgctxt "why a trade offer is closed on the short turn after another seat's roll"
 msgid "not on a paired turn"
 msgstr ""
@@ -8990,7 +8989,7 @@ msgstr "数字"
 msgid "Number chits come from the standard 18-chit bag: one 2, one 12, two each of 3–6 and 8–11, and no 7. A 19-hex board is exactly that bag. Bigger boards keep the same <0>proportions</0> rather than repeating the bag, so <1>2 and 12 stay half as common</1> as every other number however large the island gets. Chits left over after the split go to whichever numbers are furthest short of their share."
 msgstr "数字チップは標準の18枚の袋から取ります。2が1枚、12が1枚、3〜6と8〜11が各2枚、7はありません。19ヘクスの盤面はちょうどこの袋1つ分です。大きな盤面では袋を繰り返すのではなく同じ<0>比率</0>を保つので、島がどれだけ大きくなっても<1>2と12は他の数字の半分の頻度</1>のままです。割り振りで余ったチップは、割り当てに最も足りていない数字に回されます。"
 
-#: src/routes/Lobby.tsx:1598
+#: src/routes/Lobby.tsx:1602
 msgid "Numbers may clump; some spots get hot"
 msgstr "数字が偏り、有利な地点ができることがあります"
 
@@ -9016,22 +9015,22 @@ msgctxt "table setting value: switched off"
 msgid "off"
 msgstr "オフ"
 
-#: src/routes/Lobby.tsx:1715
+#: src/routes/Lobby.tsx:1719
 msgid "Off: a 7 always moves the land robber, and there is no pirate at sea."
 msgstr "オフ：7では常に陸の盗賊が動き、海に海賊はいません。"
 
-#: src/routes/Game.tsx:6571
+#: src/routes/Game.tsx:6573
 msgctxt "put a trade to the table"
 msgid "Offer"
 msgstr "提案する"
 
 #: src/routes/Game.tsx:3667
-#: src/routes/Game.tsx:5997
+#: src/routes/Game.tsx:5999
 msgctxt "propose that the game ends level"
 msgid "Offer a draw"
 msgstr "引き分けを提案"
 
-#: src/routes/Game.tsx:5975
+#: src/routes/Game.tsx:5977
 msgctxt "propose that the game ends level"
 msgid "Offer a draw?"
 msgstr "引き分けを提案しますか？"
@@ -9134,7 +9133,7 @@ msgid "fish.hint.steal"
 msgstr "指定した相手からランダムに1枚。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8402
+#: src/routes/Game.tsx:8407
 msgid "raiders.steal.rule"
 msgstr "ランダムにカードを1枚。何も移動せず、ブロックされるヘクスもありません。このシナリオには盗賊がいません。"
 
@@ -9220,7 +9219,7 @@ msgstr "シードを公開できるのはその卓に着いていた人だけな
 msgid "Only the coastal fringe is ever at risk. The castle, the desert and (alongside Fishermen) the lake carry no single number and can never be conquered, and neither can any interior hex."
 msgstr "危険があるのは海岸沿いだけです。城、砂漠、（漁師と併用時の）湖は単一の数字を持たないため制圧されることがなく、内陸のヘクスも同様です。"
 
-#: src/routes/Lobby.tsx:1362
+#: src/routes/Lobby.tsx:1366
 msgid "Only the host can change settings."
 msgstr "設定を変更できるのはホストだけです。"
 
@@ -9249,7 +9248,7 @@ msgstr "Discordを開く"
 msgid "Open Ko-fi"
 msgstr "Ko-fiを開く"
 
-#: src/routes/Lobby.tsx:1149
+#: src/routes/Lobby.tsx:1153
 msgctxt "an empty seat at the table"
 msgid "Open seat"
 msgstr "空席"
@@ -9345,12 +9344,12 @@ msgstr "概要"
 msgid "cosmetic.pieces.pagoda"
 msgstr "パゴダセット"
 
-#: src/routes/MapBuilder.tsx:783
-#: src/routes/MapBuilder.tsx:917
+#: src/routes/MapBuilder.tsx:781
+#: src/routes/MapBuilder.tsx:915
 msgid "Paint at least 3 land tiles"
 msgstr "陸地タイルを3枚以上塗ってください"
 
-#: src/routes/MapBuilder.tsx:458
+#: src/routes/MapBuilder.tsx:459
 msgid "Paint resources and numbers or drag to swap them. Manual edits can change the balance of the map."
 msgstr "資源と数字を配置したり、ドラッグで入れ替えたりできます。手動での変更はバランスに影響することがあります。"
 
@@ -9399,13 +9398,13 @@ msgid "fish.panel.passBoot"
 msgstr "古い靴を渡す"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8289
+#: src/routes/Game.tsx:8294
 msgctxt "Fishermen: hand the old boot to another player"
 msgid "fish.boot.title"
 msgstr "古い靴を渡す"
 
-#: src/routes/Lobby.tsx:1329
-#: src/routes/MapBuilder.tsx:998
+#: src/routes/Lobby.tsx:1333
+#: src/routes/MapBuilder.tsx:996
 msgid "Paste a map code"
 msgstr "マップコードを貼り付け"
 
@@ -9434,12 +9433,12 @@ msgid "rivers.pillage.rule"
 msgstr "硬貨を{PILLAGE_BUYOUT_COINS}枚払えば都市は残ります。または1つ手放してください。盤上の自分の都市をタップすると、開拓地（1点）に戻ります。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8709
+#: src/routes/Game.tsx:8714
 msgid "raiders.prompt.payFish"
 msgstr "代わりに魚2匹で払う"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8707
+#: src/routes/Game.tsx:8712
 msgid "raiders.prompt.payGrain"
 msgstr "代わりに小麦で払う"
 
@@ -9501,7 +9500,7 @@ msgstr "各ダイスの目を選んでください。"
 msgid "error.NAME_REQUIRED"
 msgstr "名前を決めてください。"
 
-#: src/routes/Game.tsx:9820
+#: src/routes/Game.tsx:9825
 msgid "Pick a player ahead of you in public victory points; you'll see their hand and take 2 cards."
 msgstr "公開勝利点で自分より上のプレイヤーを選びます。その手札を見て2枚取ります。"
 
@@ -9510,11 +9509,11 @@ msgstr "公開勝利点で自分より上のプレイヤーを選びます。そ
 msgid "error.SLOT_REQUIRED"
 msgstr "先にスロットを選んでください。"
 
-#: src/routes/Lobby.tsx:1203
+#: src/routes/Lobby.tsx:1207
 msgid "Pick a standard map"
 msgstr "標準マップを選択"
 
-#: src/routes/Lobby.tsx:1201
+#: src/routes/Lobby.tsx:1205
 msgid "Pick an Islands map"
 msgstr "島マップを選択"
 
@@ -9547,7 +9546,7 @@ msgstr "駒のセット"
 msgid "Pips"
 msgstr ""
 
-#: src/routes/Lobby.tsx:1714
+#: src/routes/Lobby.tsx:1718
 msgid "Pirate"
 msgstr "海賊"
 
@@ -9568,7 +9567,7 @@ msgctxt "table setting"
 msgid "Pirate"
 msgstr "海賊"
 
-#: src/routes/Game.tsx:5816
+#: src/routes/Game.tsx:5818
 msgctxt "the pirate piece"
 msgid "Pirate"
 msgstr "海賊トークン"
@@ -9583,7 +9582,7 @@ msgid "Pirate lairs"
 msgstr "海賊の隠れ家"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8133
+#: src/routes/Game.tsx:8138
 msgctxt "reopen the camel placement picker"
 msgid "camel.reopen.place"
 msgstr "配置"
@@ -9670,7 +9669,7 @@ msgid "Place the merchant on a resource-producing hex next to one of your buildi
 msgstr "自分の建物に隣接する、資源を産出するヘクスに商人コマを置きます。保持している間は1点になり、そのヘクスの資源を銀行と2:1で交換できます。金、砂漠、湖のヘクスは資源を産出しないので、商人コマを置けません。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8671
+#: src/routes/Game.tsx:8676
 msgid "raiders.prompt.path"
 msgstr "襲撃者を、そのヘクスのハイライトされた辺に置いてください。"
 
@@ -9688,7 +9687,7 @@ msgstr "道と船を配置"
 msgid "Place your ship, with its settler, beside your harbour settlement"
 msgstr "入植者を乗せた船を、自分の港湾開拓地の隣に配置"
 
-#: src/routes/Game.tsx:5830
+#: src/routes/Game.tsx:5832
 msgctxt "label before the road/ship choice"
 msgid "Place:"
 msgstr "配置："
@@ -9723,8 +9722,8 @@ msgctxt "page title of the table browser"
 msgid "Play"
 msgstr "遊ぶ"
 
-#: src/routes/Game.tsx:7677
-#: src/routes/Game.tsx:7793
+#: src/routes/Game.tsx:7682
+#: src/routes/Game.tsx:7798
 msgctxt "play this card now"
 msgid "Play"
 msgstr "使用"
@@ -9745,7 +9744,7 @@ msgstr "ここで{0}を使う"
 msgid "Play | Costanio"
 msgstr "プレイ | Costanio"
 
-#: src/routes/Game.tsx:9359
+#: src/routes/Game.tsx:9364
 msgid "Play a card instead"
 msgstr "代わりにカードを使う"
 
@@ -9753,7 +9752,7 @@ msgstr "代わりにカードを使う"
 msgid "Play a Swift Journey"
 msgstr "急ぎ旅を使用"
 
-#: src/routes/Lobby.tsx:1550
+#: src/routes/Lobby.tsx:1554
 msgid "Play in seating order"
 msgstr "着席順にプレイ"
 
@@ -9761,7 +9760,7 @@ msgstr "着席順にプレイ"
 msgid "Play the replay"
 msgstr "リプレイを再生"
 
-#: src/routes/MapBuilder.tsx:724
+#: src/routes/MapBuilder.tsx:722
 msgid "Play this map"
 msgstr "このマップでプレイ"
 
@@ -9813,7 +9812,7 @@ msgctxt "table setting: player count"
 msgid "Players"
 msgstr "人数"
 
-#: src/routes/Lobby.tsx:1609
+#: src/routes/Lobby.tsx:1613
 msgid "Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed"
 msgstr "初期得点（2点、都市から始める場合は3点）のままのプレイヤーからは奪えません"
 
@@ -9845,7 +9844,7 @@ msgstr "もう一度ログインしてください。"
 msgid "error.UNAUTHENTICATED"
 msgstr "ログインしてください。"
 
-#: src/routes/Lobby.tsx:1667
+#: src/routes/Lobby.tsx:1671
 msgid "Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off."
 msgstr "初期配置の後に到達した各島で、そのプレイヤーが最初に建てた開拓地に与えられる得点です。0にすると島ボーナスがなくなります。"
 
@@ -9925,7 +9924,7 @@ msgctxt "fullscreen board preview heading"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/routes/MapBuilder.tsx:841
+#: src/routes/MapBuilder.tsx:839
 msgid "Preview in 3D"
 msgstr "3Dでプレビュー"
 
@@ -9944,7 +9943,7 @@ msgctxt "victory point source"
 msgid "Prisoners"
 msgstr "捕虜"
 
-#: src/routes/Game.tsx:7109
+#: src/routes/Game.tsx:7114
 msgid "Prisoners held: {myPrisoners}. Two are worth a point; one is worth nothing."
 msgstr "捕虜：{myPrisoners}体。2体で1点、1体では0点です。"
 
@@ -9953,7 +9952,7 @@ msgctxt "post-game stats row: raiders captured"
 msgid "Prisoners taken"
 msgstr "得た捕虜"
 
-#: src/components/SiteFooter.tsx:53
+#: src/components/SiteFooter.tsx:52
 msgctxt "footer link to the Privacy Policy"
 msgid "Privacy"
 msgstr "プライバシーポリシー"
@@ -9966,8 +9965,8 @@ msgstr "プライバシーポリシー"
 msgid "Privacy Policy | Costanio"
 msgstr "プライバシーポリシー | Costanio"
 
-#: src/routes/Lobby.tsx:927
-#: src/routes/Lobby.tsx:944
+#: src/routes/Lobby.tsx:929
+#: src/routes/Lobby.tsx:946
 msgctxt "table privacy"
 msgid "Private"
 msgstr "非公開"
@@ -10068,8 +10067,8 @@ msgstr "1型色覚（赤）（もう一方の赤緑タイプ）"
 msgid "Provisional rating"
 msgstr "暫定レーティング"
 
-#: src/routes/Lobby.tsx:929
-#: src/routes/Lobby.tsx:946
+#: src/routes/Lobby.tsx:931
+#: src/routes/Lobby.tsx:948
 msgctxt "table privacy"
 msgid "Public"
 msgstr "公開"
@@ -10181,8 +10180,8 @@ msgid "Quarry"
 msgstr "採石場"
 
 #. placeholder {0}: m.board.radius
-#: src/routes/Lobby.tsx:1305
-#: src/routes/MapBuilder.tsx:1031
+#: src/routes/Lobby.tsx:1309
+#: src/routes/MapBuilder.tsx:1029
 msgctxt "map size, r = board radius in rings, compact"
 msgid "r{0}"
 msgstr "半径{0}"
@@ -10221,7 +10220,7 @@ msgstr "襲撃者と他の拡張"
 msgid "Raiders and riders: two different figures"
 msgstr "襲撃者と騎兵：異なる2種類の駒"
 
-#: src/components/lobby/ExpansionShelf.tsx:39
+#: src/components/lobby/ExpansionShelf.tsx:40
 #: src/routes/HowToPlay.tsx:5295
 msgid "Raiders land on the coast every time anybody builds. No robber, and no development deck: you answer with riders, and defending is a joint effort."
 msgstr "誰かが建設するたびに、襲撃者が海岸に上陸します。盗賊も発展カードの山札もありません。騎兵で迎え撃ち、防衛は協力して行います。"
@@ -10249,7 +10248,7 @@ msgctxt "table setting value: dice are independent rolls"
 msgid "random"
 msgstr "ランダム"
 
-#: src/routes/Lobby.tsx:1593
+#: src/routes/Lobby.tsx:1597
 msgctxt "board number placement"
 msgid "Random"
 msgstr "ランダム"
@@ -10259,12 +10258,12 @@ msgctxt "board roll mode"
 msgid "Random"
 msgstr "ランダム"
 
-#: src/routes/Lobby.tsx:1569
+#: src/routes/Lobby.tsx:1573
 msgctxt "dice roll distribution"
 msgid "Random"
 msgstr "ランダム"
 
-#: src/routes/Lobby.tsx:1540
+#: src/routes/Lobby.tsx:1544
 msgctxt "turn order is shuffled"
 msgid "Random"
 msgstr "順番をシャッフル"
@@ -10326,29 +10325,29 @@ msgstr "海を越えることが報われます。<0>プレイヤーがまだ入
 msgid "Read <0>The goal</0> and <1>Your turn</1> on the Base game tab and you know enough to play. Everything else is here for when a game does something you want explained."
 msgstr "基本ゲームのタブにある<0>目的</0>と<1>自分の手番</1>を読めば、遊ぶには十分です。それ以外は、ゲーム中に「今のは何だろう」と思ったときのために用意されています。"
 
-#: src/routes/Lobby.tsx:1076
+#: src/routes/Lobby.tsx:1080
 msgctxt "connection to the table is established"
 msgid "Ready"
 msgstr "接続完了"
 
-#: src/routes/Lobby.tsx:1085
+#: src/routes/Lobby.tsx:1089
 msgctxt "player is ready to start"
 msgid "Ready"
 msgstr "準備完了"
 
-#: src/routes/Lobby.tsx:1757
+#: src/routes/Lobby.tsx:1761
 msgid "recommended: {recBarbDist}"
 msgstr "推奨：{recBarbDist}"
 
-#: src/routes/Lobby.tsx:1517
+#: src/routes/Lobby.tsx:1521
 msgid "recommended: {recDiscard}"
 msgstr "推奨：{recDiscard}"
 
-#: src/routes/Lobby.tsx:1400
+#: src/routes/Lobby.tsx:1404
 msgid "recommended: {recMapName}"
 msgstr "推奨：{recMapName}"
 
-#: src/routes/Lobby.tsx:1492
+#: src/routes/Lobby.tsx:1496
 msgid "recommended: {recVP}"
 msgstr "推奨：{recVP}"
 
@@ -10374,7 +10373,7 @@ msgstr "赤のきらめき"
 msgid "Red-weak"
 msgstr "赤色弱"
 
-#: src/routes/MapBuilder.tsx:780
+#: src/routes/MapBuilder.tsx:778
 msgid "Redo"
 msgstr "やり直す"
 
@@ -10391,13 +10390,13 @@ msgstr "拒否"
 msgid "Rejoin"
 msgstr "席に戻る"
 
-#: src/routes/Game.tsx:5788
-#: src/routes/Game.tsx:6214
+#: src/routes/Game.tsx:5790
+#: src/routes/Game.tsx:6216
 msgctxt "take your seat back from the bot"
 msgid "Rejoin"
 msgstr "席に戻る"
 
-#: src/routes/Lobby.tsx:108
+#: src/routes/Lobby.tsx:109
 msgctxt "turn timer preset"
 msgid "Relaxed"
 msgstr "ゆったり"
@@ -10406,7 +10405,7 @@ msgstr "ゆったり"
 msgid "Relaxed 120s, Normal 60s, or Blitz 30s. Every other clock is scaled to fit inside it."
 msgstr "ゆったり120秒、標準60秒、電撃戦30秒。他の持ち時間はすべてこの中に収まるよう調整されます。"
 
-#: src/routes/Game.tsx:9108
+#: src/routes/Game.tsx:9113
 msgctxt "move this road to another edge"
 msgid "Relocate"
 msgstr "移設"
@@ -10415,11 +10414,11 @@ msgstr "移設"
 msgid "Relocating a ship <0>can</0> make it worse, because the title is recalculated on every ship build and every ship move."
 msgstr "船を移すと点数が下がることも<0>あります</0>。称号は船を建設するたび、動かすたびに計算し直されるからです。"
 
-#: src/routes/Game.tsx:9694
+#: src/routes/Game.tsx:9699
 msgid "Rematch"
 msgstr "再戦"
 
-#: src/routes/Game.tsx:9105
+#: src/routes/Game.tsx:9110
 msgctxt "take this road off the board"
 msgid "Remove"
 msgstr "撤去"
@@ -10443,8 +10442,8 @@ msgstr "羊を外す"
 msgid "Remove any open-ended road; if it's your own, you may rebuild it elsewhere."
 msgstr "端が開いている道を1本取り除きます。自分の道であれば、別の場所に建て直せます。"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove bot"
 msgstr "ボットを削除"
 
@@ -10469,8 +10468,8 @@ msgstr "鉱石を外す"
 msgid "card.remove.paper"
 msgstr "紙を外す"
 
-#: src/routes/Lobby.tsx:1129
-#: src/routes/Lobby.tsx:1130
+#: src/routes/Lobby.tsx:1133
+#: src/routes/Lobby.tsx:1134
 msgid "Remove player"
 msgstr "プレイヤーを退席させる"
 
@@ -10489,29 +10488,29 @@ msgstr "小麦を外す"
 msgid "card.remove.wood"
 msgstr "木材を外す"
 
-#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:221
 msgid "Replace"
 msgstr "置き換える"
 
-#: src/routes/MapBuilder.tsx:523
+#: src/routes/MapBuilder.tsx:524
 msgctxt "confirm replacing the map builder's board"
 msgid "Replace"
 msgstr "置き換える"
 
-#: src/routes/Game.tsx:8011
+#: src/routes/Game.tsx:8016
 msgid "Replace a cargo ship"
 msgstr "貨物船を置き換える"
 
 #. placeholder {0}: i + 1
-#: src/routes/Game.tsx:8043
+#: src/routes/Game.tsx:8048
 msgid "Replace ship {0}"
 msgstr "船{0}を置き換える"
 
-#: src/routes/MapBuilder.tsx:218
+#: src/routes/MapBuilder.tsx:219
 msgid "Replace this map?"
 msgstr "このマップを置き換えますか？"
 
-#: src/routes/Game.tsx:9235
+#: src/routes/Game.tsx:9240
 msgid "Replacement knight strength"
 msgstr "代わりの騎士の強さ"
 
@@ -10546,12 +10545,12 @@ msgid "Report a translation problem on Discord"
 msgstr "Discordで翻訳の問題を報告"
 
 #: src/routes/Game.tsx:5425
-#: src/routes/Lobby.tsx:1873
+#: src/routes/Lobby.tsx:1861
 msgid "Report message"
 msgstr "メッセージを報告"
 
-#: src/routes/Game.tsx:5429
-#: src/routes/Lobby.tsx:1877
+#: src/routes/Game.tsx:5431
+#: src/routes/Lobby.tsx:1867
 msgid "Report submitted"
 msgstr "報告を送信しました"
 
@@ -10559,7 +10558,7 @@ msgstr "報告を送信しました"
 msgid "Request"
 msgstr "要求"
 
-#: src/routes/Game.tsx:6362
+#: src/routes/Game.tsx:6364
 msgctxt "header of the row of cards you can ask for"
 msgid "Request"
 msgstr "要求"
@@ -10604,7 +10603,7 @@ msgstr "小麦を要求"
 msgid "card.request.wood"
 msgstr "木材を要求"
 
-#: src/routes/Game.tsx:9455
+#: src/routes/Game.tsx:9460
 msgctxt "send the table back to the lobby"
 msgid "Reset"
 msgstr "ロビーに戻す"
@@ -10618,7 +10617,7 @@ msgstr "初期マップに戻す"
 msgid "Reset to lobby"
 msgstr "ロビーに戻す"
 
-#: src/routes/Game.tsx:9442
+#: src/routes/Game.tsx:9447
 msgid "Reset to lobby?"
 msgstr "ロビーに戻しますか？"
 
@@ -10629,8 +10628,8 @@ msgstr "ロビーに戻しますか？"
 msgid "Reset view"
 msgstr "視点を戻す"
 
-#: src/routes/Game.tsx:5920
-#: src/routes/Game.tsx:5921
+#: src/routes/Game.tsx:5922
+#: src/routes/Game.tsx:5923
 msgctxt "recentre the board camera"
 msgid "Reset view"
 msgstr "視点を戻す"
@@ -10674,14 +10673,14 @@ msgstr "資源と交易品の合計です。7のときに数えるのはこの�
 msgid "Result"
 msgstr "判定"
 
-#: src/routes/Game.tsx:5777
+#: src/routes/Game.tsx:5779
 msgid "Results"
 msgstr "結果"
 
 #: src/components/StoreShelves.tsx:843
 #: src/routes/Leaderboard.tsx:129
-#: src/routes/MapBuilder.tsx:793
-#: src/routes/MapBuilder.tsx:804
+#: src/routes/MapBuilder.tsx:791
+#: src/routes/MapBuilder.tsx:802
 #: src/routes/Play.tsx:372
 msgid "Retry"
 msgstr "再試行"
@@ -10729,7 +10728,7 @@ msgctxt "Raiders riders a seat has on the board"
 msgid "Riders"
 msgstr "騎兵"
 
-#: src/routes/Game.tsx:7092
+#: src/routes/Game.tsx:7097
 msgctxt "shelf tile: move your Raiders riders"
 msgid "Riders"
 msgstr "騎兵"
@@ -10757,7 +10756,7 @@ msgctxt "scenario name"
 msgid "Rivers"
 msgstr "河川"
 
-#: src/components/lobby/ExpansionShelf.tsx:38
+#: src/components/lobby/ExpansionShelf.tsx:39
 msgid "Rivers only a bridge may cross, and coins for building along the water."
 msgstr "橋でしか渡れない川と、水辺の建設で得られる硬貨。"
 
@@ -10766,8 +10765,8 @@ msgctxt "road piece, mid-sentence"
 msgid "road"
 msgstr "道"
 
-#: src/routes/Game.tsx:5836
-#: src/routes/Game.tsx:6784
+#: src/routes/Game.tsx:5838
+#: src/routes/Game.tsx:6789
 #: src/routes/HowToPlay.tsx:900
 #: src/routes/HowToPlay.tsx:3844
 msgctxt "a road piece"
@@ -10826,7 +10825,7 @@ msgctxt "board piece"
 msgid "Robber"
 msgstr "盗賊"
 
-#: src/routes/Game.tsx:5811
+#: src/routes/Game.tsx:5813
 msgctxt "the robber piece"
 msgid "Robber"
 msgstr "盗賊"
@@ -10950,7 +10949,7 @@ msgstr "ここへ航行する"
 msgid "Sail to either anchor of the Council hex to deliver."
 msgstr "配達するには、評議会ヘクスのどちらかの停泊地まで航行してください。"
 
-#: src/routes/Game.tsx:7219
+#: src/routes/Game.tsx:7224
 msgid "Sail, explore, deliver"
 msgstr "航海、探索、配達"
 
@@ -10976,7 +10975,7 @@ msgctxt "Wagons cargo"
 msgid "sand"
 msgstr "砂"
 
-#: src/routes/Lobby.tsx:2051
+#: src/routes/Lobby.tsx:2041
 msgid "Save"
 msgstr "保存"
 
@@ -10985,20 +10984,20 @@ msgctxt "save the display name typed beside this button"
 msgid "Save"
 msgstr "保存"
 
-#: src/routes/MapBuilder.tsx:961
+#: src/routes/MapBuilder.tsx:959
 msgctxt "save the map to your library"
 msgid "Save"
 msgstr "ライブラリに保存"
 
-#: src/routes/MapBuilder.tsx:596
+#: src/routes/MapBuilder.tsx:597
 msgid "Save failed"
 msgstr "保存に失敗しました"
 
-#: src/routes/Lobby.tsx:1291
+#: src/routes/Lobby.tsx:1295
 msgid "Saved maps"
 msgstr "保存したマップ"
 
-#: src/routes/MapBuilder.tsx:593
+#: src/routes/MapBuilder.tsx:594
 msgid "Saved to your library."
 msgstr "ライブラリに保存しました。"
 
@@ -11007,7 +11006,7 @@ msgstr "ライブラリに保存しました。"
 msgid "error.MAP_SAVE_RATE_LIMITED"
 msgstr "保存が集中しています。少し待ってください。"
 
-#: src/routes/Lobby.tsx:1840
+#: src/routes/Lobby.tsx:1828
 msgid "Say hi to your table…"
 msgstr "卓のみんなに挨拶しましょう…"
 
@@ -11015,8 +11014,8 @@ msgstr "卓のみんなに挨拶しましょう…"
 msgid "Say something to the table…"
 msgstr "卓に発言…"
 
-#: src/routes/Game.tsx:10667
-#: src/routes/Lobby.tsx:2200
+#: src/routes/Game.tsx:10672
+#: src/routes/Lobby.tsx:2190
 msgid "Say something…"
 msgstr "発言…"
 
@@ -11029,7 +11028,7 @@ msgstr "シナリオの種類"
 msgid "module.tab"
 msgstr "シナリオ"
 
-#: src/components/lobby/ExpansionShelf.tsx:48
+#: src/components/lobby/ExpansionShelf.tsx:49
 msgid "Scenarios"
 msgstr "シナリオ"
 
@@ -11134,11 +11133,11 @@ msgstr "席の色"
 msgid "Seat colors"
 msgstr "席の色"
 
-#: src/routes/Lobby.tsx:2012
+#: src/routes/Lobby.tsx:2002
 msgid "Seat cosmetics"
 msgstr "席の装飾"
 
-#: src/routes/Lobby.tsx:1545
+#: src/routes/Lobby.tsx:1549
 msgctxt "turn order follows the seating order"
 msgid "Seating"
 msgstr "着席順"
@@ -11187,7 +11186,7 @@ msgstr "3枚を金1枚で売る"
 msgid "rivers.coins.goods.title"
 msgstr "交易品を硬貨1枚で売る"
 
-#: src/routes/Game.tsx:7342
+#: src/routes/Game.tsx:7347
 msgid "Sell for coins, or buy with them"
 msgstr "硬貨で売り買い"
 
@@ -11196,7 +11195,7 @@ msgstr "硬貨で売り買い"
 msgid "raiders.gold.sellFor"
 msgstr "同じ資源を金1枚で売る"
 
-#: src/routes/Game.tsx:7345
+#: src/routes/Game.tsx:7350
 msgid "Sell resources for coins, or buy a resource with coins"
 msgstr "資源を売って硬貨を得るか、硬貨で資源を買う"
 
@@ -11221,8 +11220,8 @@ msgstr "銀行に売ると、港のレートに応じて金が支払われます
 msgid "Send"
 msgstr "送信"
 
-#: src/routes/Game.tsx:10672
-#: src/routes/Lobby.tsx:2205
+#: src/routes/Game.tsx:10677
+#: src/routes/Lobby.tsx:2195
 msgctxt "send a chat message"
 msgid "Send"
 msgstr "送信"
@@ -11279,7 +11278,7 @@ msgstr "盤面の準備"
 msgid "Settings"
 msgstr "設定"
 
-#: src/routes/Lobby.tsx:1360
+#: src/routes/Lobby.tsx:1364
 msgid "Settings update live."
 msgstr "設定は即座に反映されます。"
 
@@ -11289,7 +11288,7 @@ msgctxt "a settlement piece"
 msgid "Settlement"
 msgstr "開拓地"
 
-#: src/routes/Game.tsx:6808
+#: src/routes/Game.tsx:6813
 msgctxt "a settlement piece"
 msgid "Settle­ment"
 msgstr "開拓地"
@@ -11391,7 +11390,7 @@ msgctxt "map builder tool mode"
 msgid "shape"
 msgstr "形状"
 
-#: src/routes/MapBuilder.tsx:980
+#: src/routes/MapBuilder.tsx:978
 msgctxt "map builder panel heading"
 msgid "Share a code"
 msgstr "コードを共有"
@@ -11429,9 +11428,9 @@ msgctxt "ship piece, mid-sentence"
 msgid "ship"
 msgstr "船"
 
-#: src/routes/Game.tsx:5841
-#: src/routes/Game.tsx:6848
-#: src/routes/Game.tsx:6850
+#: src/routes/Game.tsx:5843
+#: src/routes/Game.tsx:6853
+#: src/routes/Game.tsx:6855
 #: src/routes/HowToPlay.tsx:1348
 #: src/routes/HowToPlay.tsx:3870
 msgctxt "a ship piece"
@@ -11445,7 +11444,7 @@ msgctxt "board action, short label"
 msgid "Ship"
 msgstr "船建設"
 
-#: src/routes/Game.tsx:6847
+#: src/routes/Game.tsx:6852
 msgctxt "a ship piece"
 msgid "Ship ({left})"
 msgstr "船（残り{left}）"
@@ -11495,7 +11494,7 @@ msgstr "船が海を渡り、金ヘクスは好きな資源を払い、海賊が
 msgid "Ships settle new land"
 msgstr "船で新しい土地に入植する"
 
-#: src/components/lobby/ExpansionShelf.tsx:34
+#: src/components/lobby/ExpansionShelf.tsx:35
 msgid "Ships, sea routes, and bonus points for settling new islands. Needs a map with sea."
 msgstr "船、航路、新しい島への入植ボーナス。海のあるマップが必要です。"
 
@@ -11524,24 +11523,24 @@ msgctxt "table setting"
 msgid "Show bank"
 msgstr "銀行の表示"
 
-#: src/routes/Lobby.tsx:1630
+#: src/routes/Lobby.tsx:1634
 msgid "Show bank supply"
 msgstr "銀行の在庫を表示"
 
-#: src/routes/Lobby.tsx:1771
+#: src/routes/Lobby.tsx:1775
 msgid "Show city improvements"
 msgstr "都市の発展を表示"
 
-#: src/routes/Lobby.tsx:969
-#: src/routes/Lobby.tsx:974
+#: src/routes/Lobby.tsx:971
+#: src/routes/Lobby.tsx:976
 msgid "Show code"
 msgstr "コードを表示"
 
-#: src/routes/Lobby.tsx:1772
+#: src/routes/Lobby.tsx:1776
 msgid "Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves."
 msgstr "各プレイヤーの交易／政治／科学のレベルを、プレイヤー一覧のカードに表示します。オフにすると大都市争いを伏せたまま進められます。"
 
-#: src/routes/Lobby.tsx:1634
+#: src/routes/Lobby.tsx:1638
 msgid "Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves."
 msgstr "銀行に残っている各資源の数を表示します。オフにすると、各自で銀行を把握する難しいゲームになります。"
 
@@ -11563,7 +11562,7 @@ msgstr "各プレイヤーの表示を増やす"
 msgid "Showing the last available rankings."
 msgstr "前回取得したランキングを表示しています。"
 
-#: src/routes/Lobby.tsx:1542
+#: src/routes/Lobby.tsx:1546
 msgid "Shuffle turn order at start"
 msgstr "開始時に手番順をシャッフル"
 
@@ -11608,13 +11607,13 @@ msgstr "隊商は伸びる一方なので、一度ラクダ2頭に挟まれた�
 msgid "Six figures, and how they march"
 msgstr "6体の騎兵と、その進み方"
 
-#: src/routes/Game.tsx:10129
+#: src/routes/Game.tsx:10134
 msgctxt "make this opponent no Commercial Harbor offer"
 msgid "Skip"
 msgstr "スキップ"
 
 #: src/routes/HowToPlay.tsx:4340
-#: src/routes/Lobby.tsx:1731
+#: src/routes/Lobby.tsx:1735
 msgctxt "table setting"
 msgid "Skip first attack"
 msgstr "最初の襲撃を飛ばす"
@@ -11720,7 +11719,7 @@ msgstr "効果音"
 msgid "Special cards"
 msgstr "特別カード"
 
-#: src/routes/Lobby.tsx:895
+#: src/routes/Lobby.tsx:897
 msgid "Spectate"
 msgstr "観戦"
 
@@ -11760,15 +11759,15 @@ msgid "Spend fish on a road here"
 msgstr "ここで魚を使って道を建設"
 
 #. placeholder {0}: fishRange.min
-#: src/routes/Game.tsx:7296
-#: src/routes/Game.tsx:7306
+#: src/routes/Game.tsx:7301
+#: src/routes/Game.tsx:7311
 msgid "Spend fish: {0}"
 msgstr "魚を使う：{0}"
 
 #. placeholder {0}: fishRange.min
 #. placeholder {1}: fishRange.max
-#: src/routes/Game.tsx:7298
-#: src/routes/Game.tsx:7307
+#: src/routes/Game.tsx:7303
+#: src/routes/Game.tsx:7312
 msgid "Spend fish: {0} to {1}"
 msgstr "魚を使う：{0}から{1}"
 
@@ -11777,7 +11776,7 @@ msgstr "魚を使う：{0}から{1}"
 msgid "raiders.riders.goldOpen"
 msgstr "金を使う"
 
-#: src/routes/Game.tsx:7080
+#: src/routes/Game.tsx:7085
 msgid "Spend gold: 2 for a resource"
 msgstr "金を使う：2枚で資源1枚"
 
@@ -11831,7 +11830,7 @@ msgctxt "progress card"
 msgid "Spy"
 msgstr "スパイ"
 
-#: src/routes/Game.tsx:8961
+#: src/routes/Game.tsx:8966
 msgid "Spy: take a card from {who}"
 msgstr "スパイ：{who}からカードを1枚取ります"
 
@@ -11845,16 +11844,16 @@ msgstr "スタッフ"
 msgid "Stands on a {rate} harbour"
 msgstr "{rate}の港の上にあります"
 
-#: src/routes/Lobby.tsx:1909
+#: src/routes/Lobby.tsx:1899
 msgid "Start game"
 msgstr "ゲーム開始"
 
-#: src/routes/MapBuilder.tsx:539
+#: src/routes/MapBuilder.tsx:540
 msgctxt "confirm clearing the map builder"
 msgid "Start over"
 msgstr "最初から"
 
-#: src/routes/MapBuilder.tsx:537
+#: src/routes/MapBuilder.tsx:538
 msgid "Start over?"
 msgstr "最初からやり直しますか？"
 
@@ -11891,11 +11890,11 @@ msgstr "ボットだけを相手にゲームを始めるのはサポーター特
 msgid "Starting game…"
 msgstr "ゲームを開始中…"
 
-#: src/routes/Lobby.tsx:1679
+#: src/routes/Lobby.tsx:1683
 msgid "Starting island"
 msgstr "開始する島"
 
-#: src/routes/Game.tsx:9680
+#: src/routes/Game.tsx:9685
 msgid "Starting rematch…"
 msgstr "再戦を開始中…"
 
@@ -11904,7 +11903,7 @@ msgctxt "scoreboard column: which figure the row is"
 msgid "Stat"
 msgstr "項目"
 
-#: src/routes/Game.tsx:5955
+#: src/routes/Game.tsx:5957
 msgctxt "dismiss the leave-the-table prompt"
 msgid "Stay"
 msgstr "このまま続ける"
@@ -11930,13 +11929,13 @@ msgid "Steal a card from {who}"
 msgstr "{who}からカードを1枚奪います"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8250
+#: src/routes/Game.tsx:8255
 msgctxt "the 3-fish Fishermen spend"
 msgid "fish.steal.title"
 msgstr "カードを奪う：相手を選んでください"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8394
+#: src/routes/Game.tsx:8399
 msgctxt "the Raiders 7, which has no robber"
 msgid "raiders.steal.title"
 msgstr "カードを奪う：対戦相手を選択"
@@ -11953,7 +11952,7 @@ msgstr "1手戻る"
 msgid "Step forward one move"
 msgstr "1手進む"
 
-#: src/routes/Lobby.tsx:1079
+#: src/routes/Lobby.tsx:1083
 msgid "Still connecting to the table"
 msgstr "卓に接続中です"
 
@@ -11990,7 +11989,7 @@ msgstr "山札の一番上から。"
 msgid "Strength {level} of 3"
 msgstr "強さ{level}/3"
 
-#: src/routes/Game.tsx:9250
+#: src/routes/Game.tsx:9255
 msgctxt "knight tier"
 msgid "Strength {n}"
 msgstr "強さ{n}"
@@ -12030,7 +12029,7 @@ msgctxt "site navigation"
 msgid "Support"
 msgstr "支援"
 
-#: src/routes/Lobby.tsx:2165
+#: src/routes/Lobby.tsx:2155
 msgid "Support →"
 msgstr "支援 →"
 
@@ -12072,11 +12071,11 @@ msgid "Supporting is set up on the website."
 msgstr "支援の手続きはウェブサイトから行います。"
 
 #: src/routes/Game.tsx:3689
-#: src/routes/Game.tsx:6030
+#: src/routes/Game.tsx:6032
 msgid "Surrender"
 msgstr "投了"
 
-#: src/routes/Game.tsx:6009
+#: src/routes/Game.tsx:6011
 msgid "Surrender?"
 msgstr "投了しますか？"
 
@@ -12133,15 +12132,15 @@ msgid "Swift Rider"
 msgstr "快速騎兵"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8675
+#: src/routes/Game.tsx:8680
 msgid "raiders.prompt.swift"
 msgstr "快速騎兵：盤上の空いている好きな辺に、自分の騎兵を1体置けます。"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch back to a base map?"
 msgstr "基本マップに戻しますか？"
 
-#: src/routes/MapBuilder.tsx:521
+#: src/routes/MapBuilder.tsx:522
 msgid "Switch to an islands map?"
 msgstr "島マップに切り替えますか？"
 
@@ -12155,7 +12154,7 @@ msgstr "ダークモードに切り替え"
 msgid "Switch to light mode"
 msgstr "ライトモードに切り替え"
 
-#: src/routes/MapBuilder.tsx:903
+#: src/routes/MapBuilder.tsx:901
 msgid "Switching Islands replaces the board. Choose other game rules in the lobby."
 msgstr "島モードの切り替えで盤面が置き換わります。他のルールはロビーで選べます。"
 
@@ -12172,9 +12171,9 @@ msgid "System"
 msgstr "システム"
 
 #: src/components/game/hud/TableFeed.tsx:156
-#: src/routes/Game.tsx:5599
-#: src/routes/Game.tsx:5888
-#: src/routes/Lobby.tsx:1835
+#: src/routes/Game.tsx:5601
+#: src/routes/Game.tsx:5890
+#: src/routes/Lobby.tsx:1819
 msgid "Table chat"
 msgstr "卓のチャット"
 
@@ -12187,19 +12186,19 @@ msgstr "卓の上限："
 msgid "Table settings"
 msgstr "卓の設定"
 
-#: src/routes/Game.tsx:10323
+#: src/routes/Game.tsx:10328
 msgid "Take {total}/{count}"
 msgstr "受け取る {total}/{count}"
 
-#: src/routes/Game.tsx:9982
+#: src/routes/Game.tsx:9987
 msgid "Take {total}/{need}"
 msgstr "受け取る {total}/{need}"
 
-#: src/routes/Game.tsx:10590
+#: src/routes/Game.tsx:10595
 msgid "Take {total}/2"
 msgstr "受け取る {total}/2"
 
-#: src/routes/Game.tsx:10207
+#: src/routes/Game.tsx:10212
 msgid "Take 1"
 msgstr "1つ取る"
 
@@ -12271,12 +12270,12 @@ msgid "fish.spend.takeResource"
 msgstr "銀行から資源を受け取る"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8210
+#: src/routes/Game.tsx:8215
 msgctxt "the 4-fish Fishermen spend"
 msgid "fish.take.title"
 msgstr "銀行から資源を受け取る"
 
-#: src/routes/Lobby.tsx:900
+#: src/routes/Lobby.tsx:902
 msgid "Take a seat"
 msgstr "着席する"
 
@@ -12319,12 +12318,12 @@ msgstr "場にあるレンガをすべて取ります"
 msgid "card.takeEvery.sheep"
 msgstr "場にある羊をすべて取ります"
 
-#: src/routes/Game.tsx:8949
+#: src/routes/Game.tsx:8954
 msgid "Take nothing"
 msgstr "何も受け取らない"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8446
+#: src/routes/Game.tsx:8451
 msgid "raiders.steal.skip"
 msgstr "何も奪わない"
 
@@ -12421,7 +12420,7 @@ msgid "Takes tools"
 msgstr "道具を受け入れる"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8781
+#: src/routes/Game.tsx:8786
 msgid "fish.prompt.bridge"
 msgstr "架橋地点をタップすると、魚6匹でそこに橋を建設します。その橋の硬貨もいつもどおり受け取れます。"
 
@@ -12429,22 +12428,22 @@ msgstr "架橋地点をタップすると、魚6匹でそこに橋を建設し�
 msgid "tap a hex to move the robber to"
 msgstr "盗賊を動かす先のヘクスをタップします"
 
-#: src/routes/Game.tsx:9144
+#: src/routes/Game.tsx:9149
 msgid "Tap a land hex to move the robber, then pick who to rob"
 msgstr "陸地ヘクスをタップして盗賊を移動し、奪う相手を選びます"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8547
+#: src/routes/Game.tsx:8552
 msgid "explorers.prompt.sail"
 msgstr "光っている辺をタップすると1歩進みます。船は移動力を使い切るか、ヘクスを発見するまで選択されたままです。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8592
+#: src/routes/Game.tsx:8597
 msgid "wagons.prompt.drive"
 msgstr "光っている頂点をタップして、そこへ走らせてください。残り移動力：{wagonMpLeft}。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8561
+#: src/routes/Game.tsx:8566
 msgid "explorers.prompt.found"
 msgstr "光っている頂点をタップして、入植者をそこに上陸させてください。"
 
@@ -12456,7 +12455,7 @@ msgstr "プレイヤーをタップして取引を成立させます"
 msgid "tap a resource-producing hex next to one of your buildings"
 msgstr "自分の建物に隣接する、資源を産出するヘクスをタップしてください"
 
-#: src/routes/Game.tsx:9142
+#: src/routes/Game.tsx:9147
 msgid "Tap a sea hex to move the pirate"
 msgstr "海ヘクスをタップして海賊を移動します"
 
@@ -12486,46 +12485,46 @@ msgstr "何でもタップすると、その働きが分かります"
 msgid "tap one of your settlements to upgrade it for 2 ore and 1 wheat"
 msgstr "鉱石2と小麦1で都市化する自分の開拓地をタップします"
 
-#: src/routes/Game.tsx:9175
+#: src/routes/Game.tsx:9180
 msgid "Tap the city to wall. A wall holds two extra cards and takes the first barbarian hit"
 msgstr "城壁を築く都市をタップします。城壁は手札上限を2枚増やし、蛮族の最初の攻撃を受け止めます"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8565
+#: src/routes/Game.tsx:8570
 msgid "explorers.prompt.landCrew"
 msgstr "光っている頂点をタップして、乗組員を上陸させてください。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8569
+#: src/routes/Game.tsx:8574
 msgid "explorers.prompt.takeCrew"
 msgstr "光っている頂点をタップして、乗組員を船に戻してください。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8573
+#: src/routes/Game.tsx:8578
 msgid "explorers.prompt.loadHaul"
 msgstr "光っている頂点をタップして、漁獲を船に積み込んでください。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8694
+#: src/routes/Game.tsx:8699
 msgid "raiders.prompt.riderMove"
 msgstr "その騎兵の移動先をタップしてください。3辺を超える分は小麦1枚が必要で、その小麦はその騎兵1体分の支払いです。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8689
+#: src/routes/Game.tsx:8694
 msgid "raiders.prompt.riderMoveFish.tiles"
 msgstr "その騎兵の移動先をタップしてください。3辺を超える分は魚2匹が必要で、その騎兵1体分をタイル単位で支払います。魚3匹のタイルは1枚まるごと使われます。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8793
+#: src/routes/Game.tsx:8798
 msgid "fish.prompt.freeRoad.ships.placed"
 msgstr "道か船を置く場所をタップしてください。魚5匹でそこに建設します。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8797
+#: src/routes/Game.tsx:8802
 msgid "fish.prompt.freeRoad.placed"
 msgstr "道を置く場所をタップしてください。魚5匹でそこに建設します。"
 
-#: src/routes/Lobby.tsx:1479
+#: src/routes/Lobby.tsx:1483
 msgid "Target VP"
 msgstr "目標勝利点"
 
@@ -12541,7 +12540,7 @@ msgstr "青緑の炎"
 msgid "cosmetic.decoration.sparkle_teal"
 msgstr "青緑のきらめき"
 
-#: src/components/SiteFooter.tsx:50
+#: src/components/SiteFooter.tsx:49
 msgctxt "footer link to the Terms of Service"
 msgid "Terms"
 msgstr "利用規約"
@@ -12710,8 +12709,8 @@ msgstr "相手の小麦はこれで全部です"
 msgid "card.allTheirs.wood"
 msgstr "相手の木材はこれで全部です"
 
-#: src/routes/Lobby.tsx:1347
-#: src/routes/MapBuilder.tsx:685
+#: src/routes/Lobby.tsx:1351
+#: src/routes/MapBuilder.tsx:683
 msgid "That isn't a valid map code."
 msgstr "有効なマップコードではありません。"
 
@@ -12838,7 +12837,7 @@ msgid "That page is on our site, so it proves less than it looks like it does. T
 msgstr "そのページは私たちのサイトにあるので、見た目ほどの証明にはなりません。同じ検証は依存関係のない1つのファイルで、そのページからダウンロードでき、保存したゲームの記録に対して自分で実行できます。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8601
+#: src/routes/Game.tsx:8606
 msgid "wagons.prompt.hex"
 msgstr "その辺は2つのヘクスに接しています。蛮族を合流させるヘクスを選んでください。"
 
@@ -12892,7 +12891,7 @@ msgstr "その騎兵はこの手番ですでに移動しています。騎兵は
 msgid "error.NO_OPEN_ROAD"
 msgstr "その道は行き止まりではありません。"
 
-#: src/routes/Game.tsx:8913
+#: src/routes/Game.tsx:8918
 msgid "That roll paid you nothing, so your Aqueduct pays one card instead."
 msgstr "その出目では何も得られなかったため、水道橋からカードを1枚得ます。"
 
@@ -13003,7 +13002,7 @@ msgstr "<0>2つ目</0>の開拓地は、隣接する産出ヘクスごとに資�
 msgid "The 7-roll discard"
 msgstr "7が出たときの廃棄"
 
-#: src/components/Root.tsx:94
+#: src/components/Root.tsx:97
 msgid "The Activity couldn't reach the server."
 msgstr "アクティビティがサーバーに接続できませんでした。"
 
@@ -13062,7 +13061,7 @@ msgstr "蛮族が破壊できるのは自分の都市だけです。"
 msgid "The barbarians, and rolling a 7"
 msgstr "蛮族と7の出目"
 
-#: src/routes/Lobby.tsx:1732
+#: src/routes/Lobby.tsx:1736
 msgid "The barbarians' first landfall does no harm: no city is razed and no defender is rewarded."
 msgstr "蛮族の最初の襲来では被害が出ません。都市は破壊されず、守護者への報酬もありません。"
 
@@ -13092,7 +13091,7 @@ msgstr "盤面は人数に応じて大きくなります。「基本ゲーム→
 msgid "The board is a hexagon of hexes, and it <0>grows with the table</0>. Costanio seats 2 to 10 players, so the classic 19-hex island is only the small size."
 msgstr "盤面はヘクスを並べた六角形で、<0>卓の人数に応じて大きくなります</0>。Costanioは2人から10人まで着席できるので、おなじみの19ヘクスの島は最小サイズにすぎません。"
 
-#: src/routes/Game.tsx:5657
+#: src/routes/Game.tsx:5659
 msgid "The board needs WebGL, which this browser has turned off or does not support. The rest of the table still works, but you won't be able to see or click the map."
 msgstr "盤面の表示にはWebGLが必要ですが、このブラウザでは無効か未対応です。他の機能は使えますが、マップの表示やクリックはできません。"
 
@@ -13123,7 +13122,7 @@ msgstr "ラクダが隊商{n}に加わった"
 msgid "The Caravans"
 msgstr "隊商"
 
-#: src/routes/Game.tsx:7048
+#: src/routes/Game.tsx:7053
 msgid "The card is revealed and resolved at once. Nothing is held."
 msgstr "カードはすぐに公開されて解決されます。手元には残りません。"
 
@@ -13221,7 +13220,7 @@ msgstr "64色すべてのパレット"
 msgid "log.gameDrawn"
 msgstr "引き分けで終了した"
 
-#: src/routes/Game.tsx:6012
+#: src/routes/Game.tsx:6014
 msgid "The game ends now and your opponent wins. There's no penalty for conceding a game you've decided is over."
 msgstr "ここでゲームが終了し、対戦相手の勝ちになります。決着がついたと判断したゲームを投了しても、罰則はありません。"
 
@@ -13576,7 +13575,7 @@ msgstr "手番の時計は、手番の長さではなく無操作の時間を測
 msgid "the turn timer"
 msgstr "手番時間"
 
-#: src/routes/Game.tsx:9363
+#: src/routes/Game.tsx:9368
 msgid "The turn timer still resolves this for you if you do neither."
 msgstr "どちらも行わない場合は、手番タイマーが自動で処理します。"
 
@@ -13598,7 +13597,7 @@ msgid "camel.place.what.tie"
 msgstr "投票が同数だったため、手番を終えた人がラクダを配置します。どの隊商に加えるか選んでください。2頭のラクダの間にある頂点は、そこに建物を持つ人に1点をもたらします。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8146
+#: src/routes/Game.tsx:8151
 msgid "camel.prompt.place.tie"
 msgstr "投票が同数だったので、手番を終えたあなたがラクダを置きます。"
 
@@ -13616,7 +13615,7 @@ msgid "The wagon has finished moving this turn."
 msgstr "荷馬車はこの手番の移動を終えました。"
 
 #: src/components/game/WagonPanel.tsx:346
-#: src/routes/Game.tsx:7266
+#: src/routes/Game.tsx:7271
 msgid "The wagon is at the top level."
 msgstr "荷馬車は最高レベルです。"
 
@@ -13727,11 +13726,11 @@ msgstr "ボットは手番が見やすいように、行動と行動の間にお
 msgid "They play the base game and Knights properly, and fall back to simpler play for Islands ships and scenario pieces."
 msgstr "ボットは基本ゲームと騎士ルールをきちんと打ちますが、島ルールの船やシナリオの駒については簡易な打ち方になります。"
 
-#: src/routes/Game.tsx:5654
+#: src/routes/Game.tsx:5656
 msgid "This browser can't draw the board"
 msgstr "このブラウザでは盤面を描画できません"
 
-#: src/routes/Game.tsx:7671
+#: src/routes/Game.tsx:7676
 msgid "This card is never played. It already counts toward your score."
 msgstr "このカードは使いません。すでに得点に数えられています。"
 
@@ -13748,7 +13747,7 @@ msgstr "この選択には制限時間があります。時間切れになると
 msgid "This city already has a wall."
 msgstr "この都市にはすでに城壁があります。"
 
-#: src/routes/MapBuilder.tsx:538
+#: src/routes/MapBuilder.tsx:539
 msgid "This clears the shape and everything painted on it."
 msgstr "形状と、その上に塗ったものがすべて消去されます。"
 
@@ -13760,7 +13759,7 @@ msgstr "このカスタムマップは海のない1つの陸塊ですが、島�
 msgid "This document is in English, the version that applies."
 msgstr "本書は英語で書かれており、英語版が適用されます。"
 
-#: src/routes/Game.tsx:9445
+#: src/routes/Game.tsx:9450
 msgid "This ends the game for everyone and returns the table to the lobby."
 msgstr "全員のゲームが終了し、卓はロビーに戻ります。"
 
@@ -13871,7 +13870,7 @@ msgstr "このマップにはその人数は座れません。より大きなマ
 msgid "mapIssue.fallback"
 msgstr "このマップには、ビルダーがまだ説明できない問題があります。"
 
-#: src/routes/Lobby.tsx:1707
+#: src/routes/Lobby.tsx:1711
 msgid "This map has no main island, so any island is allowed"
 msgstr "このマップには本島がないので、どの島でも構いません"
 
@@ -13879,7 +13878,7 @@ msgstr "このマップには本島がないので、どの島でも構いませ
 msgid "This map has only one harbour, and Harbormaster needs at least 2 harbours for its card to be won. The game won't start. Pick another map, or turn Harbormaster off."
 msgstr "このマップには港が1つしかありませんが、港湾長のカードを獲得するには港が2つ以上必要です。ゲームは開始できません。別のマップを選ぶか、港湾長をオフにしてください。"
 
-#: src/routes/MapBuilder.tsx:481
+#: src/routes/MapBuilder.tsx:482
 msgid "This map has unfinished tiles. Generating replaces the current resources, numbers and harbours. You can undo it after closing the preview."
 msgstr "未完成のタイルがあります。生成すると今の資源、数字、港が置き換わります。プレビューを閉じた後で元に戻せます。"
 
@@ -13888,7 +13887,7 @@ msgstr "未完成のタイルがあります。生成すると今の資源、数
 msgid "error.RAIDERS_NO_REFUGE"
 msgstr "襲撃者で遊ぶには、内陸に産出する地形がある、より大きな本土を持つマップが必要です。"
 
-#: src/routes/Lobby.tsx:746
+#: src/routes/Lobby.tsx:748
 msgid "This map seats up to {seatsN} players. Pick a larger map to seat more."
 msgstr "このマップの席数は最大{seatsN}人です。もっと多くの人数で遊ぶには、より大きなマップを選んでください。"
 
@@ -13910,7 +13909,7 @@ msgstr "この統合リクエストは無効か、期限切れです。"
 msgid "This page is not on the map"
 msgstr "このページはマップに載っていません"
 
-#: src/routes/MapBuilder.tsx:522
+#: src/routes/MapBuilder.tsx:523
 msgid "This replaces the board you have now."
 msgstr "現在の盤面が置き換えられます。"
 
@@ -14002,7 +14001,7 @@ msgstr "警告3回で、次は永久の利用停止です。"
 msgid "log.barb.tied"
 msgstr "最強の防衛者が同数、それぞれ進歩カードを1枚引いた：{players}"
 
-#: src/routes/Game.tsx:9295
+#: src/routes/Game.tsx:9300
 msgid "Tied for strongest defender: draw a progress card from a deck of your choice"
 msgstr "最強の防衛者が同数：好きな山札から進歩カードを1枚引きます"
 
@@ -14102,11 +14101,11 @@ msgid "Timing"
 msgstr "使用のタイミング"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:5615
+#: src/routes/Game.tsx:5617
 msgid "hud.targetWithBoot"
 msgstr "{bootTargetVp}点まで（古い靴）"
 
-#: src/routes/Game.tsx:5617
+#: src/routes/Game.tsx:5619
 msgid "to {targetVp}"
 msgstr "{targetVp}点まで"
 
@@ -14114,12 +14113,12 @@ msgstr "{targetVp}点まで"
 msgid "To move one, <0>tap the ship</0> on the board and choose Move ship, then tap one of the highlighted sea edges. Cancel puts it back where it was."
 msgstr "船を動かすには、盤上の<0>船をタップ</0>して「船を移動」を選び、ハイライトされた海の辺をタップします。キャンセルすると元の位置に戻ります。"
 
-#: src/routes/Game.tsx:6576
+#: src/routes/Game.tsx:6578
 msgctxt "who a counter-offer is sent to"
 msgid "to that player"
 msgstr "そのプレイヤーへ"
 
-#: src/routes/Game.tsx:6582
+#: src/routes/Game.tsx:6584
 msgctxt "who a new offer is put to"
 msgid "to the table"
 msgstr "卓全体へ"
@@ -14371,7 +14370,7 @@ msgid "error.BAD_TREASON_PLAN"
 msgstr "裏切りではその動かし方はできません。異なるヘクスから2体を取り、制圧されていない別の海岸ヘクス2つに置きます。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8467
+#: src/routes/Game.tsx:8472
 msgid "raiders.prompt.treason"
 msgstr "裏切りの計画を立ててください。"
 
@@ -14383,7 +14382,7 @@ msgstr "3型色覚（青）（まれ）"
 msgid "Trouble reaching this table. Still trying…"
 msgstr "この卓に接続できません。再試行しています…"
 
-#: src/components/Root.tsx:120
+#: src/components/Root.tsx:123
 msgid "Trying again…"
 msgstr "再試行しています…"
 
@@ -14392,7 +14391,7 @@ msgstr "再試行しています…"
 msgid "Turn {0}"
 msgstr "{0}ターン目"
 
-#: src/routes/Lobby.tsx:1528
+#: src/routes/Lobby.tsx:1532
 msgid "Turn order"
 msgstr "手番順"
 
@@ -14405,7 +14404,7 @@ msgstr "手番順"
 msgid "Turn the sound on"
 msgstr "音を出す"
 
-#: src/routes/Lobby.tsx:1461
+#: src/routes/Lobby.tsx:1465
 msgid "Turn timer"
 msgstr "手番タイマー"
 
@@ -14456,7 +14455,7 @@ msgid "mapIssue.harbor_shared_hex"
 msgstr "2つの港の桟橋が同じ海ヘクスに重なります。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8497
+#: src/routes/Game.tsx:8502
 msgid "raiders.prompt.landing"
 msgstr "その数字のヘクスが2つあり、どちらも襲撃者の数が同じく最も少ないため、襲撃者が上陸するヘクスを選んでください。"
 
@@ -14485,7 +14484,7 @@ msgid "camel.bid.coalition"
 msgstr "同じ配置先を指定した2人以上の入札者は票を合算し、その合計が過半数なら最大の単独入札者に勝ちます。配置先を指定するのはそのためです。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8511
+#: src/routes/Game.tsx:8516
 msgid "explorers.prompt.pirateVictim"
 msgstr "そのヘクスの隣に2人のプレイヤーの船があります。海賊は誰から奪いますか？"
 
@@ -14523,7 +14522,7 @@ msgctxt "the toll is not changed"
 msgid "unchanged"
 msgstr "変更なし"
 
-#: src/routes/MapBuilder.tsx:777
+#: src/routes/MapBuilder.tsx:775
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -14573,7 +14572,7 @@ msgid "Unplayed development cards."
 msgstr "未使用の発展カード。"
 
 #: src/components/SiteHeader.tsx:40
-#: src/routes/Lobby.tsx:1092
+#: src/routes/Lobby.tsx:1096
 msgid "Unrated"
 msgstr "レート対象外"
 
@@ -14585,7 +14584,7 @@ msgstr "蛮族が<0>1回</0>襲撃するまでは、7が出ても手札の廃棄
 msgid "Upgrade"
 msgstr "強化"
 
-#: src/routes/Game.tsx:7251
+#: src/routes/Game.tsx:7256
 msgctxt "shelf tile: upgrade your wagon (Wagons)"
 msgid "Up­grade"
 msgstr "強化"
@@ -14598,7 +14597,7 @@ msgstr "通常の鉱石3と小麦2ではなく、鉱石2と小麦1で開拓地�
 msgid "Upgrade before driving: {woodCost} wood, 1 sheep and 1 ore."
 msgstr "移動の前に強化：木材{woodCost}枚、羊1枚、鉱石1枚。"
 
-#: src/routes/Game.tsx:7268
+#: src/routes/Game.tsx:7273
 msgid "Upgrade before the wagon starts moving."
 msgstr "荷馬車が移動を始める前に強化してください。"
 
@@ -14621,7 +14620,7 @@ msgstr "移動の前にレベル{0}へ強化"
 msgid "Upgrades are bought <0>while you are building</0>, not while you are driving. One level at a time, no skipping, and no way back down."
 msgstr "強化は<0>建設の段階で</0>購入し、移動中には購入できません。1段階ずつで、飛ばすことも戻すこともできません。"
 
-#: src/routes/Lobby.tsx:306
+#: src/routes/Lobby.tsx:307
 msgctxt "apply the recommended value to this setting"
 msgid "use"
 msgstr "適用"
@@ -14647,7 +14646,7 @@ msgstr "ゲームを検証"
 msgid "Verify a Game | Costanio"
 msgstr "ゲームの検証 | Costanio"
 
-#: src/routes/Game.tsx:9752
+#: src/routes/Game.tsx:9757
 msgctxt "check the finished game was not rigged"
 msgid "Verify the dice"
 msgstr "ダイスを検証"
@@ -14691,7 +14690,7 @@ msgstr "この席の建物のうち2頭のラクダの間にあるものによ�
 msgid "Victory points in this seat's buildings standing on harbours: 1 for a settlement, 2 for a city. The Harbormaster goes to whoever leads alone, and only from three up."
 msgstr "この席の、港に建つ建物の勝利点です。開拓地は1、都市は2。港湾長は、3以上で単独首位の人のものになります。"
 
-#: src/routes/Game.tsx:9711
+#: src/routes/Game.tsx:9716
 msgid "View board"
 msgstr "盤面を見る"
 
@@ -14703,11 +14702,11 @@ msgstr "プロフィールを見る"
 msgid "Volume"
 msgstr "音量"
 
-#: src/routes/Game.tsx:9698
+#: src/routes/Game.tsx:9703
 msgid "Vote rematch"
 msgstr "再戦に投票"
 
-#: src/routes/Game.tsx:9696
+#: src/routes/Game.tsx:9701
 msgid "Voted ✓"
 msgstr "投票済み ✓"
 
@@ -14747,7 +14746,7 @@ msgstr "3つの任務マーカーとボーナスタイルの得点"
 msgid "vs. the 10 free presets, for your seat color."
 msgstr "席の色に使えます。無料の10色に対して。"
 
-#: src/routes/Game.tsx:7228
+#: src/routes/Game.tsx:7233
 msgid "Wagon"
 msgstr "荷馬車"
 
@@ -14756,7 +14755,7 @@ msgctxt "board action, short label"
 msgid "Wagon"
 msgstr "荷馬車"
 
-#: src/routes/Game.tsx:8585
+#: src/routes/Game.tsx:8590
 msgctxt "reopen the wagon panel while driving"
 msgid "Wagon"
 msgstr "荷馬車"
@@ -14841,7 +14840,7 @@ msgstr "待機中"
 msgid "Waiting for {waitingNames}…"
 msgstr "{waitingNames}を待っています…"
 
-#: src/routes/Lobby.tsx:1913
+#: src/routes/Lobby.tsx:1903
 msgid "Waiting for host…"
 msgstr "ホストを待っています…"
 
@@ -14856,11 +14855,11 @@ msgid "error.DISCARD_PENDING"
 msgstr "プレイヤーが捨てるのを待っています。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8414
+#: src/routes/Game.tsx:8419
 msgid "raiders.steal.waiting"
 msgstr "他のプレイヤーが捨てるのを待っています。そのあと選んでください。"
 
-#: src/routes/Game.tsx:6966
+#: src/routes/Game.tsx:6971
 msgctxt "a city wall piece"
 msgid "Wall"
 msgstr "城壁"
@@ -14914,7 +14913,7 @@ msgid "Watch replay"
 msgstr "リプレイを見る"
 
 #: src/components/game/TableClosedScreen.tsx:47
-#: src/routes/Game.tsx:9733
+#: src/routes/Game.tsx:9738
 msgctxt "watch a replay of the game just finished"
 msgid "Watch replay"
 msgstr "リプレイを見る"
@@ -14928,7 +14927,7 @@ msgstr "このゲームを1手ずつ見返す"
 msgid "bot.character.Moriarty"
 msgstr "首位の人を見張り、効くところに盗賊を置く。"
 
-#: src/routes/Lobby.tsx:1170
+#: src/routes/Lobby.tsx:1174
 msgctxt "label before the list of spectators"
 msgid "Watching:"
 msgstr "観戦中："
@@ -14950,7 +14949,7 @@ msgstr "支援の方法"
 msgid "We serve this page, so it proves less than it looks like it does. The same check is one file with no dependencies and no install step. Save it, save your game log, and run it yourself."
 msgstr "このページは私たちが配信しているので、見た目ほどの証明にはなりません。同じ検証は、依存関係もインストールも要らない1つのファイルです。それとゲームの記録を保存して、自分で実行してみてください。"
 
-#: src/routes/Game.tsx:9069
+#: src/routes/Game.tsx:9074
 msgctxt "the lowest strength among an opponent's knights"
 msgid "weakest: {weakest}"
 msgstr "最弱：{weakest}"
@@ -14969,7 +14968,7 @@ msgctxt "progress card"
 msgid "Wedding"
 msgstr "婚礼"
 
-#: src/routes/Game.tsx:10360
+#: src/routes/Game.tsx:10365
 msgid "Wedding: give {target, plural, one {# card} other {# cards}} to {recipient}"
 msgstr "婚礼：{recipient}に{target, plural, other {カード#枚}}を渡す"
 
@@ -15200,7 +15199,7 @@ msgctxt "take back your own draw offer"
 msgid "Withdraw offer"
 msgstr "提案を取り下げる"
 
-#: src/routes/Lobby.tsx:1229
+#: src/routes/Lobby.tsx:1233
 msgid "Without Islands there are no ships, so this map's outer land can't be reached. Choose one of these maps to turn Islands off, or go Back to leave Islands on."
 msgstr "島拡張がないと船が使えないため、このマップの外側の陸地には到達できません。無効にするには以下のマップを選ぶか、「戻る」で島拡張を有効のままにします。"
 
@@ -15278,7 +15277,7 @@ msgctxt "development card"
 msgid "Year of Plenty"
 msgstr "収穫"
 
-#: src/routes/Game.tsx:10550
+#: src/routes/Game.tsx:10555
 msgid "Year of Plenty: pick 2 resources"
 msgstr "収穫：資源を2つ選びます"
 
@@ -15564,12 +15563,12 @@ msgstr "このカードを引きました"
 msgid "You gain it 3 at a time for each of your riders lost in a battle, 3 for rolling off in a prisoner split and coming away empty, 2 from Treason, and from maritime trade."
 msgstr "戦闘で騎兵を1体失うごとに3枚、捕虜の分配で振り負けて何も得られなかったときに3枚、裏切りで2枚、そして海上交易で手に入ります。"
 
-#: src/routes/Game.tsx:6406
+#: src/routes/Game.tsx:6408
 msgctxt "header of the cards this trade would bring you"
 msgid "You get"
 msgstr "受け取る"
 
-#: src/routes/Game.tsx:6455
+#: src/routes/Game.tsx:6457
 msgctxt "header of the cards this trade would cost you"
 msgid "You give"
 msgstr "渡す"
@@ -15638,8 +15637,8 @@ msgstr "橋を3本すべて建設済みです。これ以上はありません�
 msgid "You have cards to discard"
 msgstr "捨てるカードがあります"
 
-#: src/routes/Game.tsx:10388
-#: src/routes/Game.tsx:10422
+#: src/routes/Game.tsx:10393
+#: src/routes/Game.tsx:10427
 msgid "You have chosen all {target, plural, one {# card} other {# cards}}"
 msgstr "{target, plural, other {#枚}}すべてを選びました"
 
@@ -15757,16 +15756,16 @@ msgstr "船の駒が残っていません。"
 msgid "You have no ships on the water. Build one beside a harbour settlement of yours."
 msgstr "水上に船がありません。自分の港湾開拓地の隣に建設してください。"
 
-#: src/routes/Game.tsx:10298
+#: src/routes/Game.tsx:10303
 msgid "You have picked all {count, plural, one {# card} other {# cards}}"
 msgstr "{count, plural, other {#枚すべてを選びました}}"
 
-#: src/routes/Game.tsx:10575
+#: src/routes/Game.tsx:10580
 msgid "You have picked both cards"
 msgstr "カードを両方とも選びました"
 
-#: src/routes/Game.tsx:9917
-#: src/routes/Game.tsx:9954
+#: src/routes/Game.tsx:9922
+#: src/routes/Game.tsx:9959
 msgid "You have taken all {need, plural, one {# card} other {# cards}}"
 msgstr "{need, plural, other {#枚すべてを取りました}}"
 
@@ -15815,7 +15814,7 @@ msgstr "鉱石を持っていません"
 msgid "card.holdNone.paper"
 msgstr "紙を持っていません"
 
-#: src/routes/Game.tsx:10069
+#: src/routes/Game.tsx:10074
 msgid "You hold no resources to offer, so this would force nobody."
 msgstr "渡せる資源がないため、誰にも強制できません。"
 
@@ -15856,11 +15855,11 @@ msgstr "タイルは最大{FISH_TILE_CAP}枚まで持てます。上限に達す
 msgid "You may hold <0>seven tiles at most</0>. That is a count of tiles, not of fish: seven 3-fish tiles is twenty-one fish and perfectly legal. A player already at the cap <1>draws nothing more</1>; instead a catch may swap one of their 1-fish tiles for a fresh one, once a turn. The old boot is not a tile and does not count toward the seven."
 msgstr "持てるタイルは<0>最大7枚</0>です。これは魚の数ではなくタイルの枚数なので、魚3匹のタイル7枚、つまり魚21匹でもまったく問題ありません。上限に達したプレイヤーは<1>それ以上引きません</1>。代わりに1手番に1回、漁で魚1匹のタイルを1枚、新しいタイルと交換できます。古い靴はタイルではないので、7枚には数えません。"
 
-#: src/routes/Game.tsx:9337
+#: src/routes/Game.tsx:9342
 msgid "You may hold at most 4 progress cards. Discard one, or close this and play one instead, which counts just the same."
 msgstr "進歩カードは4枚までです。1枚捨てるか、これを閉じて1枚使ってください。どちらでも同じ扱いです。"
 
-#: src/routes/Game.tsx:9342
+#: src/routes/Game.tsx:9347
 msgid "You may hold at most 4 progress cards. Discard one. Playing a card counts too, but only on your own turn after the roll."
 msgstr "進歩カードは4枚までです。1枚捨ててください。カードを使っても構いませんが、自分の手番のダイス後に限ります。"
 
@@ -15984,12 +15983,12 @@ msgid "reveal.you.played"
 msgstr "このカードを使用しました"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8469
+#: src/routes/Game.tsx:8474
 msgid "raiders.prompt.steal"
 msgstr "7が出ました。カードを奪う相手を選んでください。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8529
+#: src/routes/Game.tsx:8534
 msgid "explorers.prompt.pirate"
 msgstr "7が出ました。ハイライトされた海ヘクスに自分の海賊船を置いてください。隣に船を持つプレイヤーからカードを1枚奪い、そばを通る船から通行税を取ります。"
 
@@ -16020,7 +16019,7 @@ msgid "camel.place.what"
 msgstr "投票に勝ちました。ラクダを加える隊商を選んでください。2頭のラクダの間にある頂点は、そこに建物を持つ人に1点をもたらします。"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8150
+#: src/routes/Game.tsx:8155
 msgid "camel.prompt.place"
 msgstr "投票に勝ちました。ラクダを置いてください。"
 
@@ -16191,16 +16190,16 @@ msgstr "自分の上限："
 msgid "your load"
 msgstr "自分の積荷"
 
-#: src/routes/MapBuilder.tsx:1017
+#: src/routes/MapBuilder.tsx:1015
 msgctxt "map builder panel heading"
 msgid "Your maps"
 msgstr "自分のマップ"
 
-#: src/routes/Game.tsx:5725
+#: src/routes/Game.tsx:5727
 msgid "Your moves aren't reaching the table. Reconnecting now; your seat is held, so nothing is lost."
 msgstr "操作が卓に届いていません。再接続しています。席は確保されているので、失われるものはありません。"
 
-#: src/routes/Lobby.tsx:2041
+#: src/routes/Lobby.tsx:2031
 #: src/routes/Profile.tsx:89
 msgid "Your name"
 msgstr "自分の名前"
@@ -16210,7 +16209,7 @@ msgstr "自分の名前"
 msgid "error.NAME_LOCKED"
 msgstr "名前が固定されています。モデレーターにご連絡ください。"
 
-#: src/routes/Lobby.tsx:2011
+#: src/routes/Lobby.tsx:2001
 msgid "Your name, color & decoration"
 msgstr "名前、色、装飾"
 
@@ -16227,11 +16226,11 @@ msgstr "自分の提案"
 msgid "error.PIRATE_MUST_MOVE"
 msgstr "自分の海賊船は新しい場所へ動かす必要があります。"
 
-#: src/routes/Game.tsx:9332
+#: src/routes/Game.tsx:9337
 msgid "Your progress hand is full"
 msgstr "進歩カードの手札が上限です"
 
-#: src/routes/Game.tsx:9378
+#: src/routes/Game.tsx:9383
 msgid "Your progress hand is over the limit."
 msgstr "進歩カードの手札が上限を超えています。"
 
@@ -16252,7 +16251,7 @@ msgstr "自分の騎兵"
 msgid "Your score is the <0>better</0> of your best road-only route and your best mixed route, so adding ships can never make your score worse."
 msgstr "点数は、道だけの最良経路と、道と船を混ぜた最良経路の<0>良いほう</0>が採用されます。そのため船を足して点数が下がることはありません。"
 
-#: src/routes/Lobby.tsx:2020
+#: src/routes/Lobby.tsx:2010
 msgid "Your seat"
 msgstr "自分の席"
 
@@ -16265,7 +16264,7 @@ msgstr "セッションの有効期限が切れました。もう一度ログイ
 msgid "Your ships do not reach this edge yet."
 msgstr "自分の船はまだこの辺に届いていません。"
 
-#: src/routes/Game.tsx:7222
+#: src/routes/Game.tsx:7227
 msgid "Your ships, the missions, and the Movement phase"
 msgstr "自分の船、任務、移動フェイズ"
 
@@ -16293,7 +16292,7 @@ msgid "Your turn · {vp} VP"
 msgstr "自分の手番 · {vp}点"
 
 #. js-lingui-explicit-id
-#: src/routes/Game.tsx:8731
+#: src/routes/Game.tsx:8736
 msgid "raiders.prompt.mustLeave"
 msgstr "城から出られる騎兵がまだそこに残っている間は、手番を終了できません。"
 
@@ -16301,8 +16300,8 @@ msgstr "城から出られる騎兵がまだそこに残っている間は、手
 msgid "Your turn, step by step"
 msgstr "自分の手番の流れ"
 
-#: src/routes/MapBuilder.tsx:219
-#: src/routes/MapBuilder.tsx:267
+#: src/routes/MapBuilder.tsx:220
+#: src/routes/MapBuilder.tsx:268
 msgid "Your unsaved changes will be lost."
 msgstr "保存していない変更は失われます。"
 
@@ -16330,7 +16329,7 @@ msgstr "荷馬車が盤上にありません。"
 msgid "error.WAGON_LEVEL"
 msgstr "荷馬車の強化レベルが足りません。"
 
-#: src/routes/Game.tsx:7234
+#: src/routes/Game.tsx:7239
 msgid "Your wagon may move this turn. Ending the turn leaves it where it is."
 msgstr "この手番は荷馬車を動かせます。手番を終了すると、その場に残ります。"
 

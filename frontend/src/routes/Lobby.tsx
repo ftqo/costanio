@@ -91,6 +91,7 @@ import {
   SWATCH_PICKED,
   swatchEdge,
 } from "@/components/swatchLook";
+import { useStickyScroll } from "@/lib/stickyScroll";
 import { useToast, useToastInset } from "@/components/ui/toast";
 import { tooSimilar } from "@/lib/color";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -269,7 +270,7 @@ function Stepper({
   // so the buttons get labels.
   const { t } = useLingui();
   const btn =
-    "relative w-7 h-7 -my-0.5 max-sm:w-8 max-sm:h-8 max-sm:my-0 rounded-[8px] border border-transparent bg-secondary-background text-foreground text-[16px] max-sm:text-[17px] font-bold leading-none flex items-center justify-center cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:before:absolute pointer-coarse:before:-inset-2 pointer-coarse:before:content-['']";
+    "relative w-7 h-7 -my-0.5 max-sm:w-8 max-sm:h-8 max-sm:my-0 rounded-[8px] border border-transparent bg-secondary-background text-foreground text-[16px] max-sm:text-[17px] font-bold leading-none flex items-center justify-center cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:before:absolute pointer-coarse:before:-inset-2";
   return (
     <div className="flex items-center gap-1.5 max-sm:gap-2">
       <button
@@ -332,6 +333,7 @@ export function Lobby() {
   // shows first), and a ref's effect would only see null.
   const [startRow, setStartRow] = React.useState<HTMLDivElement | null>(null);
   useToastInset(useBottomClearance(startRow));
+  const chatScroll = useStickyScroll<HTMLDivElement>(sock.chat);
   const { t } = useLingui();
   const [mapCode, setMapCode] = React.useState("");
   // A flag, not a sentence, so the words are chosen at render and follow a
@@ -981,7 +983,10 @@ export function Lobby() {
           variant="secondary"
           size="field"
           onClick={() => {
-            void navigator.clipboard?.writeText(inviteLink);
+            void navigator.clipboard?.writeText(inviteLink).then(
+              () => toast.info(t`Copied!`),
+              () => toast.error(t`Couldn't copy`),
+            );
           }}
         >
           <Trans>Copy link</Trans>
@@ -1006,8 +1011,7 @@ export function Lobby() {
         <LobbyHeader host={host} seatButtons={seatButtons} profileMenu={profileMenu} />
 
         {/* Phone: one column, in reading order (players, settings, chat, Start).
-            Columns: the table on the left (who is here, then the map and the
-            chat), the rules on the right with Start under them. */}
+            Columns: the table on the left (who is here, then the chat), the rules on the right with Start under them. */}
         <div className="flex-1 min-h-0 flex flex-col gap-3 px-3 sm:px-5 pb-1 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] lg:gap-3.5 squat:grid-cols-2 squat:grid-rows-[auto_1fr] squat:items-start">
           <section className="bg-secondary-background rounded-card shadow-hard px-4 pt-3.5 pb-4 flex flex-col gap-3 shrink-0 lg:col-start-1 lg:row-start-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -1804,37 +1808,21 @@ export function Lobby() {
             )}
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-3 lg:gap-3.5 min-h-0 shrink-0 lg:col-start-1 lg:row-start-2 lg:row-span-2 squat:block squat:row-span-1">
-            {/* The board this table will play, at a size you can read. Columns
-                only: a phone has the thumbnail in the settings. */}
-            {cfg.board && !automaticMap && (
-              <button
-                type="button"
-                data-pb-panel="overlay"
-                title={t`Choose map`}
-                aria-label={t`Choose map`}
-                onClick={() => setMapPickerOpen(true)}
-                className="hidden lg:flex squat:hidden! flex-1 min-w-0 flex-col rounded-card overflow-hidden bg-page-well cursor-pointer text-left"
-              >
-                <MapPreview board={cfg.board} line={0.35} className="w-full flex-1 min-h-0 p-6" />
-                <span className="w-full bg-secondary-background px-4 pt-2 pb-3 text-base font-bold text-foreground">
-                  {selectedMap?.name ?? t`Custom map`}
-                </span>
-              </button>
-            )}
+          <div className="flex min-h-0 shrink-0 lg:col-start-1 lg:row-start-2 lg:row-span-2 squat:block squat:row-span-1">
             <div
-              className={cn(
-                "bg-secondary-background rounded-card shadow-hard px-4 pt-3 pb-4 flex flex-col gap-1.5 text-[13px] min-h-45",
-                cfg.board && !automaticMap ? "lg:w-80 lg:shrink-0" : "lg:flex-1",
-                // The page scrolls on a sideways phone, so the pane has a fixed
-                // height and scrolls inside.
-                "squat:w-auto squat:h-45",
-              )}
+              // Where the page scrolls (a phone, either way up) the pane has a
+              // fixed height and scrolls inside, so a chatty table does not push
+              // the page longer with every line.
+              className="bg-secondary-background rounded-card shadow-hard px-4 pt-3 pb-4 flex flex-col gap-1.5 text-[13px] flex-1 min-w-0 max-lg:h-75 lg:min-h-45 squat:h-45"
             >
               <PanelTitle className="shrink-0">
                 <Trans>Table chat</Trans>
               </PanelTitle>
-              <div className="flex-1 min-h-0 flex flex-col gap-1 overflow-y-auto">
+              <div
+                ref={chatScroll.ref}
+                onScroll={chatScroll.onScroll}
+                className="flex-1 min-h-0 flex flex-col gap-1 overflow-y-auto"
+              >
                 {chat.length === 0 && (
                   <div className="text-muted2 text-[13px]">
                     <Trans>Say hi to your table…</Trans>
@@ -1871,7 +1859,9 @@ export function Lobby() {
                       <button
                         type="button"
                         aria-label={t`Report message`}
-                        className="opacity-0 group-hover:opacity-100 text-(--muted-foreground) hover:text-(--destructive) leading-none"
+                        // A phone has no hover to reveal it, so there it always shows,
+                        // with a hit area wider than the glyph.
+                        className="relative opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 pointer-coarse:before:absolute pointer-coarse:before:-inset-2 text-(--muted-foreground) hover:text-(--destructive) leading-none"
                         onClick={() => {
                           gameSocket.report(c.id!);
                           toast.info(t`Report submitted`);

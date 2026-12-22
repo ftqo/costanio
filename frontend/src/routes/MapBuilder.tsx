@@ -10,6 +10,7 @@ import { inActivityMode } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ExpansionShelf } from "@/components/lobby/ExpansionShelf";
+import { copyTextFrom } from "@/lib/clipboard";
 import { api } from "@/lib/api";
 import { apiErrorText } from "@/lib/errorCopy";
 import { useAuth } from "@/lib/auth";
@@ -663,10 +664,7 @@ function BuilderSession() {
     try {
       // Frame before encoding so the share code embeds the computed ocean; if
       // framing fails, use the raw board (the backend heals it at start).
-      const framed = await frameForExport(built);
-      const { code: c } = await api.encodeMap(framed);
-      if (!navigator.clipboard) throw new Error("clipboard unavailable");
-      await navigator.clipboard.writeText(c);
+      await copyTextFrom(async () => (await api.encodeMap(await frameForExport(built))).code);
       flashCopy(t`Copied!`);
     } catch (e) {
       flashCopy(apiErrorText(e, t`Couldn't copy`));

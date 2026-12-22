@@ -1115,16 +1115,27 @@ describe("the dock column on a sideways phone", () => {
     expect(min).toBe(SQUAT_DOCK_W.min);
   });
   test("the class and the arithmetic are one clamp", () => {
-    const { min, vw, max } = SQUAT_DOCK_W;
-    expect(clamp(SQUAT_DOCK_COLUMN)).toBe(`clamp(${min}px,${vw}vw,${max}px)`);
-    expect(squatDockWidth(740)).toBe(min);
+    const { min, vw, less, max } = SQUAT_DOCK_W;
+    expect(clamp(SQUAT_DOCK_COLUMN)).toBe(`clamp(${min}px,${vw}vw_-_${less}px,${max}px)`);
+    expect(squatDockWidth(568)).toBe(min);
+    // An iPhone 15 on its side in Safari.
+    expect(squatDockWidth(734)).toBe(max);
     expect(squatDockWidth(2000)).toBe(max);
   });
   // Before this layout the board got 357px at 844x390 and 297px at 740x360.
   test("the board gets substantially more of a sideways phone", () => {
-    expect(squatBoardStrip(844)).toBeGreaterThanOrEqual(480);
-    expect(squatBoardStrip(740)).toBeGreaterThanOrEqual(375);
+    expect(squatBoardStrip(844)).toBeGreaterThanOrEqual(430);
+    expect(squatBoardStrip(740)).toBeGreaterThanOrEqual(330);
     expect(squatBoardStrip(667)).toBeGreaterThanOrEqual(300);
+  });
+  test("an iPhone's column holds the four build tiles across", () => {
+    const inner = squatDockWidth(734) - 2 * 12 - 2 * 4 - 2 * 1;
+    expect(inner).toBeGreaterThanOrEqual(4 * 44 + 3 * 4 + 7);
+  });
+  test("with Knights' third die, End turn still shares the line on an iPhone", () => {
+    const inner = squatDockWidth(734) - 2 * 12 - 2 * 1 - 2 * SQUAT_TURN_ROW.padX;
+    const dice = 3 * SQUAT_DIE_SIZE + 2 * SQUAT_TURN_ROW.diceGap + 2 * SQUAT_TURN_ROW.dicePadX;
+    expect(dice + SQUAT_TURN_ROW.gap + SQUAT_TURN_ROW.endMinW).toBeLessThanOrEqual(inner);
   });
   // The dice and End turn on one line at the foot of the column; a second line
   // would cost the shelf a row.

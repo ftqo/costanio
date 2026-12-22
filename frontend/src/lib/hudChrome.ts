@@ -440,20 +440,25 @@ export function rollTargetH(wide: boolean, showEnd: boolean): number {
  * gives it a `top` (the measured top row). `justify-end` packs the trigger row,
  * hand and turn controls at the bottom.
  *
- * 186px holds three phone-sized hotbar tiles plus the last one's 7px count
- * badge without a sideways scroll; past 198px the width belongs to the board.
+ * 232px holds four phone-sized hotbar tiles plus the last one's 7px count badge
+ * (Road to Dev card on one row), and three dice beside End turn: with Knights'
+ * event die on a narrower column End turn drops to a second row, and on a 343px
+ * tall screen (an iPhone 15 in Safari) that left the build tiles a sliver. A
+ * base board there is limited by height, so the width was open sea. Past 232px
+ * the width belongs to the board. The smallest phones (667px) keep 186px, three
+ * tiles across, since there the board needs it.
  * The shelf scrolls before the column grows (`squatBoardStrip`).
  */
 export const SQUAT_DOCK_COLUMN =
-  "squat:left-auto squat:w-[clamp(186px,22vw,198px)] squat:flex squat:flex-col squat:justify-end";
+  "squat:left-auto squat:w-[clamp(186px,66vw_-_252px,232px)] squat:flex squat:flex-col squat:justify-end";
 
 /** SQUAT_DOCK_COLUMN's clamp as numbers, for the arithmetic below. */
-export const SQUAT_DOCK_W = { min: 186, vw: 22, max: 198 } as const;
+export const SQUAT_DOCK_W = { min: 186, vw: 66, less: 252, max: 232 } as const;
 
 /** The dock column's width on a `winW`-wide sideways phone: the clamp, in JS. */
 export function squatDockWidth(winW: number): number {
-  const { min, vw, max } = SQUAT_DOCK_W;
-  return Math.min(max, Math.max(min, (winW * vw) / 100));
+  const { min, vw, less, max } = SQUAT_DOCK_W;
+  return Math.min(max, Math.max(min, (winW * vw) / 100 - less));
 }
 
 /** The seat rail's inset from the left edge: the HUD cluster's own padding. */
@@ -565,7 +570,7 @@ export function squatPromptVars(
  * column rather than on top of the hand: the column's own width plus a gap.
  * The clamp is the column's, restated because a class cannot read another.
  */
-export const SQUAT_RIGHT_OF_DOCK = "squat:right-[calc(clamp(186px,22vw,198px)+0.75rem)]";
+export const SQUAT_RIGHT_OF_DOCK = "squat:right-[calc(clamp(186px,66vw_-_252px,232px)+0.75rem)]";
 
 /**
  * A surface raised from that column (a dock panel, the trade builder, the
@@ -608,7 +613,7 @@ export const TRADE_PANEL_WRAP = [
   // Sideways phone: beside the dock column, trays and rail side by side since
   // there is no height for a stacked rail. The trays give up width instead.
   "squat:top-0 squat:bottom-auto squat:left-auto squat:right-full squat:mb-0 squat:mr-2",
-  "squat:w-[min(28rem,62vw)]",
+  "squat:w-[min(30rem,64vw)]",
 ].join(" ");
 
 /** The trays. Its natural width from `lg`; the wrapper's below that. */
@@ -684,7 +689,8 @@ export const SQUAT_DIE_SIZE = 36;
 /**
  * The turn row's horizontal budget in px, as TurnControls' `row` classes spell
  * it (`px-1`, `gap-1.5`, the dice's `px-0.5`, End turn's `min-w-[62px]`). Dice
- * and End turn must share one line in the 186px column.
+ * and End turn must share one line: two dice in the 186px column, three (Knights)
+ * in the 232px one.
  */
 export const SQUAT_TURN_ROW = { padX: 4, gap: 6, dicePadX: 2, diceGap: 6, endMinW: 62 } as const;
 

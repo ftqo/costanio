@@ -5423,7 +5423,9 @@ export function Game() {
           <button
             type="button"
             aria-label={t`Report message`}
-            className="opacity-0 group-hover:opacity-100 text-[var(--muted-foreground)] hover:text-[var(--destructive)] leading-none"
+            // A phone has no hover to reveal it, so there it always shows,
+            // with a hit area wider than the glyph.
+            className="relative opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 pointer-coarse:before:absolute pointer-coarse:before:-inset-2 text-(--muted-foreground) hover:text-(--destructive) leading-none"
             onClick={() => {
               gameSocket.report(c.id!);
               toast.info(t`Report submitted`);
@@ -6613,12 +6615,13 @@ export function Game() {
                   wrapperClassName="flex-1 min-w-0 squat:flex squat:flex-col squat:min-h-0"
                   // Sideways phone: the track scrolls down, and the groups below
                   // wrap into it.
-                  className="overflow-x-auto no-scrollbar -my-4 py-4 squat:my-0 squat:py-0.5 squat:min-h-0 squat:overflow-x-hidden squat:overflow-y-auto"
+                  className="overflow-x-auto no-scrollbar -my-4 py-4 squat:my-0 squat:pt-1.5 squat:pb-0.5 squat:min-h-0 squat:overflow-x-hidden squat:overflow-y-auto"
                   /* The scrollbar is hidden and a mouse wheel has no sideways
                  axis, so the shelf moves on wheel (see ScrollFade) and these
                  arrows show it can. */
-                  arrows
-                  // And vertical arrows on a sideways phone, where the track is a
+                  // Not on a sideways phone, where the track never moves sideways.
+                  arrows={!squat}
+                  // Vertical arrows on a sideways phone, where the track is a
                   // column and a third row of tiles can sit below the fold.
                   vArrows={squat}
                 >
@@ -6778,7 +6781,9 @@ export function Game() {
               hold still while the cards around them come and go. */}
                       <div
                         ref={shelf.buy}
-                        className="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0 squat:w-full squat:shrink squat:flex-wrap squat:justify-center"
+                        // `squat:gap-1`: at 8px three tiles and the last one's count badge
+                        // are wider than the column, and its edge clips the badge.
+                        className="flex items-center gap-1.5 sm:gap-2 squat:gap-1 flex-nowrap shrink-0 squat:w-full squat:shrink squat:flex-wrap squat:justify-center"
                       >
                         <ShopTile
                           name={t({ message: "Road", context: "a road piece" })}
