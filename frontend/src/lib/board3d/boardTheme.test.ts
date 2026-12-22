@@ -9,8 +9,7 @@ import {
   isIdentityGrade,
   onBoardModeChange,
 } from "./boardTheme";
-import { PAGE_BLUE_HEX, SKY_HEX } from "./seaColor";
-import { oceanSky } from "./oceanEnv";
+import { PAGE_BLUE_HEX } from "./seaColor";
 
 /** The `.dark` block, which is where every night token lives. */
 function darkBlock(): string {
@@ -38,16 +37,12 @@ test("the day look uses the base constants", () => {
   // Light mode is pinned to the module-level constants.
   const day = boardLook("light");
   expect(day.pageHex).toBe(PAGE_BLUE_HEX);
-  expect(day.skyHex).toBe(SKY_HEX);
   expect(day.key.intensity).toBe(1.5);
   expect(day.key.hex).toBe(0xffffff);
   expect(day.ambient.hex).toBe(0xffffff);
   expect(day.ambient.intensity).toBe(0.35);
-  // The day sea's roughness is 0.16.
-  expect(day.water.roughness).toBe(0.16);
-  // The other looks are scaled from it, keeping their ordering.
-  expect(boardLook("dark").water.roughness).toBeGreaterThan(day.water.roughness);
-  expect(boardLook("light", true).water.roughness).toBeLessThan(day.water.roughness);
+  // By day the sea is exactly what palette.json says.
+  expect(day.water.tint).toEqual([1, 1, 1]);
 });
 
 test("only the day board casts shadows", () => {
@@ -66,29 +61,18 @@ test("night look differs from a dimmed day", () => {
   expect(night.key.intensity).toBeGreaterThan(day.key.intensity);
   const lum = (c: readonly [number, number, number]) =>
     0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  expect(lum(night.water.color)).toBeLessThan(lum(day.water.color) / 4);
+  expect(lum(night.water.tint)).toBeLessThan(lum(day.water.tint) / 4);
 });
 
-test("the night sea is rough enough not to glitter", () => {
-  // A near-mirror sea turns a single light into a field of glitter, which is
-  // all that shows against a dark sea. That is direct specular, so only
-  // roughness fixes it.
-  expect(boardLook("dark").water.roughness).toBeGreaterThan(boardLook("light").water.roughness * 3);
-});
-
-test("each look gets its own sky texture, built once", () => {
-  // One stored sky per look. A fresh DataTexture per call would rebuild 128 KB
-  // of float radiance and rerun the PMREM conversion each time.
-  const day = oceanSky(boardLook("light"));
-  const night = oceanSky(boardLook("dark"));
-  expect(oceanSky(boardLook("light"))).toBe(day);
-  expect(oceanSky(boardLook("dark"))).toBe(night);
-  expect(night).not.toBe(day);
-
-  // The post-processed look has its own sky.
-  const post = oceanSky(boardLook("dark", true));
-  expect(post).not.toBe(night);
-  expect(oceanSky(boardLook("dark", true))).toBe(post);
+test("no look makes the sea glossy, and night is the roughest", () => {
+  // The land is matte. A glossy sea under it reads as another game, and turns a
+  // single light into glitter, which at night is all that shows.
+  for (const mode of ["light", "dark"] as const) {
+    for (const postFx of [false, true]) {
+      expect(boardLook(mode, postFx).water.roughness, `${mode} ${postFx}`).toBeGreaterThan(0.5);
+    }
+  }
+  expect(boardLook("dark").water.roughness).toBeGreaterThan(boardLook("light").water.roughness);
 });
 
 test("post-processing does not change pageHex", () => {
@@ -103,7 +87,7 @@ test("post-processing does not change pageHex", () => {
 
 test("the plain look has no grade, bloom, motes or emissive", () => {
   // A look that grades or blooms adds a render target and a full-screen pass
-  // (see `oceanPass.ts`), about five times the cost of a water-only frame, so
+  // (see `oceanPass.ts`), several times the cost of a water-only frame, so
   // the plain look must have neither.
   for (const mode of ["light", "dark"] as const) {
     const look = boardLook(mode, false);
@@ -115,7 +99,7 @@ test("the plain look has no grade, bloom, motes or emissive", () => {
 });
 
 test("post-processing is off by default", () => {
-  // Post-processing roughly quintuples the cost of the water-only frame the
+  // Post-processing multiplies the cost of the water-only frame the
   // ocean clock runs ~30 times a second, so it is off by default.
   expect(DEFAULT_BOARD_POSTFX).toBe(false);
   expect(boardLook("light")).toBe(BOARD_LOOKS.light);

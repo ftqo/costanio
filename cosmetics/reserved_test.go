@@ -86,7 +86,7 @@ func TestPriceAloneDecidesPurchasability(t *testing.T) {
 	}
 	for _, it := range Catalog {
 		err := svc.Purchase(uid, it.ID)
-		buyable := it.Price > 0 && !it.Reserved
+		buyable := it.Price > 0 && !it.Reserved && !it.Retired
 		switch {
 		case buyable && err != nil:
 			t.Errorf("%s (price %d) is on the Pips shelf but Purchase said %v", it.ID, it.Price, err)

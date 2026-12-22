@@ -61,11 +61,7 @@ export function Verify() {
     <Screen>
       <SiteHeader compact />
       <PageBody>
-        <PageTitle
-          icon={<ShieldCheck size={26} weight="fill" />}
-          title={<Trans>Verify a game</Trans>}
-          subtitle={<Trans>Re-derive a finished game from the seed we committed to.</Trans>}
-        />
+        <PageTitle title={<Trans>Verify a game</Trans>} />
 
         {!gameId && <PickAGame />}
 

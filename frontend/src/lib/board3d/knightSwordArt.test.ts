@@ -12,8 +12,39 @@
 import { test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import * as THREE from "three";
 import { KNIGHT_PREFIX, KNIGHT_SWORD_PREFIX, SWORD_STATE } from "./layers/knights";
-import { KNIGHT_GRIP, KNIGHT_ART_HEIGHT, SWORD_REST_TILT } from "./knightSword";
+import { planChips } from "./layers/chips";
+import { vertexToWorld, type Vec3 } from "./coords";
+import { CHIP_DISC_RADIUS, CHIP_HALF_THICKNESS } from "./flip";
+import { BULGE_SCALE, bulgeScale } from "./ghost";
+import { instanceGeometry, poseInstanceAt, type InstancePose } from "./instancing";
+import { HOP_TOTAL_MS, hopPose } from "./knightMotion";
+import {
+  boardExtent,
+  boardFitPoints,
+  CAMERA_TILT_DEG,
+  fitDistance,
+  frameTarget,
+  makeCamera,
+  orbitDir,
+} from "./scene";
+import type { BoardTile } from "@/lib/types";
+import {
+  KNIGHT_ART_HEIGHT,
+  KNIGHT_GRIP,
+  KNIGHT_GROW_MS,
+  knightGrowPose,
+  SWORD_FLIP_AXIS_Y,
+  SWORD_LOWER_MS,
+  SWORD_RAISE_MS,
+  SWORD_READY_LEAN,
+  SWORD_REST_TILT,
+  swordGuardTilt,
+  swordLowerPose,
+  swordPivot,
+  swordRaisePose,
+} from "./knightSword";
 import { MODULE_SCALE } from "./pieceArt";
 import { SURFACE } from "./seating";
 import { PLAIN_MODELS } from "@/testGlbFixtures";
@@ -29,6 +60,8 @@ interface ArtNode {
   /** Bounds of the node's geometry, with its translation and scale applied. */
   lo: [number, number, number];
   hi: [number, number, number];
+  /** Every triangle's corners, x/y/z, with the translation and scale applied. */
+  tris: number[];
 }
 
 /**
@@ -45,6 +78,27 @@ function nodesUnder(file: string, prefix: string): ArtNode[] {
   const jsonLen = buf.readUInt32LE(12);
   const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
 
+  /** An accessor's numbers: float positions or integer indices. */
+  const values = (index: number): number[] => {
+    const acc = gltf.accessors[index];
+    const view = gltf.bufferViews[acc.bufferView];
+    const start = 28 + jsonLen + (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const wide = acc.type === "VEC3" ? 3 : 1;
+    const size = acc.componentType === 5123 ? 2 : 4;
+    const stride = view.byteStride ?? wide * size;
+    const read = (at: number) =>
+      acc.componentType === 5126
+        ? buf.readFloatLE(at)
+        : size === 2
+          ? buf.readUInt16LE(at)
+          : buf.readUInt32LE(at);
+    const nums: number[] = [];
+    for (let i = 0; i < acc.count; i++) {
+      for (let c = 0; c < wide; c++) nums.push(read(start + i * stride + c * size));
+    }
+    return nums;
+  };
+
   const out: ArtNode[] = [];
   for (const node of gltf.nodes) {
     if (typeof node.name !== "string" || !node.name.startsWith(prefix)) continue;
@@ -57,6 +111,7 @@ function nodesUnder(file: string, prefix: string): ArtNode[] {
     const s = (node.scale ?? [1, 1, 1]) as [number, number, number];
     const lo: [number, number, number] = [Infinity, Infinity, Infinity];
     const hi: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+    const tris: number[] = [];
     for (const prim of gltf.meshes[node.mesh].primitives) {
       // POSITION accessors are required to carry bounds, so no vertex walk.
       const acc = gltf.accessors[prim.attributes.POSITION];
@@ -64,8 +119,12 @@ function nodesUnder(file: string, prefix: string): ArtNode[] {
         lo[i] = Math.min(lo[i], acc.min[i] * s[i] + t[i], acc.max[i] * s[i] + t[i]);
         hi[i] = Math.max(hi[i], acc.min[i] * s[i] + t[i], acc.max[i] * s[i] + t[i]);
       }
+      const points = values(prim.attributes.POSITION);
+      for (const i of values(prim.indices)) {
+        for (let c = 0; c < 3; c++) tris.push(points[i * 3 + c] * s[c] + t[c]);
+      }
     }
-    out.push({ name: node.name, at: t, lo, hi });
+    out.push({ name: node.name, at: t, lo, hi, tris });
   }
   expect(out.length, `${prefix}: no geometry found in ${file}`).toBeGreaterThan(0);
   return out;
@@ -88,6 +147,19 @@ function only(file: string, prefix: string): ArtNode {
     `${prefix} is not exactly one node`,
   ).toHaveLength(1);
   return found[0];
+}
+
+/**
+ * A sword's point relative to its grip, `[x, y]`. The vertex furthest from the
+ * hand, which is the point in any pose, where a bounding box corner is not.
+ */
+function point(sword: ArtNode): [number, number] {
+  let best: [number, number] = [0, 0];
+  for (let i = 0; i < sword.tris.length; i += 3) {
+    const at: [number, number] = [sword.tris[i] - sword.at[0], sword.tris[i + 1] - sword.at[1]];
+    if (Math.hypot(...at) > Math.hypot(...best)) best = at;
+  }
+  return best;
 }
 
 /** How Board3D seats a piece: `seatY`, spelled out. See seating.ts. */
@@ -137,9 +209,12 @@ test.each(LEVELS)("$body's sword hangs from the grip it is drawn at", ({ level }
     const sword = only(KNIGHTS, `${KNIGHT_SWORD_PREFIX[level]}${state}`);
     expect(sword.at[0], `${sword.name} x`).toBeCloseTo(gx, 5);
     expect(sword.at[1], `${sword.name} y`).toBeCloseTo(gy, 5);
-    // Out to the side, not fore or aft; `swordPivot` returns no z because of
-    // this.
-    expect(sword.at[2], `${sword.name} z`).toBeCloseTo(0, 5);
+    // Held forward of the body, toward the viewer and away from the token
+    // behind. The same for both, since `swordPivot` returns no z: the sword
+    // turns about that axis, so the turn never needs it.
+    expect(sword.at[2], `${sword.name} z`).toBeGreaterThan(0.1);
+    expect(sword.at[2], `${sword.name} z`).toBeCloseTo(swordsOf(level).gold.at[2], 5);
+    expect(sword.at[2], `${sword.name} z`).toBeLessThan(span(KNIGHTS, KNIGHT_PREFIX[level]).hi[2]);
   }
 });
 
@@ -162,52 +237,49 @@ test.each(LEVELS)("$body's grip is in its hand", ({ level, body }) => {
   // bodies, so the sword is on -x and the raise sweeps away from it.
   expect(knight.hi[0]).toBeGreaterThan(0);
 
-  // At shoulder height: 64-67% of the body, within 0.013 of the torso/head
-  // seam on all three levels. The upper bound caps the design:
-  // `grip = clearance + reach * |cos(tilt)|`, so the highest hand sets how near
-  // vertical a blade this long can rest. Above the shoulder would be an arm
-  // raised over the head; 124 degrees of lean is the result.
+  // At chest to shoulder height: 58-65% of the body. A hand lower than that
+  // drags the blade through the next tile, and one higher is an arm over the head.
   const height = knight.hi[1] - knight.lo[1];
   expect(gy / height).toBeGreaterThan(0.55);
   expect(gy / height).toBeLessThan(0.7);
 });
 
-test.each(LEVELS)("$body's blade is as long as the knight is tall", ({ level, body }) => {
-  // The size check. The reach (grip to point) is what the bounding box sees:
-  // the blade plus the guard and half the handle. So the band is the blade
-  // fraction (1.00) plus that hardware, 0.11-0.13 of a body height. A
-  // half-height blade (0.61-0.63) or a dagger (0.46) fails.
-  //
-  // The upper bound says the sword is a body long and no longer: beyond it the
-  // reach exceeds the grip height by enough that no pose keeps the resting
-  // point near the piece.
-  const height = span(KNIGHTS, body).hi[1];
-  const { gold } = swordsOf(level);
-  const reach = gold.hi[1] - KNIGHT_GRIP[level][1];
-  expect(reach / height, `level ${level} reach`).toBeGreaterThan(1.1);
-  expect(reach / height, `level ${level} reach`).toBeLessThan(1.14);
-});
+test.each(LEVELS)(
+  "$body's blade is over half a body long, and under four fifths",
+  ({ level, body }) => {
+    // The size check. The reach is grip to point. Below about half the knight's
+    // height it is a dagger at board zoom; above about three quarters the raise
+    // carries the point into the next hex's number (see the token tests at the
+    // end, which are what set the ceiling).
+    const height = span(KNIGHTS, body).hi[1];
+    const reach = Math.hypot(...point(swordsOf(level).gold));
+    expect(reach / height, `level ${level} reach`).toBeGreaterThan(0.55);
+    expect(reach / height, `level ${level} reach`).toBeLessThan(0.8);
+  },
+);
 
 test.each(LEVELS)("$body's crossguard reads from every bearing", ({ level, body }) => {
-  // At forty units away the crossguard is what says "sword", so it has two
-  // jobs, each asserted here.
+  // At forty units away the crossguard is what says "sword": a quarter of the
+  // knight's width, measured against the piece so it survives rescaling.
   //
-  // Big enough to see: a quarter of the knight's width, measured against the
-  // piece so it survives rescaling.
+  // Both ways, across the blade and front to back. The sword's plane is fixed
+  // (SWORD_FLIP_AXIS_Y) while the board orbits, so a bar guard would be edge-on
+  // from some bearings.
   const knight = span(KNIGHTS, body);
   const { gold } = swordsOf(level);
-  const [gx] = KNIGHT_GRIP[level];
-  const guard = gold.hi[0] - gold.lo[0];
-  expect(guard).toBeGreaterThan(0.25 * (knight.hi[0] - knight.lo[0]));
-
-  // Square in plan rather than a bar. The sword's plane is fixed
-  // (SWORD_FLIP_AXIS_Y) while the board orbits, so a bar guard would be
-  // edge-on from some bearings; square, it projects its full width from every
-  // bearing the controls allow.
-  expect(gold.hi[2] - gold.lo[2]).toBeCloseTo(guard, 4);
+  const quarter = 0.25 * (knight.hi[0] - knight.lo[0]);
+  const across = { lo: Infinity, hi: -Infinity };
+  for (let i = 0; i < gold.tris.length; i += 3) {
+    const [x, y] = [gold.tris[i] - gold.at[0], gold.tris[i + 1] - gold.at[1]];
+    const d = x * Math.cos(SWORD_READY_LEAN) + y * Math.sin(SWORD_READY_LEAN);
+    across.lo = Math.min(across.lo, d);
+    across.hi = Math.max(across.hi, d);
+  }
+  expect(across.hi - across.lo).toBeGreaterThan(quarter);
+  expect(gold.hi[2] - gold.lo[2]).toBeGreaterThan(quarter);
   // Centred on the grip, so it is a crossguard rather than a hook.
-  expect((gold.hi[0] + gold.lo[0]) / 2).toBeCloseTo(gx, 4);
-  expect((gold.hi[2] + gold.lo[2]) / 2).toBeCloseTo(0, 4);
+  expect(across.hi + across.lo).toBeCloseTo(0, 4);
+  expect((gold.hi[2] + gold.lo[2]) / 2).toBeCloseTo(gold.at[2], 4);
 });
 
 test.each(LEVELS)("$body's sword is seated in the hand on the board", ({ level, body }) => {
@@ -239,19 +311,10 @@ test.each(LEVELS)("$body's resting sword points down and outward", ({ level }) =
   // Outward: away from the body, which is -x, so the raise sweeps into open air.
   expect(dark.lo[0]).toBeLessThan(dark.at[0]);
 
-  // Resting on the ground, in a narrow band just above it. The grip is
-  // derived from this (`edit_geometry.sword_grip_z`), so the clearance is an
-  // input and both bounds are real.
-  //
-  // The floor is 0.015: the point rests over the neighbouring tile, not the
-  // gutter, and a tile's top face is 0.03 world units above the gutter sand
-  // (0.015 in art space, since a knight is drawn at 2x).
-  //
-  // The ceiling is 0.03. A higher point does not pull it in (outward swing is
-  // `reach * sin(tilt) + |grip|`), it only raises the hand, which is already at
-  // the shoulder.
-  expect(dark.lo[1]).toBeGreaterThan(0.015);
-  expect(dark.lo[1]).toBeLessThan(0.03);
+  // Clear of the ground, though. The point is over the neighbouring tile, not
+  // the gutter, whose face is 0.015 up and whose ledges and undergrowth stand
+  // higher: a point resting on the ground was buried in them, hilt showing.
+  expect(dark.lo[1]).toBeGreaterThan(0.11);
 });
 
 test.each(LEVELS)("$body's dark sword is its gold one at SWORD_REST_TILT", ({ level }) => {
@@ -261,17 +324,18 @@ test.each(LEVELS)("$body's dark sword is its gold one at SWORD_REST_TILT", ({ le
   //
   // Checked on the point, not the box: the bounding box of rotated geometry is
   // not the rotation of its bounding box, so comparing boxes fails by several
-  // centimetres on correct art. The point is uniquely the highest vertex of
-  // the gold sword and the lowest, outermost of the dark one, so it can be
-  // turned and compared exactly.
+  // centimetres on correct art.
   const { gold, dark } = swordsOf(level);
-  const [gx, gy] = KNIGHT_GRIP[level];
-  const reach = gold.hi[1] - gy;
+  const [ux, uy] = point(gold);
+  const [dx, dy] = point(dark);
+  const reach = Math.hypot(ux, uy);
 
-  // Turned about world +Z, which is what SWORD_FLIP_AXIS_Y selects: a point at
-  // (0, reach) above the grip lands at (-reach sin, reach cos).
-  expect(dark.lo[0] - gx).toBeCloseTo(-reach * Math.sin(SWORD_REST_TILT), 5);
-  expect(dark.lo[1] - gy).toBeCloseTo(reach * Math.cos(SWORD_REST_TILT), 5);
+  // The raised lean first, then the turn about world +Z that SWORD_FLIP_AXIS_Y
+  // selects: a point at `reach` leaning by `a` is at (-reach sin a, reach cos a).
+  expect(ux).toBeCloseTo(-reach * Math.sin(SWORD_READY_LEAN), 4);
+  expect(uy).toBeCloseTo(reach * Math.cos(SWORD_READY_LEAN), 4);
+  expect(dx).toBeCloseTo(-reach * Math.sin(SWORD_READY_LEAN + SWORD_REST_TILT), 4);
+  expect(dy).toBeCloseTo(reach * Math.cos(SWORD_READY_LEAN + SWORD_REST_TILT), 4);
   // The turn is about a vertical plane's normal, so depth cannot change. Equal
   // depth says these are the same blade.
   expect(dark.hi[2] - dark.lo[2]).toBeCloseTo(gold.hi[2] - gold.lo[2], 5);
@@ -281,58 +345,191 @@ test.each(LEVELS)("$body's dark sword is its gold one at SWORD_REST_TILT", ({ le
 test("a mightier knight carries a bigger sword", () => {
   // Rank shows in the weapon as well as the crest: the raised sword is where
   // the eye goes, and three identical blades would flatten the levels.
-  const reach = KNIGHT_SWORD_PREFIX.map(
-    (_p, level) => swordsOf(level).gold.hi[1] - KNIGHT_GRIP[level][1],
-  );
+  const reach = KNIGHT_SWORD_PREFIX.map((_p, level) => Math.hypot(...point(swordsOf(level).gold)));
   expect(reach[0]).toBeLessThan(reach[1]);
   expect(reach[1]).toBeLessThan(reach[2]);
 });
 
-test("a raised sword stands clear above the knight without becoming a pike", () => {
+test("a raised sword breaks the knight's outline", () => {
   // A raised sword must change the silhouette, not just the colour: the point
-  // rises three quarters of a body above the helmet, so the outline shows
-  // which knights are ready.
-  //
-  // The raised height is `grip + reach`, both pinned above, so this checks the
-  // pair: a length change that forgot to move the hand, or the reverse.
-  //
-  // The upper bound is a real constraint: `Board3D` sets its camera ceiling
-  // from what is on the board, and an active mighty knight is the tallest
-  // thing at 3.01 world units against terrain at 2.29.
+  // goes out past everything else on that side and ends up by the helm, where
+  // the resting one ends by the knees. That is what shows which are ready.
   for (const { level, body } of LEVELS) {
     const knight = span(KNIGHTS, body);
-    const { gold } = swordsOf(level);
-    expect(gold.hi[1], `level ${level} too low`).toBeGreaterThan(knight.hi[1] * 1.7);
-    expect(gold.hi[1], `level ${level} too tall`).toBeLessThan(knight.hi[1] * 1.9);
+    const { gold, dark } = swordsOf(level);
+    expect(knight.lo[0] - gold.lo[0], `level ${level} hidden by the body`).toBeGreaterThan(0.2);
+    expect(gold.hi[1], `level ${level} too low`).toBeGreaterThan(knight.hi[1] * 0.95);
+    expect(gold.hi[1], `level ${level} too tall`).toBeLessThan(knight.hi[1] * 1.25);
+    expect(gold.hi[1] - dark.hi[1], `level ${level} states alike`).toBeGreaterThan(0.1);
   }
 });
 
-test("a resting sword does not reach out past the piece's own neighbourhood", () => {
-  // A blade a body long, laid out and down, swings its point over the next
-  // tile rather than the gutter (1.59 / 2.00 / 2.28), so this is a budget on
-  // how far it may intrude.
-  //
-  // Derived in world units (see the edit script's table). The lean runs along
-  // the knight's local -x and knights have no yaw, so it is world -x on every
-  // vertex, 30 degrees off one of the vertex's three gutters on both parities.
-  //
-  //  - Roads: clear on every board. A road bar is 0.24 wide and its nearest end
-  //    is 0.50 out, where the blade is already 0.25 off the gutter's centre
-  //    line and diverging faster than the road widens.
-  //  - Neighbouring pieces: clear. The next vertex is 3.144 away along a gutter
-  //    and the mighty knight's point stops 1.63 from it, against a plinth
-  //    radius of 0.61. Two neighbours lean the same way, so their points stay
-  //    3.14 apart.
-  //  - Terrain: not clear, by choice. The point lands about 0.97 inside the
-  //    neighbouring tile at 0.04 above the gutter, so the last third of the
-  //    blade passes through small-prop height. The edit script's docstring
-  //    covers the trade.
-  //
-  // 2.35 is the mighty knight plus a little, so any further lean or length has
-  // to come back through this test.
-  for (const { level } of LEVELS) {
-    const { dark } = swordsOf(level);
-    const out = Math.abs(dark.lo[0] - dark.at[0]) + Math.abs(dark.at[0]);
-    expect(out * S, `level ${level} reaches too far out`).toBeLessThan(2.35);
-  }
+test("the three knights differ in plan as well as in height", () => {
+  // The camera looks down at 56 degrees, so rank has to show in the massing: a
+  // round foot soldier, a broad man at arms, a cloaked champion. Each covers
+  // clearly more ground than the one below. Same-footprint knights told apart by
+  // a crest were not told apart.
+  const plan = KNIGHT_PREFIX.map((p) => {
+    const { lo, hi } = span(KNIGHTS, p);
+    return (hi[0] - lo[0]) * (hi[2] - lo[2]);
+  });
+  expect(plan[1]).toBeGreaterThan(plan[0] * 1.3);
+  expect(plan[2]).toBeGreaterThan(plan[1] * 1.3);
 });
+
+// --- the swords and the number tokens -------------------------------------
+//
+// A sword may not cover a number, at rest, raised, or on the way between. The
+// blade used to be a body long, laid out sideways, and crossed the token of the hex beside
+// it. Measured with the board's own placements and the board's own pose code,
+// at every vertex of a board: on a tile's top corner the nearest tokens are 2.72
+// away on either side, and on a bottom corner there is one 1.64 behind.
+
+/** A standard board, every hex numbered, so every vertex has all its tokens. */
+const TILES: BoardTile[] = [-2, -1, 0, 1, 2].flatMap((q) =>
+  [-2, -1, 0, 1, 2]
+    .filter((r) => Math.abs(q + r) <= 2)
+    .map((r) => ({ hex: { q, r }, res: "wheat", num: 6 })),
+);
+const TOKENS = planChips(TILES).map((c) => c.position);
+
+/** Every vertex of it, both ways up. */
+const VERTICES = [
+  ...new Map(
+    TILES.flatMap(({ hex: { q, r } }) => [
+      [q, r, 0],
+      [q, r, 1],
+      [q, r - 1, 1],
+      [q, r + 1, 0],
+      [q + 1, r - 1, 1],
+      [q - 1, r + 1, 0],
+    ]).map(([q, r, side]) => [`${q},${r},${side}`, vertexToWorld({ q, r, side })]),
+  ).values(),
+];
+
+/** Where the camera stands when a wide window opens on that board. */
+const EYE = (() => {
+  const extent = boardExtent(TILES);
+  const target = frameTarget(extent);
+  const dir = orbitDir(CAMERA_TILT_DEG);
+  const cam = makeCamera(16 / 9, extent);
+  return target.addScaledVector(dir, fitDistance(cam, target, dir, boardFitPoints(TILES)));
+})();
+
+/** The top of a token, which is the face the number is printed on. */
+const TOKEN_TOP = SURFACE.land + 2 * CHIP_HALF_THICKNESS;
+
+/**
+ * Every pose a standing knight's sword is drawn in, by state. A piece dropping
+ * in from above is left out: it crosses whatever is behind it, whole.
+ */
+function posesOf(level: number, state: "gold" | "dark"): [string, InstancePose][] {
+  const pivot = swordPivot(level, S);
+  const turn = (tilt: number): InstancePose => ({
+    tilt,
+    tiltAxisY: SWORD_FLIP_AXIS_Y,
+    tiltPivotX: pivot.x,
+    tiltPivotY: pivot.y,
+  });
+  const out: [string, InstancePose][] = [["standing", {}]];
+  for (let t = 0; t <= 1; t += 0.05) {
+    const scale = bulgeScale(t);
+    const k = (scale - 1) / (BULGE_SCALE - 1);
+    out.push([`guard ${t.toFixed(2)}`, { ...turn(swordGuardTilt(state === "gold", k)), scale }]);
+    out.push([`growth ${t.toFixed(2)}`, { scale: knightGrowPose(t * KNIGHT_GROW_MS).scale }]);
+    if (state === "gold") {
+      const ms = t * Math.max(SWORD_RAISE_MS, HOP_TOTAL_MS);
+      out.push([`raise ${t.toFixed(2)}`, { ...turn(swordRaisePose(ms).tilt), ...hopPose(ms) }]);
+    } else {
+      out.push([`lower ${t.toFixed(2)}`, turn(swordLowerPose(t * SWORD_LOWER_MS).tilt)]);
+    }
+  }
+  return out;
+}
+
+/** A sword's surface as the board draws it at the origin, sampled along every triangle's edges. */
+function drawn(sword: ArtNode, pose: InstancePose): THREE.Vector3[] {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(sword.tris, 3));
+  const placement = {
+    key: sword.name,
+    position: [0, seatY(SURFACE.gutter, 0, S), 0] as [number, number, number],
+    scale: S,
+    groundY: SURFACE.gutter,
+  };
+  const [mesh] = instanceGeometry(geometry, new THREE.MeshBasicMaterial(), [placement]);
+  poseInstanceAt(mesh, 0, pose);
+  const m = new THREE.Matrix4();
+  mesh.getMatrixAt(0, m);
+  const corner = (i: number) => new THREE.Vector3().fromArray(sword.tris, i * 3).applyMatrix4(m);
+  const out = new Map<string, THREE.Vector3>();
+  for (let t = 0; t < sword.tris.length / 3; t += 3) {
+    const tri = [corner(t), corner(t + 1), corner(t + 2)];
+    for (let e = 0; e < 3; e++) {
+      for (const k of [0, 0.25, 0.5, 0.75]) {
+        const p = tri[e].clone().lerp(tri[(e + 1) % 3], k);
+        out.set(
+          p
+            .toArray()
+            .map((n) => n.toFixed(4))
+            .join(),
+          p,
+        );
+      }
+    }
+  }
+  return [...out.values()];
+}
+
+/**
+ * World units from the nearest token's rim to the nearest of `points`, with the
+ * sword standing at `at`. Negative is over the token.
+ *
+ * `eye` measures it on screen, carrying each point along its own line of sight
+ * to the face the number is printed on. Without one it is measured in plan.
+ */
+function clearance(points: readonly THREE.Vector3[], at: Vec3, eye?: THREE.Vector3): number {
+  const tokens = TOKENS.filter(([x, , z]) => Math.hypot(x - at[0], z - at[2]) < 6);
+  let near = Infinity;
+  for (const p of points) {
+    let x = p.x + at[0];
+    let z = p.z + at[2];
+    if (eye) {
+      const k = (eye.y - TOKEN_TOP) / (eye.y - p.y);
+      x = eye.x + (x - eye.x) * k;
+      z = eye.z + (z - eye.z) * k;
+    }
+    for (const [cx, , cz] of tokens) near = Math.min(near, Math.hypot(x - cx, z - cz));
+  }
+  return near - CHIP_DISC_RADIUS;
+}
+
+test("the token measurement has the tokens, the vertices and the poses", () => {
+  // Guards the guard: with any of the three missing, the test below passes.
+  expect(TOKENS).toHaveLength(19);
+  expect(VERTICES).toHaveLength(54);
+  const nearest = VERTICES.map(([x, , z]) =>
+    Math.min(...TOKENS.map(([cx, , cz]) => Math.hypot(cx - x, cz - z))),
+  );
+  expect(Math.min(...nearest)).toBeCloseTo(1.644, 2);
+  // A raise that starts where the dark sword is, so the poses really turn it.
+  const { gold, dark } = swordsOf(2);
+  const low = (points: THREE.Vector3[]) => Math.min(...points.map((p) => p.y));
+  const start = Object.fromEntries(posesOf(2, "gold"))["raise 0.00"];
+  expect(low(drawn(gold, start))).toBeCloseTo(low(drawn(dark, {})), 3);
+});
+
+test.each(LEVELS.flatMap((l) => (["gold", "dark"] as const).map((state) => ({ ...l, state }))))(
+  "$body's $state sword never crosses a number token",
+  ({ level, state }) => {
+    for (const [name, pose] of posesOf(level, state)) {
+      const points = drawn(swordsOf(level)[state], pose);
+      // In plan: it never hangs over a token, whichever way the board is turned.
+      const plan = Math.min(...VERTICES.map((at) => clearance(points, at)));
+      // On screen: nor does it stand in front of one, at any vertex.
+      const seen = Math.min(...VERTICES.map((at) => clearance(points, at, EYE)));
+      expect(plan, `${name}, in plan`).toBeGreaterThan(0.3);
+      expect(seen, `${name}, on screen`).toBeGreaterThan(0.1);
+    }
+  },
+);

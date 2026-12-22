@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 test("an untouched setting is off", () => {
-  // Post-processing roughly quintuples the cost of the water-only frame the
+  // Post-processing multiplies the cost of the water-only frame the
   // ocean clock runs ~30 times a second, so it must be opted into.
   expect(DEFAULT_BOARD_POSTFX).toBe(false);
   expect(boardPostFx()).toBe(false);

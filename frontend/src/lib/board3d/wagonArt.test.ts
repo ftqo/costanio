@@ -281,7 +281,9 @@ test("the wagon fits beside a settlement on a junction", () => {
   expect(wagonLong / houseWide).toBeGreaterThan(0.8);
   expect(wagonLong / houseWide).toBeLessThan(1.05);
   expect(wagonWide).toBeLessThan(houseWide * 0.7);
-  expect(wagonTall / houseTall).toBeGreaterThan(0.75);
+  // 0.70, not 0.75: the settlement was raised from 0.40 to 0.52 and its height is
+  // now its chimney's. The wagon cannot follow without passing 1.05 in length.
+  expect(wagonTall / houseTall).toBeGreaterThan(0.7);
   expect(wagonTall / houseTall).toBeLessThan(0.95);
 
   // The authored envelope, so art drift shows as a number rather than as a

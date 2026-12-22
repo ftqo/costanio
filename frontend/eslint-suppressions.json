@@ -424,7 +424,7 @@
   },
   "src/components/lobby/ExpansionShelf.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 9
+      "count": 8
     }
   },
   "src/components/lobby/LobbyHeader.tsx": {
@@ -555,7 +555,7 @@
   },
   "src/routes/Lobby.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 48
+      "count": 43
     },
     "shadcn/no-restyle": {
       "count": 2
@@ -593,7 +593,7 @@
   },
   "src/routes/Support.tsx": {
     "shadcn/no-arbitrary-values": {
-      "count": 18
+      "count": 14
     }
   },
   "src/routes/Verify.tsx": {

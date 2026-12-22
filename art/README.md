@@ -37,16 +37,13 @@ file it ships from, and no blend produces more than one `.glb`:
 | `art/cargo.blend` | `cargo.glb` | the Explorers cargo: the fish haul (`Haul_*`, 60 faces / 132 tris: four sections, a crest in the outline instead of fins, the cord one extruded loop), the spice sack (`Spice_*`, 52 faces / 120 tris: five rings, a pinched-lathe neck cord), the mission marker (`Marker_*`). |
 | `art/barbarians.blend` | `barbarians.glb` | the raider (`Barbarian_*`), shared by Raiders and Wagons. A turned figure: flared plinth, a tapered eight-sided column leaning forward, an overhanging shoulder slab, a dark brow band, a pointed helm, and one prop, a bearded axe on a dark haft (the only pale thing on it). No arms, legs or face. Feet on 0, drawn at 1.4 (`MODULE_SCALE.raider`). Neutral by value (four near-achromatic colours) so it never reads as a seat's figure beside the seat-tinted rider |
 | `art/hexes/goldfield.blend` | `tiles/goldfield.glb` | Explorers: placer country on the hills' own ground, relief, rim and rocks, with the brickworks and kiln removed. A creek down the slope with worked banks, gravel bars in the mountains' scree, a riffle sluice, a windlass over a shaft, spoil, two prospect pits, one tent and the nuggets. Its chip socket stays empty: a pirate lair mounts there. The crews' ranks either side are kept clear (`lairArt.test.ts` measures every `LairSlot_<n>`) |
-| `art/hexes/shoal.blend` | `tiles/sea_shoal.glb` | Explorers: open water with a bank in it. The ocean's own hull and wave sheet, plus a wet-sand flat with a shelf, three sand islands (wet skirt below the swell, dry cap above), six rocks awash, a school of fish and a marker buoy. Everything stands above the swell's crest. A fish haul lands at its middle. The flat and shelf are sand, not tinted water: `applyOceanLook` repaints the sea by material name, and `instanceAsset` merges every other material into one vertex-coloured draw, so a tile cannot carry water that follows the sea look |
+| `art/hexes/shoal.blend` | `tiles/sea_shoal.glb` | Explorers: open water with a bank in it. The ocean's own hull and wave sheet (never drawn, see [the sea](#the-sea-is-one-generated-sheet)), plus a wet-sand flat with a shelf, three sand islands (wet skirt below the swell, dry cap above), six rocks awash, a school of fish and a marker buoy. Everything stands above the swell's crest. A fish haul lands at its middle. The flat and shelf are sand, not tinted water: only the generated sheet moves and takes the look's tint, so a tile cannot carry water that follows the sea |
 | `art/hexes/spice.blend` | `tiles/spice.glb` | Explorers: a village on the pasture's own ground and rim. Five huts on a horseshoe open to the north, a drying rack, mats and heaps of spice, a well, a walled garden, sack piles, two of the forest's broadleaves, and a cleared 0.88 x 0.88 pad the spice sacks stack on. Every material is another shipped tile's |
-| `art/hexes/council.blend` | `tiles/sea_council.glb` | Explorers: the Council, a walled town on a rock in open water on the ocean's own hull and wave sheet, its two quays running to the tile's +-y corners (`councilYaw` turns them onto the engine's anchors). Each quay ends in a stone pier-head carrying an iron anchor (`Council_pier`, `_pier_top`, `_anchor`, 296 tris), inside the 2.598 border. There are no code-drawn ring or anchor discs |
-| `art/hexes/swamp.blend` | `models/tiles/swamp.glb` | the plain marsh, with no channel and no number: it is a river's estuary, which is why the robber starts on one. The full set is **nine channel shapes × four terrains, plus a second east-west meander per terrain, plus six mountains headwaters, plus the marsh: 47** with their own blends, and twenty recipe-built forest and fields channels (rows below) |
-| `art/hexes/river_hills_<shape>.blend` ×10 | `models/tiles/river_hills_<shape>.glb` | the hills family: the nine-shape table in ten files (the east-west straight ships only as its two meanders), the mountains' channel exactly, on a sharp zigzag line. Banks in the hills' wet clay, a ford on the straights, a cascade on every one |
-| `art/hexes/river_mountains_<shape>.blend` ×16 | `models/tiles/river_mountains_<shape>.glb` | the mountains family: nine shapes named for the sorted compass pair of their two mouths, two variants of the east-west straight, and six one-mouth headwaters (a source hex is always mountains). Water 0.60 bank to bank, a meander on every one, and a chip rule that binds at the mouth |
-| `art/hexes/river_pasture_<shape>.blend` ×10 | `models/tiles/river_pasture_<shape>.glb` | the pasture family: the same ten files and channel, on a lazy S. Banks in the pasture's wet mud, an intermittent wet collar, reeds, a ford on the straights and one sheep drinking |
-| `art/hexes/river_swamp_<shape>.blend` ×10 | `models/tiles/river_swamp_<shape>.glb` | the swamp family, the river's mouth: the same ten files and channel, on the slowest line of the four. A silted estuary with mid-channel shoals, braided backwaters and lily pads at the bends, sedge on the banks, dead trees and tussocks clear of the water, cut in the marsh's silt under a bog lip. No ford |
+| `art/hexes/council.blend` | `tiles/sea_council.glb` | Explorers: the Council, a walled town on a rock in open water, authored on the ocean's own hull and wave sheet (never drawn), its two quays running to the tile's +-y corners (`councilYaw` turns them onto the engine's anchors). Each quay ends in a stone pier-head carrying an iron anchor (`Council_pier`, `_pier_top`, `_anchor`, 296 tris), inside the 2.598 border. There are no code-drawn ring or anchor discs |
+| `art/hexes/swamp.blend` | `models/tiles/swamp.glb` | the plain marsh, with no channel and no number: it is a river's estuary, which is why the robber starts on one. The full set is nine channel shapes, with a second east-west meander, on six terrains, plus six mountains headwaters, plus the marsh: 67 files. All sixty-six channels are generated (row below) |
 | `art/recipes/trade_<ground>_<dir>.json` ×48 | `models/tiles/trade_<ground>_<dir>.glb` | recipe-built; no blend exports them. The Wagons market town on each of eight grounds (hills, forest, pasture, fields, mountains, desert, swamp, lake) facing each of six seaward directions, composed by `make compose-tiles` from the shipped base tile and the parts below. The recipe is the tile's source and carries only per-tile review fixes (`keep`, `drop`, `nudge`, `offset`); see "Recipe-built tiles" |
-| `art/recipes/river_<forest\|fields>_<shape>.json` ×20 | `models/tiles/river_<forest\|fields>_<shape>.glb` | recipe-built: the pasture's faceted channel for each of the ten shapes, composed into the shipped forest and fields tiles, with banks in each ground's wet material and its heroes (seven conifers and the woodcutter; the farmstead, stooks and scarecrow) on spots authored per shape |
+| `art/recipes/river_<terrain>_<shape>.json` ×66 | `models/tiles/river_<terrain>_<shape>.glb` | generated from the terrain's base tile, the shape and a seed; see "Generated rivers". The recipe holds at most a `seed` |
+| `art/rivers/kit.blend` | `art/rivers/kit.glb` (composer input; nothing ships) | the generated rivers' stones, ford, reeds, ferns, fallen trunk and spring, in placeholder tones each terrain maps to its own. Exported by `tools/blender/export_river_kit.py` |
 | `art/trade/parts.blend` | `art/trade/parts/*.glb`, `spots.json` (composer input; nothing ships) | the town layouts (`Town_W`, `Town_SW`, the unturned `Town_Tile` plaza), the six lake towns, and every hero anchor and spot per ground, direction and river shape. Exported by `tools/blender/export_trade_parts.py`; the contract is `spots.json` and `naming.py`'s `TRADE_*` |
 
 **There is no face-down Explorers hex.** An unrevealed hex is hidden
@@ -203,8 +200,9 @@ Re-photograph with `tools/blender/render_cargo.py` (see its docstring).
 **Barbarians**: edit `art/barbarians.blend` directly. Every shipped figure is a turned solid (the knight is one mesh, the settler and
 crew three, none with limbs or a face), so the raider matches the knight, settler, crew and rider. See "The barbarian" below.
 
-**The Rivers tiles**: edit their blends directly; there is no `make rivers`. They
-share a ground, rim and slab. The channel has a per-station, per-side lip, a brink dropping 2 to 5 cm off an
+**The Rivers tiles** are generated from their base tiles: see "Generated rivers". What
+follows, to the end of this part, describes the hand-made blends they replaced, and the
+shape table and mouth section both share. The hand-made tiles shared a ground, rim and slab. The channel has a per-station, per-side lip, a brink dropping 2 to 5 cm off an
 apron lying on the ground, and an outer bank narrowed to a cutbank on the bends.
 The water is five columns of varying width with a dark thalweg. Each channel
 has an intermittent wet margin, one or two gravel bars, bank rocks with their
@@ -280,25 +278,6 @@ Use `-dump-view`, not `-dump-board`: the watercourse is derived state in
 (`BOARD_SHOT_PORT` moves the dev server if another checkout is shooting on
 6788.)
 
-`tools/blender/render_rivers.py` photographs them from the blends. Subjects are
-`family_mountains|family_hills|family_pasture|family_swamp|family_all|board|detail`,
-all seven by default:
-
-    blender --background --factory-startup \
-        --python tools/blender/render_rivers.py \
-        -- art/prototypes/river-tiles [family_swamp|family_all|board|detail]
-
-`family_<terrain>` shows that family's tiles through the game lens from +y
-(the side the number is on after the half turn every tile takes), with a chip on
-every socket. Six of the nine shapes run past the chip, so this is the frame to
-check.
-
-`family_all` puts all forty-six channelled tiles on one sheet at roughly board
-size, to check that four terrains and nine shapes read as one river. The
-channel section is identical on all of them, so the differences (the mountains
-sweep, the hills kink, the pasture meanders, the marsh crawls) are intended, and
-a drifting family shows up as the odd row.
-
 #### River kit
 
 **One file per shape, and no yaw.** The number chip does not turn with a tile:
@@ -354,7 +333,7 @@ Blender viewport with the chip socket at +y.
 | - | plain marsh | none | - | - | - | - | self | swamp | 1 |
 | | | | | | | | | **total** | **47** |
 
-File names are `river_<terrain>_<shape>.blend`, with `river_<t>_e_w_a` and
+File names are `river_<terrain>_<shape>.glb`, with `river_<t>_e_w_a` and
 `river_<t>_e_w_b` for the two east-west meanders and
 `river_mountains_src_<direction>` for the six headwaters. The renderer's table
 is `frontend/src/lib/board3d/layers/rivers.ts`, and `layers/rivers.test.ts`'s
@@ -397,8 +376,7 @@ same for the kiln only; the brick racks and spoil are stacks. The mountains and
 the marsh have no handed props; the waterfall mirrors with the channel.
 
 **The kit**, measured off the original pasture river and held on every river
-tile by `riverArt.test.ts` (the re-cut families widened the channel and water;
-see the next section):
+tile by `riverArt.test.ts`:
 
 | | value |
 |---|---|
@@ -419,468 +397,7 @@ The `family_<terrain>` sheets `render_rivers.py` writes show every tile of a
 family from the side the number is on, with a chip on every socket. A `pair_*`
 frame photographs a tile from the side the chip is not on.
 
-#### The mountains: nine shapes, wider water, a meander
-
-Sixteen mountains tiles, based on the original `river_mountains.blend`:
-its ground, rim, slab, peaks, scree, conifers, bank rocks, gravel bars, ford
-stones and waterfall ledge, moved off the new line and re-seated. Nothing was
-modelled fresh.
-
-| | original channel | re-cut |
-|---|---|---|
-| water, bank to bank | 0.42 | **0.60** |
-| channel at the slab's top face | 0.50 | **0.70** |
-| mouth pairs available | 3 of 15 | **9 of 15**, plus one-mouth headwaters |
-| the channel's line | one smooth bow, 0.34 off the axis | three or four changes of direction inside the hex |
-| nearest water to the chip mount | 1.841 / 2.051 | **1.05**, the keep-clear exactly |
-
-0.42 is 8.7 CSS pixels at zoom 0 (1600x1000, 32-degree FOV, 56 degrees
-elevation, foreshortened by sin 56), which reads as a thin pipe; 0.60 is 12.4.
-The tightest mouth is 1.500 from the mount, so water up to 2 * (1.500 - 1.050)
-= 0.900 wide still clears the keep-clear there.
-
-All four families are cut to this one section, and nothing on the 0.42 section
-remains, so river hexes of any terrain meet mouth to mouth with no step.
-
-**The chip rule splits in two**, and `riverArt.test.ts` asserts both: the water
-keeps the whole 1.05 keep-clear, so no number is drawn over water; the bank may
-enter it at or below the chip's underside, flattened into the apron the disc
-stands on (`hexcontract.CHIP_UNDERSIDE_Z`). `make check-hexes` measures it on
-all sixteen.
-
-**Mirrors** follow the rule above. The only handed props are `_tree_03` and
-`_tree_05`, which wear a moss-and-scrub skirt on one side; the copy is turned by
-`180 - 2*theta` using the skirt's measured bearing. `riverArt.test.ts` holds
-each of the eight mirror pairs to a water footprint that is its original's
-reflection to 1e-3.
-
-**Headwaters.** Six tiles (three originals plus three mirrors) where a river
-begins at a mountains source: one mouth, no bridge site on any other edge. The
-rules currently run rivers coast to coast, so this art is ahead of the rules.
-Each has a tarn at the head, a stem at the full 0.60, and three dry washes
-running out into the scree (see the faceted re-cut below for how the tarn and
-washes are built). One body of water reaches the one mouth. Rules that still
-hold from the first pass:
-
-  * The number chip's disc as drawn (0.881) is a tighter bound than the
-    keep-clear: on `src_ne` and `src_sw` the ground's boundary is pulled back to
-    0.955 from the chip mount and the apron clipped to 0.900.
-  * `bankrock_02` (`src_sw`) and `bankrock_05` (`src_ne`) stand on the shore,
-    the second 2.10 from the chip mount. The `_margin` ledge is trimmed to the
-    last station that clears open water.
-  * Mirrors reflect `_water`, `_channel`, `_margin`, `_ground`, the slab and the
-    moved bank rocks wholesale (`riverArt.test.ts` bounds the pair at 1e-3);
-    handed props (`_tree_03`, `_tree_05`) are not reflected.
-
-Edit these in their blends. They follow the measured kit: the cross-section is the original straight's profile
-scaled by 0.60/0.42, the relief is sampled from `river_mountains.blend` and
-`mountains.blend` and deformed only within 0.73 of the water, and every prop is
-a shipped mesh moved off the channel and re-seated. The mirrors are reflections.
-
-#### The hills: the same channel, a sharp zigzag
-
-Ten hills tiles, cut to the mountains' channel exactly and drawn on a different
-line. The channel is the seam between hexes of different terrain, so it is
-fixed: water 0.60 bank to bank, a 0.70 cut at the slab's top face, mouths on the
-edge midpoints, and the bank at a mouth at 0.2205 so a bridge deck lies flat on
-both. `riverArt.test.ts` measures every family against one master and against
-the absolute numbers, so two families cannot agree by both drifting.
-
-**What differs is the line.** Each terrain has its own: a sharp zigzag through
-the hills, a lazy S through the pasture. These turn **80 to 105 degrees at a
-corner**, filleted to 0.45 (the tightest a 0.70 cut can turn before the inside
-bank folds through itself). Four or five changes of direction inside the hex,
-amplitude about +-0.5, biased south because the chip is north: at mid-hex the
-centreline may not come above y = +0.15 and keep the water outside the 1.05
-keep-clear.
-
-| | original hills | re-cut hills |
-|---|---|---|
-| water, bank to bank | 0.42 | **0.60** |
-| the channel's line | one bow, 0.34 off the axis | four or five kinks, +-0.5 |
-| nearest water to the chip mount | 1.841 | **1.060** (the bound is 1.05) |
-| mouth pairs | 3 of 15 | **9 of 15**, ten files |
-
-**Ten files for nine shapes.** `engine/rivers` ships the east-west straight as
-two authored meanders and picks between them (`riverTileKey`, `EWVariants`), so
-it is `river_hills_e_w_a` and `river_hills_e_w_b`, with no plain
-`river_hills_e_w`. There are no hills `src_*`: `engine/rivers.paint` writes
-mountains at every source hex.
-
-**Built from the shipped hills.** The ground is `hills.blend`'s lattice with
-`river_hills.blend`'s sheet laid over it wherever that sheet has vertices,
-because the props were authored on the river sheet (the kiln stands on a mound
-the plain tile lacks). The corridor is cut out of that field with the channel's
-lip welded in and a shoulder loop 0.28 further out, and nothing is deformed
-beyond 1.18 of the water. The rim, kiln, brickworks, kiln yard, spoil and scrub
-are `river_hills.blend`'s meshes, kept in place where the new line leaves room
-and moved to the nearest clear spot where it does not. Banks are cut in
-`Mat_Hills_clay_wet`.
-
-**Two gotchas.**
-
-The hills sheet has **clay cones**: a single lattice vertex raised most of a
-unit above its six neighbours. Cutting the corridor through a cone's base ring
-leaves its apex standing, and the triangulation joins it to the nearest vertex,
-giving a needle in the water. An apex whose ring the channel broke is set back
-down, and a vertex the triangulation invents where two constraint edges cross
-takes its height from the nearest input vertex rather than the relief.
-
-The rim's mouth is **marked, not cut**. A rim dropped flat at a mouth stops
-being a chamfer (it must climb 0.020 from outer to inner edge) and fails
-`check-hexes`. The channel's last 0.125 passes under the rim instead. The mark
-is in **`Mat_Hills_clay_dk`, not the wet clay**: `hexcontract` accepts a rim's
-lip as geometry or as a material confined to the outer 0.020, the hills rim
-passes on the material, and `Mat_Hills_clay_wet` is that material (apothem
-[2.5968, 2.5981]). Using it for the mark would spread it across the chamfer and
-remove the shadow line that draws the tile's edge.
-
-**The kit holds, with one addition.** Two gravel bars, three to five bank rocks,
-one mouth-fan mesh, no reeds. The ford (five stones) is on the straights only
-(`e_w_a`, `e_w_b`, `ne_sw`, `nw_se`), where a track would cross. Every tile adds
-a **cascade**: a rock lip across the channel with the water surface stepping
-down over it. `riverArt.test.ts` asserts both the ledge and the step.
-
-**Mirrors**: five of the ten (`e_w_b`, `nw_se`, `e_nw`, `w_se`, `nw_sw`). The
-only handed prop is the kiln, whose firing mouth is its soot face; it is turned
-by `180 - 2*theta` using the measured bearing and re-seated.
-
-The blends are the source. `tools/blender/render_rivers.py --
-OUTDIR family_hills` re-shoots the sheet; `pair_recut_hills`,
-`pair_recut_hills_bend` and `pair_mirror_hills_recut` under `detail` compare
-them with the plain hills tile they share ground, rim and props with.
-
-#### The pasture: the same channel, a lazy S
-
-Ten tiles on the same shape table and section (the seam rules above).
-
-**The line sweeps**: two or three changes of direction inside the hex,
-amplitude about +-0.5, corners filleted at **1.00** (the widest the polyline's
-leg lengths allow). Where a pair needs a detour round the chip, the meander is
-the detour. The nearest water is **1.060** from the mount against a bound of
-1.05, binding on the four shapes that touch SW or SE.
-
-| | original pasture | re-cut pasture |
-|---|---|---|
-| water, bank to bank | 0.42 | **0.60** |
-| the channel's line | one bow, 0.34 off the axis | two or three sweeps, +-0.5 |
-| nearest water to the chip mount | 1.841 | **1.060** (the bound is 1.05) |
-| mouth pairs | 3 of 15 | **9 of 15**, ten files |
-
-**The bank is low.** The section is fixed at the mouth, so a family's character
-is in the bank inland. A meadow river's bank is a lip a hand's breadth above the
-water with the field sloping down to it; raising the lip to field height (as the
-mountains and hills do) climbs 0.12 over the outer 0.042 and reads as a milled
-groove. The lip is clamped to 0.238..0.272 inland, and a shoulder loop 0.34
-further out carries the rise.
-
-**The wet ground is intermittent.** A margin at a fixed width along a smooth
-curve is another smooth groove. The margin strip and the turf's mud collar
-follow one slow wave down the reach, out of phase on the two banks, vanishing
-three or four times inside the hex. Measured as the wet fraction of the bank:
-these are 0.50 to 0.59; `river_hills_e_w_a` is **1.000** (one unbroken strip a
-side). `riverArt.test.ts` asserts the bound and uses the hills' strip as the
-negative control.
-
-**Built from the shipped pasture.** The ground is `pasture.blend`'s lattice with
-`river_pasture.blend`'s sheet laid over it where that sheet has vertices, as for
-the hills. The rim is `Pasture_rim`, ring for ring. The barn, haystack, gate,
-pond, field wall, hedge, flock of eight and reed clumps are
-`river_pasture.blend`'s meshes, moved off the new line and re-seated.
-
-**Gotchas:**
-
-The rim's mouth is marked, not cut, as on the hills, in `Mat_Pasture_dirt`
-rather than the mud: the pasture rim passes `hexcontract`'s lip check on
-`Mat_Pasture_mud` (the constant's docstring names it), and marking the mouth in
-it would remove the edge's shadow line.
-
-**A rigid prop seated by its centre gets buried on falling ground.** Every prop
-is dropped by its centre and then raised until no vertex is under the ground
-beneath it.
-
-**`hide_render` survives the write.** A render helper hides
-everything it is not photographing, so a tile saved right after a still carries
-the flag. It still exports a correct `.glb` and passes `make check-hexes` (which
-walks the depsgraph), but renders as an empty grey frame in later stills. The
-relink pass clears it on every tile.
-
-**So do suffixed material names** like `Mat_River_shingle.015`. An editing session
-that has appended many tiles brings later ones in with suffixed materials, and
-`libraries.write` saves them. Everything still passes, but `palette.json` is
-keyed on the material name, so that tile silently stops being restyled.
-`riverArt.test.ts` catches the three river materials by name and nothing
-catches the rest. The relink pass strips the suffix, merges onto the unsuffixed
-datablock, and asserts none is left.
-
-**Measure a prop on its vertices, not a bounding circle.** The barn is 0.86 by
-0.92; a bounding circle puts its corner 0.85 into the meadow and reports it as
-standing in the river. Where a shape leaves the barn nowhere to stand, each tile
-names its own farmyard rather than taking the nearest free slot, which would put
-the barn in the same corner on every tile.
-
-**The wall and hedge are lines.** A member the channel crosses is dropped and
-the survivors renumbered from 01, so a wall runs down to the water and stops.
-`riverArt.test.ts` asserts `_wall_01` and `_hedge_01` but no count.
-
-**The kit holds, with one exception and two additions.** Two gravel bars, three
-to five bank rocks, one mouth-fan mesh, the ford on the straights only (five
-stones: `e_w_a`, `e_w_b`, `ne_sw`, `nw_se`). No cascade. Added: **reeds and
-sedge on the banks**, at least four clumps a tile, placed on the bank; and **one
-sheep drinking** on the outside of a meander. **No footbridge**: a bridge is a
-piece a player builds (2 brick and 1 lumber) on one of seven building sites, so
-a modelled one would show a bridge nobody paid for. `riverArt.test.ts` asserts
-there is no `_bridge` mesh.
-
-**Mirrors**: five of the ten (`e_w_b`, `nw_se`, `e_nw`, `w_se`, `nw_sw`). The
-only handed prop is the barn, whose door end is the painted boarding
-(`Mat_Pasture_barn`, measured at 131.7 degrees); it is turned by
-`180 - 2*theta` and re-seated.
-
-`tools/blender/render_rivers.py -- OUTDIR family_pasture`
-re-shoots the sheet; `pair_recut_pasture`, `pair_recut_pasture_bend` and
-`pair_mirror_pasture_recut` under `detail` compare them with the plain pasture
-tile.
-
-#### The swamp: the same channel, a slow estuary
-
-Ten tiles on the same shape table and section. `riverArt.test.ts` measures all
-**forty-six** channelled tiles against one master and the absolute numbers.
-
-The old names are gone: `swamp_river.blend`, `swamp_river_bend.blend`,
-`swamp_river_bend_m.blend` and their `.glb` files and `naming.py` keys are
-deleted, along with the other nine tiles on the old naming. The engine speaks
-shape ids (the old straight is `e_w`, bend `ne_w`, mirrored bend `e_nw`).
-`riverArt.test.ts` asserts none of the thirteen old keys is in the manifest.
-
-**The swamp is the estuary.** The marsh is the river's mouth: the water bends
-through it into the sea, it carries no number, and the robber starts there. So
-this is the slowest reach: two long slack sweeps filleted at 1.00 to 1.05,
-amplitude about +-0.6, biased south. Where a pair needs a detour, the meander is
-the detour; nearest water to the mount is **1.060** against a bound of 1.05.
-
-| | original swamp river | re-cut swamp |
-|---|---|---|
-| water, bank to bank | 0.42 | **0.60** |
-| the channel's line | one bow, 0.34 off the axis | two slack sweeps, +-0.6 |
-| nearest water to the chip mount | 1.841 | **1.060** (the bound is 1.05) |
-| mouth pairs | 3 of 15 | **9 of 15**, ten files |
-| ford | 5 stones on the straight | **none** |
-
-**No number, but the chip rule still binds.** The robber stands at the chip's
-spot (`integrate/expansions`, "the robber always stands at the chip's spot") and
-starts on a swamp. So the water keeps the whole 1.05, the bank inside it stays
-at or below the chip's underside, and `family_swamp.png` is shot with a disc on
-every socket, standing in for the robber.
-
-**Silting.** The cut widens inland (0.350 at the mouth to 0.394 at mid-hex)
-while the water stays 0.60, so the bank is a wide slack shelf of silt. The kit's
-two gravel bars are **mid-channel silt shoals** in `Mat_Swamp_mud`, seven
-stations long and barely breaking the surface; the three to five bank rocks are
-**peat hags** in `Mat_Swamp_peat`. The water surface is mottled with patches of
-`Mat_Swamp_pool` through the river's two blues, as on the plain marsh
-(`Swamp_River_water` put that material on 62 of its 140 faces).
-`Mat_River_water` is still on every tile: the palette is keyed on the name, and
-one water makes four terrains one river.
-
-**The top of the bank is bog, not silt.** A cut in one brown from water to lip
-draws a hard dark outline down both sides at board zoom. A marsh is vegetated to
-the waterline, so the outermost column of the section is `Mat_Swamp_bog_dk` and
-silt is only the wet part. The wet margin is `Mat_Swamp_silt_dk` and is
-intermittent: 0.50 to 0.65 of the reach, the wettest of the four.
-`riverArt.test.ts` keeps `river_hills_e_w_a`'s 1.000 as the negative control.
-
-**The mouth's mark on the rim is `Mat_Swamp_bog`.** The swamp rim's cutbank
-measures 0.0135, under the 0.020 floor, so it passes `hexcontract`'s lip check
-on the material alone, `Mat_Swamp_silt_dk` (apothem 2.5968 to 2.5981 only).
-Marking the mouth in silt would spread it across the chamfer and lose the edge.
-
-**Dressing.** Four dead trees, six tussocks, twelve sedge clumps and two pool
-lenses, each a mesh from `swamp_river.blend` moved onto the new line: trees and
-tussocks moved off the water, six sedge clumps pinned on the bank (sedge grows
-where the ground is wet) and four out in the bog. The two pools are placed
-first, as backwaters in the crook of a bend (the slack inside of the turn),
-using each station's curvature to pick the side.
-
-**Lily pads** are the one new prop: three rafts of four flat leaves, on the two
-backwaters and inside the sharpest bend. `riverArt.test.ts` holds every pad to
-the surface it floats on (the channel at 0.193, or a backwater lens lying on the
-bog above it), so a raft spread wider than its lens fails.
-
-**No ford and no outlet.** A track does not cross a swamp. The sea belongs to
-the board: the marsh uses the ordinary two-mouth shapes, since a hex does not
-know which edge is the coast.
-
-**Mirrors**: five of the ten (`e_w_b`, `nw_se`, `e_nw`, `w_se`, `nw_sw`), with
-no handed props (dead trunks, peat hags, tussocks and lily rafts have no front).
-
-`tools/blender/render_rivers.py -- OUTDIR family_swamp` re-shoots
-the sheet and `family_all` all forty-six; `pair_recut_swamp`,
-`pair_recut_swamp_bend` and `pair_mirror_swamp_recut` under `detail` compare
-them with the plain marsh, which is what a player sees beside them.
-
-#### The faceted re-cut: the channel is the ground's own triangles
-
-Every channelled tile's `_ground`, `_channel`, `_water`, `_margin` and `_fan`
-are built from one lattice: the ground's own 631-point, 0.214 triangle grid
-(ring 14 pulled onto the rim's inner edge at apothem 2.4731, the grid the base
-tiles are drawn on). Each lattice vertex is lowered on one shared cross-section
-by its distance from the centreline, and the centreline is read off the tile's
-earlier water (its thalweg column, station by station), so every tile keeps its
-line, mouths and props.
-
-| | swept ribbon (before) | faceted |
-|---|---|---|
-| bank | a smooth strip, 8 columns x 36 stations | the ground's triangles, stepping down |
-| water edge | a smooth curve | a chain of straight segments along the terrain's facets |
-| water surface | one sheet in long colour stripes | a flat sheet of whole triangles, toned by triangle |
-| wet margin | a strip beside the water | the turf's own triangles next to the cut, repainted on a slow wave |
-| shingle at a mouth | a separate fan | the channel's own triangles at the mouth, repainted |
-
-**The cross-section**, shared by every family: bed 0.072 (flat out to 0.11 so
-the kit's bed height is met exactly), 0.135 at 0.22, the 0.193 waterline about
-0.30 out, and the lip at 0.44 where the cut meets the field. An 8 mm jitter
-rides the bank so no two stations step the same.
-
-**The water** is flat at 0.193 (the thalweg's own vertices dip to 0.1867), in
-three tones by triangle: `Mat_River_water_dk` in the deep middle,
-`Mat_River_water` over the mid bank, `Mat_Pasture_water` in the shallows (the
-marsh uses `Mat_Swamp_pool`). Every triangle owns its normal; nothing is
-smoothed.
-
-**The seam is pinned.** At each mouth the five ring-14 lattice points around the
-edge midpoint go to 0, +-0.30 and +-0.35 along the edge at the bed, waterline
-and the 0.2205 bank, so the 0.60 of water and 0.70 of cut hold exactly against
-every other tile. `riverArt.test.ts`'s mouth and seam tests read the same
-numbers as before.
-
-**The chip keeps its circle by construction.** Water inside 1.056 of the socket
-is cut back along a chord (a polygon clip, never a vertex nudge, which folds
-triangles), the ground inside 1.07 is held under the chip's 0.25 underside, and
-any bank triangle within 0.905 of the socket goes in `_ground` rather than
-`_channel`, so the channel stays clear of the disc as drawn.
-
-**The slab's top is only a collar.** Inside the lattice the ground covers
-everything, so the slab's top face is opened inside apothem 2.468 and survives
-only under the rim, with the mouths' notches.
-
-**Props keep their authored place and clearance.** Each prop's lowest points are
-measured against the old ground and the new, and it is moved in z by the
-difference; a bank rock whose top would be under water moves to the new
-waterline on its side. Nothing moves in plan unless it ended up in the water.
-
-**Mirrors** are the cut original's meshes reflected through x = 0 with winding
-reversed; each mirror keeps its own (hand-placed) props, re-seated the same way.
-Vertices are snapped to a 1e-5 grid before writing, because clip points that
-differ in the last bits get merged by the exporter on one hand and not the
-other, and "each mirrored bend is its bend reflected" counts vertices.
-
-**A fall is a step in the section, not a ramp.** The hills' cascade and the
-mountains' fall keep their stations. The lower reach has its waterline at the
-lower level (0.1775 on the hills, 0.175 on the mountains) crossing at 0.30 (so
-the bed is flat to 0.11), and the upper reach is the same section raised by the
-step, so both reaches are 0.60 wide. The water splits along the fall line
-through the fall's own station, with a vertical sheet hanging between the two
-levels behind the `_cascade` or `_fall` prop.
-
-**The mountains' river grounds are resampled.** Their ground had been
-re-triangulated round the old channel, so the cut raycasts the old surface at
-each lattice point (median 4 mm change, 95th percentile 5 cm at the foot of the
-peaks). Every prop is re-seated to its old clearance, and one left standing
-clear of everything is set down.
-
-**The headwaters' tarn is the lattice too**: the cross-section run round a point
-(radius 0.28 of flat bed before the bank starts), toned by triangle like the
-channel. The three rivulets are dry washes: a gully 0.10 either side of each
-line, floored in shingle and scree, rising gently away from the pool (a trickle
-under 0.20 wide cannot be drawn on a 0.214 lattice). One body of water reaches
-the one mouth; the footprint is about 2.2, under every through-channel's.
-`riverArt.test.ts`'s tarn test allows no disc and fails a z-fight wherever one
-returns.
-
-**Marsh pools are carved basins.** Each pool's level is 4 mm under the lowest
-ground round it, and the lattice inside is lowered into a bowl 1 to 3.4 cm under
-that level (never under the slab's 0.220), with the triangles below the level
-repainted mud and moss. On the river tiles the basin is part of the cut; a
-backwater is moved away from the channel until a lattice cell of bank separates
-them, and its lily raft goes with it, 2 mm proud of the new level. The plain
-marsh's pools are whole triangles of its own 0.204 grid (see "Ground features
-are lattice triangles"). Lily rafts and the punt are set onto their pool's level
-part by part, and sedge or dead trees left floating are set down. The six
-`trade_swamp_*` tiles are recomposed from the new marsh.
-
-**Water triangles share no corners.** Each owns its three vertices, so the
-exporter writes exactly three per triangle on a tile and its mirror (welded, it
-merges corners whenever two coplanar faces' float normals agree bit for bit,
-and the mirror comes out short).
-
-**Per family, only the bank changes.** Steep facets take the family's wet
-material; dry flat facets of the cut take the colour of the turf they replace:
-
-| family | steep bank | second bank tone | wet margin | shallows |
-|---|---|---|---|---|
-| pasture | `Mat_Pasture_mud` | `Mat_Pasture_dirt` | mud, `grass_dk` | `Mat_Pasture_water` |
-| hills | `Mat_Hills_clay_wet` | `Mat_Hills_clay_dk` | wet clay, `clay_dk` | `Mat_Pasture_water` |
-| mountains | `Mat_Mountains_shale` | `Mat_Mountains_scree_dk` | shale, `scree_dk` | `Mat_Pasture_water` |
-| swamp | `Mat_Swamp_mud` | `Mat_Swamp_peat` | `silt_dk`, `bog_dk` | `Mat_Swamp_pool` |
-
-Edit these in the blends.
-
-#### The waterline is lattice edges, not a contour
-
-The water is whole lattice triangles; nothing is clipped. (Clipping channel
-triangles at 0.193 made the waterline the bank's height contour, which crosses
-the lattice at any angle and reads as a smooth curve.) Every lattice vertex
-within 0.20 of the centreline (or of a headwater's tarn) is **wet** and sits on
-the bed; every lattice neighbour of a wet vertex is **waterline** and sits 3 mm
-above its reach's level; a triangle whose three corners are wet or waterline is
-water, laid flat and toned by triangle. The outline is therefore all
-waterline-to-waterline lattice edges, and the ring sits 4 mm under the sheet
-(`featurelattice.carve_basin`'s convention), so every water corner has ground
-below it and the bank rises outside the water's edge. `make check-hexes` holds
-all 66 river tiles to the lattice rule with no exemption.
-
-A wet vertex whose waterline neighbour would land inside the chip's keep-clear
-or on the border is not wet, which keeps the number and rim clear by
-construction. At a fall the step runs along lattice edges between the two
-reaches, with the hanging sheet on those edges. In-tile ponds (the pasture's
-pond, the marsh's backwaters) are cut the same way; the pond's reeds keep their
-clearance. A pool's shore ring is lifted 4 mm over its level, and a pool keeps
-three lattice steps from the river and from other pools so shores never share a
-vertex.
-
-Audit over the decoded `.glb`s: inside apothem 2.40 every river tile's water and
-pool outlines are 1.000 on the lattice directions (the remaining few percent is
-the pinned mouth seam under the rim, 0.30 of water against a 0.214 lattice).
-
-#### The fold in the water, and what it cost to take out
-
-When `_water` was a swept ribbon (stations down the channel, five columns
-across on straight ribs through the centreline at +-0.300 and +-0.130), it
-folded at tight bends: consecutive ribs cross at a distance equal to the local
-radius of curvature, and on the hills' zigzag that was as little as 0.229
-against a 0.300 bank, so outer columns overlapped coplanar and z-fought.
-`tools/blender/river_fold.py` (bpy-free, tested by `test_river_fold.py` in
-`make test-tools`) repairs this by turning the rib frame more slowly (at most 30
-degrees between neighbours and 25 from authored) and then narrowing columns
-along their rib by a per-station, per-side factor in [0.55, 1]. Neither step
-moves a vertex further from the centreline, the end stations are frozen so the
-mouths keep their 0.60, only x and y change, and topology is unchanged.
-`unfold_river_water.py` is the driver; it is idempotent (an unfolded grid is
-returned unchanged).
-
-`riverArt.test.ts`'s "no river tile's water lies on top of itself" holds the
-property on the exported files: no two triangles of a `_water` mesh may cover
-the same ground in plan, in the same material slot anywhere and in any slot
-except on the six `_src_` tiles. The test is in plan, not 3D, because two layers
-a millimetre apart are exactly the failure.
-
-To re-run:
-
-    blender --background --factory-startup \
-        --python tools/blender/unfold_river_water.py -- --dry-run
-    make export-tiles && make check-hexes
-    cd frontend && npx vitest run src/lib/board3d/riverArt.test.ts
+#### Castle, lake and the exports
 
 Edit `art/hexes/castle.blend` directly. It uses the pasture's own turf lattice, rim, slab, barn, field wall, hedge,
 pond and flock, appended from `art/hexes/pasture.blend` and renamed `Castle_*`,
@@ -979,7 +496,7 @@ through their generators):
 | marsh | six level 12-gons cut by the bog's facets | the same six at the same levels as whole triangles of the marsh's own 0.204 grid, the bank tucked up round them |
 | goldfield | a 24-station ribbon down the slope (under the turf in places), free-form scree plates | the bars folded into the ground's triangles; the creek the lattice triangles it covered, one tilted sheet triangle per lattice triangle, keeping its fall |
 | oasis, lake | an n-gon cut into a 9-ring CDT ground | the shared lattice, sampled from the same relief; bed, bank ring and verge are its triangles |
-| shoal | three stacks of octagonal frusta | terraces of the sea sheet's lattice with vertical sides, so the swell's waterline is a staircase too |
+| shoal | three stacks of octagonal frusta | terraces of the authored wave sheet's lattice with vertical sides, so the waterline is a staircase |
 | spice | a 0.88 box pad | the lattice triangles over it, a millimetre proud |
 | desert | three ribbon drapes | the lattice triangles under them painted the ribbons' lit sand |
 
@@ -1008,7 +525,7 @@ part does.
 - **Water tiles** keep the same half gutter clear inside their cell:
   `WATER_BORDER_APOTHEM`, 2.7231 - 0.125 = 2.5981 in the blend's world-sized
   frame (2.4788 in a shipped sea `.glb`, which is written at 1/LATTICE_SCALE).
-  The wave sheet fills the cell by design. The harbour pier is the one named
+  The wave sheet fills the cell by design, and is taken out at load. The harbour pier is the one named
   exception (`BORDER_BY_DESIGN`): it lands on the beach at its own harbour edge
   and never crosses the lattice line.
 - **River mouths** cross by design, so a river's `_water` and `_channel` are
@@ -1088,6 +605,21 @@ that puts it in the grip. Unparented, it would be recentred and ship growing out
 of the knight's chest. `frontend/src/lib/board3d/knightSwordArt.test.ts`
 measures the shipped offsets against the knight's silhouette.
 
+**The three knights differ in massing, not in size and hat.** From the game
+camera the plan is most of what is seen, so each has its own: the basic knight is
+small and round (a pointed helm with a nose guard, a round buckler, a round plinth), the
+strong one is broad and square (slab shoulders, a pale comb running over the helm,
+a kite shield with a pale cross, a square plinth), and the mighty one is a cloak
+with gold shoulders, a gold crown and a tower shield stood on a gold-banded
+plinth. No accent, pale, gold is the same order in every seat colour.
+
+**A sword may not cross a number token**, in either state or while it turns. The
+raised one leans 45 degrees out and the resting one hangs 30 degrees below level,
+both in a hand held forward of the body. A blade longer than about 70% of the
+knight's height reaches the next hex's number as it passes horizontal.
+`knightSwordArt.test.ts` measures every pose at every vertex of a board, in plan
+and through the opening camera.
+
 **Judge a piece's size through the game camera.** The board is seen from 56
 degrees of elevation, which draws vertical things at 56% of their length, and a
 knight is about a tenth of the frame tall next to a hex three units across. A
@@ -1132,13 +664,14 @@ constants, so a modelled copy would stop fitting whenever a constant moved:
 |---|---|---|
 | the sand filling the lattice gap | `gapGeometry.ts` | `Ref_Gap_<Terrain>_e<0-5>` |
 | the coastline | `beachGeometry.ts` + `coastline.ts` + `shoreCurve.ts` | `Ref_Beach_<cell>_{e,c}<n>_{dry,wet}` |
+| the sea | `seaSheet.ts` + `ocean.ts` | none; `Ref_Sea_<cell>` only plates the water's place |
 | the harbour's trade token | `harborToken.ts` | `Ref_HarborToken` |
 
 The mirror was generated from `tools/blender/lattice.py`, which restates the
 TypeScript constants in Blender coordinates, and sits in the blends as plain
 geometry: `Ref_Gap_*` and `Ref_Sea_*` in each tile's file, `Ref_Beach_*` in
 `art/beach.blend`. `Ref_Sea_<cell>` plates the open water under the coastline,
-since the backdrop is instanced at runtime.
+since the sea is generated at runtime.
 
 **Do not edit `Ref_*` geometry or rely on it shipping**: the exporter drops it.
 Update the TypeScript and `lattice.py` together when the coastline changes.
@@ -1178,14 +711,45 @@ the reach cannot exceed ~1.7; a gentler beach beyond that needs `BEACH_FOOT_Y`
 or `BEACH_SHAPE`. `beachGeometry.test.ts` and `shoreCurve.test.ts` hold all
 three.
 
+**The sand is facets, the outline is not.** The ribbon is a zigzag of triangles
+about 0.63 along the shore (`SHORE_LINES`, `SHORE_FACET_SAMPLES`), each one of
+the sands in `SAND_TONES`: `Mat_Shore_sand` with `_lt` and `_dk` above the seam,
+`Mat_Shore_wetsand` with `_lt` below it. Only the dry sand is uneven. The seam
+and everything under it stay exactly on the slope, because the water meets the
+sand there and a crinkled slope is a jagged waterline.
+
 Shipping coast and sea: reach 1.6, shape 0.9, crest 0.215, foot 0.05, wet seam
-0.15, and a swell of `WAVE_AMPLITUDE` 0.024 against the 0.046 the clearances
-allow (at the maximum it read as one large wave with small ones on top); see
-`ocean.ts` for the budget.
+0.15, and a surface that moves 0.042 either side of 0.13 (`WAVE_AMPLITUDE` 0.034
+plus `SEA_RELIEF` 0.008), which leaves 0.033 under the crest's clearance and
+0.038 above the foot. `ocean.test.ts` holds both.
 
 `SHORE_SWELL` and `SHORE_WET_SWELL` are amplitudes passed to `shoreStations` and
 `wetLineU`; they are zero, but the code path is still tested at a non-zero
 amplitude.
+
+### The sea is one generated sheet
+
+`seaSheet.ts` builds the water per board as one mesh, coast to horizon: flat
+triangles on the hex lattice, 0.52 across beside the land (a land tile's are
+0.43) and doubling with distance from it. Open water is one deep blue,
+`Mat_Sea_deep`, fading paler over the last stretch to the sand. `ocean.ts` lifts
+it on a slow swell and lights each triangle by the wave under it: a lighter face,
+a level and a darker back, so rows of light roll across the water, with a glint of
+sky at a low angle. Nothing is drawn on the water: no strokes, no foam lines.
+Those were tried and read as a cartoon beside the land, and a random tone per
+triangle read as too many blues.
+
+- **To change what colour water is, edit `Mat_Sea_*` in `palette.json`.** River,
+  pond, lake and oasis water are entries of their own, because the tiles name
+  them, but they hold the same values; `seaSheet.test.ts` lists which follows
+  which and fails until they match. `cvd.test.ts` then says whether the
+  colour-blind seat colours still stand off the water.
+- **To change the facets**, `SEA_FACET`, `SEA_LEVELS` and `SEA_SHALLOWS`; **the waves**, `WAVE_TRAINS`; **how strongly light moves over
+  them**, `water.lean` and `water.sky` in `boardTheme.ts`.
+- **No tile's own water is drawn.** `sea_port`, `sea_shoal` and `sea_council` are
+  modelled on the ocean's hull and wave sheet, and `dressOcean` removes both as
+  the file loads. `tiles/sea.glb` is a measured reference for the art tests; the
+  game does not download it.
 
 ### The gutter is a path
 
@@ -1290,16 +854,16 @@ ground, and Gold's spoil bank reaches 0.767. Each script restates the contract
 locally and cites `lattice.py` for the constants.
 
 The beach is the exception: `beach.glb` must carry `Mat_Shore_sand` and
-`Mat_Shore_wetsand` for the generated coast to use, so
+`Mat_Shore_wetsand` (the gutter of a fogged board takes its sand from there), so
 `Beach_canonical_e0_{dry,wet}` and `Connector_beach_canonical_c0_{dry,wet}` are
-generated and shipped. The renderer no longer draws them (see the envelope note
-above), but the materials they carry paint the coast.
+generated and shipped. The renderer does not draw them (see the envelope note
+above); the coast's own facets take their colours from `palette.json`.
 
 `Mat_Shore_wetsand` is `0.4551, 0.3799, 0.2714`, 0.53 of the dry sand's value,
 so the 0.20-wide wet band at mean tide reads as a line at the water's edge.
 `palette.json` is read at load, so a colour change needs no re-export. The only
 other user is the shoal's wet skirt (`Shoal_bars`, in `sea_shoal.glb`), which
-sits under the swell and moves with it.
+sits under the swell.
 
 ## Authoring position does not matter
 
@@ -1362,13 +926,13 @@ outside the shipped blends:
     make robber-skins   # export and compress the store models
 
 Edit `Robber_<design>` in `art/robbers.blend` in local mesh coordinates.
-Keep the Body, Shade and Detail slots in that order. The review grid positions
-are ignored. `make robbers` writes under `art/prototypes/robbers/`.
+Keep the slots in the order of `robber_designs.SLOTS`: six on the eight that
+ship, the first three on the rest. The review grid positions are ignored. `make robbers` writes under `art/prototypes/robbers/`.
 Start at `sheet.jpg`, all twenty-one in one labelled picture. The board
 lineups (`set<n>_az<n>.jpg`) come with it, and the 63 per-design frames with
 `make robbers ROBBER_STAGES="play study"`.
 
-**Seven of the twenty ship.** `tools/blender/export_robbers_glb.py -- --skins`
+**Eight of the twenty-one ship.** `tools/blender/export_robbers_glb.py -- --skins`
 exports the designs listed in `robber_designs.CHROMAS` to
 `frontend/public/models/robbers/<design>.glb`. Keep alternative colourways
 in sync with `frontend/src/lib/robbers.ts`.
@@ -1406,25 +970,28 @@ never sees it, which also means `tsc -b` never typechecks it.
 - **The exported `.glb` is untracked.** `vite build` copies `public/` wholesale,
   so a prototype left there would ship. See that directory's `.gitignore`.
 - **This subject needs more exposure.** The rig's lighting was solved on seat
-  colours at 0.3–0.5 albedo; `Mat_Robber` is 0.08, and at the default exposure
+  colours at 0.3–0.5 albedo; the prototype black is 0.08, and at the default exposure
   every tile is a black shape on a dark dock. The per-shot `exposure` multiplier
   handles this (the dev-deck card uses it the other way); 1.9 is where these
   read.
 
 ### The recolour split
 
-The robber's single `Mat_Robber` becomes three slots, `Robber_Body` (the mass),
+A prototype robber has three slots, `Robber_Body` (the mass),
 `Robber_Shade` (plinths, recesses, what sits behind) and `Robber_Detail` (the
-one accent), shared by all twenty, so one palette edit restyles the whole set.
-On the base piece the split is by height: plinth, figure, hat. That lets a
-finish treat foot and hat differently (a chrome robber wants its hat catching
-light its plinth does not; a glass one needs an opaque foot or it reads as a
-puddle).
+one accent), shared by all of them, so one palette edit restyles the whole set.
+The eight that ship have six: Light sits beside Body, Trim beside Shade, and
+Accent is a small bright colour beside Detail. Neighbouring planes alternate
+between a slot and its neighbour, which is what gives a flat-shaded piece its
+layers. A finish dresses the added three as the slots they sit beside.
+
+The stock robber in `art/pieces.blend` is one near-black material, `Mat_Robber`,
+coloured by `palette.json`.
 
 `robber_assets.FINISHES` carries matte, chrome, pitch and glass (plus a studio
 clay that is not a shipping finish), rendered as `finish_<name>.jpg`.
 
-Seven skins ship as their own glb. A robber restyled purely from
+Eight skins ship as their own glb. A robber restyled purely from
 `palette.json` is still open, blocked by two things:
 
 1. `palette.json` carries only color, roughness and metalness (`PaletteEntry`
@@ -1501,10 +1068,62 @@ Re-shoot `family` before changing this piece: the raider beside the knight, the
 trader, the settler and the rider, each at its own drawn scale, through the
 board camera.
 
+## Generated rivers
+
+No river tile has a blend or a saved position.
+`make compose-tiles` makes each one from three things: the terrain's shipped base
+tile, the shape id (two mouths, or one for a headwater) and a seed, which is the
+tile's name unless its recipe gives another. The same inputs write the same bytes.
+Code: `frontend/src/lib/board3d/compose/river*.ts`.
+
+1. **Route** (`riverRoute.ts`). 700 seeded centrelines from mouth to mouth, scored
+   on staying clear of the number and the border, changing direction two or three
+   times, keeping to low ground and leaving the terrain's big props alone. A
+   terrain's `wander` sets how far the two east-west tiles must swing, one the
+   opposite way to the other, and breaks up long straight reaches.
+2. **Cut** (`riverCut.ts`). The best seven are tried on the ground's own 631-point
+   lattice (`riverLattice.ts`). Points near the line drop to the bed, their
+   neighbours are the waterline, and water is every whole triangle of those, so the
+   edge is always lattice edges. Bed, water, margin, bank and shingle bars are each
+   painted from a list of neighbouring tones. A headwater steps down three falls.
+   *Pools* (`riverPool.ts`: the pasture's pond, the marsh's pools). Each is read off
+   the base tile, its old hollow is filled and grown over, and it is dug again beside
+   the river out of whole lattice triangles, near where it was and a little smaller if
+   it must be. What floats on it, stands over it (the marsh hut) or grows on its bank
+   goes with it.
+3. **Place** (`riverPlace.ts`). The base tile's props come apart into bodies, and
+   each takes the cheapest spot that breaks no rule: off the water, the number (in
+   plan and as the camera sees it), the border, the bridge sites, the board's
+   corners and each other, and out of the camera's line to a ford or trunk. A
+   prop's `turn` limits how far it may face away from its pose on the base tile.
+   The route that seats the must-keep props best wins.
+   *Rows* (`riverRows.ts`: corn and furrows). Never moved: each is cut square where the
+   river, or something that moved onto the field, crosses it, with a face on the cut end.
+4. **Dress** (`riverKit.ts`). A ford or a fallen trunk, rapids, the spring, rocks on
+   the outside of bends, reeds on low banks; then more of the base's props until the
+   triangle budget is spent.
+
+**Changing a base tile:** edit its blend, export it, run `make compose-tiles`, look
+at the sheets. Moving, recolouring or reshaping things needs nothing else. A new
+prop node needs one line in the terrain's `props`; until it has one the build stops
+and names it.
+
+**Adding a terrain:** add an entry to `riverTerrains.ts` (tones, bank shape, details,
+and one rule per prop node), add the ground to `river.generate` in
+`art/recipes/parts.json`, and add a `{}` recipe per shape. A terrain with
+still water also gets a `pools` entry, and each prop that belongs to a pool a `rides`
+rule; one with rows gives them a `cut` material.
+
+**When it goes wrong.** If no route leaves room for a must-keep prop the build fails
+naming the tile, the prop and the seed. Loosen that prop's rule (`scale`, `turn`,
+`keep`) or give the recipe a `seed`. A tile that builds but looks dull is a `seed`
+too. There is no nudge: a position written down is what broke each time a base
+changed.
+
 ## Recipe-built tiles
 
-Sixty-eight tiles are not one-blend-one-asset: forty-eight trade towns and
-twenty forest and fields rivers are composed at export time by
+A hundred and fourteen tiles are not one-blend-one-asset: forty-eight trade towns and
+sixty-six generated rivers are built at export time by
 `frontend/scripts/compose-tiles.ts`:
 
     make compose-tiles     write every tiles/<key>.glb from art/recipes/<key>.json, then compress
@@ -1512,8 +1131,8 @@ twenty forest and fields rivers are composed at export time by
     make compose-review    photograph each beside its base in the real renderer (.compose-review/)
 
 **Why composed.** A town hand-built on eight grounds in six directions is
-forty-eight files to redo whenever a base tile changes, and the forest and
-fields rivers are twenty more. Composed, the base tile is the shipped `.glb`
+forty-eight files to redo whenever a base tile changes, and the rivers are
+sixty-six more. Composed, the base tile is the shipped `.glb`
 (`art/recipes/parts.json` names each), so a base-tile change reaches every
 variant the next time the step runs, and the only per-variant input is where its
 identity props go.
@@ -1530,33 +1149,12 @@ log prints it), `nudge` one by `[dx, dz]`, or an `offset` for the town's pads.
 A line that no longer matches anything is an error.
 
 **What the composer does** is documented at the top of
-`frontend/src/lib/board3d/compose/trade.ts` and `river.ts`: the base ground is
-kept vertex for vertex and re-heighted (per-pad median heights under a town, the
-template's cut near a channel), town parts go by role (bed, paint, fixed,
+`frontend/src/lib/board3d/compose/trade.ts`: the base ground is
+kept vertex for vertex and re-heighted (per-pad median heights under a town), town parts go by role (bed, paint, fixed,
 rigid), layouts are turned by the contract's table (rotate, then mirror with the
-winding reversed), base props under the town or water are dropped and the rest
+winding reversed), base props under the town are dropped and the rest
 re-seated, and heroes go to their spots. The chip's keep-clear disc is clamped
 and guarded.
-
-**The forest and fields rivers follow the faceted pasture channel.** The
-pasture template is cut into the ground's own lattice (see "The faceted
-re-cut"), and every land tile is drawn on that lattice, so ground, channel, wet
-margin and mouth shingle are one sheet the composer re-heights and repaints
-triangle for triangle. Height: the template's cross-section at the water (bed,
-waterline and the kit on them exactly), the base's own relief from 0.1 to 0.6
-off the water's edge, one height per corner across all four parts, and never
-under the template's 0.2205 ground floor within 0.6 of the water (the forest
-floor dips to 0.10, which would take the bank under the waterline). Colour: a
-turf triangle, in the cut or out, takes the base ground's material under it; the
-steep bank and its second tone take the family's (`swap` in `parts.json`: forest
-`Mat_Forest_trail_dk`/`Mat_Forest_trail`, fields `Mat_Fields_plough_dk`/
-`_plough_lt`), as does the wet margin (`margin`: the same dark tone and
-`Mat_Forest_floor_shade` or `Mat_Fields_fallow_dk`); a margin triangle the
-base's field lifts to 0.44 or more is turf again, fr_lib's own rule. The bed,
-the shingle and the three water tones are shared by every family. Props keep
-clear of the water and the cut, not of the margin, which is flat turf.
-`river_forest_nw_sw` carries one nudge: its woodcutter and fifth conifer 0.15
-west, off the bank.
 
 **Four rules**, each in its own file:
 
@@ -1620,7 +1218,7 @@ as for any other module tile, and both are fetched per board.
 
 **Review before merging a change to any of it.** `make compose-review` writes
 one sheet per ground (the shipped tile, then the six directions, close and at
-the game camera) and two for the rivers (each composed channel beside the
-pasture one of its shape). Each tile is captioned from the compose
+the game camera) and two for the rivers (each generated river beside its
+base tile). Each tile is captioned from the compose
 log: what dropped, which spot each hero took, and any spot the composer's own
 check disagrees with.

@@ -218,8 +218,10 @@ var Catalog []Item
 func ItemByID(id string) (Item, bool)
 ```
 
-Catalog scope today: name decorations, robber skins, shelf colors and two piece
-sets (`pieces.cyclades`, sold, and `pieces.classic`, supporter-only). The other `dice`, `pieces` and `board` items are listed
+Catalog scope today: name decorations, robber skins, shelf colors and piece
+sets: `pieces.toadstool` and `pieces.pagoda` are sold, `pieces.classic` is
+supporter-only, and `pieces.cyclades` is `Retired` (its owners keep and equip it;
+nobody else sees it or can buy it). The other `dice`, `pieces` and `board` items are listed
 so their IDs are stable, but are `Reserved` (§4.4).
 
 ### 4.2 Ownership, gating, loadout (`cosmetics/service.go`)
@@ -331,7 +333,7 @@ equipped shows the Brigand (`cosmetics.RobberForSeat`).
 The store draws them live rather than from baked stills
 (`components/CosmeticGallery.tsx`): one WebGL context for the page, a still
 rendered per card, and the model turning in the hovered card. A client without
-WebGL gets a chroma's three slot colours instead.
+WebGL gets a chroma's slot colours instead.
 
 Client side, `robberAssetFile` maps the id to `robbers/<name>.glb`; every skin
 carries `Robber_`-prefixed nodes in its own file, so the stock art and a purchased

@@ -10,6 +10,8 @@ import {
   type Palette,
 } from "./palette";
 import { TINT_SLOTS } from "./manifest.generated";
+import { SAND_TONES } from "./beachGeometry";
+import { SEA_TONES } from "./seaSheet";
 
 const SHIPPED_PALETTE_PATH = join(__dirname, "..", "..", "..", "public", "models", "palette.json");
 const SHIPPED_MODELS = join(__dirname, "..", "..", "..", "public", "models");
@@ -222,6 +224,8 @@ test("every material in palette.json is worn by something that ships", () => {
   const shipped = JSON.parse(readFileSync(SHIPPED_PALETTE_PATH, "utf8")) as Palette;
   const worn = new Set<string>();
   for (const file of ALL_SHIPPED_GLBS) for (const name of materialsIn(file)) worn.add(name);
+  // The generated sea and beach wear theirs as vertex colours.
+  for (const name of [...SEA_TONES, ...Object.values(SAND_TONES).flat()]) worn.add(name);
   expect(worn.size, "no materials found in the shipped models").toBeGreaterThan(100);
 
   const dead = Object.keys(shipped).filter((name) => !worn.has(name));

@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Screen } from "@/components/Screen";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageTitle";
-import { CaretDown, Cube, PencilSimple } from "@/lib/icons";
+import { CaretDown, Cube } from "@/lib/icons";
 import { inActivityMode } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -734,13 +734,7 @@ function BuilderSession() {
       <SiteHeader active="mapbuilder" compact />
 
       <PageBody className="max-sm:px-3">
-        <PageTitle
-          icon={<PencilSimple weight="bold" size={26} />}
-          title={<Trans context="page title of the map editor">Map builder</Trans>}
-          subtitle={
-            <Trans>Paint the island, then generate a board or edit individual tiles.</Trans>
-          }
-        />
+        <PageTitle title={<Trans context="page title of the map editor">Map builder</Trans>} />
         {storageFailed && (
           <div role="alert">
             <Trans>Draft storage unavailable. Save before leaving.</Trans>

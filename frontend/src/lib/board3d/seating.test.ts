@@ -2,7 +2,7 @@ import { test, expect } from "vitest";
 import { seat, seatY, SURFACE } from "./seating";
 import type { Placement } from "./instancing";
 import { SAND_Y } from "./gapGeometry";
-import { OCEAN_BAKED_MAX_Y, OCEAN_MEAN_Y, OCEAN_MIN_Y } from "./ocean";
+import { OCEAN_MAX_Y, OCEAN_MEAN_Y, OCEAN_MIN_Y } from "./ocean";
 
 test("a piece's base lands on the surface, whatever it is scaled to", () => {
   // instanceGeometry composes translate-rotate-scale, so the scale multiplies
@@ -50,6 +50,6 @@ test("the surfaces are the ones the art uses", () => {
   // Sea is the water's mean, not the crests, or every ship would float.
   expect(SURFACE.sea).toBe(OCEAN_MEAN_Y);
   expect(SURFACE.sea).toBeGreaterThan(OCEAN_MIN_Y);
-  expect(SURFACE.sea).toBeLessThan(OCEAN_BAKED_MAX_Y);
+  expect(SURFACE.sea).toBeLessThan(OCEAN_MAX_Y);
   expect(SURFACE.sea).toBeLessThan(SURFACE.land);
 });

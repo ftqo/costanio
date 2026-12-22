@@ -32,8 +32,8 @@
 //            target, still linear, and a final pass blooms, grades and tone
 //            maps that to the canvas. See `postfx.ts`.
 //
-// The water must be inside the graded target: its glitter is what the bloom
-// works with, and grading only the board would make the two drift apart.
+// The water must be inside the graded target: grading only the board would
+// make the two drift apart.
 // `full` still decides redraw versus replay, so an idle graded board pays for
 // the water, the bloom pyramid and the grade, not 450 draw calls.
 import * as THREE from "three";

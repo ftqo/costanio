@@ -8,6 +8,7 @@ import {
   clusterPlan,
   hull,
   insideDepth,
+  isPlanted,
   type Cluster,
 } from "./fields.ts";
 import type { HeroResult, KeepRules } from "./heroes.ts";
@@ -60,14 +61,15 @@ function boxCircle(b: Cluster["box"], x: number, z: number, r: number): boolean 
 
 /**
  * Loose parts of the same node that are one thing: single linkage by the
- * plan gap between their boxes. Returns a group id per part.
+ * plan gap between their boxes. Returns a group id per part. A planted node's
+ * parts (trees in a stand, crop rows) are each their own thing.
  */
 export function groupsOf(props: Cluster[]): Map<Cluster, number> {
   const id = props.map((_, i) => i);
   const find = (i: number): number => (id[i] === i ? i : (id[i] = find(id[i])));
   for (let i = 0; i < props.length; i++) {
     for (let j = i + 1; j < props.length; j++) {
-      if (props[i].node !== props[j].node) continue;
+      if (props[i].node !== props[j].node || isPlanted(props[i].node)) continue;
       const a = props[i].box,
         b = props[j].box;
       const gx = Math.max(0, a[0] - b[3], b[0] - a[3]),

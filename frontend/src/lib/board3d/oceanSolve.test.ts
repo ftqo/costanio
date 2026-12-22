@@ -11,7 +11,6 @@ import {
   CAMERA_FOV_DEG,
   MIN_CAMERA_ELEVATION_DEG,
   PAN_MARGIN,
-  OCEAN_NEAR_BAND,
   type BoardExtent,
 } from "./scene";
 import type { BoardTile } from "@/lib/types";
@@ -85,7 +84,7 @@ function referenceOceanRadius(extent: BoardExtent, aspect: number): number {
   }
   return Math.max(
     LATTICE_SIZE * OCEAN_MIN_RINGS,
-    extent.radius + OCEAN_NEAR_BAND + LATTICE_SIZE,
+    extent.radius + LATTICE_SIZE * OCEAN_MIN_RINGS,
     need * OCEAN_REACH,
   );
 }

@@ -2,7 +2,7 @@ import { assetURL } from "@/lib/assets";
 import * as React from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, X, CaretDown, Sword, Funnel, UsersThree } from "@/lib/icons";
+import { Plus, X, CaretDown, Sword, Funnel } from "@/lib/icons";
 import { SiteHeader, avatarColor } from "@/components/SiteHeader";
 import { Screen } from "@/components/Screen";
 import { PageBody } from "@/components/PageBody";
@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DecoratedName } from "@/components/DecoratedName";
 import { Menu, MenuItem } from "@/components/ui/menu";
 import { useRankedQueue } from "@/components/RankedQueueProvider";
+import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
 import { Badge } from "@/components/ui/badge";
@@ -138,196 +139,194 @@ export function Play() {
       <SiteHeader active="lobby" compact />
 
       <PageBody className="gap-2.5">
-        <PageTitle
-          icon={<UsersThree weight="bold" size={26} />}
-          title={<Trans context="page title of the table browser">Play</Trans>}
-          subtitle={registered ? <Trans>Join a table, or start your own.</Trans> : undefined}
-        />
+        <PageTitle title={<Trans context="page title of the table browser">Play</Trans>} />
         {/* The controls get their own row rather than the title's `actions`
             slot, so the search field has room to grow. */}
-        <div data-browser="" className="flex items-center gap-2.5 flex-wrap">
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t`Search tables…`}
-            // A minimum width, so the row wraps before the field shrinks to a
-            // few letters (German button labels are long at 320px).
-            // ui/input's field, drawn inline so the row keeps its flex sizing.
-            className="flex-1 min-w-35 sm:min-w-45 h-9 bg-secondary-background border border-border rounded-control px-3.5 text-[14px] font-medium text-foreground placeholder:text-muted2 shadow-[inset_0_1px_2px_rgba(10,24,48,0.06)] focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25"
-          />
-          {/* Filters toggle: phones only. The funnel tints when any filter is
+        <Card data-browser="" className="flex flex-col gap-3 p-3 sm:p-4">
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t`Search tables…`}
+              // A minimum width, so the row wraps before the field shrinks to a
+              // few letters (German button labels are long at 320px).
+              // ui/input's field, drawn inline so the row keeps its flex sizing.
+              className="flex-1 max-sm:basis-full sm:min-w-45 h-9 bg-secondary-background border border-border rounded-control px-3.5 text-[14px] font-medium text-foreground placeholder:text-muted2 shadow-[inset_0_1px_2px_rgba(10,24,48,0.06)] focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25"
+            />
+            {/* Filters toggle: phones only. The funnel tints when any filter is
               active so a collapsed row still signals it's filtered. */}
-          <Button
-            onClick={() => setShowFilters((v) => !v)}
-            size="icon"
-            variant="secondary"
-            aria-label={t`Filters`}
-            aria-expanded={showFilters}
-            title={t`Filters`}
-            pressed={anyFilter}
-            className="sm:hidden h-9 w-9"
-          >
-            <Funnel weight="bold" />
-          </Button>
-          {/* New table: a full labelled button on desktop, a compact plus icon
+            <Button
+              onClick={() => setShowFilters((v) => !v)}
+              size="icon"
+              variant="secondary"
+              aria-label={t`Filters`}
+              aria-expanded={showFilters}
+              title={t`Filters`}
+              pressed={anyFilter}
+              className="sm:hidden h-9 w-9"
+            >
+              <Funnel weight="bold" />
+            </Button>
+            {/* New table: a full labelled button on desktop, a compact plus icon
               on phones. The Ranked dropdown sits beside it on every size. */}
-          <Button
-            onClick={() => {
-              void newTable();
-            }}
-            // The page's one filled action (Button's default primary, amber).
-            className="hidden sm:inline-flex h-9"
-            size="sm"
-            disabled={busy || !registered}
-            title={!registered ? t`Log in to create a table` : undefined}
-          >
-            <Plus weight="bold" />
-            <Trans>New table</Trans>
-          </Button>
-          <Button
-            onClick={() => {
-              void newTable();
-            }}
-            size="icon"
-            disabled={busy || !registered}
-            title={!registered ? t`Log in to create a table` : t`New table`}
-            aria-label={t`New table`}
-            className="sm:hidden h-9 w-9"
-          >
-            <Plus weight="bold" />
-          </Button>
-          {registered ? (
-            <Menu
-              align="end"
-              contentClassName="min-w-45"
-              // eslint-disable-next-line shadcn/require-static-classes -- the trigger is drawn as a secondary Button, by that primitive's own variant function.
-              triggerClassName={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9")}
-              trigger={
-                <>
+            <Button
+              onClick={() => {
+                void newTable();
+              }}
+              // The page's one filled action (Button's default primary, amber).
+              className="hidden sm:inline-flex h-9"
+              size="sm"
+              disabled={busy || !registered}
+              title={!registered ? t`Log in to create a table` : undefined}
+            >
+              <Plus weight="bold" />
+              <Trans>New table</Trans>
+            </Button>
+            <Button
+              onClick={() => {
+                void newTable();
+              }}
+              size="icon"
+              disabled={busy || !registered}
+              title={!registered ? t`Log in to create a table` : t`New table`}
+              aria-label={t`New table`}
+              className="sm:hidden h-9 w-9"
+            >
+              <Plus weight="bold" />
+            </Button>
+            {registered ? (
+              <Menu
+                align="end"
+                contentClassName="min-w-45"
+                // eslint-disable-next-line shadcn/require-static-classes -- the trigger is drawn as a secondary Button, by that primitive's own variant function.
+                triggerClassName={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9")}
+                trigger={
+                  <>
+                    <Sword weight="bold" />
+                    <Trans>Ranked</Trans>
+                  </>
+                }
+              >
+                <MenuItem
+                  onSelect={() => {
+                    void joinRanked("base");
+                  }}
+                >
+                  {/* "4p" is the seat count of the ranked queue, not prose. */}
+                  <Trans context="ranked queue, base ruleset, 4 players">Base (4p)</Trans>
+                </MenuItem>
+                <MenuItem
+                  onSelect={() => {
+                    void joinRanked("cak");
+                  }}
+                >
+                  <Trans context="ranked queue, Knights ruleset, 4 players">Knights (4p)</Trans>
+                </MenuItem>
+              </Menu>
+            ) : (
+              <Button
+                asChild
+                size="sm"
+                variant="secondary"
+                className="h-9"
+                title={t`Log in for ranked`}
+              >
+                <Link to="/login">
                   <Sword weight="bold" />
                   <Trans>Ranked</Trans>
-                </>
-              }
-            >
-              <MenuItem
-                onSelect={() => {
-                  void joinRanked("base");
-                }}
-              >
-                {/* "4p" is the seat count of the ranked queue, not prose. */}
-                <Trans context="ranked queue, base ruleset, 4 players">Base (4p)</Trans>
-              </MenuItem>
-              <MenuItem
-                onSelect={() => {
-                  void joinRanked("cak");
-                }}
-              >
-                <Trans context="ranked queue, Knights ruleset, 4 players">Knights (4p)</Trans>
-              </MenuItem>
-            </Menu>
-          ) : (
-            <Button
-              asChild
-              size="sm"
-              variant="secondary"
-              className="h-9"
-              title={t`Log in for ranked`}
-            >
-              <Link to="/login">
-                <Sword weight="bold" />
-                <Trans>Ranked</Trans>
-              </Link>
-            </Button>
-          )}
-        </div>
-        <div
-          className={cn("items-center gap-2 flex-wrap sm:flex", showFilters ? "flex" : "hidden")}
-        >
-          {FILTER_MODULES.map((m) => {
-            const active = selectedExp.includes(m);
-            return (
-              <Pill
-                key={m}
-                interactive
-                size="md"
-                tone={active ? "active" : "neutral"}
-                aria-pressed={active}
-                onClick={() => toggleExp(m)}
-              >
-                {/* The module's own colour, as a dot: identity, not state. The
-                    ink fill is what says "on". */}
-                <span
-                  aria-hidden
-                  className="size-2 rounded-full shrink-0 bg-(--swatch)"
-                  style={{ "--swatch": moduleColor(m) } as React.CSSProperties}
-                />
-                {moduleLabel(m)}
-              </Pill>
-            );
-          })}
-
-          <Pill
-            interactive
-            size="md"
-            tone={open ? "active" : "neutral"}
-            aria-pressed={!!open}
-            onClick={() => setFilters({ open: open ? undefined : true })}
-            caps={false}
+                </Link>
+              </Button>
+            )}
+          </div>
+          <div
+            className={cn("items-center gap-2 flex-wrap sm:flex", showFilters ? "flex" : "hidden")}
           >
-            <Trans context="filter: tables with a free seat">Open seats</Trans>
-          </Pill>
+            {FILTER_MODULES.map((m) => {
+              const active = selectedExp.includes(m);
+              return (
+                <Pill
+                  key={m}
+                  interactive
+                  size="md"
+                  tone={active ? "active" : "neutral"}
+                  aria-pressed={active}
+                  onClick={() => toggleExp(m)}
+                >
+                  {/* The module's own colour, as a dot: identity, not state. The
+                    fill is what says "on". */}
+                  <span
+                    aria-hidden
+                    className="size-2 rounded-full shrink-0 bg-(--swatch)"
+                    style={{ "--swatch": moduleColor(m) } as React.CSSProperties}
+                  />
+                  {moduleLabel(m)}
+                </Pill>
+              );
+            })}
 
-          {/* Styled like its sibling chips (see Pill): a surface chip at rest,
-              filled with ink when a count is picked. */}
-          <div className="relative">
-            <select
-              aria-label={t({ message: "Players", context: "filter by seat count" })}
-              value={players ?? ""}
-              onChange={(e) =>
-                setFilters({ players: e.target.value ? Number(e.target.value) : undefined })
-              }
-              className={cn(
-                "appearance-none rounded-lg border pl-3 pr-8 py-1 text-[13px] font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                players
-                  ? "bg-selected text-selected-ink border-selected"
-                  : "bg-secondary-background text-foreground border-border shadow-hard-sm hover:bg-elev",
-              )}
+            <Pill
+              interactive
+              size="md"
+              tone={open ? "active" : "neutral"}
+              aria-pressed={!!open}
+              onClick={() => setFilters({ open: open ? undefined : true })}
+              caps={false}
             >
-              {/* An <option> takes text, not elements, so these go through `t`. */}
-              <option value="">{t({ message: "Players", context: "filter by seat count" })}</option>
-              {PLAYER_COUNTS.map((n) => (
-                <option key={n} value={n}>
-                  {t`${plural(n, { one: "# player", other: "# players" })}`}
+              <Trans context="filter: tables with a free seat">Open seats</Trans>
+            </Pill>
+
+            {/* Styled like its sibling chips (see Pill): a print chip at rest,
+              filled when a count is picked. */}
+            <div className="relative">
+              <select
+                aria-label={t({ message: "Players", context: "filter by seat count" })}
+                value={players ?? ""}
+                onChange={(e) =>
+                  setFilters({ players: e.target.value ? Number(e.target.value) : undefined })
+                }
+                className={cn(
+                  "appearance-none rounded-lg border pl-3 pr-8 py-1 text-[13px] font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--pb-field-focus)",
+                  players
+                    ? "bg-selected text-selected-ink border-selected"
+                    : "bg-elev2 text-foreground border-transparent hover:bg-line",
+                )}
+              >
+                {/* An <option> takes text, not elements, so these go through `t`. */}
+                <option value="">
+                  {t({ message: "Players", context: "filter by seat count" })}
                 </option>
-              ))}
-            </select>
-            <CaretDown
-              weight="bold"
-              className={cn(
-                "pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2",
-                players ? "text-selected-ink" : "text-muted",
-              )}
-              size={13}
-            />
-          </div>
+                {PLAYER_COUNTS.map((n) => (
+                  <option key={n} value={n}>
+                    {t`${plural(n, { one: "# player", other: "# players" })}`}
+                  </option>
+                ))}
+              </select>
+              <CaretDown
+                weight="bold"
+                className={cn(
+                  "pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2",
+                  players ? "text-selected-ink" : "text-muted",
+                )}
+                size={13}
+              />
+            </div>
 
-          {anyFilter && (
-            <button
-              onClick={clearFilters}
-              /* On the page ground, not in a card: muted card ink is ~1.5:1 on
-                 the ocean. Matches the "New tables start private" hint beside it. */
-              className="flex items-center gap-1 rounded-md px-1 text-[13px] font-semibold text-on-background-muted hover:text-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <X weight="bold" size={13} />
-              <Trans context="clear the active table filters">Clear</Trans>
-            </button>
-          )}
+            {anyFilter && (
+              <button
+                onClick={clearFilters}
+                className="flex items-center gap-1 rounded-md px-1 text-[13px] font-semibold text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <X weight="bold" size={13} />
+                <Trans context="clear the active table filters">Clear</Trans>
+              </button>
+            )}
 
-          <div className="ml-auto text-[13px] text-on-background-muted text-right pr-1">
-            <Trans>New tables start private. Pick mode, map &amp; rules in the room</Trans>
+            <div className="ml-auto text-[13px] text-muted text-right">
+              <Trans>New tables start private. Pick mode, map &amp; rules in the room</Trans>
+            </div>
           </div>
-        </div>
+        </Card>
 
         {!registered && (
           <div className="bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3 flex items-center gap-3 flex-wrap text-[13px]">

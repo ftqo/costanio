@@ -8,9 +8,6 @@
    - data-pb-panel   a static piece: keyline and board edge, no hover.
    - data-pb-piece   a pressable piece that is not a Button: keyline and edge,
                      a hover, and the press-down.
-   - data-pb-flat    a static section on the ground: flat print slab, no line
-                     and no edge (one piece per region; counters and notes are
-                     not pieces).
    - data-pb-region  a column drawn as ONE piece; the cards directly inside it
                      become print (no fill of their own, no line, no edge),
                      separated by the spacing they already have.
@@ -41,10 +38,10 @@
   pointer-events: none;
   z-index: 5;
 }
-/* A neutral piece: white with navy ink, the neutral Button's face. */
+/* A neutral piece has the neutral Button's face. */
 [data-pb-piece][data-pb-piece] {
-  background-color: #ffffff;
-  color: #1b1f3b;
+  background-color: var(--pb-neutral);
+  color: var(--pb-neutral-ink);
   cursor: pointer;
   transition:
     translate 80ms,
@@ -52,35 +49,20 @@
     background-color 80ms;
 }
 [data-pb-piece][data-pb-piece]:not(:disabled):hover {
-  background-color: #f0f2f6;
+  background-color: var(--pb-neutral-hover);
 }
 [data-pb-piece][data-pb-piece]:not(:disabled):active {
   translate: 0 2px;
   box-shadow: var(--pb-piece-down);
 }
-/* Dark: a neutral piece is the near-white neutral button face with navy ink,
-   as the site's secondary Buttons are. */
-.dark [data-pb-piece][data-pb-piece] {
-  background-color: #e9edf3;
-  color: #1b1f3b;
-}
-.dark [data-pb-piece][data-pb-piece]:not(:disabled):hover {
-  background-color: #d7dde8;
-}
 /* Disabled: the flat grey face, pushed down, never faded. */
-[data-pb-piece][data-pb-piece]:disabled,
-.dark [data-pb-piece][data-pb-piece]:disabled {
+[data-pb-piece][data-pb-piece]:disabled {
   background-color: var(--pb-disabled);
   color: var(--color-muted);
   translate: 0 2px;
   box-shadow: var(--pb-piece-down);
   opacity: 1;
   cursor: not-allowed;
-}
-
-[data-pb-flat][data-pb-flat] {
-  border-color: transparent;
-  box-shadow: none;
 }
 
 [data-pb-region][data-pb-region] {
@@ -135,7 +117,7 @@
 
 /* ---- Selection ----------------------------------------------------------- */
 
-/* The store's "Equipped": selected yellow with navy, pushed down with its
+/* The store's "Equipped": the selected fill, pushed down with its
    outline kept, never the grey of a button you cannot afford. It is a disabled
    button for assistive tech, so it outranks the global disabled face. */
 button[data-equipped-mark][data-equipped-mark]:disabled {
@@ -149,7 +131,7 @@ button[data-equipped-mark][data-equipped-mark]:disabled {
   filter: none;
 }
 
-/* The track tab strip is print, the chosen tab a yellow tile. */
+/* The track tab strip is print, the chosen tab filled. */
 [data-track-tabs] > button[aria-pressed="true"] {
   background: var(--selected);
   color: var(--selected-ink);
@@ -237,8 +219,8 @@ button[data-equipped-mark][data-equipped-mark]:disabled {
 /* The canvas's zoom buttons: 36px pieces (they were 28px chips), hovering and
    pressing like the rest. */
 [data-pb-mapcanvas] button {
-  background-color: #ffffff;
-  color: #1b1f3b;
+  background-color: var(--pb-neutral);
+  color: var(--pb-neutral-ink);
   width: 36px;
   height: 36px;
   border-color: transparent;
@@ -249,20 +231,13 @@ button[data-equipped-mark][data-equipped-mark]:disabled {
     translate 80ms,
     box-shadow 80ms;
 }
-.dark [data-pb-mapcanvas] button {
-  background-color: #e9edf3;
-  color: #1b1f3b;
-}
 [data-pb-mapcanvas] button svg {
   width: 18px;
   height: 18px;
 }
 [data-pb-mapcanvas] button:hover {
   filter: none;
-  background-color: #f0f2f6;
-}
-.dark [data-pb-mapcanvas] button:hover {
-  background-color: #d7dde8;
+  background-color: var(--pb-neutral-hover);
 }
 [data-pb-mapcanvas] button:active {
   translate: 0 2px;

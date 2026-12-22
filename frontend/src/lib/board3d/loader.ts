@@ -91,7 +91,7 @@ export function loadAsset(file: string, palette: Palette): Promise<LoadedAsset> 
         });
         const asset = { scene: gltf.scene, byMaterial };
         // Every file passes through here exactly once (the asset is cached
-        // for the tab). No-op for assets with no sea in them.
+        // for the tab). No-op for assets with no water of their own.
         dressOcean(asset);
         resolve(asset);
       },
@@ -274,6 +274,8 @@ export function boardModelFiles(ruleset: string): string[] {
   const files = Object.entries(TILES)
     .filter(([res]) => !MODULE_TILES[res] || parts.includes(MODULE_TILES[res]))
     .filter(([res]) => !PER_BOARD_TILES.has(res))
+    // The sea is generated (`seaSheet.ts`); its tile is only a measured reference.
+    .filter(([, t]) => t.file !== OPEN_SEA_TILE)
     .map(([, t]) => t.file);
   files.push(...COMMON_MODELS);
   if (parts.includes("cak")) files.push(...KNIGHTS_MODELS);
@@ -287,6 +289,9 @@ export function boardModelFiles(ruleset: string): string[] {
   // WAGONS_MODELS. loader.test.ts asserts no duplicates for every ruleset.
   return [...new Set(files)];
 }
+
+/** The plain water tile. The board draws the sea sheet where it would stand. */
+export const OPEN_SEA_TILE = "tiles/sea.glb";
 
 /**
  * The tiles fetched per board, keyed by manifest key. See `boardModelFiles`.
@@ -332,8 +337,8 @@ export async function preloadBoardModels(ruleset: string): Promise<void> {
 /**
  * The material an asset shipped under `name`, or null.
  *
- * The beach is generated geometry but borrows Mat_Shore_sand and
- * Mat_Shore_wetsand from beach.glb, so palette.json still controls it.
+ * The gutter sand and a fog hex's shore are generated geometry but borrow
+ * Mat_Shore_sand from beach.glb, so palette.json still controls them.
  */
 export function materialNamed(asset: LoadedAsset, name: string): THREE.Material | null {
   const meshes = asset.byMaterial.get(name);

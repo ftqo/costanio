@@ -9,7 +9,6 @@ import {
   ArrowsLeftRight,
   ArrowFatUp,
   Lightning,
-  Question,
   Flag,
   DiceFive,
   Buildings,
@@ -5439,7 +5438,6 @@ export function HowToPlay() {
 
       <PageBody>
         <PageTitle
-          icon={<Question weight="bold" size={26} />}
           title={<Trans>How to play</Trans>}
           actions={
             // The track look every toggle group shares: a flat well, the
@@ -5549,9 +5547,7 @@ export function HowToPlay() {
           {/* body */}
           <div className="flex flex-col gap-3.5 min-w-0 max-[900px]:order-1">
             {tab.beta && (
-              // Static notes: flat print slabs, not pieces (pb-site.css).
               <div
-                data-pb-flat=""
                 className={cn(
                   cardVariants({ shadow: "hard" }),
                   "px-5 py-3.5 flex items-center gap-3 max-[640px]:items-start",
@@ -5570,7 +5566,6 @@ export function HowToPlay() {
               </div>
             )}
             <div
-              data-pb-flat=""
               className={cn(
                 cardVariants({ shadow: "hard" }),
                 "px-5 py-3.5 flex items-center gap-3",

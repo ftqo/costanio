@@ -407,7 +407,10 @@ export function SiteHeader({ active, compact = false }: { active?: NavKey; compa
           </Link>
         ))}
       </nav>
-      <div className="ml-auto flex shrink-0 gap-3 max-[640px]:gap-2 items-center">
+      <div
+        data-ground-tools=""
+        className="ml-auto flex shrink-0 gap-1 max-[640px]:gap-0.5 items-center"
+      >
         {/* Drawn for everybody, since signed-out visitors have no profile
             menu. */}
         <LanguagePicker />

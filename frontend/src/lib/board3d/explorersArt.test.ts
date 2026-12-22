@@ -414,8 +414,8 @@ test("the goldfield's chip socket is empty for the lair", () => {
 
 // --- each tile is made of the one it derives from -----------------------
 
-/** Faces of the hills' scrub taken off the goldfield to clear the crew ranks. */
-const SCRUB_CLEARED_FOR_CREWS = 40;
+/** Triangles in the goldfield's scrub, cleared where the crews stand by the lair token. */
+const GOLDFIELD_SCRUB_FACES = 330;
 
 test("the goldfield is the hills tile without its industry", () => {
   // `Goldfield_ground` is `Hills_ground` appended from `art/hexes/hills.blend`
@@ -427,11 +427,9 @@ test("the goldfield is the hills tile without its industry", () => {
     faceCount("tiles/brick.glb", "Hills_ground"),
   );
   expect(faceCount(GOLDFIELD, "Goldfield_rim")).toBe(faceCount("tiles/brick.glb", "Hills_rim"));
-  // The scrub is the hills' own minus the bush and rock where the crews' ranks
-  // beside the lair token stand: 40 triangles between them.
-  expect(faceCount(GOLDFIELD, "Goldfield_scrub")).toBe(
-    faceCount("tiles/brick.glb", "Hills_terrainprops") - SCRUB_CLEARED_FOR_CREWS,
-  );
+  // The scrub came from the hills before the hills were remodelled as a terraced
+  // pit, so it no longer matches theirs. Pinned to its own count instead.
+  expect(faceCount(GOLDFIELD, "Goldfield_scrub")).toBe(GOLDFIELD_SCRUB_FACES);
   expect(materialsOf(GOLDFIELD, "Goldfield_rim")).toEqual(
     materialsOf("tiles/brick.glb", "Hills_rim"),
   );

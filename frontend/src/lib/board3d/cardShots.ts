@@ -45,8 +45,8 @@
 //     animals in one mesh (a grey splinter), and `Dock_sheep_fleeces` looks
 //     like the ore chunk.
 //   - coin. `Mat_Trader_merchant_coins` is metalness 1.0 at roughness 0.25,
-//     and the shot rig has no environment map (the board scopes its envMap to
-//     the water; see oceanEnv.ts), so it renders black. Adding an IBL would
+//     and neither the shot rig nor the board has an environment map, so it
+//     renders black. Adding an IBL would
 //     also regrade the signed-off shop tiles and dev deck.
 //
 // `icon_cloth` and `icon_paper` have no geometry in the shipped models.

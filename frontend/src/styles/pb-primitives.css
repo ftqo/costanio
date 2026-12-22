@@ -11,9 +11,10 @@
      tabs, tracks) is flat fill with no line.
    - Focus recolours and thickens the piece's own keyline. No outline offset,
      no ring offset, no second ring.
-   - Selected is yellow and sits pushed down with its keyline kept.
+   - Selected is a change of fill (--selected); a selected piece also sits
+     pushed down with its keyline kept.
    - Disabled is one rule that always wins (hence its !important): flat grey,
-     muted ink, pushed down. Never faded, striped, green or yellow.
+     muted ink, pushed down. Never faded, striped or green.
 
    Several selectors are prefixed `:is(.hud-root, :root)`. That matches
    everywhere (every element is under :root) but carries the specificity of a
@@ -21,14 +22,7 @@
    without a site copy and a HUD copy. */
 
 body {
-  /* DM Sans reads at 400 at 13-14px. */
-  font-weight: 400;
-}
-body:lang(ru),
-body:lang(uk),
-body:lang(vi) {
-  /* Those locales keep M PLUS Rounded (index.css), which is spindly at 400
-     at 13-14px; 500 is its body weight. */
+  /* Alegreya Sans is light at 400 at 13-14px; 500 is its body weight. */
   font-weight: 500;
 }
 
@@ -40,11 +34,14 @@ body:lang(vi) {
      ink. The edge is listed first so it paints over the focus band. */
   --pb-piece-focus: inset 0 0 0 4px var(--pb-deep), inset 0 0 0 4px var(--pb-focus);
   --pb-piece-focus-down: inset 0 0 0 4px var(--pb-deep), inset 0 0 0 4px var(--pb-focus);
-  /* Focus on a yellow (selected) piece: the ink keyline thickens, since a
-     yellow focus band would vanish on it in dark. */
+  /* Focus on a selected piece: the ink keyline thickens, since the focus
+     colour can sit too close to the selected fill. */
   --pb-piece-focus-selected: inset 0 0 0 4px var(--pb-deep), inset 0 0 0 4px var(--pb-edge);
   --pb-disabled-thumb: #b3b8c5;
   --pb-input-focus: #ffffff;
+  /* A field being typed in is blue in both themes. Buttons keep --pb-focus,
+     which is yellow on a dark ground. */
+  --pb-field-focus: #1f62b3;
   --pb-thumb: #ffffff;
   /* An unselected segment under the pointer, on the print well. */
   --pb-seg-hover: #dde1e8;
@@ -53,6 +50,7 @@ body:lang(vi) {
 .dark {
   --pb-disabled-thumb: #8b90a6;
   --pb-input-focus: #36448a;
+  --pb-field-focus: #8cc0ff;
   --pb-thumb: #e9edf3;
   --pb-seg-hover: #36448a;
   --pb-quiet: #36448a;
@@ -144,7 +142,7 @@ body:lang(vi) {
   box-shadow: inset 0 0 0 3px var(--pb-focus);
 }
 
-/* Selected: yellow, pushed down, keyline kept. One selector for both the
+/* Selected: filled, pushed down, keyline kept. One selector for both the
    `pressed` prop (which emits aria-pressed) and a caller's own aria-pressed,
    so the look and the announced state cannot disagree. Any variant, any tone,
    hovered or not. */
@@ -159,7 +157,7 @@ body:lang(vi) {
   [data-ui-button][data-ui-button]:is([aria-pressed="true"], .bg-selected):focus-visible {
   box-shadow: var(--pb-piece-focus-selected);
 }
-/* A selected ghost (the header's current page) is a yellow print fill. */
+/* A selected ghost (the header's current page) is a print fill. */
 [data-ui-button][data-ui-button][data-variant="ghost"]:is([aria-pressed="true"], .bg-selected) {
   translate: none;
   box-shadow: none;
@@ -200,8 +198,7 @@ button[data-ui-pill]:disabled svg {
   filter: grayscale(1) !important;
   opacity: 1 !important;
 }
-/* Disabled and selected: a solid desaturated yellow, navy ink. Never pale
-   text on a bright yellow. */
+/* Disabled and selected: a greyed step of the selected fill, in ink. */
 [data-ui-button][data-ui-button]:is([aria-pressed="true"], .bg-selected):is(
     :disabled,
     [aria-disabled="true"]
@@ -234,31 +231,20 @@ button[data-ui-pill][data-ui-pill]:is([aria-pressed="true"], [data-tone="active"
   color: var(--pb-disabled-ink);
   opacity: 1;
 }
-/* An interactive pill is a small piece; the selected one is yellow and sits
-   pushed down with its keyline kept, like every selected piece. */
+/* An interactive pill is print too: a flat chip that changes fill under the
+   pointer and when chosen. A row of ten of them drawn as pieces was a row of
+   ten outlines. */
 button[data-ui-pill][data-interactive] {
   border-color: transparent;
   background-clip: padding-box;
-  box-shadow: var(--pb-piece-sm);
-  transition:
-    translate 80ms,
-    box-shadow 80ms;
+  box-shadow: none;
 }
 button[data-ui-pill][data-interactive][data-tone="neutral"] {
-  background-color: var(--pb-neutral);
-  color: var(--pb-neutral-ink);
-}
-button[data-ui-pill][data-interactive]:where(:not(:disabled)):hover {
-  translate: 0 -1px;
+  background-color: var(--pb-print);
+  color: var(--foreground);
 }
 button[data-ui-pill][data-interactive][data-tone="neutral"]:not(:disabled):hover {
-  background-color: var(--pb-neutral-hover);
-}
-button[data-ui-pill][data-interactive]:active,
-button[data-ui-pill][data-interactive]:is([aria-pressed="true"], [data-tone="active"]),
-button[data-ui-pill][data-interactive]:is([aria-pressed="true"], [data-tone="active"]):hover {
-  translate: 0 2px;
-  box-shadow: var(--pb-piece-down);
+  background-color: var(--pb-seg-hover);
 }
 button[data-ui-pill][data-interactive]:is([aria-pressed="true"], [data-tone="active"]),
 button[data-ui-pill][data-interactive]:is([aria-pressed="true"], [data-tone="active"]):hover {
@@ -267,19 +253,16 @@ button[data-ui-pill][data-interactive]:is([aria-pressed="true"], [data-tone="act
 }
 button[data-ui-pill][data-interactive]:focus-visible {
   outline: none;
-  box-shadow:
-    inset 0 0 0 4px var(--pb-deep),
-    inset 0 0 0 4px var(--pb-focus);
+  box-shadow: inset 0 0 0 3px var(--pb-focus);
 }
 button[data-ui-pill][data-interactive]:is(
     [aria-pressed="true"],
     [data-tone="active"]
   ):focus-visible {
-  box-shadow: var(--pb-piece-focus-selected);
+  box-shadow: inset 0 0 0 3px var(--pb-edge);
 }
 
-/* Joined segmented control: the capsule is a print well, the thumb a yellow
-   piece sitting pushed down. */
+/* Joined segmented control: a print well, the chosen segment filled. */
 :is(.hud-root, :root) [data-ui-seg] {
   background-color: var(--pb-print);
   border-color: transparent;
@@ -289,7 +272,7 @@ button[data-ui-pill][data-interactive]:is(
 :is(.hud-root, :root) [data-ui-seg-thumb] {
   background-color: var(--selected);
   border-color: transparent;
-  box-shadow: var(--pb-piece-down);
+  box-shadow: none;
 }
 :is(.hud-root, :root) [data-ui-seg] > button[aria-pressed="true"] {
   color: var(--selected-ink);
@@ -307,7 +290,7 @@ button[data-ui-pill][data-interactive]:is(
 :is(.hud-root, :root) [data-ui-seg] > button[aria-pressed="true"]:focus-visible {
   box-shadow: inset 0 0 0 3px var(--pb-edge);
 }
-/* Disabled: the well greys, the thumb takes the disabled-selected yellow,
+/* Disabled: the well greys, the thumb takes the disabled-selected fill,
    labels go muted. The segments are print, so they do not move. */
 :is(.hud-root, :root) [data-ui-seg]:has(> button:disabled) {
   background-color: var(--pb-disabled);
@@ -383,7 +366,7 @@ button[data-ui-pill][data-interactive]:is(
 }
 
 /* ---------------------------------------------------------------------------
-   Swatch: its own ink keyline; selected adds a 3px yellow band directly
+   Swatch: its own ink keyline; selected adds a 3px band directly
    inside it (no pale gap); focus recolours the keyline itself.
    ------------------------------------------------------------------------ */
 [data-ui-swatch] {
@@ -481,7 +464,7 @@ button[data-ui-pill][data-interactive]:is(
 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea):focus {
   outline: none;
   background-color: var(--pb-input-focus);
-  box-shadow: inset 0 0 0 2px var(--pb-focus);
+  box-shadow: inset 0 0 0 2px var(--pb-field-focus);
 }
 :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -561,7 +544,7 @@ input[type="checkbox"][data-ui-checkbox]:focus-visible {
   cursor: default;
 }
 /* A trigger that is only a picture (the avatar) is not a piece; its focus is
-   a yellow band on the avatar's own ink outline, so it reads on the blue
+   a band on the avatar's own ink outline, so it reads on the blue
    ground and on a white panel alike. */
 [data-ui-menu-trigger]:not(.border):focus-visible {
   outline: none;

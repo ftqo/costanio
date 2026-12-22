@@ -63,7 +63,7 @@ const FILL = 0.64;
 // a plain list because this harness reads the .glb, not the Python.
 const COLORED = new Set(["shard", "hourglass", "brazier", "crow", "keg", "sentinel", "brigand"]);
 
-// Exposure lift. The rig is balanced for 0.3-0.5 albedo; `Mat_Robber` is 0.08
+// Exposure lift. The rig is balanced for 0.3-0.5 albedo; the prototype black is 0.08
 // and reads as a black shape at 1.0, while painted designs (around 0.23) need
 // barely any lift and wash out at 1.9.
 const LIFT_BLACK = 1.9;

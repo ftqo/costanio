@@ -121,8 +121,8 @@ const PIECE_SPREAD_Z = 0.3;
  * 34 degrees rather than the board's 56, to show more wall and less roof.
  */
 const PIECES_FAMILY: Family = {
-  halfHeight: 0.72,
-  centreY: 0.32,
+  halfHeight: 0.77,
+  centreY: 0.3,
   elevationDeg: 34,
   seatColoured: true,
   async build(id, palette, seatCol) {

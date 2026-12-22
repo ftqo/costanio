@@ -76,8 +76,8 @@ class TestNaming(unittest.TestCase):
             ("Fields", "E_W_A", "farmstead", True),
         )
         self.assertIsNone(naming.parse_trade_river_spot("RiverSpot_Forest_E_E_stand"))
-        for shape in naming.TRADE_RIVER_SHAPES:
-            self.assertIn(f"River_Pasture_{shape}", naming.TERRAIN_TO_RESOURCE)
+        # Rivers are generated, never exported from a blend.
+        self.assertFalse([t for t in naming.TERRAIN_TO_RESOURCE if t.startswith("River_")])
 
     def test_trade_layout_covers_every_direction(self):
         import math

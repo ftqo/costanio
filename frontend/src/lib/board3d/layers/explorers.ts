@@ -200,7 +200,8 @@ export function tileArtOverrides(view: FullView): TileArt {
 
 /**
  * The manifest key of the Council tile: a walled harbour town on a rock in open
- * water, authored on the ocean's own hull and wave sheet like the shoal.
+ * water. The hull and wave sheet it was authored on are removed at load
+ * (`dressOcean`), so the board's one sea sheet runs under it.
  *
  * A water tile. The Council hex stays `sea` on the wire and only the file is
  * overridden, as for the oasis, so coastline, gutter sand and `tileScale`
@@ -275,8 +276,9 @@ function councilTileArt(
 // --- the shoal ----------------------------------------------------------
 
 /**
- * The parts of `tiles/sea_shoal.glb` the board draws: the sea's own hull and
- * wave sheet, the three sand islets, the rocks, the school and the buoy.
+ * The parts of `tiles/sea_shoal.glb` the board draws: the three sand islets,
+ * the rocks, the school and the buoy. The hull and wave sheet are listed but
+ * `dressOcean` has already removed them: the board's sea sheet is the water.
  *
  * Not the flat: the tile ships a wet-sand plate (`Shoal_shallows`, 3.4 units
  * across at 0.298) and a fringe under it (`Shoal_fringe`, out to 2.4 of a 2.6

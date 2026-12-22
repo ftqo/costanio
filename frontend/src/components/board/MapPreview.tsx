@@ -6,7 +6,16 @@ const S = 10; // small hex size; the viewBox scales it to fit
 // MapPreview renders a board's shape (no number tokens or harbors), framed to
 // the playable land. Sea is a smooth blob (stroke matches fill so the grid
 // disappears); land is drawn as outlined hexes.
-export function MapPreview({ board, className }: { board: Board; className?: string }) {
+export function MapPreview({
+  board,
+  className,
+  line = 0.7,
+}: {
+  board: Board;
+  className?: string;
+  /** Outline weight, in the small-hex units above. Thinner for a large map. */
+  line?: number;
+}) {
   const sea = board.tiles.filter((t) => t.res === "sea");
   const land = board.tiles.filter((t) => t.res !== "sea");
   const vb = boardViewBox(
@@ -32,7 +41,7 @@ export function MapPreview({ board, className }: { board: Board; className?: str
           points={hexPolygon(t.hex, S)}
           fill={previewFill(t.res, t.hex)}
           stroke="var(--color-ink)"
-          strokeWidth={0.7}
+          strokeWidth={line}
         />
       ))}
     </svg>

@@ -51,19 +51,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Segmented } from "@/components/ui/segmented";
-import { Menu, MenuItem } from "@/components/ui/menu";
-import { iconButtonVariants } from "@/components/ui/iconButton";
-import {
-  ArrowCounterClockwise,
-  ArrowLeft,
-  DotsThreeVertical,
-  Eye,
-  FilmStrip,
-  LockSimple,
-  ShieldCheck,
-  Trophy,
-} from "@/lib/icons";
+import { ArrowCounterClockwise, ArrowLeft, Eye } from "@/lib/icons";
 import { gameSocket } from "@/lib/ws";
 import { useAuth } from "@/lib/auth";
 import { seatColor } from "@/lib/hexgeo";
@@ -730,68 +718,23 @@ function EditorDemo({ tool, board }: { tool: "shape" | "tiles" | "harbors"; boar
 
 /** The waiting room's header, with its slots composed as routes/Lobby.tsx
  *  composes them (that route's controls are not exported). */
-function LobbySlots({ host, codeShown }: { host: boolean; codeShown?: boolean }) {
-  const [priv, setPriv] = React.useState<"private" | "public">("private");
-  const [showCode, setShowCode] = React.useState(!!codeShown);
+function LobbySlots({ host }: { host: boolean }) {
   return (
     <LobbyHeader
       host="Mara"
       seatButtons={
         <>
-          <Button variant="secondary" size="sm">
+          <Button variant="ghost" size="sm">
             <ArrowLeft weight="bold" />
             Leave
           </Button>
           {host ? (
-            <Button variant="secondary" size="sm">
+            <Button variant="ghost" size="sm">
               Spectate
             </Button>
           ) : (
             <Button size="sm">Take a seat</Button>
           )}
-        </>
-      }
-      privacyControl={
-        host ? (
-          <Segmented<"private" | "public">
-            variant="joined"
-            value={priv}
-            onChange={setPriv}
-            options={[
-              { label: "Private", value: "private" },
-              { label: "Public", value: "public" },
-            ]}
-          />
-        ) : (
-          <div className="inline-flex items-center gap-1.5 bg-secondary-background border border-border rounded-control px-3 py-1.5 text-[13px] font-medium text-muted">
-            <LockSimple weight="bold" />
-            Private
-          </div>
-        )
-      }
-      inviteControls={
-        <>
-          <div className="hidden min-[720px]:flex squat:hidden! items-center gap-2">
-            <Button variant="secondary" size="sm" onClick={() => setShowCode((v) => !v)}>
-              {showCode ? <span className="font-num tabular-nums">KX7Q2M</span> : "Show code"}
-            </Button>
-            <Button variant="secondary" size="sm">
-              Copy link
-            </Button>
-          </div>
-          <Menu
-            className="min-[720px]:hidden squat:block!"
-            align="end"
-            contentClassName="min-w-45"
-            triggerClassName={iconButtonVariants({ size: "sm" })}
-            triggerLabel="Invite options"
-            trigger={<DotsThreeVertical weight="bold" aria-hidden />}
-          >
-            <MenuItem keepOpen onSelect={() => setShowCode((v) => !v)}>
-              {showCode ? <span className="font-num tabular-nums">KX7Q2M</span> : "Show code"}
-            </MenuItem>
-            <MenuItem onSelect={() => {}}>Copy link</MenuItem>
-          </Menu>
         </>
       }
       profileMenu={<ProfileMenu me={host ? MARA : TEO_PROVISIONAL} />}
@@ -870,7 +813,7 @@ function FrameContent({ name }: { name: string }) {
     case "narrow-lobby-guest-menu":
       body = (
         <AutoClick steps={[first('[aria-label="Invite options"]')]}>
-          <LobbySlots host={false} codeShown />
+          <LobbySlots host={false} />
         </AutoClick>
       );
       break;
@@ -1449,7 +1392,6 @@ function PageChrome() {
         <State label="icon + subtitle">
           <div className="w-[1000px]">
             <PageTitle
-              icon={<Trophy weight="duotone" size={30} />}
               title="Leaderboard"
               subtitle="Ranked 4-player games, updated after every game"
             />
@@ -1458,7 +1400,6 @@ function PageChrome() {
         <State label="with actions (right-aligned)">
           <div className="w-[1000px]">
             <PageTitle
-              icon={<FilmStrip weight="duotone" size={30} />}
               title="Replays"
               subtitle="Watch any finished game back"
               actions={
@@ -1475,7 +1416,6 @@ function PageChrome() {
         <State label="narrow (420px): subtitle and actions wrap">
           <div className="w-[420px]">
             <PageTitle
-              icon={<ShieldCheck weight="duotone" size={30} />}
               title="Verify a game"
               subtitle="Check a finished game against the seed we committed to"
               actions={<Button size="sm">Paste a log</Button>}
@@ -1495,11 +1435,7 @@ function PageChrome() {
             <Screen>
               <SiteHeader active="leaderboard" compact />
               <PageBody>
-                <PageTitle
-                  icon={<Trophy weight="duotone" size={30} />}
-                  title="Leaderboard"
-                  subtitle="Ranked 4-player games"
-                />
+                <PageTitle title="Leaderboard" subtitle="Ranked 4-player games" />
                 <Card className="px-5 py-4 text-[14px]">A card in the page column.</Card>
               </PageBody>
             </Screen>
@@ -1572,14 +1508,14 @@ function LobbyGroups() {
         surface="ground"
         wide
       >
-        <State label="host, seated, code hidden">
+        <State label="host, seated">
           <div className="w-[1060px]">
             <LobbySlots host />
           </div>
         </State>
-        <State label="spectator: read-only privacy, Take a seat, code shown">
+        <State label="spectator: Take a seat">
           <div className="w-[1060px]">
-            <LobbySlots host={false} codeShown />
+            <LobbySlots host={false} />
           </div>
         </State>
         <State label="760px: right cluster wraps">
@@ -1597,7 +1533,7 @@ function LobbyGroups() {
         <State label="host">
           <Frame name="narrow-lobby-host" w={390} h={110} />
         </State>
-        <State label="spectator, invite kebab open">
+        <State label="spectator">
           <Frame name="narrow-lobby-guest-menu" w={390} h={220} />
         </State>
       </Group>

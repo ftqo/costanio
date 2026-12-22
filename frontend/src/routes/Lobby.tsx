@@ -9,7 +9,6 @@ import {
   Sparkle,
   Eye,
   Robot,
-  DotsThreeVertical,
   Globe,
   LockSimple,
 } from "@/lib/icons";
@@ -19,9 +18,7 @@ import { ActivitySafeLink } from "@/components/ActivitySafeLink";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
 import { ExpansionShelf } from "@/components/lobby/ExpansionShelf";
 import { Button } from "@/components/ui/button";
-import { Menu, MenuItem } from "@/components/ui/menu";
-import { IconButton, iconButtonVariants } from "@/components/ui/iconButton";
-import { Badge } from "@/components/ui/badge";
+import { IconButton } from "@/components/ui/iconButton";
 import { Avatar } from "@/components/ui/avatar";
 import { DecoratedName, DecorationPreview } from "@/components/DecoratedName";
 import { ChatText } from "@/components/game/ChatText";
@@ -115,6 +112,11 @@ const TURN_TIMER_LABELS: Record<string, MessageDescriptor> = {
 
 // A settings section's head: the small semibold label (`ui-label`), in the
 // catalogue's sentence case.
+// The name of a panel (players, settings, chat).
+const PanelTitle = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <h2 className={cn("text-base font-bold text-foreground", className)}>{children}</h2>
+);
+
 const SectionLabel = ({ children, id }: { children: React.ReactNode; id?: string }) => (
   <div id={id} className="ui-label">
     {children}
@@ -169,6 +171,12 @@ const SettingRow = ({
 
 // Guests have no account, so their chosen name is remembered locally and
 // reused across games (the server stores it only per seat).
+// A seat's row in the players panel: print on the panel, no line of its own.
+const SEAT_ROW = "min-h-15 rounded-base px-3 py-2 flex items-center gap-3 min-w-0";
+// A quiet control at the end of a seat's row: a fill under the pointer only.
+const SEAT_ACTION =
+  "w-8 h-8 shrink-0 rounded-base flex items-center justify-center cursor-pointer transition-colors hover:bg-elev2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 const GUEST_NAME_KEY = "costan.guestName";
 
 function boardShapeKey(b?: { tiles: { hex: { q: number; r: number }; res: string }[] }): string {
@@ -872,7 +880,7 @@ export function Lobby() {
   const seatButtons = (
     <>
       {!inActivityMode() && (
-        <Button onClick={() => void leave()} variant="secondary" size="sm">
+        <Button onClick={() => void leave()} variant="ghost" size="sm">
           <ArrowLeft weight="bold" />
           <Trans context="leave the table">Leave</Trans>
         </Button>
@@ -880,7 +888,7 @@ export function Lobby() {
       {mySeat && (
         <Button
           onClick={() => void spectate()}
-          variant="secondary"
+          variant="ghost"
           size="sm"
           title={t`Drop your seat and watch`}
         >
@@ -903,7 +911,7 @@ export function Lobby() {
      actions mean nothing before the game starts. */
   const profileMenu = me ? <ProfileMenu me={me} /> : null;
 
-  /* Whether the table is findable, at the top of the screen next to the
+  /* Whether the table is findable, at the head of the players panel beside the
      invite code and copy link, since it answers the same question (who can
      walk in) and is not a game rule. It has its own endpoint and pending-edit
      tracker rather than going through `patch`. Non-hosts see a read-only
@@ -921,14 +929,14 @@ export function Lobby() {
           label: t({ message: "Public", context: "table privacy" }),
           value: "public",
           // A seated human guest blocks going public. Hover explains it on
-          // desktop; the line under the header explains it everywhere.
+          // desktop; the line under the panel's head explains it everywhere.
           title: hasGuest ? t`A guest is seated; public is Discord-only` : undefined,
         },
       ]}
     />
   ) : (
     <div
-      className="inline-flex items-center gap-1.5 bg-secondary-background border border-border rounded-control px-3 py-1.5 text-[13px] font-medium text-muted"
+      className="inline-flex items-center gap-1.5 bg-elev2 rounded-control px-3 py-1.5 text-[13px] font-medium text-muted"
       title={isPrivate ? t`Invite only` : t`Anyone can find and join this table`}
     >
       {isPrivate ? <LockSimple weight="bold" /> : <Globe weight="bold" />}
@@ -944,7 +952,7 @@ export function Lobby() {
   // helps on desktop hover.
   const guestBlocksPublic =
     isHost && hasGuest && isPrivate ? (
-      <div className="px-3 sm:px-5 text-[12px] font-semibold text-on-background-muted shrink-0">
+      <div className="text-xs font-semibold text-muted">
         <Trans>A guest is seated. Remove them to make this table public.</Trans>
       </div>
     ) : null;
@@ -954,64 +962,31 @@ export function Lobby() {
   // one".
   const inviteControls = game.invite_code ? (
     <>
-      {/* Desktop (>=720px): inline controls. Below that, and on a phone held
-          sideways (`squat`, which uses the phone header), they collapse to a
-          kebab. */}
-      <div className="hidden min-[720px]:flex squat:hidden! items-center gap-2">
+      <Button
+        variant="secondary"
+        size="field"
+        onClick={() => setShowCode((v) => !v)}
+        title={showCode ? t`Hide code` : t`Show code`}
+      >
+        {showCode ? (
+          <span className="font-num tabular-nums select-text">{game.invite_code}</span>
+        ) : (
+          <Trans>Show code</Trans>
+        )}
+      </Button>
+      {/* Clipboard writes silently no-op inside Discord's sandboxed iframe, so
+          the Copy link button is web-only. */}
+      {!inActivityMode() && (
         <Button
           variant="secondary"
-          size="sm"
-          onClick={() => setShowCode((v) => !v)}
-          title={showCode ? t`Hide code` : t`Show code`}
+          size="field"
+          onClick={() => {
+            void navigator.clipboard?.writeText(inviteLink);
+          }}
         >
-          {showCode ? (
-            <span className="font-num tabular-nums">{game.invite_code}</span>
-          ) : (
-            <Trans>Show code</Trans>
-          )}
+          <Trans>Copy link</Trans>
         </Button>
-        {/* Clipboard writes silently no-op inside Discord's sandboxed iframe,
-            so the Copy link button is web-only. */}
-        {!inActivityMode() && (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              void navigator.clipboard?.writeText(inviteLink);
-            }}
-          >
-            <Trans>Copy link</Trans>
-          </Button>
-        )}
-      </div>
-      {/* Mobile (<720px): same controls behind a 3-dot menu. "Show code" keeps
-          the menu open so the revealed code stays visible. */}
-      <Menu
-        className="min-[720px]:hidden squat:block!"
-        align="end"
-        contentClassName="min-w-45"
-        // eslint-disable-next-line shadcn/require-static-classes -- the trigger is drawn as an IconButton, by that primitive's own variant function.
-        triggerClassName={iconButtonVariants({ size: "sm" })}
-        triggerLabel={t`Invite options`}
-        trigger={<DotsThreeVertical weight="bold" aria-hidden />}
-      >
-        <MenuItem keepOpen onSelect={() => setShowCode((v) => !v)}>
-          {showCode ? (
-            <span className="font-num tabular-nums">{game.invite_code}</span>
-          ) : (
-            <Trans>Show code</Trans>
-          )}
-        </MenuItem>
-        {!inActivityMode() && (
-          <MenuItem
-            onSelect={() => {
-              void navigator.clipboard?.writeText(inviteLink);
-            }}
-          >
-            <Trans>Copy link</Trans>
-          </MenuItem>
-        )}
-      </Menu>
+      )}
     </>
   ) : // No code was disclosed to this viewer: a spectator, or a table created
   // before 0029 that was public and so never had one. Nothing to show.
@@ -1021,152 +996,158 @@ export function Lobby() {
     // `squat:h-auto`: a phone held sideways keeps two columns but drops the
     // one-screen fit, which left the settings card only a few px of scroll
     // port; the page scrolls instead. `overflow-x-clip` rather than `hidden`
-    // there, since `hidden` would make this a scroll container and break the
-    // sticky Start row.
+    // wherever the page scrolls, since `hidden` would make this a scroll
+    // container and break the sticky Start row.
     <div
       data-site-screen=""
-      className="min-h-full lg:h-full squat:h-auto w-full bg-background text-on-background overflow-x-hidden squat:overflow-x-clip! flex flex-col select-none"
+      className="min-h-full lg:h-full squat:h-auto w-full bg-background text-on-background overflow-x-clip lg:overflow-x-hidden squat:overflow-x-clip! flex flex-col select-none"
     >
       <div className="w-full flex-1 min-h-0 flex flex-col gap-3 pb-3.5">
-        <LobbyHeader
-          host={host}
-          seatButtons={seatButtons}
-          privacyControl={privacyControl}
-          inviteControls={inviteControls}
-          profileMenu={profileMenu}
-        />
-        {guestBlocksPublic}
+        <LobbyHeader host={host} seatButtons={seatButtons} profileMenu={profileMenu} />
 
-        <div className="flex-1 min-h-0 flex flex-col gap-3 px-3 sm:px-5 pb-1 lg:grid lg:grid-cols-[1fr_380px] lg:gap-3.5 lg:items-stretch squat:grid-cols-2 squat:items-start">
-          {/* left: players */}
-          <div className="flex flex-col gap-3 min-h-0">
-            <div className="grid grid-cols-3 gap-3 max-[640px]:grid-cols-2 squat:grid-cols-2 shrink-0">
-              {seats.map((s) => (
-                <div
-                  key={s.no}
-                  className="relative min-h-47 bg-secondary-background border border-rim rounded-card shadow-hard p-4 flex flex-col items-center justify-center gap-2"
-                >
-                  {mySeat && s.no === mySeat.no && (
-                    <SeatSettings
-                      seat={mySeat}
-                      taken={seats.filter((o) => o.no !== mySeat.no).map((o) => o.color)}
-                      onSetName={(n) => {
-                        void setName(n);
-                      }}
-                      onSetColor={(id) => {
-                        void setColor(id);
-                      }}
-                      onSetDecoration={(id) => {
-                        void setDecoration(id);
-                      }}
+        {/* Phone: one column, in reading order (players, settings, chat, Start).
+            Columns: the table on the left (who is here, then the map and the
+            chat), the rules on the right with Start under them. */}
+        <div className="flex-1 min-h-0 flex flex-col gap-3 px-3 sm:px-5 pb-1 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] lg:gap-3.5 squat:grid-cols-2 squat:grid-rows-[auto_1fr] squat:items-start">
+          <section className="bg-secondary-background rounded-card shadow-hard px-4 pt-3.5 pb-4 flex flex-col gap-3 shrink-0 lg:col-start-1 lg:row-start-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              {/* Same gate as the Start button, from the same constant. */}
+              <PanelTitle className="mr-auto">
+                <Trans>
+                  {seatedCount} seated · {openSeats} open
+                </Trans>{" "}
+                {seats.length < MIN_PLAYERS && <Trans>· need {MIN_PLAYERS} to start</Trans>}
+              </PanelTitle>
+              <div className="flex flex-wrap items-center gap-2">
+                {privacyControl}
+                {inviteControls}
+              </div>
+            </div>
+            {guestBlocksPublic}
+            <ul className="grid gap-2 sm:grid-cols-2 squat:grid-cols-1!">
+              {seats.map((s) => {
+                const bot = s.status === "bot";
+                const isTableHost = s.user_id === game.created_by;
+                return (
+                  <li key={s.no} className={cn(SEAT_ROW, "bg-elev")}>
+                    <Avatar
+                      color={s.color || seatColor(s.no)}
+                      src={s.avatar || undefined}
+                      name={s.user_name}
+                      size={40}
+                      ring={0}
                     />
-                  )}
-                  {isHost && s.user_id !== game.created_by && (
-                    <button
-                      onClick={() => {
-                        void kick(s.no);
-                      }}
-                      title={s.status === "bot" ? t`Remove bot` : t`Remove player`}
-                      // A small round control, with the colour in the glyph and
-                      // hover tint.
-                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-secondary-background text-red-ink border border-border shadow-hard-sm flex items-center justify-center cursor-pointer transition-colors hover:bg-red-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <X weight="bold" />
-                    </button>
-                  )}
-                  {/* Promote to host: only registered humans (never bots or
-                      guests) are eligible, mirroring the server-side guard. */}
-                  {isHost && s.user_id !== game.created_by && s.status !== "bot" && !s.is_guest && (
-                    <button
-                      onClick={() => setPromoteTarget(s)}
-                      title={t`Make host`}
-                      /* The crown in amber-ink on the panel: amber's mark form,
-                         which clears 4.5:1 on the surface in both themes. */
-                      className="absolute top-2 left-2 w-7 h-7 rounded-full bg-secondary-background text-amber-ink border border-border shadow-hard-sm flex items-center justify-center cursor-pointer transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <CrownSimple weight="fill" />
-                    </button>
-                  )}
-                  <Avatar
-                    color={s.color || seatColor(s.no)}
-                    src={s.avatar || undefined}
-                    name={s.user_name}
-                    size={54}
-                  />
-                  {/* Name row: a balanced 3-column grid keeps the name centered
-                      whether or not a leading icon is present. The host crown or
-                      bot symbol sits left, the right cell is an equal spacer, and
-                      the name truncates to fit the seat box. */}
-                  <div className="grid w-full grid-cols-[minmax(1.25rem,1fr)_auto_minmax(1.25rem,1fr)] items-center text-[16px] font-semibold">
-                    <span className="flex items-center justify-end pr-1">
-                      {s.user_id === game.created_by ? (
-                        <CrownSimple
-                          weight="fill"
-                          className="text-amber-ink shrink-0"
-                          aria-label={t({
-                            message: "Host",
-                            context: "the player who owns the table",
-                          })}
-                        />
-                      ) : s.status === "bot" ? (
-                        <Robot weight="fill" className="text-muted shrink-0" aria-label={t`Bot`} />
-                      ) : null}
-                    </span>
-                    <span className="flex items-center justify-center gap-1.5 min-w-0">
-                      <DecoratedName decoration={s.decoration} className="truncate min-w-0">
-                        {s.user_name}
-                      </DecoratedName>
-                    </span>
-                    <span aria-hidden />
-                  </div>
-                  {typeof s.rating === "number" ? (
-                    <RatingBadge elo={s.rating} provisional={!!s.provisional} size="md" />
-                  ) : (
-                    <Badge tone="muted" size="md">
-                      <Trans>Unrated</Trans>
-                    </Badge>
-                  )}
-                  {/* Your own seat shows the session socket's status, the one
-                      readiness fact this client knows. Other seats keep a
-                      constant badge: per-seat presence is not on the summary,
-                      and a guess would look like a measurement. */}
-                  {me && s.user_id === me.id && s.status !== "bot" ? (
-                    <Badge
-                      tone={socketReady ? "ready" : "muted"}
-                      data-status={socketReady ? "ready" : undefined}
-                      size="md"
-                      title={
-                        socketReady ? t`Connected to the table` : t`Still connecting to the table`
-                      }
-                    >
-                      {/* This "Ready" is the socket being up; the one below is a
-                          player declaring they are ready. Separate contexts let
-                          translators use different words. */}
-                      {socketReady ? (
-                        <Trans context="connection to the table is established">Ready</Trans>
-                      ) : (
-                        <Trans>Connecting…</Trans>
-                      )}
-                    </Badge>
-                  ) : (
-                    <Badge tone="ready" data-status="ready" size="md">
-                      <Trans context="player is ready to start">Ready</Trans>
-                    </Badge>
-                  )}
-                </div>
-              ))}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-base font-bold">
+                        <DecoratedName decoration={s.decoration} className="truncate min-w-0">
+                          {s.user_name}
+                        </DecoratedName>
+                        {isTableHost ? (
+                          <CrownSimple
+                            weight="fill"
+                            className="text-amber-ink shrink-0"
+                            aria-label={t({
+                              message: "Host",
+                              context: "the player who owns the table",
+                            })}
+                          />
+                        ) : bot ? (
+                          <Robot
+                            weight="fill"
+                            className="text-muted shrink-0"
+                            aria-label={t`Bot`}
+                          />
+                        ) : null}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
+                        {/* Your own seat shows the session socket's status, the
+                            one readiness fact this client knows. Other seats
+                            keep a constant word: per-seat presence is not on the
+                            summary, and a guess would look like a measurement. */}
+                        {me && s.user_id === me.id && !bot ? (
+                          socketReady ? (
+                            /* This "Ready" is the socket being up; the one below
+                               is a player declaring they are ready. Separate
+                               contexts let translators use different words. */
+                            <span
+                              className="font-bold text-green-ink"
+                              title={t`Connected to the table`}
+                            >
+                              <Trans context="connection to the table is established">Ready</Trans>
+                            </span>
+                          ) : (
+                            <span title={t`Still connecting to the table`}>
+                              <Trans>Connecting…</Trans>
+                            </span>
+                          )
+                        ) : (
+                          <span className="font-bold text-green-ink">
+                            <Trans context="player is ready to start">Ready</Trans>
+                          </span>
+                        )}
+                        {typeof s.rating === "number" ? (
+                          <RatingBadge elo={s.rating} provisional={!!s.provisional} />
+                        ) : (
+                          <span>
+                            <Trans>Unrated</Trans>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    {mySeat && s.no === mySeat.no && (
+                      <SeatSettings
+                        seat={mySeat}
+                        taken={seats.filter((o) => o.no !== mySeat.no).map((o) => o.color)}
+                        onSetName={(n) => {
+                          void setName(n);
+                        }}
+                        onSetColor={(id) => {
+                          void setColor(id);
+                        }}
+                        onSetDecoration={(id) => {
+                          void setDecoration(id);
+                        }}
+                      />
+                    )}
+                    {/* Promote to host: only registered humans (never bots or
+                        guests) are eligible, mirroring the server-side guard. */}
+                    {isHost && !isTableHost && !bot && !s.is_guest && (
+                      <button
+                        onClick={() => setPromoteTarget(s)}
+                        title={t`Make host`}
+                        aria-label={t`Make host`}
+                        className={cn(SEAT_ACTION, "text-amber-ink")}
+                      >
+                        <CrownSimple weight="fill" />
+                      </button>
+                    )}
+                    {isHost && !isTableHost && (
+                      <button
+                        onClick={() => {
+                          void kick(s.no);
+                        }}
+                        title={bot ? t`Remove bot` : t`Remove player`}
+                        aria-label={bot ? t`Remove bot` : t`Remove player`}
+                        className={cn(SEAT_ACTION, "text-muted hover:text-red-ink")}
+                      >
+                        <X weight="bold" />
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
               {Array.from({ length: openSeats }).map((_, i) => (
-                <div
+                // An empty seat is a dashed slot in the panel, no fill.
+                <li
                   key={`open${i}`}
-                  // An empty seat is a slot in the ground, not a panel: faint
-                  // fill and dashed rim from the on-background pair, so it reads
-                  // on both the ocean and the navy.
-                  className="min-h-47 bg-page-well border border-dashed border-page-dash rounded-card p-4 flex flex-col items-center justify-center gap-2 text-on-background-muted"
+                  className={cn(
+                    SEAT_ROW,
+                    "outline-2 -outline-offset-2 outline-dashed outline-line",
+                  )}
                 >
-                  <div className="w-13.5 h-13.5 rounded-full border border-dashed border-page-dash-strong" />
-                  <div className="text-[14px] font-medium">
+                  <span className="min-w-0 flex-1 text-sm font-medium text-muted">
                     <Trans context="an empty seat at the table">Open seat</Trans>
-                  </div>
+                  </span>
                   {isHost && (
                     <Button
                       size="sm"
@@ -1179,469 +1160,464 @@ export function Lobby() {
                       <Trans>Add bot</Trans>
                     </Button>
                   )}
-                </div>
+                </li>
               ))}
-            </div>
-
-            {/* on-background, not the card inks: this row sits on the page
-                ground, where text-muted (#495f79 on #1159c1) is 1.01:1 and
-                text-foreground 2.16:1. */}
+            </ul>
             {sock.spectators.length > 0 && (
-              <div className="text-[13px] font-medium text-on-background-muted px-1 flex items-center gap-1.5 flex-wrap shrink-0">
+              <div className="text-sm font-medium text-muted flex items-center gap-1.5 flex-wrap">
                 <Eye weight="bold" />
                 <span>
                   <Trans context="label before the list of spectators">Watching:</Trans>
                 </span>
                 {sock.spectators.map((s) => (
-                  <span key={s.user_id} className="text-on-background font-semibold">
+                  <span key={s.user_id} className="text-foreground font-semibold">
                     {s.name}
                   </span>
                 ))}
               </div>
             )}
-          </div>
+          </section>
 
-          {/* right: settings + map picker, with start pinned to the bottom */}
-          <div className="flex flex-col gap-3 min-h-0">
-            <div className="flex flex-col gap-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1 squat:overflow-visible squat:flex-none">
-              {mapPickerOpen && !automaticMap ? (
-                /* map picker; takes over the whole settings area */
-                <div className="bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3.5 flex flex-col gap-3 shrink-0">
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => {
-                        setMapPickerOpen(false);
-                        setPickPending(null);
-                      }}
-                    >
-                      <ArrowLeft weight="bold" />
-                      <Trans context="return to the settings panel">Back</Trans>
-                    </Button>
-                    {pickPending && (
-                      <SectionLabel>
-                        {pickPending === "islands" ? (
-                          <Trans>Pick an Islands map</Trans>
-                        ) : (
-                          <Trans>Pick a standard map</Trans>
-                        )}
-                      </SectionLabel>
-                    )}
-                    <ActivitySafeLink>
-                      <Link
-                        to="/map-builder"
-                        onClick={() => {
-                          stashBuilderBoard(cfg.board ?? null);
-                          stashBuilderSource(isHost ? { id: g, cfg } : null);
-                        }}
-                        className="ml-auto text-[12px] font-semibold text-blue-ink hover:underline underline-offset-2"
-                      >
-                        <Trans>Map builder →</Trans>
-                      </Link>
-                    </ActivitySafeLink>
-                  </div>
-
-                  {pickPending && (
-                    <div className="text-[12px] text-muted bg-elev rounded-base px-3 py-2">
-                      {pickPending === "islands" ? (
-                        <Trans>
-                          Islands needs open sea. Choose one of these maps to turn Islands on, or go
-                          Back to leave Islands off.
-                        </Trans>
-                      ) : (
-                        <Trans>
-                          Without Islands there are no ships, so this map's outer land can't be
-                          reached. Choose one of these maps to turn Islands off, or go Back to leave
-                          Islands on.
-                        </Trans>
-                      )}
-                    </div>
-                  )}
-
-                  <ScrollFade
-                    wrapperClassName=""
-                    className="grid grid-cols-2 gap-2 max-h-75 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible lg:pr-0"
+          {/* The settings, or the map picker in their place. */}
+          <div className="flex flex-col gap-3 min-h-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:overflow-y-auto squat:overflow-visible squat:pb-22">
+            {mapPickerOpen && !automaticMap ? (
+              /* map picker; takes over the whole settings area */
+              <div className="bg-secondary-background rounded-card shadow-hard px-4 py-3.5 flex flex-col gap-3 shrink-0">
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setMapPickerOpen(false);
+                      setPickPending(null);
+                    }}
                   >
-                    {(pickPending
-                      ? GALLERY.filter(
-                          (m) => m.ruleset.includes("islands") === (pickPending === "islands"),
-                        )
-                      : GALLERY
-                    ).map((m) => {
-                      const rec = mapPlayers(m);
-                      const range = rec.min === rec.max ? `${rec.min}` : `${rec.min}–${rec.max}`;
-                      const active = selectedMap?.id === m.id;
-                      return (
+                    <ArrowLeft weight="bold" />
+                    <Trans context="return to the settings panel">Back</Trans>
+                  </Button>
+                  {pickPending && (
+                    <SectionLabel>
+                      {pickPending === "islands" ? (
+                        <Trans>Pick an Islands map</Trans>
+                      ) : (
+                        <Trans>Pick a standard map</Trans>
+                      )}
+                    </SectionLabel>
+                  )}
+                  <ActivitySafeLink>
+                    <Link
+                      to="/map-builder"
+                      onClick={() => {
+                        stashBuilderBoard(cfg.board ?? null);
+                        stashBuilderSource(isHost ? { id: g, cfg } : null);
+                      }}
+                      className="ml-auto text-[12px] font-semibold text-blue-ink hover:underline underline-offset-2"
+                    >
+                      <Trans>Map builder →</Trans>
+                    </Link>
+                  </ActivitySafeLink>
+                </div>
+
+                {pickPending && (
+                  <div className="text-[12px] text-muted bg-elev rounded-base px-3 py-2">
+                    {pickPending === "islands" ? (
+                      <Trans>
+                        Islands needs open sea. Choose one of these maps to turn Islands on, or go
+                        Back to leave Islands off.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Without Islands there are no ships, so this map's outer land can't be
+                        reached. Choose one of these maps to turn Islands off, or go Back to leave
+                        Islands on.
+                      </Trans>
+                    )}
+                  </div>
+                )}
+
+                <ScrollFade
+                  wrapperClassName=""
+                  className="grid grid-cols-2 gap-2 max-h-75 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible lg:pr-0"
+                >
+                  {(pickPending
+                    ? GALLERY.filter(
+                        (m) => m.ruleset.includes("islands") === (pickPending === "islands"),
+                      )
+                    : GALLERY
+                  ).map((m) => {
+                    const rec = mapPlayers(m);
+                    const range = rec.min === rec.max ? `${rec.min}` : `${rec.min}–${rec.max}`;
+                    const active = selectedMap?.id === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        // Test hook, like data-expansion on the shelf:
+                        // frontend/dev/ui-smoke.mjs picks a map when turning
+                        // Islands on.
+                        data-gallery-map={m.id}
+                        disabled={!isHost}
+                        onClick={() => {
+                          void pickMap(m);
+                        }}
+                        className={cn(
+                          // The picked map is ringed in the selected ink; the
+                          // rest lift on hover.
+                          "flex flex-col gap-1 border rounded-base p-1.5 text-left cursor-pointer transition-shadow disabled:opacity-70",
+                          active
+                            ? "bg-secondary-background border-selected shadow-[0_0_0_1px_var(--color-selected)]"
+                            : "bg-secondary-background border-line enabled:hover:shadow-hard-sm",
+                        )}
+                      >
+                        <div className="rounded-lg overflow-hidden bg-ocean aspect-[4/3]">
+                          {/* Framed board for display (computed ocean); falls
+                                back to the land-only board until framing resolves. */}
+                          <MapPreview
+                            board={framedBoardById.get(m.id) ?? m.board}
+                            className="w-full h-full"
+                          />
+                        </div>
+                        <div className="text-[12px] font-semibold leading-tight">{m.name}</div>
+                        <div className="text-[12px] text-muted">
+                          <Trans>best with {range}</Trans>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </ScrollFade>
+
+                {isHost && (savedMaps.data?.maps?.length ?? 0) > 0 && (
+                  <div className="flex flex-col gap-1 w-full">
+                    <div className="ui-label">
+                      <Trans>Saved maps</Trans>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      {savedMaps.data!.maps.slice(0, 8).map((m) => (
                         <button
                           key={m.id}
-                          // Test hook, like data-expansion on the shelf:
-                          // frontend/dev/ui-smoke.mjs picks a map when turning
-                          // Islands on.
-                          data-gallery-map={m.id}
-                          disabled={!isHost}
                           onClick={() => {
-                            void pickMap(m);
+                            void patch({ board: m.board, preset: "" });
                           }}
-                          className={cn(
-                            // The picked map is ringed in the selected ink; the
-                            // rest lift on hover.
-                            "flex flex-col gap-1 border rounded-base p-1.5 text-left cursor-pointer transition-shadow disabled:opacity-70",
-                            active
-                              ? "bg-secondary-background border-selected shadow-[0_0_0_1px_var(--color-selected)]"
-                              : "bg-secondary-background border-line enabled:hover:shadow-hard-sm",
-                          )}
+                          className="text-left text-[13px] font-medium rounded-lg px-2 py-1.5 hover:bg-elev cursor-pointer"
                         >
-                          <div className="rounded-lg overflow-hidden bg-ocean aspect-[4/3]">
-                            {/* Framed board for display (computed ocean); falls
-                                back to the land-only board until framing resolves. */}
-                            <MapPreview
-                              board={framedBoardById.get(m.id) ?? m.board}
-                              className="w-full h-full"
-                            />
-                          </div>
-                          <div className="text-[12px] font-semibold leading-tight">{m.name}</div>
-                          <div className="text-[12px] text-muted">
-                            <Trans>best with {range}</Trans>
-                          </div>
+                          {m.name}{" "}
+                          <span className="text-muted text-[12px] font-semibold">
+                            ·{" "}
+                            <Trans context="map size, r = board radius in rings, compact">
+                              r{m.board.radius}
+                            </Trans>
+                          </span>
                         </button>
-                      );
-                    })}
-                  </ScrollFade>
-
-                  {isHost && (savedMaps.data?.maps?.length ?? 0) > 0 && (
-                    <div className="flex flex-col gap-1 w-full">
-                      <div className="ui-label">
-                        <Trans>Saved maps</Trans>
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        {savedMaps.data!.maps.slice(0, 8).map((m) => (
-                          <button
-                            key={m.id}
-                            onClick={() => {
-                              void patch({ board: m.board, preset: "" });
-                            }}
-                            className="text-left text-[13px] font-medium rounded-lg px-2 py-1.5 hover:bg-elev cursor-pointer"
-                          >
-                            {m.name}{" "}
-                            <span className="text-muted text-[12px] font-semibold">
-                              ·{" "}
-                              <Trans context="map size, r = board radius in rings, compact">
-                                r{m.board.radius}
-                              </Trans>
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {isHost && (
-                    <div className="flex gap-1.5 w-full">
-                      <input
-                        id="map-code"
-                        name="map-code"
-                        type="text"
-                        autoComplete="off"
-                        data-1p-ignore
-                        data-lpignore="true"
-                        value={mapCode}
-                        onChange={(e) => {
-                          setMapCode(e.target.value);
-                          setMapErr(false);
-                        }}
-                        placeholder={t`Paste a map code`}
-                        className="flex-1 min-w-0 bg-secondary-background border border-border rounded-lg px-2.5 py-1.5 text-[13px] font-medium placeholder:text-muted2 shadow-[inset_0_1px_2px_rgba(10,24,48,0.06)] focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 select-text"
-                      />
-                      <Button
-                        variant="secondary"
-                        size="field"
-                        pill={false}
-                        onClick={() => {
-                          void loadMapCode();
-                        }}
-                        disabled={!mapCode.trim()}
-                      >
-                        <Trans context="load a pasted map code">Load</Trans>
-                      </Button>
-                    </div>
-                  )}
-                  {mapErr && (
-                    <div className="text-[12px] font-medium text-red-ink w-full">
-                      <Trans>That isn't a valid map code.</Trans>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                /* settings */
-                <div className="bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3.5 flex flex-col gap-3 shrink-0 lg:flex-1 lg:min-h-0 lg:overflow-hidden squat:flex-none squat:overflow-visible">
-                  <div className="flex items-start gap-2 shrink-0">
-                    <SectionLabel>
-                      <Trans>Game settings</Trans>
-                    </SectionLabel>
-                    <div className="ml-auto text-[12px] text-muted max-w-42.5 text-right leading-[1.3]">
-                      {isHost ? (
-                        <Trans>Settings update live.</Trans>
-                      ) : (
-                        <Trans>Only the host can change settings.</Trans>
-                      )}
+                      ))}
                     </div>
                   </div>
-                  {/* only the rows scroll; the box and its header stay pinned, and a
-                    gradient fades whichever edge still has rows out of view */}
-                  {/* `lg:pb-4`: the last control clears the scroller's 6px hard edge
-                      band at the bottom rather than being cut by it. */}
-                  <ScrollFade className="flex flex-col gap-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:-mr-2 lg:pr-2 lg:pb-4 squat:overflow-visible squat:flex-none">
-                    <div className="flex flex-col gap-1">
-                      {automaticMap ? (
-                        <p className="text-sm text-muted">
-                          {mapIssueText("module_refuses_map", {
-                            module: exp.explorers ? "explorers" : "",
-                          })}
-                        </p>
-                      ) : (
-                        <SettingRow label={<Trans context="the board a table plays on">Map</Trans>}>
-                          <button
-                            onClick={() => setMapPickerOpen(true)}
-                            title={t`Choose map`}
-                            className="group flex items-center gap-2 cursor-pointer"
-                          >
-                            <span className="text-[13px] font-semibold text-foreground group-hover:text-blue-ink">
-                              {selectedMap?.name ?? t`Custom map`}
-                            </span>
-                            <div className="w-10 h-7.5 rounded-md overflow-hidden ring-1 ring-line bg-ocean shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-blue">
-                              {cfg.board ? (
-                                <MapPreview board={cfg.board} className="w-full h-full" />
-                              ) : (
-                                <div className="w-full h-full" />
-                              )}
-                            </div>
-                          </button>
-                        </SettingRow>
-                      )}
-                      {!automaticMap && showMapRec && recMap && (
-                        <RecHint
-                          label={<Trans>recommended: {recMapName}</Trans>}
-                          onUse={
-                            isHost
-                              ? () => {
-                                  void pickMap(recMap);
-                                }
-                              : undefined
-                          }
-                        />
-                      )}
-                    </div>
-                    {/* Expansions sit under the map: they decide which rows
-                        below exist and which maps are playable. */}
-                    <ExpansionShelf
-                      exp={exp}
-                      disabled={!isHost}
-                      onToggle={(key, on) => {
-                        // Either direction of the Islands switch can need a
-                        // different map (on needs sea, off needs land that
-                        // holds together without ships), so send the host to
-                        // the picker. Backing out leaves the switch as it was.
-                        const needsSea = key === "islands" && !on && !mapSupportsIslands(cfg.board);
-                        const strandsLand = key === "islands" && on && mapNeedsShips(cfg.board);
-                        if (needsSea || strandsLand) {
-                          setPickPending(needsSea ? "islands" : "standard");
-                          setMapPickerOpen(true);
-                        } else {
-                          setExp({ ...exp, [key]: !on });
-                        }
+                )}
+
+                {isHost && (
+                  <div className="flex gap-1.5 w-full">
+                    <input
+                      id="map-code"
+                      name="map-code"
+                      type="text"
+                      autoComplete="off"
+                      data-1p-ignore
+                      data-lpignore="true"
+                      value={mapCode}
+                      onChange={(e) => {
+                        setMapCode(e.target.value);
+                        setMapErr(false);
                       }}
+                      placeholder={t`Paste a map code`}
+                      className="flex-1 min-w-0 bg-secondary-background border border-border rounded-lg px-2.5 py-1.5 text-[13px] font-medium placeholder:text-muted2 shadow-[inset_0_1px_2px_rgba(10,24,48,0.06)] focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 select-text"
                     />
-                    {islandsWarning && (
-                      <div
-                        className={cn(
-                          "text-[12px] rounded-base px-3 py-2",
-                          islandsWarning.severity === "block"
-                            ? "text-red-ink bg-red-tint"
-                            : "text-muted bg-elev",
-                        )}
-                      >
-                        {islandsWarning.text}
-                      </div>
+                    <Button
+                      variant="secondary"
+                      size="field"
+                      pill={false}
+                      onClick={() => {
+                        void loadMapCode();
+                      }}
+                      disabled={!mapCode.trim()}
+                    >
+                      <Trans context="load a pasted map code">Load</Trans>
+                    </Button>
+                  </div>
+                )}
+                {mapErr && (
+                  <div className="text-[12px] font-medium text-red-ink w-full">
+                    <Trans>That isn't a valid map code.</Trans>
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* settings */
+              <div className="bg-secondary-background rounded-card shadow-hard px-4 py-3.5 flex flex-col gap-3 shrink-0 lg:flex-1 lg:min-h-0 lg:overflow-hidden squat:flex-none squat:overflow-visible">
+                <div className="flex items-center gap-2 shrink-0">
+                  <PanelTitle>
+                    <Trans>Game settings</Trans>
+                  </PanelTitle>
+                  <div className="ml-auto text-[12px] text-muted max-w-42.5 text-right leading-[1.3]">
+                    {isHost ? (
+                      <Trans>Settings update live.</Trans>
+                    ) : (
+                      <Trans>Only the host can change settings.</Trans>
                     )}
-                    {harbourWarning && (
-                      <div
-                        className="text-xs rounded-base px-3 py-2 text-red-ink bg-red-tint"
-                        data-testid="harbormaster-map-warning"
-                      >
-                        {harbourWarning.text}
-                      </div>
-                    )}
-                    <MaxPlayers
-                      value={cfg.players}
-                      floor={Math.max(MIN_PLAYERS, seats.length)}
-                      min={MIN_PLAYERS}
-                      max={MAX_PLAYERS}
-                      disabled={!isHost}
-                      onCommit={(v) => setPlayers(v)}
-                    />
-                    <div className="h-px bg-line" />
-                    {timings && (
-                      <SettingRow label={<Trans>Turn timer</Trans>}>
-                        <Segmented
-                          variant="joined"
-                          disabled={!isHost}
-                          value={cfg.turn_timer_sec || timings.default_turn_sec}
-                          onChange={(secs) => {
-                            void patch({ turn_timer_sec: secs });
-                          }}
-                          options={timings.turn_timer_presets.map((p) => ({
-                            label: TURN_TIMER_LABELS[p.label]
-                              ? i18n._(TURN_TIMER_LABELS[p.label])
-                              : p.label,
-                            value: p.sec,
-                          }))}
-                        />
+                  </div>
+                </div>
+                {/* only the rows scroll; the box and its header stay pinned, and a
+                    gradient fades whichever edge still has rows out of view */}
+                {/* `lg:pb-2`: the last control clears the scroller's 6px hard edge
+                      band at the bottom rather than being cut by it. */}
+                <ScrollFade className="flex flex-col gap-3 lg:gap-2.5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:-mr-2 lg:pr-2 lg:pb-2 squat:overflow-visible squat:flex-none">
+                  <div className="flex flex-col gap-1">
+                    {automaticMap ? (
+                      <p className="text-sm text-muted">
+                        {mapIssueText("module_refuses_map", {
+                          module: exp.explorers ? "explorers" : "",
+                        })}
+                      </p>
+                    ) : (
+                      <SettingRow label={<Trans context="the board a table plays on">Map</Trans>}>
+                        <button
+                          onClick={() => setMapPickerOpen(true)}
+                          title={t`Choose map`}
+                          className="group flex items-center gap-2 cursor-pointer"
+                        >
+                          <span className="text-[13px] font-semibold text-foreground group-hover:text-blue-ink">
+                            {selectedMap?.name ?? t`Custom map`}
+                          </span>
+                          <div className="w-10 h-7.5 rounded-md overflow-hidden ring-1 ring-line bg-ocean shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-blue">
+                            {cfg.board ? (
+                              <MapPreview board={cfg.board} className="w-full h-full" />
+                            ) : (
+                              <div className="w-full h-full" />
+                            )}
+                          </div>
+                        </button>
                       </SettingRow>
                     )}
-                    <div className="flex flex-col gap-1">
-                      <SettingRow label={<Trans>Target VP</Trans>}>
-                        <Stepper
-                          value={cfg.target_vp || recVP}
-                          onChange={(v) => {
-                            void patch({ target_vp: v });
-                          }}
-                          min={5}
-                          max={vpMax}
-                          disabled={!isHost}
-                        />
-                      </SettingRow>
-                      {(cfg.target_vp || recVP) !== recVP && (
-                        <RecHint
-                          label={<Trans>recommended: {recVP}</Trans>}
-                          onUse={
-                            isHost
-                              ? () => {
-                                  void patch({ target_vp: recVP });
-                                }
-                              : undefined
-                          }
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <SettingRow label={<Trans>Discard limit</Trans>}>
-                        <Stepper
-                          value={cfg.discard_limit || 7}
-                          onChange={(v) => {
-                            void patch({ discard_limit: v });
-                          }}
-                          min={5}
-                          max={15}
-                          disabled={!isHost}
-                        />
-                      </SettingRow>
-                      {(cfg.discard_limit || 7) !== recDiscard && (
-                        <RecHint
-                          label={<Trans>recommended: {recDiscard}</Trans>}
-                          onUse={
-                            isHost
-                              ? () => {
-                                  void patch({ discard_limit: recDiscard });
-                                }
-                              : undefined
-                          }
-                        />
-                      )}
-                    </div>
-                    <SettingRow label={<Trans>Turn order</Trans>}>
-                      <Segmented<"lobby" | "random">
-                        variant="joined"
-                        disabled={!isHost}
-                        value={cfg.turn_order ?? "random"}
-                        onChange={(to) => {
-                          void patch({ turn_order: to });
-                        }}
-                        /* "random" here is a turn order and two rows down a
-                           dice mode, so each has its own context. */
-                        options={[
-                          {
-                            label: t({ message: "Random", context: "turn order is shuffled" }),
-                            value: "random",
-                            title: t`Shuffle turn order at start`,
-                          },
-                          {
-                            label: t({
-                              message: "Seating",
-                              context: "turn order follows the seating order",
-                            }),
-                            value: "lobby",
-                            title: t`Play in seating order`,
-                          },
-                        ]}
+                    {!automaticMap && showMapRec && recMap && (
+                      <RecHint
+                        label={<Trans>recommended: {recMapName}</Trans>}
+                        onUse={
+                          isHost
+                            ? () => {
+                                void pickMap(recMap);
+                              }
+                            : undefined
+                        }
                       />
-                    </SettingRow>
-                    <SettingRow label={<Trans>Dice</Trans>}>
+                    )}
+                  </div>
+                  {/* Expansions sit under the map: they decide which rows
+                        below exist and which maps are playable. */}
+                  <ExpansionShelf
+                    exp={exp}
+                    disabled={!isHost}
+                    onToggle={(key, on) => {
+                      // Either direction of the Islands switch can need a
+                      // different map (on needs sea, off needs land that
+                      // holds together without ships), so send the host to
+                      // the picker. Backing out leaves the switch as it was.
+                      const needsSea = key === "islands" && !on && !mapSupportsIslands(cfg.board);
+                      const strandsLand = key === "islands" && on && mapNeedsShips(cfg.board);
+                      if (needsSea || strandsLand) {
+                        setPickPending(needsSea ? "islands" : "standard");
+                        setMapPickerOpen(true);
+                      } else {
+                        setExp({ ...exp, [key]: !on });
+                      }
+                    }}
+                  />
+                  {islandsWarning && (
+                    <div
+                      className={cn(
+                        "text-[12px] rounded-base px-3 py-2",
+                        islandsWarning.severity === "block"
+                          ? "text-red-ink bg-red-tint"
+                          : "text-muted bg-elev",
+                      )}
+                    >
+                      {islandsWarning.text}
+                    </div>
+                  )}
+                  {harbourWarning && (
+                    <div
+                      className="text-xs rounded-base px-3 py-2 text-red-ink bg-red-tint"
+                      data-testid="harbormaster-map-warning"
+                    >
+                      {harbourWarning.text}
+                    </div>
+                  )}
+                  <MaxPlayers
+                    value={cfg.players}
+                    floor={Math.max(MIN_PLAYERS, seats.length)}
+                    min={MIN_PLAYERS}
+                    max={MAX_PLAYERS}
+                    disabled={!isHost}
+                    onCommit={(v) => setPlayers(v)}
+                  />
+                  <div className="h-px bg-line" />
+                  {timings && (
+                    <SettingRow label={<Trans>Turn timer</Trans>}>
                       <Segmented
                         variant="joined"
                         disabled={!isHost}
-                        value={cfg.dice_mode ?? "random"}
-                        onChange={(dm) => {
-                          void patch({ dice_mode: dm });
+                        value={cfg.turn_timer_sec || timings.default_turn_sec}
+                        onChange={(secs) => {
+                          void patch({ turn_timer_sec: secs });
                         }}
-                        options={[
-                          {
-                            label: t({ message: "Fair", context: "dice roll distribution" }),
-                            value: "fair",
-                          },
-                          {
-                            label: t({ message: "Random", context: "dice roll distribution" }),
-                            value: "random",
-                          },
-                        ]}
+                        options={timings.turn_timer_presets.map((p) => ({
+                          label: TURN_TIMER_LABELS[p.label]
+                            ? i18n._(TURN_TIMER_LABELS[p.label])
+                            : p.label,
+                          value: p.sec,
+                        }))}
                       />
                     </SettingRow>
-                    <SettingRow label={<Trans>Board numbers</Trans>}>
-                      <Segmented<"random" | "fair">
-                        variant="joined"
+                  )}
+                  <div className="flex flex-col gap-1">
+                    <SettingRow label={<Trans>Target VP</Trans>}>
+                      <Stepper
+                        value={cfg.target_vp || recVP}
+                        onChange={(v) => {
+                          void patch({ target_vp: v });
+                        }}
+                        min={5}
+                        max={vpMax}
                         disabled={!isHost}
-                        value={cfg.board_mode ?? "fair"}
-                        onChange={(bm) => {
-                          void patch({ board_mode: bm });
-                        }}
-                        options={[
-                          {
-                            label: t({
-                              message: "Fair",
-                              context: "board number placement",
-                            }),
-                            value: "fair",
-                            title: t`Balanced number spread`,
-                          },
-                          {
-                            label: t({
-                              message: "Random",
-                              context: "board number placement",
-                            }),
-                            value: "random",
-                            title: t`Numbers may clump; some spots get hot`,
-                          },
-                        ]}
                       />
                     </SettingRow>
-                    {/* Only where there is a robber: Wagons, Raiders and
+                    {(cfg.target_vp || recVP) !== recVP && (
+                      <RecHint
+                        label={<Trans>recommended: {recVP}</Trans>}
+                        onUse={
+                          isHost
+                            ? () => {
+                                void patch({ target_vp: recVP });
+                              }
+                            : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <SettingRow label={<Trans>Discard limit</Trans>}>
+                      <Stepper
+                        value={cfg.discard_limit || 7}
+                        onChange={(v) => {
+                          void patch({ discard_limit: v });
+                        }}
+                        min={5}
+                        max={15}
+                        disabled={!isHost}
+                      />
+                    </SettingRow>
+                    {(cfg.discard_limit || 7) !== recDiscard && (
+                      <RecHint
+                        label={<Trans>recommended: {recDiscard}</Trans>}
+                        onUse={
+                          isHost
+                            ? () => {
+                                void patch({ discard_limit: recDiscard });
+                              }
+                            : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                  <SettingRow label={<Trans>Turn order</Trans>}>
+                    <Segmented<"lobby" | "random">
+                      variant="joined"
+                      disabled={!isHost}
+                      value={cfg.turn_order ?? "random"}
+                      onChange={(to) => {
+                        void patch({ turn_order: to });
+                      }}
+                      /* "random" here is a turn order and two rows down a
+                           dice mode, so each has its own context. */
+                      options={[
+                        {
+                          label: t({ message: "Random", context: "turn order is shuffled" }),
+                          value: "random",
+                          title: t`Shuffle turn order at start`,
+                        },
+                        {
+                          label: t({
+                            message: "Seating",
+                            context: "turn order follows the seating order",
+                          }),
+                          value: "lobby",
+                          title: t`Play in seating order`,
+                        },
+                      ]}
+                    />
+                  </SettingRow>
+                  <SettingRow label={<Trans>Dice</Trans>}>
+                    <Segmented
+                      variant="joined"
+                      disabled={!isHost}
+                      value={cfg.dice_mode ?? "random"}
+                      onChange={(dm) => {
+                        void patch({ dice_mode: dm });
+                      }}
+                      options={[
+                        {
+                          label: t({ message: "Fair", context: "dice roll distribution" }),
+                          value: "fair",
+                        },
+                        {
+                          label: t({ message: "Random", context: "dice roll distribution" }),
+                          value: "random",
+                        },
+                      ]}
+                    />
+                  </SettingRow>
+                  <SettingRow label={<Trans>Board numbers</Trans>}>
+                    <Segmented<"random" | "fair">
+                      variant="joined"
+                      disabled={!isHost}
+                      value={cfg.board_mode ?? "fair"}
+                      onChange={(bm) => {
+                        void patch({ board_mode: bm });
+                      }}
+                      options={[
+                        {
+                          label: t({
+                            message: "Fair",
+                            context: "board number placement",
+                          }),
+                          value: "fair",
+                          title: t`Balanced number spread`,
+                        },
+                        {
+                          label: t({
+                            message: "Random",
+                            context: "board number placement",
+                          }),
+                          value: "random",
+                          title: t`Numbers may clump; some spots get hot`,
+                        },
+                      ]}
+                    />
+                  </SettingRow>
+                  {/* Only where there is a robber: Wagons, Raiders and
                         Explorers have none, and the server ignores and clears
                         the switch there (engine.RulesetHasRobber). */}
-                    {rulesetCaps(ruleset).hasRobber && (
-                      <SettingRow
-                        label={<Trans>Friendly robber</Trans>}
-                        title={t`Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed`}
-                      >
-                        <RowSwitch
-                          checked={cfg.friendly_robber ?? false}
-                          disabled={!isHost}
-                          onCheckedChange={(v) => {
-                            void patch({ friendly_robber: v });
-                          }}
-                        />
-                      </SettingRow>
-                    )}
-                    {/* Memory mode already hides the bank and wins at the table
+                  {rulesetCaps(ruleset).hasRobber && (
+                    <SettingRow
+                      label={<Trans>Friendly robber</Trans>}
+                      title={t`Players still at their starting score (2 points, or 3 where you start with a city) can't be robbed`}
+                    >
+                      <RowSwitch
+                        checked={cfg.friendly_robber ?? false}
+                        disabled={!isHost}
+                        onCheckedChange={(v) => {
+                          void patch({ friendly_robber: v });
+                        }}
+                      />
+                    </SettingRow>
+                  )}
+                  {/* Memory mode already hides the bank and wins at the table
                         (the game reads `show_bank && !memory_mode`,
                         hud/TableStatus.tsx), so this row shows that rather than
                         a switch that changes nothing.
@@ -1650,207 +1626,214 @@ export function Lobby() {
                         engine keeps the two keys independent
                         (engine/config_showbank_test.go), so turning memory mode
                         off restores the host's bank setting. */}
-                    <SettingRow
-                      label={<Trans>Show bank supply</Trans>}
-                      title={
-                        memoryMode
-                          ? t`Memory mode hides the bank supply. Turn memory mode off to change this.`
-                          : t`Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves.`
-                      }
-                    >
-                      <RowSwitch
-                        checked={!memoryMode && (cfg.show_bank ?? true)}
-                        disabled={!isHost || memoryMode}
-                        onCheckedChange={(v) => {
-                          void patch({ show_bank: v });
-                        }}
-                      />
-                    </SettingRow>
-                    <SettingRow
-                      label={<Trans>Memory mode</Trans>}
-                      title={t`Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you.`}
-                    >
-                      <RowSwitch
-                        checked={memoryMode}
-                        disabled={!isHost}
-                        onCheckedChange={(v) => {
-                          void patch({ memory_mode: v });
-                        }}
-                      />
-                    </SettingRow>
-                    {(() => {
-                      // Per-expansion house options: one entry per selected
-                      // expansion, writing into cfg.modules[<module>].
-                      const panels: { key: keyof Expansions; node: React.ReactNode }[] = [
-                        {
-                          key: "islands",
-                          node: (
-                            <>
+                  <SettingRow
+                    label={<Trans>Show bank supply</Trans>}
+                    title={
+                      memoryMode
+                        ? t`Memory mode hides the bank supply. Turn memory mode off to change this.`
+                        : t`Show how many of each resource the bank has left. Turn off for a harder game where players track the bank themselves.`
+                    }
+                  >
+                    <RowSwitch
+                      checked={!memoryMode && (cfg.show_bank ?? true)}
+                      disabled={!isHost || memoryMode}
+                      onCheckedChange={(v) => {
+                        void patch({ show_bank: v });
+                      }}
+                    />
+                  </SettingRow>
+                  <SettingRow
+                    label={<Trans>Memory mode</Trans>}
+                    title={t`Nobody's counting for you: no bank supply, no scores or card counts on the player cards, and the event log fades as it goes. What stays is what the board can't tell you.`}
+                  >
+                    <RowSwitch
+                      checked={memoryMode}
+                      disabled={!isHost}
+                      onCheckedChange={(v) => {
+                        void patch({ memory_mode: v });
+                      }}
+                    />
+                  </SettingRow>
+                  {(() => {
+                    // Per-expansion house options: one entry per selected
+                    // expansion, writing into cfg.modules[<module>].
+                    const panels: { key: keyof Expansions; node: React.ReactNode }[] = [
+                      {
+                        key: "islands",
+                        node: (
+                          <>
+                            <SettingRow
+                              label={<Trans>Island bonus VP</Trans>}
+                              title={t`Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off.`}
+                            >
+                              <Stepper
+                                value={islandsOpts.island_vp ?? 2}
+                                onChange={(v) => patchModule("islands", { island_vp: v })}
+                                min={0}
+                                max={4}
+                                disabled={!isHost}
+                              />
+                            </SettingRow>
+                            <div className="flex flex-col gap-1">
                               <SettingRow
-                                label={<Trans>Island bonus VP</Trans>}
-                                title={t`Points for a player's first settlement on each island they reach after setup. 0 turns exploration scoring off.`}
+                                label={<Trans>Starting island</Trans>}
+                                title={t`Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like.`}
+                              >
+                                <Segmented<StartIsland>
+                                  variant="joined"
+                                  disabled={!isHost}
+                                  value={islandsOpts.start_island ?? "auto"}
+                                  onChange={(v) => patchModule("islands", { start_island: v })}
+                                  options={[
+                                    {
+                                      label: t({
+                                        message: "Main island",
+                                        context: "starting island setting",
+                                      }),
+                                      value: "auto",
+                                    },
+                                    {
+                                      label: t({
+                                        message: "Any island",
+                                        context: "starting island setting",
+                                      }),
+                                      value: "any",
+                                    },
+                                  ]}
+                                />
+                              </SettingRow>
+                              {startRule === "archipelago" && (
+                                <span className="self-end text-xs text-muted">
+                                  <Trans>
+                                    This map has no main island, so any island is allowed
+                                  </Trans>
+                                </span>
+                              )}
+                            </div>
+                            <SettingRow
+                              label={<Trans>Pirate</Trans>}
+                              title={t`Off: a 7 always moves the land robber, and there is no pirate at sea.`}
+                            >
+                              <RowSwitch
+                                checked={islandsOpts.pirate ?? true}
+                                disabled={!isHost}
+                                onCheckedChange={(v) => patchModule("islands", { pirate: v })}
+                              />
+                            </SettingRow>
+                          </>
+                        ),
+                      },
+                      {
+                        key: "knights",
+                        node: (
+                          <>
+                            <SettingRow
+                              label={<Trans context="table setting">Skip first attack</Trans>}
+                              title={t`The barbarians' first landfall does no harm: no city is razed and no defender is rewarded.`}
+                            >
+                              <RowSwitch
+                                checked={!!knightsOpts.skip_first_barbarian_attack}
+                                disabled={!isHost}
+                                onCheckedChange={(v) =>
+                                  patchModule("cak", { skip_first_barbarian_attack: v })
+                                }
+                              />
+                            </SettingRow>
+                            <div className="flex flex-col gap-1">
+                              <SettingRow
+                                label={<Trans>Barbarian distance</Trans>}
+                                title={t`How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks.`}
                               >
                                 <Stepper
-                                  value={islandsOpts.island_vp ?? 2}
-                                  onChange={(v) => patchModule("islands", { island_vp: v })}
-                                  min={0}
-                                  max={4}
+                                  value={knightsOpts.barbarian_distance || 7}
+                                  onChange={(v) => patchModule("cak", { barbarian_distance: v })}
+                                  min={4}
+                                  max={12}
                                   disabled={!isHost}
                                 />
                               </SettingRow>
-                              <div className="flex flex-col gap-1">
-                                <SettingRow
-                                  label={<Trans>Starting island</Trans>}
-                                  title={t`Main island: every starting settlement goes on the main island, and the small islands are what the ships are for. A map of similar-sized islands has no main island, so any island is allowed there. Any island: start wherever you like.`}
-                                >
-                                  <Segmented<StartIsland>
-                                    variant="joined"
-                                    disabled={!isHost}
-                                    value={islandsOpts.start_island ?? "auto"}
-                                    onChange={(v) => patchModule("islands", { start_island: v })}
-                                    options={[
-                                      {
-                                        label: t({
-                                          message: "Main island",
-                                          context: "starting island setting",
-                                        }),
-                                        value: "auto",
-                                      },
-                                      {
-                                        label: t({
-                                          message: "Any island",
-                                          context: "starting island setting",
-                                        }),
-                                        value: "any",
-                                      },
-                                    ]}
-                                  />
-                                </SettingRow>
-                                {startRule === "archipelago" && (
-                                  <span className="self-end text-xs text-muted">
-                                    <Trans>
-                                      This map has no main island, so any island is allowed
-                                    </Trans>
-                                  </span>
-                                )}
-                              </div>
-                              <SettingRow
-                                label={<Trans>Pirate</Trans>}
-                                title={t`Off: a 7 always moves the land robber, and there is no pirate at sea.`}
-                              >
-                                <RowSwitch
-                                  checked={islandsOpts.pirate ?? true}
-                                  disabled={!isHost}
-                                  onCheckedChange={(v) => patchModule("islands", { pirate: v })}
-                                />
-                              </SettingRow>
-                            </>
-                          ),
-                        },
-                        {
-                          key: "knights",
-                          node: (
-                            <>
-                              <SettingRow
-                                label={<Trans context="table setting">Skip first attack</Trans>}
-                                title={t`The barbarians' first landfall does no harm: no city is razed and no defender is rewarded.`}
-                              >
-                                <RowSwitch
-                                  checked={!!knightsOpts.skip_first_barbarian_attack}
-                                  disabled={!isHost}
-                                  onCheckedChange={(v) =>
-                                    patchModule("cak", { skip_first_barbarian_attack: v })
+                              {(knightsOpts.barbarian_distance || 7) !== recBarbDist && (
+                                <RecHint
+                                  label={<Trans>recommended: {recBarbDist}</Trans>}
+                                  onUse={
+                                    isHost
+                                      ? () =>
+                                          patchModule("cak", { barbarian_distance: recBarbDist })
+                                      : undefined
                                   }
                                 />
-                              </SettingRow>
-                              <div className="flex flex-col gap-1">
-                                <SettingRow
-                                  label={<Trans>Barbarian distance</Trans>}
-                                  title={t`How many ship faces of the event die the fleet needs to reach the island. Shorter means earlier and more frequent attacks.`}
-                                >
-                                  <Stepper
-                                    value={knightsOpts.barbarian_distance || 7}
-                                    onChange={(v) => patchModule("cak", { barbarian_distance: v })}
-                                    min={4}
-                                    max={12}
-                                    disabled={!isHost}
-                                  />
-                                </SettingRow>
-                                {(knightsOpts.barbarian_distance || 7) !== recBarbDist && (
-                                  <RecHint
-                                    label={<Trans>recommended: {recBarbDist}</Trans>}
-                                    onUse={
-                                      isHost
-                                        ? () =>
-                                            patchModule("cak", { barbarian_distance: recBarbDist })
-                                        : undefined
-                                    }
-                                  />
-                                )}
-                              </div>
-                              {/* A display switch among rules switches: the
+                              )}
+                            </div>
+                            {/* A display switch among rules switches: the
                                   tracks it hides exist only under Knights, so it
                                   appears and disappears with the expansion. */}
-                              <SettingRow
-                                label={<Trans>Show city improvements</Trans>}
-                                title={t`Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves.`}
-                              >
-                                <RowSwitch
-                                  checked={cfg.show_improvements ?? true}
-                                  disabled={!isHost}
-                                  onCheckedChange={(v) => {
-                                    void patch({ show_improvements: v });
-                                  }}
-                                />
-                              </SettingRow>
-                            </>
-                          ),
-                        },
-                      ];
-                      const active = panels.filter((p) => exp[p.key]);
-                      if (active.length === 0) return null;
-                      return (
-                        <div className="flex flex-col gap-1.5">
-                          <SectionLabel>
-                            <Trans>Expansion options</Trans>
-                          </SectionLabel>
-                          {/* rows sit gap-3 apart to match the rest of the settings list */}
-                          <div className="flex flex-col gap-3">
-                            {active.map((p) => (
-                              <React.Fragment key={p.key}>{p.node}</React.Fragment>
-                            ))}
-                          </div>
+                            <SettingRow
+                              label={<Trans>Show city improvements</Trans>}
+                              title={t`Show every player's Trade / Politics / Science levels on their card in the player rail. Turn off to keep the race to each metropolis to yourselves.`}
+                            >
+                              <RowSwitch
+                                checked={cfg.show_improvements ?? true}
+                                disabled={!isHost}
+                                onCheckedChange={(v) => {
+                                  void patch({ show_improvements: v });
+                                }}
+                              />
+                            </SettingRow>
+                          </>
+                        ),
+                      },
+                    ];
+                    const active = panels.filter((p) => exp[p.key]);
+                    if (active.length === 0) return null;
+                    return (
+                      <div className="flex flex-col gap-1.5">
+                        <SectionLabel>
+                          <Trans>Expansion options</Trans>
+                        </SectionLabel>
+                        {/* rows sit gap-3 apart to match the rest of the settings list */}
+                        <div className="flex flex-col gap-3">
+                          {active.map((p) => (
+                            <React.Fragment key={p.key}>{p.node}</React.Fragment>
+                          ))}
                         </div>
-                      );
-                    })()}
-                  </ScrollFade>
-                </div>
-              )}
-            </div>
+                      </div>
+                    );
+                  })()}
+                </ScrollFade>
+              </div>
+            )}
+          </div>
 
-            {/* table chat; sits directly under the settings panel */}
+          <div className="flex flex-col lg:flex-row gap-3 lg:gap-3.5 min-h-0 shrink-0 lg:col-start-1 lg:row-start-2 lg:row-span-2 squat:block squat:row-span-1">
+            {/* The board this table will play, at a size you can read. Columns
+                only: a phone has the thumbnail in the settings. */}
+            {cfg.board && !automaticMap && (
+              <button
+                type="button"
+                data-pb-panel="overlay"
+                title={t`Choose map`}
+                aria-label={t`Choose map`}
+                onClick={() => setMapPickerOpen(true)}
+                className="hidden lg:flex squat:hidden! flex-1 min-w-0 flex-col rounded-card overflow-hidden bg-page-well cursor-pointer text-left"
+              >
+                <MapPreview board={cfg.board} line={0.35} className="w-full flex-1 min-h-0 p-6" />
+                <span className="w-full bg-secondary-background px-4 pt-2 pb-3 text-base font-bold text-foreground">
+                  {selectedMap?.name ?? t`Custom map`}
+                </span>
+              </button>
+            )}
             <div
               className={cn(
-                "bg-secondary-background border border-rim rounded-card shadow-hard px-4 py-3 flex flex-col gap-1.5 text-[13px] shrink-0 min-h-45",
-                /* In the column layout chat gets up to 240px and settings take
-                   the rest. On a landscape phone that starved the settings, so
-                   the height is capped at 35% of the column, and the base
-                   min-height is lowered too (a min-height beats a max-height).
-                   Above ~700px of column the cap never binds. */
-                "lg:max-h-[35%] lg:min-h-27.5",
-                /* An empty chat is one placeholder line and a composer, so it
-                   stays short until someone speaks, leaving room for the
-                   settings above. */
-                chat.length === 0 ? "lg:h-32.5" : "lg:h-60",
-                // The page scrolls on a sideways phone, so there is no column
-                // height for the percentage: the pane keeps the fixed height and
-                // scrolls inside.
-                "squat:max-h-none!",
+                "bg-secondary-background rounded-card shadow-hard px-4 pt-3 pb-4 flex flex-col gap-1.5 text-[13px] min-h-45",
+                cfg.board && !automaticMap ? "lg:w-80 lg:shrink-0" : "lg:flex-1",
+                // The page scrolls on a sideways phone, so the pane has a fixed
+                // height and scrolls inside.
+                "squat:w-auto squat:h-45",
               )}
             >
-              <div className="ui-label shrink-0">
+              <PanelTitle className="shrink-0">
                 <Trans>Table chat</Trans>
-              </div>
+              </PanelTitle>
               <div className="flex-1 min-h-0 flex flex-col gap-1 overflow-y-auto">
                 {chat.length === 0 && (
                   <div className="text-muted2 text-[13px]">
@@ -1860,21 +1843,23 @@ export function Lobby() {
                 {chat.map((c, i) => (
                   <div key={c.id ?? i} className="group flex items-baseline gap-1 text-[13px]">
                     <span>
-                      <b
-                        className="font-semibold text-(--swatch)"
-                        style={
-                          {
-                            // The seat card's colour, so a name in chat
-                            // matches its seat (and its pieces once dealt).
-                            "--swatch": chatSenderColor(
-                              c.user_id,
-                              summary?.seats,
-                              (no) =>
-                                summary?.seats.find((s) => s.no === no)?.color || seatColor(no),
-                            ),
-                          } as React.CSSProperties
-                        }
-                      >
+                      {/* As in the in-game feed: the name in ink after a dot
+                          in the seat's colour, which as type fails contrast. */}
+                      <b className="font-semibold">
+                        <span
+                          aria-hidden
+                          className="mr-1.5 inline-block size-2 rounded-full bg-(--swatch)"
+                          style={
+                            {
+                              "--swatch": chatSenderColor(
+                                c.user_id,
+                                summary?.seats,
+                                (no) =>
+                                  summary?.seats.find((s) => s.no === no)?.color || seatColor(no),
+                              ),
+                            } as React.CSSProperties
+                          }
+                        />
                         {c.from}
                       </b>
                       :{" "}
@@ -1900,42 +1885,34 @@ export function Lobby() {
               </div>
               <ChatInput onSend={(msg) => gameSocket.chat(`game:${g}`, msg)} />
             </div>
+          </div>
 
-            {/* Start and status, pinned to the bottom of the side panel. On a
-                phone held sideways the page scrolls (see the root), so the row
-                is pinned to the bottom of the screen instead. */}
-            <div
-              ref={setStartRow}
-              className="shrink-0 flex flex-col gap-1.5 squat:sticky squat:bottom-0 squat:z-10 squat:bg-background squat:pt-2 squat:pb-1"
-            >
-              {isHost ? (
-                <Button
-                  onClick={() => {
-                    void start();
-                  }}
-                  // The screen's one filled action: amber (Button's default).
-                  className="w-full"
-                  size="lg"
-                  // The host's own socket must be up: the `started` frame
-                  // moves everyone into the game, and a host who missed it
-                  // would wait in the lobby for the resync poll.
-                  disabled={seats.length < MIN_PLAYERS || !socketReady}
-                >
-                  {socketReady ? <Trans>Start game</Trans> : <Trans>Connecting…</Trans>}
-                </Button>
-              ) : (
-                <div className="w-full bg-page-inset border border-rim rounded-control py-3 text-center text-[14px] font-medium text-muted">
-                  <Trans>Waiting for host…</Trans>
-                </div>
-              )}
-              <div className="text-[12px] text-on-background-muted text-center">
-                {/* Same gate as the Start button, from the same constant. */}
-                <Trans>
-                  {seatedCount} seated · {openSeats} open
-                </Trans>{" "}
-                {seats.length < MIN_PLAYERS && <Trans>· need {MIN_PLAYERS} to start</Trans>}
+          {/* The one action, under the settings. On a phone it is pinned to the
+              bottom of the screen, since the page scrolls there. */}
+          <div
+            ref={setStartRow}
+            className="shrink-0 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:bg-background max-lg:-mx-3 max-lg:px-3 max-lg:py-2 lg:col-start-2 lg:row-start-3 squat:row-start-1 squat:row-span-3 squat:self-end squat:sticky squat:bottom-0 squat:z-10 squat:bg-background squat:py-2"
+          >
+            {isHost ? (
+              <Button
+                onClick={() => {
+                  void start();
+                }}
+                // The screen's one filled action.
+                className="w-full"
+                size="lg"
+                // The host's own socket must be up: the `started` frame
+                // moves everyone into the game, and a host who missed it
+                // would wait in the lobby for the resync poll.
+                disabled={seats.length < MIN_PLAYERS || !socketReady}
+              >
+                {socketReady ? <Trans>Start game</Trans> : <Trans>Connecting…</Trans>}
+              </Button>
+            ) : (
+              <div className="w-full bg-page-inset rounded-control py-3 text-center text-[14px] font-medium text-muted">
+                <Trans>Waiting for host…</Trans>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
@@ -2033,9 +2010,9 @@ function SeatSettings({
         onClick={() => setOpen(true)}
         title={t`Your name, color & decoration`}
         aria-label={t`Seat cosmetics`}
-        className="absolute top-2 left-2 w-7 h-7 rounded-full bg-secondary-background text-foreground border border-border flex items-center justify-center shadow-hard-sm transition-colors hover:bg-elev cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={cn(SEAT_ACTION, "text-foreground")}
       >
-        <Sparkle weight="bold" size={13} />
+        <Sparkle weight="bold" size={16} />
       </button>
       <DialogContent className="w-105 flex flex-col gap-3">
         <div className="flex items-center gap-3">

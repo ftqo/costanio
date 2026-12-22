@@ -33,6 +33,7 @@ import { MITRE, SHORE_SAMPLE_STEP, SHORE_SMOOTH_PULL, SHORE_SWELL } from "./shor
 import { solveCoastLoops } from "./coastline";
 import { LATTICE_SIZE } from "./coords";
 import { TILE_APOTHEM, LATTICE_APOTHEM } from "./gapGeometry";
+import type { RGB } from "./seaColor";
 import board from "../../../dev/board-shots.board.json";
 import type { BoardTile } from "@/lib/types";
 
@@ -49,7 +50,7 @@ test("the beach descends from land height to below the sea", () => {
   // The foot buys pitch without width: a raised foot over the same reach is
   // the same pitch on a narrower ribbon (a longer reach would close a one-hex
   // strait). It spends the sea's floor; see `SHORE_FOOT_CLEARANCE` in
-  // ocean.ts, 0.022 at this foot.
+  // ocean.ts, 0.038 at this foot.
 
   let previous = Infinity;
   let flattest = Infinity;
@@ -163,6 +164,23 @@ test("the sand covers the gutter and stops short of the tile", () => {
   expect(BEACH_TUCK * MITRE, "even mitred at a corner").toBeLessThan(halfGutter);
 });
 
+test("the lip turns every corner of the coast, inward ones included", () => {
+  // The facets are wider than the gutter, so one laid across a corner would
+  // leave a triangle of open water beside the tile.
+  const loops = solveCoastLoops(SHOT_BOARD);
+  const at = beachRibbonGeometry(loops, "dry").getAttribute("position");
+  for (const { a } of loops.flat()) {
+    let near = Infinity;
+    for (let i = 0; i < at.count; i++) {
+      if (at.getY(i) < TOP_Y - 1e-6) continue;
+      near = Math.min(near, Math.hypot(at.getX(i) - a[0], at.getZ(i) - a[1]));
+    }
+    // An inward corner is a station itself; an outward one is at most half a
+    // sample from one, where the sand overlaps the gutter anyway.
+    expect(near, `corner ${a}`).toBeLessThanOrEqual(BEACH_TUCK * MITRE + SHORE_SAMPLE_STEP / 2);
+  }
+});
+
 test("a narrow beach leaves a one-hex strait open", () => {
   // The crossing at the middle of a water hex: two coasts 2*APOTHEM apart,
   // each spending BEACH_ENVELOPE. Real, but not where a strait is narrowest.
@@ -214,13 +232,59 @@ test("a narrow beach leaves a one-hex strait open", () => {
 
 test("the ribbon is built once and stays small", () => {
   // Static geometry, built and freed with the board (see `instanceGeometry`'s
-  // OWNS_GEOMETRY). Pinned because the sampling step multiplies it.
+  // OWNS_GEOMETRY). Bounded because the facet size multiplies it.
   const loops = solveCoastLoops(SHOT_BOARD);
   const tris = (kind: SandKind) =>
     beachRibbonGeometry(loops, kind).getAttribute("position").count / 3;
   const total = tris("dry") + tris("wet");
-  expect(total).toBeGreaterThan(4000);
-  expect(total, "vertex count for a whole board's coast").toBeLessThan(9000);
+  expect(total).toBeGreaterThan(500);
+  expect(total, "triangles for a whole board's coast").toBeLessThan(3000);
+});
+
+test("the sand is angled where it is dry and exactly the slope where water meets it", () => {
+  // The dry sand is uneven so its facets catch the light differently. The same
+  // unevenness under the water would crinkle the waterline, which has to stay
+  // the coast's one smooth sweep.
+  const loops = solveCoastLoops(SHOT_BOARD);
+  const stations = loops.flatMap(shoreSamples);
+  const offSlope = (kind: SandKind) => {
+    const pos = beachRibbonGeometry(loops, kind).getAttribute("position");
+    let worst = 0;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      if (y < BEACH_FOOT_Y - 1e-6) continue; // the skirts
+      const u = beachProfileU(y);
+      const [x, z] = [pos.getX(i), pos.getZ(i)];
+      let best = Infinity;
+      for (const s of stations) {
+        const p = shorePointAt(s, u);
+        best = Math.min(best, Math.hypot(p[0] - x, p[1] - z));
+      }
+      worst = Math.max(worst, best);
+    }
+    return worst;
+  };
+  expect(offSlope("wet"), "the waterline's own slope").toBeLessThan(1e-4);
+  expect(offSlope("dry"), "the dry sand").toBeGreaterThan(0.05);
+});
+
+test("each facet of sand is one of the palette's sands, and all of them show", () => {
+  const loops = solveCoastLoops(SHOT_BOARD);
+  const tones: RGB[] = [
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
+  ];
+  const color = beachRibbonGeometry(loops, "dry", undefined, tones).getAttribute("color");
+  const seen = [0, 0, 0];
+  for (let i = 0; i < color.count; i += 3) {
+    const at = [0, 1, 2].map((n) =>
+      [color.getX(i + n), color.getY(i + n), color.getZ(i + n)].indexOf(1),
+    );
+    expect(new Set(at).size).toBe(1);
+    seen[at[0]]++;
+  }
+  for (const n of seen) expect(n / (color.count / 3)).toBeGreaterThan(0.2);
 });
 
 test("the ribbon is wound so its top faces up", () => {

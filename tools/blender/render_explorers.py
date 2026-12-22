@@ -15,7 +15,7 @@ Three subjects:
 There is no face-down tile: an unrevealed hex is masked to the wire-only `fog`
 resource (`MaskBoard`) and drawn as sea with mist.
 
-The rig is `render_hexes.py`/`render_rivers.py`'s: 32 degrees of vertical FOV
+The rig is `render_hexes.py`'s: 32 degrees of vertical FOV
 at 56 degrees of elevation.
 
 ## The sea as the runtime leaves it

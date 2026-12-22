@@ -29,16 +29,13 @@
 //   * Nine two-mouth channels, named for the two board directions they meet,
 //     sorted by direction index and joined with an underscore: three straights
 //     (`e_w`, `ne_sw`, `nw_se`) and six 120 degree bends (`ne_w`, `e_nw`,
-//     `e_sw`, `w_se`, `ne_se`, `nw_sw`). Four of the eight non-`e_w` shapes are
-//     originals and four are their mirrors (`ne_w`/`e_nw`, `ne_sw`/`nw_se`,
-//     `e_sw`/`w_se`, `ne_se`/`nw_sw`); a mirror is real reflected geometry, not
-//     a negative scale, which would flip winding and break the flat-shaded
-//     normals.
-//   * Each of the nine on six terrains: mountains, hills, pasture and swamp
-//     (the four in the reference layout, all with their own blends), plus forest and
-//     fields, whose tiles are recipe-built (`make compose-tiles`): the
-//     pasture's channel of each shape composed into the shipped forest and
-//     fields tiles.
+//     `e_sw`, `w_se`, `ne_se`, `nw_sw`). On the hand-made
+//     families four of the eight non-`e_w` shapes are the others mirrored
+//     (`ne_w`/`e_nw`, `ne_sw`/`nw_se`, `e_sw`/`w_se`, `ne_se`/`nw_sw`), as real
+//     reflected geometry; every generated tile has a line of its own.
+//   * Each of the nine on six terrains: hills, pasture and swamp have their
+//     own blends; mountains and forest are generated from their base tiles, and
+//     fields composed from the pasture's channel (`make compose-tiles`).
 //   * `e_w` twice per terrain, `_a` and `_b`: one asymmetric meander and its
 //     mirror. East-west is the commonest run and the one shape that repeats
 //     within a river; the engine picks between them (see `River.variants`).
@@ -47,7 +44,7 @@
 //   * Plus the plain marsh, which carries no channel.
 //
 // 9 x 6 = 54, plus 6 more for the second `e_w` meander, plus 6 sources, plus the
-// marsh: 67 files (47 source, 20 composed). All are on disk, and there is no
+// marsh: 67 files (31 source, 36 built by recipe). All are on disk, and there is no
 // fallback for a missing key: a missing file draws plain terrain rather than a
 // plausible wrong channel, and `rivers.test.ts` asserts the pending set is
 // empty.
@@ -68,10 +65,10 @@ import { TILES } from "../manifest.generated";
 import type { OwnedPlacement } from "./islands";
 
 /**
- * The six terrains a channel is drawn on. The first four have their own blends; forest
- * and fields are recipe-built (`make compose-tiles`, art/recipes/): the
- * pasture's channel of each shape composed into the shipped forest and fields
- * tiles, so their mouths match the pasture's exactly.
+ * The six terrains a channel is drawn on. Hills, pasture and
+ * swamp have their own blends; mountains and forest are generated from their
+ * base tiles and fields composed from the pasture's channel (`make
+ * compose-tiles`, art/recipes/). Every family's mouths match exactly.
  */
 export const RIVER_FAMILIES = [
   "mountains",
@@ -268,7 +265,7 @@ export const RIVER_TILE_NAMES: readonly string[] = [
   "river_swamp_w_se",
   "river_swamp_ne_se",
   "river_swamp_nw_sw",
-  // The forest: recipe-built (art/recipes/river_forest_*.json).
+  // The forest: generated (art/recipes/river_forest_*.json).
   "river_forest_e_w_a",
   "river_forest_e_w_b",
   "river_forest_ne_sw",
@@ -279,7 +276,7 @@ export const RIVER_TILE_NAMES: readonly string[] = [
   "river_forest_w_se",
   "river_forest_ne_se",
   "river_forest_nw_sw",
-  // The fields: recipe-built likewise.
+  // The fields: recipe-built from the pasture's channel.
   "river_fields_e_w_a",
   "river_fields_e_w_b",
   "river_fields_ne_sw",

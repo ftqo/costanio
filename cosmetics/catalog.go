@@ -48,6 +48,9 @@ type Item struct {
 	// refused by Purchase (Purchase is reachable by API even when the store UI
 	// hides the item). Clear the flag when the art and store section ship.
 	Reserved bool `json:"reserved"`
+	// Retired: no longer sold. Whoever bought it keeps it and can equip it;
+	// Purchase refuses everyone else and the store shows it only to its owners.
+	Retired bool `json:"retired"`
 }
 
 // Catalog is the full set of cosmetic items: the name decorations, the robber
@@ -116,6 +119,7 @@ var staticCatalog = []Item{
 	// Brigand: free for staff, 350 for everyone else.
 	{ID: "robber.brigand", Slot: SlotRobber, Name: "Brigand", Price: 350, Staff: true},
 	{ID: "robber.sentinel", Slot: SlotRobber, Name: "Sentinel", Price: 400},
+	{ID: "robber.cutpurse", Slot: SlotRobber, Name: "Cutpurse", Price: 800},
 	// Not for sale: any of the three support routes (supporter, boost, Ko-fi)
 	// grants the keg, and it reverts when the last one lapses.
 	{ID: "robber.keg", Slot: SlotRobber, Name: "Keg", Price: 0, Supporter: true, Booster: true, Kofi: true},
@@ -124,7 +128,7 @@ var staticCatalog = []Item{
 	{ID: "robber.brazier", Slot: SlotRobber, Name: "Brazier", Price: 1800},
 	{ID: "robber.shard", Slot: SlotRobber, Name: "Crystal", Price: 2400},
 	// Chromas: the same crystal in another colourway, same price, bought
-	// independently of the base design. A chroma is three colors applied to the
+	// independently of the base design. A chroma is a set of colors applied to the
 	// design's own model (frontend/src/lib/robbers.ts), so it needs no download.
 	{ID: "robber.shard.verdant", Slot: SlotRobber, Name: "Crystal Verdant", Price: 2400},
 	{ID: "robber.shard.rose", Slot: SlotRobber, Name: "Crystal Rose", Price: 2400},
@@ -141,7 +145,9 @@ var staticCatalog = []Item{
 	// art/pieces/cyclades.blend ships frontend/public/models/pieces/cyclades.glb,
 	// a drop-in for pieces.glb: same node names (City_A_*, Settlement_A_*,
 	// Road_*) and the same three Seat_ materials, so it tints per seat.
-	{ID: "pieces.cyclades", Slot: SlotPieces, Name: "Cyclades Set", Price: 1000},
+	{ID: "pieces.cyclades", Slot: SlotPieces, Name: "Cyclades Set", Price: 1000, Retired: true},
+	{ID: "pieces.toadstool", Slot: SlotPieces, Name: "Toadstool Set", Price: 800},
+	{ID: "pieces.pagoda", Slot: SlotPieces, Name: "Pagoda Set", Price: 1200},
 	// Not for sale. Gated on supporter status alone (unlike the keg, boosting
 	// and Ko-fi do not grant it).
 	{ID: "pieces.classic", Slot: SlotPieces, Name: "Classic Set", Price: 0, Supporter: true},

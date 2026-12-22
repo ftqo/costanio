@@ -3,8 +3,7 @@
 // The board has a night look so a full-viewport sunlit sea is not the
 // brightest thing on a dark screen. Night is not the day dimmed: what reads as
 // night is a cool cast and no hard sun. The looks differ in the water colour,
-// its roughness, the reflected sky, what is in that sky, the lights, and
-// whether anything casts a shadow.
+// its roughness, the lights, and whether anything casts a shadow.
 //
 // A look is picked on two axes:
 //
@@ -17,7 +16,7 @@
 //
 // Post-processing is off by default because of cost. On an M3 Max at 2560x1440
 // the water-only frame (run ~30 times a second while a board is open) costs
-// 0.83ms without it and 4.14ms with it, and the cost scales with pixels, so
+// 0.38ms without it and 2.31ms with it, and the cost scales with pixels, so
 // integrated GPUs fare worse. See `docs/board-postfx.md`.
 //
 // `pageHex` is not on the post-fx axis. The fog fades to it and it must equal
@@ -129,8 +128,7 @@ export interface BoardMotes {
 export interface BoardLook {
   /**
    * Stable identity for this (style, mode) pair, a cache key for anything
-   * built per look (above all the sky texture: 128 KB of float radiance plus a
-   * PMREM conversion).
+   * built per look.
    */
   id: string;
   mode: BoardMode;
@@ -144,23 +142,6 @@ export interface BoardLook {
    * Comes from `PAGE_HEX`; no style sets it.
    */
   pageHex: string;
-  /** The sky the water reflects. Never drawn; there is no sky geometry. */
-  skyHex: string;
-  /** What is in that sky: a sun by day, a moon at night. Linear radiance. */
-  sunRadiance: RGB;
-  /**
-   * The body's size and how far its glow reaches, in degrees.
-   *
-   * Per look because a moon is not a small sun. The sun is broad and soft (14
-   * degrees, fading by 40) so its reflection is a wash over the sea. A moon is
-   * small and bright, so its reflection is a defined path that comes and goes
-   * as the board turns. The radiance rises as the disc shrinks, and the total
-   * light is still a fraction of the sun's.
-   */
-  sunAngleDeg: number;
-  sunFalloffDeg: number;
-  /** How much of the sky the water shows. See `OCEAN_ENV_INTENSITY`. */
-  envIntensity: number;
   /**
    * The key light. `hex` tints it, which only night uses: tinting one light
    * makes the 242 authored materials read as moonlit without re-authoring them.
@@ -170,20 +151,17 @@ export interface BoardLook {
   /** The flatter rig the seat-tinted pieces take. */
   tinted: { softIntensity: number; ambientIntensity: number };
   /**
-   * The two water materials, overriding palette.json.
+   * How this look treats the sea, whose colours are the `Mat_Sea_*` of
+   * palette.json (see `seaSheet.ts`). Uniforms only, so switching is free.
    *
-   * Only these two vary by theme, which keeps switching cheap: `loader.ts`
-   * caches assets by file and dresses each material once, so these two are
-   * re-dressed in place by name. See `applyWaterLook`.
-   *
-   * `crest` is how much the swell's height brightens the water (crests
-   * lighter, troughs darker), as a multiple of the base colour. It is the only
-   * wave cue visible from directly overhead, where every facet returns the
-   * same light. See `oceanCrestGLSL`.
+   * `tint` multiplies those colours. By day it is near white; at night it takes
+   * the sea well below the island, which stays lit. `lean` is how many times
+   * steeper the swell is lit than it is (`FACET_NORMAL` in ocean.ts): the
+   * strength of the light rolling over the water. `sky` is what the water
+   * reflects at a low angle. `roughness` is high in every look, so the key light
+   * leaves no glitter.
    */
-  water: { color: RGB; roughness: number; crest: number };
-  /** The hull under the surface. Always darker than the water above it. */
-  hull: { color: RGB };
+  water: { tint: RGB; roughness: number; lean: number; sky: RGB };
   grade: BoardGrade;
   bloom: BoardBloom | null;
   motes: BoardMotes | null;
@@ -211,26 +189,10 @@ type LookSpec = Omit<BoardLook, "id" | "mode" | "postFx" | "pageHex">;
  * other styles depart from.
  */
 const CLASSIC_DAY: LookSpec = {
-  skyHex: "#c2d4e6",
-  sunRadiance: [0.95, 0.86, 0.72],
-  sunAngleDeg: 14,
-  sunFalloffDeg: 40,
-  envIntensity: 2.0,
   key: { hex: 0xffffff, intensity: 1.5, castShadow: true },
   ambient: { hex: 0xffffff, intensity: 0.35 },
   tinted: { softIntensity: 0.35, ambientIntensity: 1.15 },
-  // The water row in all four looks uses the chosen sea (see `ocean.ts`):
-  // roughness 0.16 and a grey-green rather than tropical blue.
-  //
-  // This look uses the chosen numbers directly. The other three are scaled by
-  // the same 0.889 so their relationships hold: night stays roughest (0.729,
-  // which removes glitter from a point light) and moonlit stays at 0.489 so the
-  // moon's path shows without glitter. Crest ramps are scaled by 0.9.
-  //
-  // A gentle crest ramp by day: the sun does most of the work, and a strong
-  // ramp makes the sea look marbled.
-  water: { color: [0.015, 0.069, 0.221], roughness: 0.16, crest: 0.144 },
-  hull: { color: [0.02, 0.12, 0.33] },
+  water: { tint: [1, 1, 1], roughness: 0.6, lean: 0.26, sky: [0.3, 0.46, 0.75] },
   grade: NO_GRADE,
   bloom: null,
   motes: null,
@@ -242,26 +204,17 @@ const CLASSIC_DAY: LookSpec = {
  *
  * The island is a lit stage and the sea the dark around it, so the numbers,
  * resource art and seat colours stay legible; the darkness goes into the
- * water, sky and page rather than the tiles.
+ * water and page rather than the tiles.
  *
- * `roughness` matters most. A near-mirror sea turns a single light into a
- * field of glitter, which at night is all you see. That glitter is direct
- * specular, so only roughness removes it.
+ * The sea is at its roughest here. Any gloss turns the one light into a
+ * highlight on the water, which on a dark sea is all you see.
  */
 const CLASSIC_NIGHT: LookSpec = {
-  skyHex: "#2b3a52",
-  sunRadiance: [0.42, 0.47, 0.58],
-  sunAngleDeg: 14,
-  sunFalloffDeg: 40,
-  envIntensity: 2.0,
   key: { hex: 0xb9c6dc, intensity: 2.1, castShadow: false },
   ambient: { hex: 0x8aa0c0, intensity: 0.88 },
   tinted: { softIntensity: 0.22, ambientIntensity: 0.95 },
-  // Stronger than the day's: at this roughness there is no specular to shape
-  // the water, so the height ramp is nearly the only wave cue. It multiplies a
-  // near-black colour, so the effect stays subtle.
-  water: { color: [0.00425, 0.011845, 0.028135], roughness: 0.729, crest: 0.306 },
-  hull: { color: [0.002, 0.006, 0.02] },
+  // A cool dark, but a colour: the pale water at the sand still rings the island.
+  water: { tint: [0.15, 0.16, 0.26], roughness: 0.8, lean: 0.26, sky: [0.02, 0.04, 0.09] },
   grade: NO_GRADE,
   bloom: null,
   motes: null,
@@ -274,27 +227,16 @@ const CLASSIC_NIGHT: LookSpec = {
  * The art's flat colour is the design and the tone mapper preserves it
  * (`NeutralToneMapping`, see `Board3D`), so raising exposure and saturation
  * alone just makes it louder and blows out the resource art. The lift comes
- * from four things instead: a warm key against a cool ambient, a saturated sky
- * for the water to reflect, bloom on the reflected specular, and a strong crest
- * ramp. The grade is the smallest of the four.
+ * from three things instead: a warm key against a cool ambient, a slightly
+ * greener sea, and bloom on the brightest sand. The grade is the smallest.
  */
 const VIBRANT_DAY: LookSpec = {
-  // A real sky rather than near-white haze. Mostly only the water reflects it,
-  // and half the screen is sea.
-  skyHex: "#7cc6ef",
-  // Above 1 and warm. The sun is the one thing allowed to exceed white, so it
-  // crosses the bloom threshold.
-  sunRadiance: [1.45, 1.18, 0.82],
-  sunAngleDeg: 14,
-  sunFalloffDeg: 40,
-  envIntensity: 2.6,
   key: { hex: 0xffeed0, intensity: 1.8, castShadow: true },
   // Cool fill under a warm key; only the colours changed, so shadows stay
   // readable while lit faces go golden.
   ambient: { hex: 0xa6cdff, intensity: 0.42 },
   tinted: { softIntensity: 0.38, ambientIntensity: 1.18 },
-  water: { color: [0.0175, 0.09775, 0.289], roughness: 0.124, crest: 0.27 },
-  hull: { color: [0.02, 0.13, 0.36] },
+  water: { tint: [1, 1.04, 1.06], roughness: 0.55, lean: 0.26, sky: [0.3, 0.46, 0.75] },
   grade: {
     exposure: 1.04,
     saturation: 1.15,
@@ -303,8 +245,8 @@ const VIBRANT_DAY: LookSpec = {
     lift: [0, 0, 0],
   },
   // Measured with `oceanPass.sampleRadiance()`: p50 0.79, p90 0.92, p99 1.03,
-  // max 1.29. The threshold sits just under p99, so the sunlit sand, beach and
-  // the sun's reflection glow and the rest is untouched.
+  // max 1.29. The threshold sits just under p99, so the sunlit sand glows and
+  // the rest is untouched.
   bloom: { threshold: 0.95, strength: 0.7, radius: 0.7 },
   // Nothing in the air by day; fireflies are night only.
   motes: null,
@@ -315,25 +257,11 @@ const VIBRANT_DAY: LookSpec = {
  * Vibrant, by night.
  *
  * The board is the only light source: windows are lit (`emissive`), the bloom
- * threshold drops below 1 so they bleed, and the reflected sky goes violet so
- * the sea is a dark colour rather than black.
+ * threshold drops below 1 so they bleed, and the sea's tint leans violet so
+ * it is a dark colour rather than black.
  */
 const VIBRANT_NIGHT: LookSpec = {
-  skyHex: "#3d3080",
-  // The moon is the same sky body as the sun (`oceanEnv.ts` draws one body at
-  // `KEY_DIR`, with shared `SUN_COS` and `SUN_FALLOFF_COS`), cool instead of
-  // warm.
-  //
-  // The disc shrinks from 14 degrees to 3 (about the smallest that survives
-  // blurring to the water's roughness in a 512-wide sky) and the radiance rises
-  // to compensate: a twentieth of the area at three times the brightness. The
-  // board is lit at a fraction of noon while the reflection stays visible. A
-  // wider disc makes a sheen over the whole sea instead of a path.
-  sunRadiance: [2.6, 2.9, 3.6],
-  sunAngleDeg: 3,
-  sunFalloffDeg: 9,
-  envIntensity: 2.4,
-  // The violet is in the sky, water and shadows, not the lights. Light reaches
+  // The violet is in the water and shadows, not the lights. Light reaches
   // all 234 authored materials, so a saturated violet rig shifts every terrain
   // the same way: forest greens go grey, desert goes pink, and terrains become
   // hard to tell apart, while tone-mapped highlights go near-white.
@@ -343,12 +271,7 @@ const VIBRANT_NIGHT: LookSpec = {
   key: { hex: 0xb2c0e8, intensity: 2.1, castShadow: false },
   ambient: { hex: 0x8496c0, intensity: 0.86 },
   tinted: { softIntensity: 0.24, ambientIntensity: 0.98 },
-  // Roughness decides whether there is a moon path. At 0.74 the reflection is
-  // a uniform wash. Lower, the environment's small moon shows as a broken path
-  // on the swell when the board is turned toward it. Glitter stays away because
-  // it comes from direct specular, which the night key is too dim to drive.
-  water: { color: [0.00625, 0.0161, 0.0442], roughness: 0.489, crest: 0.378 },
-  hull: { color: [0.002, 0.007, 0.024] },
+  water: { tint: [0.16, 0.16, 0.31], roughness: 0.65, lean: 0.26, sky: [0.02, 0.04, 0.09] },
   grade: {
     exposure: 1.0,
     // Saturation amplifies the existing hue (here the moonlight's) rather than
@@ -389,8 +312,8 @@ function build(postFx: boolean, mode: BoardMode): BoardLook {
 
 /**
  * All four looks, built once at import. Look objects are used as identities:
- * `oceanEnv` memoises its sky against the look and `atmosphere` compares spec
- * objects, so new objects per call would rebuild the sky and motes.
+ * `atmosphere` compares spec objects, so new objects per call would rebuild the
+ * motes.
  */
 const LOOKS = {
   plain: { light: build(false, "light"), dark: build(false, "dark") },

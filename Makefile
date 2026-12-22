@@ -297,7 +297,7 @@ test-tools:
 
 ROBBER_PROTO := art/prototypes/robbers
 
-# Export the seven store skins from art/robbers.blend.
+# Export the eight store skins from art/robbers.blend.
 robber-skins:
 	$(BLENDER) --background --factory-startup --python-exit-code 1 --python tools/blender/export_robbers_glb.py -- --skins
 	cd frontend && npm run models:compress -- public/models/robbers
@@ -314,15 +314,8 @@ robbers:
 		-- $(ROBBER_PROTO) $(ROBBER_STAGES)
 	@echo "robbers: $(ROBBER_PROTO)/ (start at sheet.jpg)"
 
-# There is no `rivers` target: the Rivers tiles are edited in their blends (see
-# art/README.md), and a build target could overwrite them.
-#
-# The stills regenerate from the blends. Subjects are hero|board|detail, all
-# three by default:
-#
-#   blender --background --factory-startup \
-#       --python tools/blender/render_rivers.py \
-#       -- art/prototypes/river-tiles [hero|board|detail]
+# There is no `rivers` target: `make compose-tiles` generates the river tiles
+# (see art/README.md, "Generated rivers").
 
 # Export the saved Krita composites. Each good supplies both game sizes.
 bake-art:

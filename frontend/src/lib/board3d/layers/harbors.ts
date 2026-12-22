@@ -6,7 +6,6 @@ import { vertexToWorld, hexToWorld, hexKey, LATTICE_SCALE, type Vec3 } from "../
 import { WATER } from "../coastline";
 import { HEX_SIZE } from "../manifest.generated";
 import type { Placement } from "../instancing";
-import { TILE_ROTATION_Y } from "./tiles";
 
 export interface PortPlacement extends Placement {
   /** The water hex the dock stands on, so the plain sea tile can give way. */
@@ -248,17 +247,4 @@ export function planPorts(harbors: Harbor[], tiles: BoardTile[]): PortPlacement[
     });
   }
   return out;
-}
-
-/**
- * Where a dock's own water goes: everything the dock has except its facing.
- *
- * A dock is the only turned water tile, and its sea must not turn: the wave
- * relief is carved into the tile, so turned water would cross the ocean's
- * crests and crease along the tile edge. Standing the sheet at every other
- * tile's half turn makes it exactly the sea tile the dock displaced. See
- * `splitOceanSurface`, which separates the two halves.
- */
-export function portWaterPlacements(ports: readonly PortPlacement[]): Placement[] {
-  return ports.map((p) => ({ ...p, rotationY: TILE_ROTATION_Y }));
 }

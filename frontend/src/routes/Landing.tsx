@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, UsersThree } from "@/lib/icons";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -34,33 +33,18 @@ interface HeroProps {
 
 function Hero({ tier, ref, registered, code, setCode, joining, onJoin }: HeroProps) {
   const { t } = useLingui();
-  const headline = t`Trade and settle the land of Costanio`;
-  const name = "Costanio";
-  const start = headline.indexOf(name);
   return (
     <section ref={ref} data-island-copy="">
       <h1>
-        {start < 0 ? (
-          headline
-        ) : (
-          <>
-            {headline.slice(0, start)}
-            <em>{name}</em>
-            {headline.slice(start + name.length)}
-          </>
-        )}
+        <Trans>Trade and settle Costanio</Trans>
       </h1>
       <div data-island-summary="">
-        <UsersThree weight="duotone" size={21} aria-hidden />
-        <strong>
-          <Trans>2–10 players</Trans>
-        </strong>
+        <Trans>2–10 players</Trans>
       </div>
       <div data-island-actions="">
         <Button asChild size={tier === "short" ? "md" : "lg"}>
           <Link to="/play">
             <Trans context="go to the table browser">Play</Trans>
-            <ArrowRight weight="bold" aria-hidden />
           </Link>
         </Button>
         {registered && (
@@ -243,7 +227,7 @@ export function Landing() {
           </React.Suspense>
         </div>
       )}
-      <div ref={setHeadEl} data-island-header="" className="w-full max-w-310 mx-auto">
+      <div ref={setHeadEl} data-island-header="" className="w-full">
         <SiteHeader compact />
       </div>
       <main>{hero}</main>

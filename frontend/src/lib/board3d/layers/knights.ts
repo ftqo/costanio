@@ -33,8 +33,8 @@ export const KNIGHT_SWORD_PREFIX = [
 /**
  * The two swords a level ships, keyed by whether the knight is activated.
  *
- * Both poses are baked into their own object (dark leaning point-down, gold
- * upright) rather than rotated at draw time, because under
+ * Both poses are baked into their own object (dark lowered, gold
+ * raised) rather than rotated at draw time, because under
  * `prefers-reduced-motion` no pose function runs. See knightSword.ts.
  */
 export const SWORD_STATE = { ready: "_gold", atEase: "_dark" } as const;

@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { gameSocket, useGameSocket } from "@/lib/ws";
 import { GameDock } from "@/components/GameDock";
 import { ConnectionIndicator } from "@/components/ConnectionIndicator";
+import { UpdateNotice } from "@/components/UpdateNotice";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { Spinner } from "@/components/ui/spinner";
 import { RankedQueueProvider } from "@/components/RankedQueueProvider";
@@ -18,7 +19,7 @@ import { applyTheme, getStoredPref } from "@/lib/theme";
 const DOCK_HIDDEN = new Set(["/game", "/lobby"]);
 
 // The tab title for a route that declares none. A descriptor, as in router.tsx.
-const DEFAULT_TITLE = msg`Costanio | Trade and settle the land of Costanio`;
+const DEFAULT_TITLE = msg`Trade and settle Costanio`;
 
 /** Root route. In the Discord Activity it runs the SDK bootstrap, then routes
  * into the call's table. On the web it just renders the matched route. */
@@ -131,6 +132,7 @@ export function Root() {
       <Outlet />
       {showDock && <GameDock gameId={me.game} />}
       <ConnectionIndicator />
+      <UpdateNotice pathname={pathname} />
     </RankedQueueProvider>
   );
 }

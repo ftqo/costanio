@@ -1,0 +1,514 @@
+{
+  "seq": 1341,
+  "viewer": -1,
+  "config": {
+    "players": 4,
+    "target_vp": 13,
+    "discard_limit": 7,
+    "turn_timer_sec": 0,
+    "ruleset": "base+cak",
+    "dice_mode": "random",
+    "board_mode": "fair",
+    "turn_mode": "paired"
+  },
+  "phase": "play",
+  "cur": 1,
+  "setup_round": 1,
+  "need_road": false,
+  "rolled": true,
+  "robber_pending": false,
+  "board": {
+    "radius": 2,
+    "tiles": [
+      { "hex": { "q": -2, "r": 0 }, "res": "sheep", "num": 12 },
+      { "hex": { "q": -2, "r": 1 }, "res": "none", "num": 0 },
+      { "hex": { "q": -2, "r": 2 }, "res": "wood", "num": 5 },
+      { "hex": { "q": -1, "r": -1 }, "res": "ore", "num": 4 },
+      { "hex": { "q": -1, "r": 0 }, "res": "sheep", "num": 8 },
+      { "hex": { "q": -1, "r": 1 }, "res": "wood", "num": 2 },
+      { "hex": { "q": -1, "r": 2 }, "res": "ore", "num": 3 },
+      { "hex": { "q": 0, "r": -2 }, "res": "wood", "num": 6 },
+      { "hex": { "q": 0, "r": -1 }, "res": "brick", "num": 9 },
+      { "hex": { "q": 0, "r": 0 }, "res": "wheat", "num": 3 },
+      { "hex": { "q": 0, "r": 1 }, "res": "ore", "num": 6 },
+      { "hex": { "q": 0, "r": 2 }, "res": "sheep", "num": 11 },
+      { "hex": { "q": 1, "r": -2 }, "res": "brick", "num": 10 },
+      { "hex": { "q": 1, "r": -1 }, "res": "sheep", "num": 5 },
+      { "hex": { "q": 1, "r": 0 }, "res": "wood", "num": 4 },
+      { "hex": { "q": 1, "r": 1 }, "res": "wheat", "num": 9 },
+      { "hex": { "q": 2, "r": -2 }, "res": "wheat", "num": 11 },
+      { "hex": { "q": 2, "r": -1 }, "res": "wheat", "num": 8 },
+      { "hex": { "q": 2, "r": 0 }, "res": "brick", "num": 10 }
+    ],
+    "robber": { "q": 0, "r": -2 },
+    "harbors": [
+      {
+        "verts": [
+          { "q": -2, "r": 3, "side": 0 },
+          { "q": -1, "r": 2, "side": 1 }
+        ],
+        "ratio": 2,
+        "res": "wheat"
+      },
+      {
+        "verts": [
+          { "q": -3, "r": 3, "side": 0 },
+          { "q": -2, "r": 1, "side": 1 }
+        ],
+        "ratio": 2,
+        "res": "ore"
+      },
+      {
+        "verts": [
+          { "q": -3, "r": 1, "side": 0 },
+          { "q": -2, "r": 0, "side": 1 }
+        ],
+        "ratio": 3,
+        "res": "none"
+      },
+      {
+        "verts": [
+          { "q": -1, "r": -2, "side": 1 },
+          { "q": -1, "r": -1, "side": 0 }
+        ],
+        "ratio": 3,
+        "res": "none"
+      },
+      {
+        "verts": [
+          { "q": 0, "r": -2, "side": 0 },
+          { "q": 1, "r": -3, "side": 1 }
+        ],
+        "ratio": 3,
+        "res": "none"
+      },
+      {
+        "verts": [
+          { "q": 2, "r": -3, "side": 1 },
+          { "q": 2, "r": -2, "side": 0 }
+        ],
+        "ratio": 2,
+        "res": "brick"
+      },
+      {
+        "verts": [
+          { "q": 2, "r": 0, "side": 0 },
+          { "q": 3, "r": -2, "side": 1 }
+        ],
+        "ratio": 2,
+        "res": "sheep"
+      },
+      {
+        "verts": [
+          { "q": 2, "r": 0, "side": 1 },
+          { "q": 2, "r": 1, "side": 0 }
+        ],
+        "ratio": 3,
+        "res": "none"
+      },
+      {
+        "verts": [
+          { "q": 0, "r": 3, "side": 0 },
+          { "q": 1, "r": 1, "side": 1 }
+        ],
+        "ratio": 2,
+        "res": "wood"
+      }
+    ]
+  },
+  "bank": [0, 19, 18, 16, 10, 16],
+  "players": [
+    {
+      "seat": 0,
+      "hand_count": 0,
+      "roads_left": 5,
+      "settlements_left": 2,
+      "cities_left": 2,
+      "dev_count": 0,
+      "knights_played": 0,
+      "route_length": 5,
+      "vp": 8,
+      "public_vp": 8,
+      "discard_at": 9
+    },
+    {
+      "seat": 1,
+      "hand_count": 7,
+      "roads_left": 1,
+      "settlements_left": 1,
+      "cities_left": 1,
+      "dev_count": 0,
+      "knights_played": 0,
+      "route_length": 8,
+      "vp": 12,
+      "public_vp": 12,
+      "discard_at": 11
+    },
+    {
+      "seat": 2,
+      "hand_count": 5,
+      "roads_left": 9,
+      "settlements_left": 2,
+      "cities_left": 3,
+      "dev_count": 0,
+      "knights_played": 0,
+      "route_length": 4,
+      "vp": 9,
+      "public_vp": 9,
+      "discard_at": 9
+    },
+    {
+      "seat": 3,
+      "hand_count": 4,
+      "roads_left": 10,
+      "settlements_left": 5,
+      "cities_left": 2,
+      "dev_count": 0,
+      "knights_played": 0,
+      "route_length": 3,
+      "vp": 11,
+      "public_vp": 11,
+      "discard_at": 7
+    }
+  ],
+  "buildings": [
+    { "v": { "q": -3, "r": 3, "side": 0 }, "owner": 1, "city": false },
+    { "v": { "q": -2, "r": 2, "side": 0 }, "owner": 1, "city": false },
+    { "v": { "q": -1, "r": -1, "side": 1 }, "owner": 2, "city": true },
+    { "v": { "q": 0, "r": -3, "side": 1 }, "owner": 1, "city": false },
+    { "v": { "q": 0, "r": -2, "side": 1 }, "owner": 1, "city": true },
+    { "v": { "q": 0, "r": -1, "side": 1 }, "owner": 1, "city": true },
+    { "v": { "q": 0, "r": 0, "side": 1 }, "owner": 1, "city": false },
+    { "v": { "q": 0, "r": 1, "side": 1 }, "owner": 3, "city": true },
+    { "v": { "q": 1, "r": -3, "side": 1 }, "owner": 0, "city": false },
+    { "v": { "q": 1, "r": -2, "side": 1 }, "owner": 0, "city": true },
+    { "v": { "q": 1, "r": -1, "side": 1 }, "owner": 1, "city": true },
+    { "v": { "q": 1, "r": 0, "side": 1 }, "owner": 0, "city": true },
+    { "v": { "q": 1, "r": 1, "side": 1 }, "owner": 0, "city": false },
+    { "v": { "q": 2, "r": -3, "side": 1 }, "owner": 0, "city": false },
+    { "v": { "q": 2, "r": -2, "side": 1 }, "owner": 3, "city": true },
+    { "v": { "q": 2, "r": -1, "side": 1 }, "owner": 2, "city": false },
+    { "v": { "q": 2, "r": 0, "side": 1 }, "owner": 2, "city": false },
+    { "v": { "q": 3, "r": -2, "side": 1 }, "owner": 2, "city": false }
+  ],
+  "roads": [
+    {
+      "e": { "a": { "q": -3, "r": 3, "side": 0 }, "b": { "q": -2, "r": 1, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -2, "r": 1, "side": 1 }, "b": { "q": -2, "r": 2, "side": 0 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -2, "r": 2, "side": 0 }, "b": { "q": -1, "r": 0, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -2, "r": 3, "side": 0 }, "b": { "q": -1, "r": 1, "side": 1 } },
+      "owner": 3
+    },
+    {
+      "e": { "a": { "q": -1, "r": -2, "side": 1 }, "b": { "q": -1, "r": -1, "side": 0 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": -1, "side": 0 }, "b": { "q": 0, "r": -3, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": -1, "side": 0 }, "b": { "q": 0, "r": -2, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": -1, "side": 1 }, "b": { "q": -1, "r": 0, "side": 0 } },
+      "owner": 2
+    },
+    {
+      "e": { "a": { "q": -1, "r": 0, "side": 0 }, "b": { "q": 0, "r": -2, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": 0, "side": 1 }, "b": { "q": -1, "r": 1, "side": 0 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": 1, "side": 0 }, "b": { "q": 0, "r": -1, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": 1, "side": 0 }, "b": { "q": 0, "r": 0, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": -1, "r": 1, "side": 1 }, "b": { "q": -1, "r": 2, "side": 0 } },
+      "owner": 3
+    },
+    {
+      "e": { "a": { "q": -1, "r": 2, "side": 0 }, "b": { "q": 0, "r": 1, "side": 1 } },
+      "owner": 3
+    },
+    {
+      "e": { "a": { "q": 0, "r": -2, "side": 1 }, "b": { "q": 0, "r": -1, "side": 0 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": 0, "r": -1, "side": 0 }, "b": { "q": 1, "r": -3, "side": 1 } },
+      "owner": 0
+    },
+    {
+      "e": { "a": { "q": 0, "r": -1, "side": 0 }, "b": { "q": 1, "r": -2, "side": 1 } },
+      "owner": 0
+    },
+    {
+      "e": { "a": { "q": 0, "r": -1, "side": 1 }, "b": { "q": 0, "r": 0, "side": 0 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": 0, "r": 0, "side": 0 }, "b": { "q": 1, "r": -1, "side": 1 } },
+      "owner": 1
+    },
+    {
+      "e": { "a": { "q": 0, "r": 1, "side": 0 }, "b": { "q": 1, "r": -1, "side": 1 } },
+      "owner": 1
+    },
+    { "e": { "a": { "q": 0, "r": 1, "side": 0 }, "b": { "q": 1, "r": 0, "side": 1 } }, "owner": 0 },
+    { "e": { "a": { "q": 0, "r": 2, "side": 0 }, "b": { "q": 1, "r": 0, "side": 1 } }, "owner": 0 },
+    { "e": { "a": { "q": 0, "r": 2, "side": 0 }, "b": { "q": 1, "r": 1, "side": 1 } }, "owner": 0 },
+    { "e": { "a": { "q": 0, "r": 2, "side": 1 }, "b": { "q": 0, "r": 3, "side": 0 } }, "owner": 0 },
+    { "e": { "a": { "q": 0, "r": 3, "side": 0 }, "b": { "q": 1, "r": 1, "side": 1 } }, "owner": 0 },
+    {
+      "e": { "a": { "q": 1, "r": -3, "side": 1 }, "b": { "q": 1, "r": -2, "side": 0 } },
+      "owner": 0
+    },
+    {
+      "e": { "a": { "q": 1, "r": -2, "side": 0 }, "b": { "q": 2, "r": -3, "side": 1 } },
+      "owner": 0
+    },
+    {
+      "e": { "a": { "q": 1, "r": -1, "side": 0 }, "b": { "q": 2, "r": -3, "side": 1 } },
+      "owner": 3
+    },
+    {
+      "e": { "a": { "q": 1, "r": -1, "side": 0 }, "b": { "q": 2, "r": -2, "side": 1 } },
+      "owner": 3
+    },
+    {
+      "e": { "a": { "q": 1, "r": 0, "side": 0 }, "b": { "q": 2, "r": -1, "side": 1 } },
+      "owner": 2
+    },
+    { "e": { "a": { "q": 1, "r": 0, "side": 1 }, "b": { "q": 1, "r": 1, "side": 0 } }, "owner": 0 },
+    {
+      "e": { "a": { "q": 1, "r": 1, "side": 0 }, "b": { "q": 2, "r": -1, "side": 1 } },
+      "owner": 2
+    },
+    { "e": { "a": { "q": 1, "r": 1, "side": 0 }, "b": { "q": 2, "r": 0, "side": 1 } }, "owner": 2 },
+    {
+      "e": { "a": { "q": 2, "r": -1, "side": 1 }, "b": { "q": 2, "r": 0, "side": 0 } },
+      "owner": 2
+    },
+    { "e": { "a": { "q": 2, "r": 0, "side": 0 }, "b": { "q": 3, "r": -2, "side": 1 } }, "owner": 2 }
+  ],
+  "ext": {
+    "cak": {
+      "players": [
+        {
+          "commodity_count": 2,
+          "improve": [4, 1, 0],
+          "progress_count": 1,
+          "metropolis": [false, false, false],
+          "metropolis_at": [
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 0, "side": 0 }
+          ],
+          "walls": 1,
+          "defender_vp": 1,
+          "merchant_vp": 0,
+          "extra_vp": 0,
+          "laid_city": { "q": 0, "r": 0, "side": 0 },
+          "laid_city_active": false
+        },
+        {
+          "commodity_count": 2,
+          "improve": [3, 1, 1],
+          "progress_count": 3,
+          "metropolis": [false, false, false],
+          "metropolis_at": [
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 0, "side": 0 }
+          ],
+          "walls": 2,
+          "defender_vp": 0,
+          "merchant_vp": 0,
+          "extra_vp": 0,
+          "laid_city": { "q": 0, "r": 0, "side": 0 },
+          "laid_city_active": false
+        },
+        {
+          "commodity_count": 4,
+          "improve": [5, 4, 0],
+          "progress_count": 2,
+          "metropolis": [true, false, false],
+          "metropolis_at": [
+            { "q": -1, "r": -1, "side": 1 },
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 0, "side": 0 }
+          ],
+          "walls": 1,
+          "defender_vp": 1,
+          "merchant_vp": 1,
+          "extra_vp": 0,
+          "laid_city": { "q": 0, "r": 0, "side": 0 },
+          "laid_city_active": false
+        },
+        {
+          "commodity_count": 7,
+          "improve": [5, 5, 1],
+          "progress_count": 3,
+          "metropolis": [false, true, false],
+          "metropolis_at": [
+            { "q": 0, "r": 0, "side": 0 },
+            { "q": 0, "r": 1, "side": 1 },
+            { "q": 0, "r": 0, "side": 0 }
+          ],
+          "walls": 0,
+          "defender_vp": 4,
+          "merchant_vp": 0,
+          "extra_vp": 1,
+          "laid_city": { "q": 0, "r": 0, "side": 0 },
+          "laid_city_active": false
+        }
+      ],
+      "knights": [
+        {
+          "v": { "q": -2, "r": 3, "side": 0 },
+          "owner": 3,
+          "level": 2,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": -1, "r": 0, "side": 0 },
+          "owner": 2,
+          "level": 3,
+          "active": true,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": -1, "r": 0, "side": 1 },
+          "owner": 1,
+          "level": 1,
+          "active": true,
+          "freshly_activated": true,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": -1, "r": 1, "side": 0 },
+          "owner": 1,
+          "level": 2,
+          "active": true,
+          "freshly_activated": true,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": -1, "r": 1, "side": 1 },
+          "owner": 3,
+          "level": 3,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": -1, "r": 2, "side": 0 },
+          "owner": 3,
+          "level": 3,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 0, "r": -1, "side": 0 },
+          "owner": 0,
+          "level": 2,
+          "active": true,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 0, "r": 0, "side": 0 },
+          "owner": 1,
+          "level": 1,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 0, "r": 2, "side": 0 },
+          "owner": 0,
+          "level": 2,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 1, "r": -1, "side": 0 },
+          "owner": 3,
+          "level": 2,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 1, "r": 0, "side": 0 },
+          "owner": 2,
+          "level": 3,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 1, "r": 1, "side": 0 },
+          "owner": 2,
+          "level": 2,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        },
+        {
+          "v": { "q": 2, "r": 0, "side": 0 },
+          "owner": 2,
+          "level": 2,
+          "active": false,
+          "freshly_activated": false,
+          "promoted_this_turn": false
+        }
+      ],
+      "commodity_supply": [1, 12, 8],
+      "barbarians": 3,
+      "attacks": 8,
+      "merchant": { "q": -1, "r": 0 },
+      "walled": [
+        { "q": -1, "r": -1, "side": 1 },
+        { "q": 0, "r": -2, "side": 1 },
+        { "q": 0, "r": -1, "side": 1 },
+        { "q": 1, "r": -2, "side": 1 }
+      ],
+      "decks": [14, 12, 18],
+      "deserter_victim": -1,
+      "deserter_taker": -1,
+      "reloc_player": -1
+    }
+  },
+  "dev_deck_count": 25,
+  "played_dev": false,
+  "free_roads": 0,
+  "longest_road": 1,
+  "largest_army": -1,
+  "winner": -1,
+  "turns_completed": 113,
+  "draw_min_turns": 200
+}

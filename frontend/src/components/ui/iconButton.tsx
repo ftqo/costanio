@@ -4,9 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const iconButtonVariants = cva(
-  // A round control on the panel fill with a 1px rim and soft lift. Shares the
+  // A square control on the control radius, drawn as a piece. Shares the
   // button's site hover through `data-ui-button`; no press.
-  "inline-flex items-center justify-center shrink-0 border border-border bg-secondary-background text-foreground rounded-full cursor-pointer shadow-hard-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center shrink-0 border border-border bg-secondary-background text-foreground rounded-control cursor-pointer shadow-hard-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
   {
     variants: { size: { sm: "h-7 w-7", md: "h-9 w-9" } },
     defaultVariants: { size: "md" },

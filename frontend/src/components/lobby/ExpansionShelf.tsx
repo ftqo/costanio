@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
+import { CaretDown } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import {
   BETA_EXPANSIONS,
@@ -236,15 +237,12 @@ export function ExpansionShelf({
                   className="flex items-center gap-1.5 self-start rounded-md px-0.5 -mx-0.5 cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {heading}
-                  <span
+                  <CaretDown
                     aria-hidden
-                    className={cn(
-                      "inline-block text-[12px] text-muted transition-transform",
-                      open ? "rotate-180" : "rotate-0",
-                    )}
-                  >
-                    {"\u25BE"}
-                  </span>
+                    weight="bold"
+                    size={12}
+                    className={cn("text-muted transition-transform", open && "rotate-180")}
+                  />
                 </button>
               ) : (
                 heading

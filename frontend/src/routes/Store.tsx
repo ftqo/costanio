@@ -6,7 +6,6 @@ import { Screen } from "@/components/Screen";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageTitle";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Storefront } from "@/lib/icons";
 import { CosmeticGallery } from "@/components/CosmeticGallery";
 import { StoreContent } from "@/components/StoreShelves";
 
@@ -18,11 +17,7 @@ export function Store() {
           <Screen>
             <SiteHeader active="store" compact />
             <PageBody>
-              <PageTitle
-                icon={<Storefront weight="bold" size={26} />}
-                title={<Trans context="page title of the cosmetics shop">Store</Trans>}
-                subtitle={<Trans>Cosmetics only. Nothing here touches the game.</Trans>}
-              />
+              <PageTitle title={<Trans context="page title of the cosmetics shop">Store</Trans>} />
               {body}
             </PageBody>
           </Screen>

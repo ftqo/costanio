@@ -156,6 +156,11 @@ export const COSMETIC_NAMES: Record<string, MessageDescriptor> = {
     message: "Sentinel",
     comment: "store item name: a skin for the robber piece",
   }),
+  "robber.cutpurse": msg({
+    id: "cosmetic.robber.cutpurse",
+    message: "Cutpurse",
+    comment: "store item name: a skin for the robber piece",
+  }),
   "robber.keg": msg({
     id: "cosmetic.robber.keg",
     message: "Keg",
@@ -209,6 +214,16 @@ export const COSMETIC_NAMES: Record<string, MessageDescriptor> = {
   "pieces.obsidian": msg({
     id: "cosmetic.pieces.obsidian",
     message: "Obsidian Set",
+    comment: "store item name: a set of settlement, city and road pieces",
+  }),
+  "pieces.toadstool": msg({
+    id: "cosmetic.pieces.toadstool",
+    message: "Toadstool Set",
+    comment: "store item name: a set of settlement, city and road pieces",
+  }),
+  "pieces.pagoda": msg({
+    id: "cosmetic.pieces.pagoda",
+    message: "Pagoda Set",
     comment: "store item name: a set of settlement, city and road pieces",
   }),
   "board.parchment": msg({

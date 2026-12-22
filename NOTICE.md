@@ -37,15 +37,11 @@ with each font's copyright notice, ships next to the font files.
 
 | Font | Files | Licence file |
 |---|---|---|
-| Bowlby One | `frontend/public/fonts/bowlbyone-*.woff2` | `frontend/public/fonts/OFL-BowlbyOne.txt` |
-| Archivo Black | `frontend/public/fonts/archivoblack-*.woff2` | `frontend/public/fonts/OFL-ArchivoBlack.txt` |
-| DM Sans | `frontend/public/fonts/dmsans-*.woff2` | `frontend/public/fonts/OFL-DMSans.txt` |
 | Dela Gothic One | `frontend/public/fonts/delagothic-*.woff2` | `frontend/public/fonts/OFL-DelaGothicOne.txt` |
 | M PLUS Rounded 1c | `frontend/public/fonts/mplusrounded-*.woff2` | `frontend/public/fonts/OFL-MPLUSRounded1c.txt` |
 | Podkova | `frontend/public/fonts/podkova-*.woff2` | `frontend/public/fonts/OFL-Podkova.txt` |
 | Baloo 2 | `frontend/public/fonts/baloo2-*.woff2` | `frontend/public/fonts/OFL-Baloo2.txt` |
 | Nunito | `frontend/public/fonts/nunito-*.woff2` | `frontend/public/fonts/OFL-Nunito.txt` |
-| Fraunces | `frontend/public/fonts/fraunces-*.woff2` | `frontend/public/fonts/OFL-Fraunces.txt` |
 | Vollkorn SC | `frontend/public/fonts/vollkornsc-*.woff2` | `frontend/public/fonts/OFL-VollkornSC.txt` |
 | Noto Serif JP | `frontend/public/fonts/notoserifjp-titles.woff2` | `frontend/public/fonts/OFL-NotoSerifJP.txt` |
 | Noto Serif SC | `frontend/public/fonts/notoserifsc-titles.woff2` | `frontend/public/fonts/OFL-NotoSerifSC.txt` |

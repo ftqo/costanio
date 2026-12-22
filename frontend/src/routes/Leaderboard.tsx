@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy } from "@/lib/icons";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
@@ -49,11 +48,7 @@ export function Leaderboard() {
         {/* The bright amber on the trophy, not amber-ink: -ink is for light card
           surfaces and measures 1.03:1 on the ocean. Base amber is 3.57 in light
           and 11.03 in dark, clearing the non-text floor on both. */}
-        <PageTitle
-          icon={<Trophy weight="bold" size={26} className="text-amber" />}
-          title={<Trans context="page title of the standings table">Leaderboard</Trans>}
-          subtitle={<Trans>ELO-style rating per ruleset</Trans>}
-        />
+        <PageTitle title={<Trans context="page title of the standings table">Leaderboard</Trans>} />
 
         {/* The track look every toggle group shares: a flat well, the chosen
             ruleset as the yellow tile. Wraps on a phone. */}

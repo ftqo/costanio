@@ -333,6 +333,22 @@ function boxesTouch(a: Box, b: Box, pad: number): boolean {
 }
 
 /**
+ * Nodes planted close enough that neighbours' boxes overlap: a stand of trees,
+ * a field of crop rows. Merging on touch would make the whole stand one part,
+ * and a town clipping one tree would take the forest with it. Here parts merge
+ * only when they share an axis (a tree's trunk and tiers do; two trees do not).
+ */
+const PLANTED = /_(conifers|croprows)$/;
+export const isPlanted = (node: string): boolean => PLANTED.test(node);
+const PLANTED_AXIS = 0.1;
+
+function sameAxis(a: Box, b: Box): boolean {
+  const dx = (a[0] + a[3] - b[0] - b[3]) / 2,
+    dz = (a[2] + a[5] - b[2] - b[5]) / 2;
+  return Math.hypot(dx, dz) <= PLANTED_AXIS;
+}
+
+/**
  * Split one node's prims into loose parts (triangles welded by position), then
  * merge parts whose boxes touch (a sheep's legs, a roof on its walls) until
  * nothing more merges. Deterministic: parts come out ordered by their first
@@ -371,12 +387,16 @@ export function clustersOf(node: string, prims: Prim[], mergeTouching = true): C
     else groups.set(r, [t]);
   });
   let parts = [...groups.values()].map((g) => ({ tris: g, box: boxOfTris(g) }));
+  const planted = isPlanted(node);
   let merged = mergeTouching;
   while (merged) {
     merged = false;
     outer: for (let i = 0; i < parts.length; i++) {
       for (let j = i + 1; j < parts.length; j++) {
-        if (boxesTouch(parts[i].box, parts[j].box, 0.012)) {
+        if (
+          boxesTouch(parts[i].box, parts[j].box, 0.012) &&
+          (!planted || sameAxis(parts[i].box, parts[j].box))
+        ) {
           parts[i] = {
             tris: [...parts[i].tris, ...parts[j].tris],
             box: union(parts[i].box, parts[j].box),

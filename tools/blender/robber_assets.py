@@ -51,17 +51,20 @@ def place(name, finish="matte", chroma=rd.BASE_CHROMA):
     source = sources()["Robber_" + name]
     mesh = source.data.copy()
     slots = tuple(mat.name.split(".")[0].split("_")[-1].lower() for mat in mesh.materials)
-    if slots != rd.SLOTS:
-        raise ValueError(f"{name} needs Body, Shade and Detail slots")
+    if slots not in (rd.SLOTS, rd.PROTOTYPE_SLOTS):
+        raise ValueError(f"{name} needs its slots in the order {rd.SLOTS}")
     if finish != "matte":
         swatch = sources()["Robber_classic_" + finish]
-        for i, mat in enumerate(swatch.data.materials):
-            mesh.materials[i] = mat
+        # A swatch has the three prototype materials. Light, trim and accent wear
+        # those of body, shade and detail, their neighbours in tone.
+        finishes = swatch.data.materials
+        for i in range(len(mesh.materials)):
+            mesh.materials[i] = finishes[i % len(finishes)]
     elif chroma != rd.BASE_CHROMA:
         for i, slot in enumerate(rd.SLOTS):
             mesh.materials[i] = material(
                 f"Robber_{name}_{chroma}_{slot.capitalize()}",
-                {"color": rd.colors(name, chroma)[slot], "metallic": 0.0, "roughness": 0.6},
+                {"color": rd.colors(name, chroma)[slot], "metallic": 0.0, "roughness": 0.88},
             )
     obj = bpy.data.objects.new(node_name(name, chroma), mesh)
     bpy.context.scene.collection.objects.link(obj)

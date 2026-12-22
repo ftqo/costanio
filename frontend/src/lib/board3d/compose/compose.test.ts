@@ -14,7 +14,6 @@ import {
   mirrorPrimsX,
   rotatePrimsY,
   boxOfPrims,
-  type Part,
   type Prim,
   type TileModel,
 } from "./model";
@@ -29,10 +28,9 @@ import {
   type Direction,
 } from "./recipe";
 import { placeLayout, CHIP_CLAMP_Y, CHIP_KEEP, CHIP_XZ, TRI_BUDGET } from "./trade";
-import { MARGIN_TOP, composeRiver, rimMaterialMap } from "./river";
 import { modelToGlb } from "./io";
 
-import { sheet, box, baseTile, townLayout, trade, part, shaped, ys } from "./testkit";
+import { sheet, box, baseTile, townLayout, trade, part } from "./testkit";
 
 // ------------------------------------------------------------- keep-out --
 
@@ -394,223 +392,6 @@ describe("heroes", () => {
   });
 });
 
-// ----------------------------------------------------------------- rivers --
-
-describe("rivers", () => {
-  const template = (): TileModel => ({
-    root: "Hex_River_Tpl_E_W_A",
-    parts: [
-      { name: "Hex_River_Tpl_E_W_A", prims: [sheet("Mat_Tpl", 0.22, 2.9, 2)] },
-      {
-        name: "River_Tpl_E_W_A_ground",
-        prims: [sheet("Mat_Tpl_grass", 0.3), sheet("Mat_Tpl_mud", 0.2, 0.3, 2)],
-      },
-      { name: "River_Tpl_E_W_A_rim", prims: [sheet("Mat_Tpl_rim", 0.23, 2.9, 4)] },
-      { name: "River_Tpl_E_W_A_water", prims: [sheet("Mat_River_water", 0.19, 0.3, 6)] },
-      { name: "River_Tpl_E_W_A_sheep_01", prims: [box("Mat_Tpl_wool", 1, 1, 0.2, 0.2, 0.3)] },
-    ],
-    socket: { name: "Token_River_Tpl_E_W_A", translation: [0, 0.26, -1.5], rotation: [0, 0, 0, 1] },
-    materials: new Map(
-      [
-        "Mat_Tpl",
-        "Mat_Tpl_grass",
-        "Mat_Tpl_mud",
-        "Mat_Tpl_rim",
-        "Mat_River_water",
-        "Mat_Tpl_wool",
-      ].map((m) => [
-        m,
-        { name: m, baseColor: [1, 1, 1, 1], roughness: 1, metallic: 0, doubleSided: false },
-      ]),
-    ),
-  });
-  const tplBase = (): TileModel => ({
-    ...baseTile(),
-    root: "Hex_Tpl",
-    parts: [{ name: "Tpl_rim", prims: [sheet("Mat_Tpl_rim", 0.23, 2.9, 4)] }],
-  });
-  const run = (props: Part[] = []) =>
-    composeRiver({
-      base: baseTile(props),
-      template: template(),
-      templateBase: tplBase(),
-      terrain: "River_Test_E_W_A",
-      swap: { Mat_Tpl_mud: "Mat_T_prop" },
-      shape: "e_w_a",
-    });
-
-  test("the rim map pairs the two families' borders face for face", () => {
-    expect(rimMaterialMap(tplBase(), baseTile())).toEqual({ Mat_Tpl_rim: "Mat_T_rim" });
-  });
-
-  test("keeps the channel and drops the template's props and terrain", () => {
-    const { model } = run();
-    const names = model.parts.map((p) => p.name);
-    expect(names).toContain("River_Test_E_W_A_water");
-    expect(names).not.toContain("River_Test_E_W_A_sheep_01");
-    expect([...model.materials.keys()].sort()).toEqual([
-      "Mat_River_water",
-      "Mat_T_ground",
-      "Mat_T_prop",
-      "Mat_T_rim",
-      "Mat_T_slab",
-    ]);
-  });
-
-  test("a base prop in the water is dropped and one on the bank kept", () => {
-    const wet = { name: "Test_stump", prims: [box("Mat_T_prop", 0, 0, 0.1, 0.2, 0.3)] };
-    const dry = { name: "Test_tree", prims: [box("Mat_T_prop", -1.8, 1, 0.1, 0.2, 0.3)] };
-    const { log } = run([wet, dry]);
-    expect(log.dropped).toEqual(["Test_stump@0.0,0.0"]);
-    expect(log.kept).toBe(1);
-  });
-
-  // A FACETED template (the river cut into the ground's own lattice): one
-  // sheet split into ground, channel and margin by distance from the
-  // centreline z = 1, every corner at one height from one cross-section.
-  const faceted = (): TileModel => {
-    const full = sheet("x", 0);
-    const section = (z: number) => {
-      const d = Math.abs(z - 1);
-      if (d <= 0.15) return 0.1;
-      if (d <= 0.3) return 0.1 + ((d - 0.15) / 0.15) * 0.093;
-      if (d <= 0.45) return 0.193 + ((d - 0.3) / 0.15) * 0.107;
-      return 0.3;
-    };
-    const buckets = new Map<string, number[]>();
-    let n = 0;
-    for (let i = 0; i < full.pos.length; i += 9) {
-      const cz = (full.pos[i + 2] + full.pos[i + 5] + full.pos[i + 8]) / 3;
-      const d = Math.abs(cz - 1);
-      const [part, mat] =
-        d < 0.45
-          ? ["channel", d < 0.3 ? "Mat_Tpl_mud" : "Mat_Tpl_grass"]
-          : d < 0.75
-            ? ["margin", n++ % 2 ? "Mat_Tpl_mud" : "Mat_Tpl_grass_dk"]
-            : ["ground", "Mat_Tpl_grass"];
-      const tri = [...full.pos.subarray(i, i + 9)];
-      for (let k = 1; k < 9; k += 3) tri[k] = section(tri[k + 1]);
-      const key = `${part}|${mat}`;
-      buckets.set(key, [...(buckets.get(key) ?? []), ...tri]);
-    }
-    const prims = (part: string) =>
-      [...buckets]
-        .filter(([k]) => k.startsWith(`${part}|`))
-        .map(([k, pos]) => ({
-          material: k.split("|")[1],
-          pos: new Float32Array(pos),
-          nrm: new Float32Array(pos.length),
-        }));
-    const t = template();
-    t.materials.set("Mat_Tpl_grass_dk", {
-      ...t.materials.get("Mat_Tpl_grass")!,
-      name: "Mat_Tpl_grass_dk",
-    });
-    t.parts = [
-      t.parts[0],
-      { name: "River_Tpl_E_W_A_ground", prims: prims("ground") },
-      t.parts[2],
-      { name: "River_Tpl_E_W_A_channel", prims: prims("channel") },
-      { name: "River_Tpl_E_W_A_margin", prims: prims("margin") },
-      {
-        // the water along the whole river, 0.3 either side of its line
-        name: "River_Tpl_E_W_A_water",
-        prims: [-2.4, -1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8, 2.4].map((x) =>
-          sheet("Mat_River_water", 0.193, 0.3, 4, x, 1),
-        ),
-      },
-    ];
-    return t;
-  };
-  const runFaceted = (ground: (x: number, z: number) => number) =>
-    composeRiver({
-      base: shaped(baseTile(), ground),
-      template: faceted(),
-      templateBase: tplBase(),
-      terrain: "River_Test_E_W_A",
-      swap: { Mat_Tpl_mud: "Mat_T_prop" },
-      margin: { Mat_Tpl_mud: "Mat_T_prop", Mat_Tpl_grass_dk: "Mat_T_yard" },
-      shape: "e_w_a",
-    });
-  /** Every corner's heights across the named parts, by plan position. */
-  const corners = (m: TileModel, parts: RegExp) => {
-    const out = new Map<string, Set<number>>();
-    for (const p of m.parts)
-      if (parts.test(p.name))
-        for (const q of p.prims)
-          for (let i = 0; i < q.pos.length; i += 3) {
-            const k = `${q.pos[i].toFixed(3)},${q.pos[i + 2].toFixed(3)}`;
-            out.set(k, (out.get(k) ?? new Set()).add(Math.round(q.pos[i + 1] * 1e5)));
-          }
-    return out;
-  };
-
-  test("faceted channel takes base turf and family bank and margin", () => {
-    const { model } = runFaceted(() => 0.3);
-    const mats = (name: string) =>
-      new Set(part(model, `River_Test_E_W_A_${name}`)!.prims.map((q) => q.material));
-    expect(mats("channel")).toEqual(new Set(["Mat_T_prop", "Mat_T_ground"]));
-    expect(mats("margin")).toEqual(new Set(["Mat_T_prop", "Mat_T_yard"]));
-    expect(mats("ground")).toEqual(new Set(["Mat_T_ground"]));
-  });
-
-  test("faceted channel keeps the water section and never splits a corner", () => {
-    const { model } = runFaceted((x) => 0.3 + 0.1 * Math.max(0, x));
-    // One height per corner across the ground, the channel and the margin.
-    for (const [k, ys] of corners(model, /_(ground|channel|margin)$/))
-      expect(ys.size, `corner ${k} has ${ys.size} heights`).toBe(1);
-    const G = new HeightField(
-      model.parts.filter((p) => /_(ground|channel|margin)$/.test(p.name)).flatMap((p) => p.prims),
-    );
-    // The bed and the waterline are the template's to the millimetre...
-    // (at lattice corners: d 0.05 on the bed, d 0.2 on the bank)
-    expect(G.y(1.5, 1.05, 0)).toBeCloseTo(0.1, 3);
-    expect(G.y(1.5, 1.2, 0)).toBeCloseTo(0.1 + (0.05 / 0.15) * 0.093, 3);
-    // ...and a metre from the water the ground is the base's, ramp and all.
-    expect(G.y(1.5, -0.6, 0)).toBeCloseTo(0.45, 2);
-  });
-
-  test("keeps the wet margin above the waterline on a low base", () => {
-    const { model } = runFaceted(() => 0.1);
-    for (const y of ys(part(model, "River_Test_E_W_A_margin"))) expect(y).toBeGreaterThan(0.22);
-  });
-
-  test("turns a margin lifted too high back into turf", () => {
-    const { model } = runFaceted(() => 0.7);
-    const my = ys(part(model, "River_Test_E_W_A_margin"));
-    for (const y of my) expect(y).toBeLessThan(MARGIN_TOP);
-    const low = faceted().parts.find((p) => p.name.endsWith("_margin"))!;
-    const n = (p: Part | undefined) => (p ? p.prims.reduce((a, q) => a + q.pos.length / 9, 0) : 0);
-    expect(n(part(model, "River_Test_E_W_A_margin"))).toBeLessThan(n(low));
-    // Nothing is lost: the ground took them.
-    const all = (m: TileModel) =>
-      n(m.parts.find((p) => p.name.endsWith("_ground"))) +
-      n(m.parts.find((p) => p.name.endsWith("_margin")));
-    expect(all(model)).toBe(n(faceted().parts.find((p) => p.name.endsWith("_ground"))) + n(low));
-  });
-
-  test("rejects a template material the swap does not cover", () => {
-    const t = template();
-    t.parts.push({
-      name: "River_Tpl_E_W_A_reeds_01",
-      prims: [box("Mat_Tpl_wool", 0.4, 0.4, 0.05, 0.1, 0.2)],
-    });
-    const run2 = (swap: Record<string, string>) =>
-      composeRiver({
-        base: baseTile(),
-        template: t,
-        templateBase: tplBase(),
-        terrain: "River_Test_E_W_A",
-        swap,
-        shape: "e_w_a",
-      });
-    expect(() => run2({ Mat_Tpl_mud: "Mat_T_prop" })).toThrow(
-      /template materials survived: Mat_Tpl_wool/,
-    );
-    expect(() => run2({ Mat_Tpl_mud: "Mat_T_prop", Mat_Tpl_wool: "Mat_T_prop" })).not.toThrow();
-  });
-});
-
 // ------------------------------------------------------------ determinism --
 
 describe("determinism", () => {
@@ -633,17 +414,20 @@ describe("determinism", () => {
 // ---------------------------------------------------------------- recipes --
 
 describe("recipes", () => {
-  const parts: Parts = { grounds: { hills: { terrain: "Hills", file: "x.glb" } } };
+  const parts: Parts = {
+    grounds: { hills: { terrain: "Hills", file: "x.glb" } },
+    river: { generate: ["hills"] },
+  };
   test("the key names the tile, and the file only its fixes", () => {
     expect(parseRecipe("trade_hills_nw", {}, parts)).toMatchObject({
       kind: "trade",
       ground: "hills",
       variant: "nw",
     });
-    expect(parseRecipe("river_hills_e_w_a", { drop: ["a"] }, parts)).toMatchObject({
+    expect(parseRecipe("river_hills_e_w_a", { seed: 3 }, parts)).toMatchObject({
       kind: "river",
       variant: "e_w_a",
-      drop: ["a"],
+      seed: 3,
     });
     expect(terrainForKey("trade_hills_nw")).toBe("Trade_Hills_NW");
     expect(terrainForKey("river_forest_e_w_a")).toBe("River_Forest_E_W_A");

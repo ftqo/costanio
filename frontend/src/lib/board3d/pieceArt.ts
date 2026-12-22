@@ -160,8 +160,8 @@ export const MODULE_SCALE = {
   /**
    * The crew figure that stands on a hex (`Boarder_*` in lairs.glb): three in a
    * rank storm a lair, one per seat on a spice farm. Authored at drawn size
-   * (0.61 to the head, cutlass to 0.75, against a settlement's 0.40 and a
-   * city's 0.78), so 1. Not `cargoPiece`, the small hold figure.
+   * (0.61 to the head, cutlass to 0.75, against a settlement's 0.52 and a
+   * city's 0.66), so 1. Not `cargoPiece`, the small hold figure.
    */
   boarder: 1.0,
   /**

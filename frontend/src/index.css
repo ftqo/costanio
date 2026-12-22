@@ -106,8 +106,7 @@
     U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 /* Harbour: an earlier type set. The Punchboard block at the end of this file
-   now sets the families (Bowlby One, Archivo Black, DM Sans; Dela Gothic One and
-   M PLUS Rounded 1c for Cyrillic and Vietnamese); these faces stay because
+   now sets the families (Bungee and Alegreya Sans); these faces stay because
    Nunito still supplies the ellipsis glyph for M PLUS and some scripts fall
    back through them.
 
@@ -818,19 +817,19 @@
    --------------------------------------------------------------------------- */
 :root:lang(zh-Hans) {
   --font-sans:
-    "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Alegreya Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
     "Nunito Fallback", sans-serif;
   --font-display:
-    "Archivo Black", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
-    "Baloo 2 Fallback", sans-serif;
+    "Bungee", "Dela Gothic One", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Source Han Sans SC", "Baloo 2 Fallback", sans-serif;
 }
 :root:lang(ja) {
   --font-sans:
-    "DM Sans", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
+    "Alegreya Sans", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
     "Nunito Fallback", sans-serif;
   --font-display:
-    "Archivo Black", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Source Han Sans JP",
-    "Baloo 2 Fallback", sans-serif;
+    "Bungee", "Dela Gothic One", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP",
+    "Source Han Sans JP", "Baloo 2 Fallback", sans-serif;
 }
 
 /* Hindi, for the same reason: Nunito has no Devanagari, and the vendored
@@ -842,10 +841,10 @@
    so a Hindi heading is bold platform sans. */
 :root:lang(hi) {
   --font-sans:
-    "DM Sans", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN",
-    "Nunito Fallback", sans-serif;
+    "Alegreya Sans", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari",
+    "Devanagari Sangam MN", "Nunito Fallback", sans-serif;
   --font-display:
-    "Archivo Black", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari",
+    "Bungee", "Dela Gothic One", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari",
     "Devanagari Sangam MN", "Baloo 2 Fallback", sans-serif;
 }
 
@@ -1021,7 +1020,7 @@
   color: var(--color-foreground);
 }
 
-/* The layout is built around a ~1240px column, so on large displays zoom
+/* The layout is built around a ~1100px column, so on large displays zoom
    scales the whole UI up (unlike transform:scale, zoom keeps layout flow and
    fixed overlays aligned). Dropdown menus are CSS-anchored (see ui/menu.tsx)
    so they position correctly under zoom.
@@ -3298,16 +3297,225 @@
    pressed) has a 2px keyline and a solid 4px board edge, drawn as box-shadow so
    nothing moves; print (anything on a piece) is flat fill with no line or edge.
    No alpha anywhere. Only styling: no element changes position. */
-/* M PLUS Rounded draws the ellipsis (U+2026) as three centred dots, which reads
-   as "···". Take that one glyph from Nunito (already shipped), so truncation
-   and copy show a baseline ellipsis. */
+/* Headings are Bungee and text is Alegreya Sans, both served from here. */
 @font-face {
-  font-family: "Costan Ellipsis";
+  font-family: "Bungee";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/nunito-latin.woff2") format("woff2");
-  unicode-range: U+2026;
+  src: url("/fonts/bungee-400-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Bungee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bungee-400-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bungee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bungee-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-400-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-400-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-400-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-500-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-500-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-500-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-500-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-500-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-700-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-700-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-800-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-800-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-800-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-800-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/alegreyasans-800-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Dela Gothic One";
@@ -3321,363 +3529,6 @@
   size-adjust: 85%;
   ascent-override: 127%;
   descent-override: 61%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Dela Gothic One";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/delagothic-400-vietnamese.woff2") format("woff2");
-  unicode-range:
-    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
-    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-  /* 32% wider than Baloo 2 at full size; at 85% it keeps its weight and fits
-     where Baloo did, in Baloo's line box. */
-  size-adjust: 85%;
-  ascent-override: 127%;
-  descent-override: 61%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Dela Gothic One";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/delagothic-400-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* 32% wider than Baloo 2 at full size; at 85% it keeps its weight and fits
-     where Baloo did, in Baloo's line box. */
-  size-adjust: 85%;
-  ascent-override: 127%;
-  descent-override: 61%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Dela Gothic One";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/delagothic-400-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* 32% wider than Baloo 2 at full size; at 85% it keeps its weight and fits
-     where Baloo did, in Baloo's line box. */
-  size-adjust: 85%;
-  ascent-override: 127%;
-  descent-override: 61%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-400-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-400-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-400-vietnamese.woff2") format("woff2");
-  unicode-range:
-    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
-    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-400-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-400-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-500-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-500-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-500-vietnamese.woff2") format("woff2");
-  unicode-range:
-    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
-    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-500-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-500-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-700-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-700-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-700-vietnamese.woff2") format("woff2");
-  unicode-range:
-    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
-    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-700-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-700-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-cyrillic-ext.woff2") format("woff2");
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-vietnamese.woff2") format("woff2");
-  unicode-range:
-    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
-    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "M PLUS Rounded 1c";
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to Nunito, the face it replaces: same width and x-height at 95%,
-     same line box, so no element moves. */
-  size-adjust: 95%;
-  ascent-override: 106.3%;
-  descent-override: 36.8%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -3774,104 +3625,16 @@
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* The DM Sans files carry a -v2 name because the first names were requested
-   before the deploy landed, and the edge cached the SPA's index.html under them
-   for the 30 days `_headers` gives /fonts/. Never probe a new font URL before
-   the page that names it is live.
-
-   Type set, picked 10 Dec 2026: Bowlby One (wordmark), Archivo Black
-   (display), DM Sans (text); card titles stay Vollkorn SC. All three are Latin
-   and Latin Extended only, so Russian, Ukrainian and Vietnamese keep the whole
-   previous Punchboard set (Dela Gothic One, M PLUS Rounded 1c) by :lang()
-   below rather than mixing faces mid-word. Each is metric-matched to the face
-   it replaces, measured in Chromium at 100px. */
-@font-face {
-  font-family: "Bowlby One";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/bowlbyone-400-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Natural size (3% narrower than Dela in COSTAN.IO); Dela's line box and
-     baseline, so the header does not move. */
-  size-adjust: 100%;
-  ascent-override: 108%;
-  descent-override: 52%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Archivo Black";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/archivoblack-400-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to Dela Gothic One as set above: same advance (7% wider at full
-     size) and the same line box and baseline, so no heading moves. */
-  size-adjust: 93.4%;
-  ascent-override: 115.6%;
-  descent-override: 55.5%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Archivo Black";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/archivoblack-400-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to Dela Gothic One as set above: same advance (7% wider at full
-     size) and the same line box and baseline, so no heading moves. */
-  size-adjust: 93.4%;
-  ascent-override: 115.6%;
-  descent-override: 55.5%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/fonts/dmsans-v2-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-  /* Matched to M PLUS Rounded 1c as set above: same advance and x-height at
-     98%, same line box and baseline, so no element moves. */
-  size-adjust: 98%;
-  ascent-override: 103.05%;
-  descent-override: 35.67%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/fonts/dmsans-v2-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  /* Matched to M PLUS Rounded 1c as set above: same advance and x-height at
-     98%, same line box and baseline, so no element moves. */
-  size-adjust: 98%;
-  ascent-override: 103.05%;
-  descent-override: 35.67%;
-  line-gap-override: 0%;
-}
 :root {
   font-synthesis: none;
-  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
-  --font-display: "Archivo Black", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
-  --font-sans: "DM Sans", "M PLUS Rounded 1c", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Three families: Bungee (wordmark, headings), Alegreya Sans (text and
+     figures), Podkova (card titles, below). Bungee has no Cyrillic, so Russian
+     and Ukrainian headings take Dela Gothic One, which is kept for those
+     letters alone; CJK and Hindi put a platform face behind them (the :lang()
+     stacks above). */
+  --font-wordmark: "Bungee", "Dela Gothic One", sans-serif;
+  --font-display: "Bungee", "Dela Gothic One", "Alegreya Sans", system-ui, sans-serif;
+  --font-sans: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-heavy: 400;
 
   --pb-edge: #1b1f3b;
@@ -3969,15 +3732,6 @@
   --hud-card-radius: 10px;
   --hud-tile-radius: 10px;
   --hud-chip-radius: 6px;
-}
-:root:lang(ru),
-:root:lang(uk),
-:root:lang(vi) {
-  /* Scripts the new set lacks (Cyrillic, Vietnamese): the whole previous
-     Punchboard set, so one face draws each word. The wordmark stays Latin. */
-  --font-display: "Costan Digits", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
-  --font-sans:
-    "Costan Ellipsis", "M PLUS Rounded 1c", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .dark {
   /* Ink darker than the card, as in light mode: a near-black keyline and
@@ -4418,24 +4172,7 @@ button.disabled\:opacity-70:disabled {
    Review pass (four reviewers, 7 Oct). Grouped by what they fix.
    ------------------------------------------------------------------------ */
 
-/* Numbers in the display face come from M PLUS Rounded: Dela's zero is a
-   perfect circle and "0 VP" read as "O VP". Digits only, by unicode-range. */
-@font-face {
-  font-family: "Costan Digits";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/mplusrounded-800-latin.woff2") format("woff2");
-  unicode-range: U+0030-0039;
-  ascent-override: 127%;
-  descent-override: 61%;
-  line-gap-override: 0%;
-}
 :root {
-  /* Archivo Black's zero is an oval, so the digits patch is for the Dela
-     locales only (:lang(ru), :lang(uk), :lang(vi) below). */
-  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
-  --font-display: "Archivo Black", "Dela Gothic One", "M PLUS Rounded 1c", system-ui, sans-serif;
   --elev: #f0f2f6;
   --hud-shadow: none;
   --hud-award-bg: #ffd84a;
@@ -4452,15 +4189,12 @@ button.disabled\:opacity-70:disabled {
   --selected: #ffd84a;
   --selected-ink: #1b1f3b;
 }
-/* Dela Gothic One sets its words tight; the locales still on it (see
-   :lang(ru) above) open them up. Archivo Black and Bowlby One need nothing. */
-:lang(ru) .font-display,
-:lang(uk) .font-display,
-:lang(vi) .font-display {
+/* A little air between words set in the heavy display face. */
+.font-display {
   word-spacing: 0.12em;
 }
 .hud-root {
-  --font-wordmark: "Bowlby One", "Dela Gothic One", sans-serif;
+  --font-wordmark: "Bungee", "Dela Gothic One", sans-serif;
   /* The HUD's button tokens follow the site's roles. */
   --color-btn-primary: var(--btn-primary);
   --color-btn-primary-ink: #ffffff;

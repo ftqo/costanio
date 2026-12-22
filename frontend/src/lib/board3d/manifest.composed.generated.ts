@@ -185,6 +185,420 @@ export const COMPOSED_TILES: Record<string, TileEntry> = {
       -1.5
     ]
   },
+  "river_hills_e_nw": {
+    "resource": "river_hills_e_nw",
+    "file": "tiles/river_hills_e_nw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_e_sw": {
+    "resource": "river_hills_e_sw",
+    "file": "tiles/river_hills_e_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_e_w_a": {
+    "resource": "river_hills_e_w_a",
+    "file": "tiles/river_hills_e_w_a.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_e_w_b": {
+    "resource": "river_hills_e_w_b",
+    "file": "tiles/river_hills_e_w_b.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_ne_se": {
+    "resource": "river_hills_ne_se",
+    "file": "tiles/river_hills_ne_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_ne_sw": {
+    "resource": "river_hills_ne_sw",
+    "file": "tiles/river_hills_ne_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_ne_w": {
+    "resource": "river_hills_ne_w",
+    "file": "tiles/river_hills_ne_w.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_nw_se": {
+    "resource": "river_hills_nw_se",
+    "file": "tiles/river_hills_nw_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_nw_sw": {
+    "resource": "river_hills_nw_sw",
+    "file": "tiles/river_hills_nw_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_hills_w_se": {
+    "resource": "river_hills_w_se",
+    "file": "tiles/river_hills_w_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_e_nw": {
+    "resource": "river_mountains_e_nw",
+    "file": "tiles/river_mountains_e_nw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_e_sw": {
+    "resource": "river_mountains_e_sw",
+    "file": "tiles/river_mountains_e_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_e_w_a": {
+    "resource": "river_mountains_e_w_a",
+    "file": "tiles/river_mountains_e_w_a.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_e_w_b": {
+    "resource": "river_mountains_e_w_b",
+    "file": "tiles/river_mountains_e_w_b.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_ne_se": {
+    "resource": "river_mountains_ne_se",
+    "file": "tiles/river_mountains_ne_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_ne_sw": {
+    "resource": "river_mountains_ne_sw",
+    "file": "tiles/river_mountains_ne_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_ne_w": {
+    "resource": "river_mountains_ne_w",
+    "file": "tiles/river_mountains_ne_w.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_nw_se": {
+    "resource": "river_mountains_nw_se",
+    "file": "tiles/river_mountains_nw_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_nw_sw": {
+    "resource": "river_mountains_nw_sw",
+    "file": "tiles/river_mountains_nw_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_e": {
+    "resource": "river_mountains_src_e",
+    "file": "tiles/river_mountains_src_e.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_ne": {
+    "resource": "river_mountains_src_ne",
+    "file": "tiles/river_mountains_src_ne.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_nw": {
+    "resource": "river_mountains_src_nw",
+    "file": "tiles/river_mountains_src_nw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_se": {
+    "resource": "river_mountains_src_se",
+    "file": "tiles/river_mountains_src_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_sw": {
+    "resource": "river_mountains_src_sw",
+    "file": "tiles/river_mountains_src_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_src_w": {
+    "resource": "river_mountains_src_w",
+    "file": "tiles/river_mountains_src_w.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_mountains_w_se": {
+    "resource": "river_mountains_w_se",
+    "file": "tiles/river_mountains_w_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_e_nw": {
+    "resource": "river_pasture_e_nw",
+    "file": "tiles/river_pasture_e_nw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_e_sw": {
+    "resource": "river_pasture_e_sw",
+    "file": "tiles/river_pasture_e_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_e_w_a": {
+    "resource": "river_pasture_e_w_a",
+    "file": "tiles/river_pasture_e_w_a.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_e_w_b": {
+    "resource": "river_pasture_e_w_b",
+    "file": "tiles/river_pasture_e_w_b.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_ne_se": {
+    "resource": "river_pasture_ne_se",
+    "file": "tiles/river_pasture_ne_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_ne_sw": {
+    "resource": "river_pasture_ne_sw",
+    "file": "tiles/river_pasture_ne_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_ne_w": {
+    "resource": "river_pasture_ne_w",
+    "file": "tiles/river_pasture_ne_w.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_nw_se": {
+    "resource": "river_pasture_nw_se",
+    "file": "tiles/river_pasture_nw_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_nw_sw": {
+    "resource": "river_pasture_nw_sw",
+    "file": "tiles/river_pasture_nw_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_pasture_w_se": {
+    "resource": "river_pasture_w_se",
+    "file": "tiles/river_pasture_w_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_e_nw": {
+    "resource": "river_swamp_e_nw",
+    "file": "tiles/river_swamp_e_nw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_e_sw": {
+    "resource": "river_swamp_e_sw",
+    "file": "tiles/river_swamp_e_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_e_w_a": {
+    "resource": "river_swamp_e_w_a",
+    "file": "tiles/river_swamp_e_w_a.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_e_w_b": {
+    "resource": "river_swamp_e_w_b",
+    "file": "tiles/river_swamp_e_w_b.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_ne_se": {
+    "resource": "river_swamp_ne_se",
+    "file": "tiles/river_swamp_ne_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_ne_sw": {
+    "resource": "river_swamp_ne_sw",
+    "file": "tiles/river_swamp_ne_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_ne_w": {
+    "resource": "river_swamp_ne_w",
+    "file": "tiles/river_swamp_ne_w.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_nw_se": {
+    "resource": "river_swamp_nw_se",
+    "file": "tiles/river_swamp_nw_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_nw_sw": {
+    "resource": "river_swamp_nw_sw",
+    "file": "tiles/river_swamp_nw_sw.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
+  "river_swamp_w_se": {
+    "resource": "river_swamp_w_se",
+    "file": "tiles/river_swamp_w_se.glb",
+    "socket": [
+      0,
+      0.26,
+      -1.5
+    ]
+  },
   "trade_desert_e": {
     "resource": "trade_desert_e",
     "file": "tiles/trade_desert_e.glb",

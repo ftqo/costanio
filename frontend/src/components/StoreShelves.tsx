@@ -151,8 +151,8 @@ const SECTIONS: {
     blurb: msg`The settlements and cities you build, in your own colour. A set replaces the ones you start with for the whole game.`,
     stock: { id: STOCK_PIECES_ID, name: STOCK_NAME },
     // The slot carries reserved ids with no art; a set appears once its model
-    // exists.
-    shows: (item) => isDrawablePieceSet(item.id),
+    // exists. A retired set stays only for the players who own it.
+    shows: (item) => isDrawablePieceSet(item.id) && (item.owned || !item.retired),
   },
   {
     slot: "robber",
@@ -611,8 +611,7 @@ function SupporterPanel({ supporterColors }: { supporterColors: number }) {
 
   if (me?.supporter) {
     return (
-      // Static: a flat print slab, not a piece (pb-site.css `data-pb-flat`).
-      <Card data-pb-flat="" className="px-5 py-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      <Card className="px-5 py-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
         <div className="text-[15px] font-semibold">
           <Trans>You are a supporter. Thank you.</Trans>
         </div>
@@ -862,14 +861,13 @@ export function StoreContent({
     );
   return children(
     <>
-      {/* The balance, and where it comes from. A counter, so a flat print
-          slab rather than a piece. */}
-      <Card data-pb-flat="" className="px-5 py-4 flex flex-wrap items-end gap-x-5 gap-y-1.5">
+      {/* The balance, and where it comes from. */}
+      <Card className="px-5 py-4 flex flex-wrap items-end gap-x-5 gap-y-1.5">
         <div className="flex flex-col gap-1.5">
           <div className="text-[12px] font-semibold text-muted">
             <Trans context="your Pips balance, a label above the number">Balance</Trans>
           </div>
-          <div className="font-display text-[28px] font-heavy leading-none">
+          <div className="text-[28px] font-extrabold leading-none">
             <Pips n={balance} />
           </div>
         </div>

@@ -1,19 +1,11 @@
-// Terrain placement and the ocean backdrop.
+// Terrain placement.
 //
-// The backdrop is an instanced grid of the exported sea tile, so it always
-// matches the real sea tiles.
-import type { BoardTile, Hex } from "@/lib/types";
-import {
-  hexToWorld,
-  hexKey,
-  LATTICE_SIZE,
-  LATTICE_SCALE,
-  TILE_ROTATION_Y,
-  type Vec3,
-} from "../coords";
+// Open sea places nothing: the water is one sheet over the whole board (see
+// `seaSheet.ts`), so only a water hex with something standing in it has a tile.
+import type { BoardTile } from "@/lib/types";
+import { hexToWorld, hexKey, LATTICE_SCALE, TILE_ROTATION_Y, type Vec3 } from "../coords";
 import { isWaterTile } from "./gap";
-import { boardExtent, oceanBackdropRadius } from "../scene";
-import { tileFileFor } from "../loader";
+import { OPEN_SEA_TILE, tileFileFor } from "../loader";
 
 // The board's half turn lives in `../coords`, which imports nothing that could
 // import a layer back. Re-exported here for existing callers.
@@ -75,7 +67,7 @@ export function planTiles(
     const override = overrides?.get(key);
     const file = override ?? tileFileFor(t.res);
     // An unknown resource is a data problem, not a reason to blank the board.
-    if (!file) continue;
+    if (!file || file === OPEN_SEA_TILE) continue;
     out.push({
       file,
       position: hexToWorld(t.hex),
@@ -84,49 +76,4 @@ export function planTiles(
     });
   }
   return out;
-}
-
-/**
- * Backdrop sea hexes out to the near field only, skipping every real tile.
- *
- * `aspect` is the viewport's: a portrait window stands the camera further back
- * and sees further out to sea.
- *
- * Bounded by distance rather than by the camera: everything past
- * `nearOceanRadius` is one flat ring (see `oceanAnnulusGeometry`), since
- * filling the frame with hexes made the water 83% of the board's triangles.
- *
- * `oceanBackdropRadius` rather than `nearOceanRadius`: it reaches one hex past
- * where the flat ring begins, the smallest overlap that leaves no gap.
- */
-export function oceanHexes(tiles: BoardTile[], aspect = 1, exclude?: ReadonlySet<string>): Hex[] {
-  const occupied = new Set(tiles.map((t) => hexKey(t.hex)));
-  const radius = oceanBackdropRadius(boardExtent(tiles), aspect);
-  // A disc of hexes, not a hexagon of rings: the flat sea beyond is a circle,
-  // and a hexagon's corners (15% further out than its edges) would be drawn
-  // over it from `nearOceanRadius` on. See `oceanBackdropRadius` for the
-  // radius. The cut also drops about a fifth of the backdrop that was hidden
-  // under the annulus.
-  //
-  // The ring count still bounds the scan (a hex outside the disc cannot be
-  // inside it), so this filters the same loop.
-  const rings = Math.ceil(radius / (LATTICE_SIZE * 1.5));
-  const out: Hex[] = [];
-  for (let q = -rings; q <= rings; q++) {
-    for (let r = -rings; r <= rings; r++) {
-      if (Math.abs(q + r) > rings) continue;
-      if (occupied.has(hexKey({ q, r }))) continue;
-      // A dock tile stands here instead; two sea hexes would z-fight.
-      if (exclude?.has(hexKey({ q, r }))) continue;
-      const [x, , z] = hexToWorld({ q, r });
-      if (Math.hypot(x, z) > radius) continue;
-      out.push({ q, r });
-    }
-  }
-  return out;
-}
-
-/** Sea-hex positions filling the backdrop, skipping every real tile. */
-export function planOcean(tiles: BoardTile[], aspect = 1, exclude?: ReadonlySet<string>): Vec3[] {
-  return oceanHexes(tiles, aspect, exclude).map((h) => hexToWorld(h));
 }

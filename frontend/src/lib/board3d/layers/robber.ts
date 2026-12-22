@@ -1,7 +1,7 @@
-// The robber. Neutral art (Mat_Robber), outside the Seat_* tint system: it
+// The robber. Neutral art (Mat_Robber*), outside the Seat_* tint system: it
 // belongs to no player.
 import * as THREE from "three";
-import { ROBBERS, ROBBER_MATERIAL } from "@/lib/robbers";
+import { ROBBERS, ROBBER_MATERIAL, type RobberSlot } from "@/lib/robbers";
 import type { LoadedAsset } from "../loader";
 import type { Board, Hex } from "@/lib/types";
 import { hexToWorld } from "../coords";
@@ -42,7 +42,7 @@ export function robberAssetFile(skin: string): string {
 }
 
 /**
- * Recolour a skin's three material slots for the chroma it was bought in.
+ * Recolour a skin's material slots for the chroma it was bought in.
  *
  * A chroma is a colourway of a design, sharing the design's file and differing
  * only here, so it costs no download.
@@ -57,11 +57,9 @@ export function robberAssetFile(skin: string): string {
 export function applyRobberChroma(art: LoadedAsset, skin: string): LoadedAsset {
   const colors = ROBBERS[skin]?.colors;
   if (!colors) return art;
-  const bySlot: Record<string, [number, number, number]> = {
-    [ROBBER_MATERIAL.body]: colors.body,
-    [ROBBER_MATERIAL.shade]: colors.shade,
-    [ROBBER_MATERIAL.detail]: colors.detail,
-  };
+  const bySlot: Record<string, [number, number, number]> = Object.fromEntries(
+    (Object.keys(ROBBER_MATERIAL) as RobberSlot[]).map((s) => [ROBBER_MATERIAL[s], colors[s]]),
+  );
   art.scene.traverse((node) => {
     const mesh = node as THREE.Mesh;
     if (!mesh.isMesh) return;

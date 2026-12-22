@@ -86,10 +86,13 @@ export function modelFromDocument(doc: Document, where: string): TileModel {
   const root = doc.getRoot();
   const scene = root.getDefaultScene() ?? root.listScenes()[0];
   // A tile's root is `Hex_<Terrain>`; a town layout's is `Town_<FAM>` or
-  // `LakeTown_<DIR>` (the trade-parts contract).
-  const top = scene.listChildren().filter((n) => /^(Hex|Town|LakeTown)_/.test(n.getName()));
+  // `LakeTown_<DIR>` (the trade-parts contract), and the river details' is
+  // `River_Kit`.
+  const top = scene
+    .listChildren()
+    .filter((n) => /^(Hex_|Town_|LakeTown_|River_Kit$)/.test(n.getName()));
   if (top.length !== 1)
-    throw new Error(`${where}: expected one Hex_/Town_ root node, found ${top.length}`);
+    throw new Error(`${where}: expected one Hex_/Town_/River_Kit root node, found ${top.length}`);
   const hex = top[0];
   const parts: Part[] = [];
   let socket: Socket | null = null;

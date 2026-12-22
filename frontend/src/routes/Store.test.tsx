@@ -295,6 +295,21 @@ describe("Store", () => {
     act(() => r.unmount());
   });
 
+  it("keeps a retired set only for players who own it", () => {
+    const set = { id: "pieces.cyclades", slot: "pieces", name: "Cyclades Set", price: 1000 };
+    const pagoda = item({ id: "pieces.pagoda", slot: "pieces", name: "Pagoda Set", price: 1200 });
+    h.items = [item({ ...set, retired: true, locked: true }), pagoda];
+    const stranger = mount(<Store />);
+    expect(stranger.c.textContent).toContain("Pagoda Set");
+    expect(stranger.c.textContent).not.toContain("Cyclades Set");
+    act(() => stranger.r.unmount());
+
+    h.items = [item({ ...set, retired: true, owned: true }), pagoda];
+    const owner = mount(<Store />);
+    expect(owner.c.textContent).toContain("Cyclades Set");
+    act(() => owner.r.unmount());
+  });
+
   // The Default card is not for sale, so it alone does not make a section
   // appear.
   it("renders no piece section when no set has art yet", () => {

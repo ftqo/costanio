@@ -10,19 +10,21 @@
 // on for every mode.
 //
 // Each palette was found by simulated annealing over CIEDE2000 distance under
-// a Brettel-Vienot-Mollon simulation of the deficiency, with three constraints:
+// a Brettel-Vienot-Mollon simulation of the deficiency, with four constraints:
 //   * prefix-optimal: seats fill in order, so every prefix is scored, weighted
 //     toward small tables.
 //   * terrain-aware: every color stands off the eight terrain bases and the
-//     ocean.
+//     blues of the sea, which ships sit on (see `cvd.test.ts`).
+//   * not too dark: the first six seats stay clear of the black robber and the
+//     forest's shaded trees.
 //   * shading-robust: a pair separated only by lightness scores as weak, since
 //     3D lighting can make a dark piece's lit face brighter than a light
 //     piece's shadow.
 //
 // Worst-pair separation by table size (CIEDE2000; >=12 comfortable, >=8 usable):
 //   deuteranopia  safe to 7 seats, usable to 10
-//   protanopia    safe to 8 seats, usable to 10
-//   tritanopia    safe to 5 seats, usable to 9
+//   protanopia    safe to 10 seats
+//   tritanopia    safe to 6 seats, usable to 10
 //
 // Literal hex values: fixed accessible identity colors like SEAT_COLORS
 // (lib/hexgeo) and AVATAR_COLORS (lib/avatarColor), not themeable chrome.
@@ -62,43 +64,40 @@ export const CB_MODE_LABELS: Record<
 
 export const CB_PALETTES: Record<CbActiveMode, readonly string[]> = {
   deutan: [
-    "#9cbbff", // periwinkle
-    "#852a52", // wine
-    "#ff6300", // orange
-    "#095558", // deep teal
-    "#f9d2e8", // pale pink
-    "#4c4f0e", // dark olive
-    "#1111ff", // blue
-    "#3ef4ee", // aqua
-    "#036c5b", // green
-    "#c10803", // red
+    "#892776", // purple
+    "#ffff00", // yellow
+    "#894e62", // mauve
+    "#624e00", // olive brown
+    "#d8ebeb", // pale grey
+    "#9dffd8", // mint
+    "#b1b127", // mustard
+    "#274e27", // dark green
+    "#3b4e4e", // slate
+    "#eb4e9d", // pink
   ],
   protan: [
-    "#eb6c03", // orange
-    "#6666ff", // periwinkle
-    "#218b7a", // teal
-    "#812e52", // wine
-    "#ffb3d2", // pale pink
-    "#22ff00", // green
-    "#6f4433", // brown
-    "#f1a7ff", // orchid
-    "#b01100", // red
-    "#71eee8", // aqua
+    "#ffff00", // yellow
+    "#9d0062", // magenta
+    "#ffffff", // white
+    "#9d143b", // crimson
+    "#ff6214", // orange
+    "#ffffb1", // cream
+    "#d80062", // cerise
+    "#ff76b1", // pink
+    "#9d1414", // red
+    "#c48989", // dusty rose
   ],
-  // Tritan has the least room. This set was searched with the 10-seat minimum
-  // as a hard constraint, lifting its weakest pair above the "reads as one
-  // colour" line at no cost to small tables.
   tritan: [
-    "#6c5399", // violet
-    "#0bf4ff", // cyan
-    "#ff3300", // red
-    "#774747", // maroon
-    "#b3e3fc", // pale blue
-    "#931739", // crimson
-    "#72643f", // drab
-    "#0099cc", // blue
-    "#46496b", // slate
-    "#dd7733", // orange
+    "#00ffff", // cyan
+    "#ff3b27", // red
+    "#d8eb89", // pale lime
+    "#624e27", // brown
+    "#7600eb", // violet
+    "#892776", // purple
+    "#eb62d8", // orchid
+    "#89769d", // mauve grey
+    "#b1004e", // crimson
+    "#5a2d96", // indigo
   ],
 };
 

@@ -38,6 +38,7 @@ import {
   hexApothem,
   hull,
   insideDepth,
+  isPlanted,
 } from "./fields.ts";
 
 export { hull, insideDepth };
@@ -77,12 +78,15 @@ export const SUNK_MIN_HEIGHT = 0.1;
 /** A decal this flat may be clipped (a dune ripple): no stub stands up out of it. */
 export const DECAL_HEIGHT = 0.03;
 
+/** Nothing taller than this floats (a punt is 0.05, a lily in flower 0.07). */
+export const FLOATER_HEIGHT = 0.12;
+
 const DRAPE = /^town_(plaza|paving|yardfloor|path)(_\d+)?$/;
 const FIXED = /^town_(deck|boardwalk|quay|pier|stilts)(_\d+)?$/;
 /** Surfaces a lake or river brings: the basin its water lies in. */
 const BASIN = /^(bed|bank|channel|fan|margin)$/;
-/** A river kit's own stones and reeds: the template's, placed on the template's ground. */
-const KIT = /^(bankrock_\d+|bar_\d+|ford_\d+|reeds_\d+|cascade(_\d+)?)$/;
+/** A river kit's own stones, reeds, timber and white water: seated by the template or by riverKit.ts, some of it on the bed. */
+const KIT = /^(bankrock_\d+|bar_\d+|ford_\d+|reeds_\d+|rapid_\d+|cascade(_\d+)?|log|spring|fall)$/;
 
 export type Kind =
   | "slab"
@@ -380,9 +384,10 @@ export function baseProps(base: TileModel): BaseProps {
       const cx = (p.box[0] + p.box[3]) / 2,
         cz = (p.box[2] + p.box[5]) / 2;
       // A floater sits on the water surface (a lily pad, a punt), not below it
-      // like a stilt hut.
       const w = water.sample(cx, cz);
-      const floats = c.kind === "prop" && !!w && Math.abs(p.box[1] - w.y) < FLOAT_TOL;
+      // like a stilt hut, and lies low: a tuft of sedge at the water's edge is rooted.
+      const low = p.box[4] - p.box[1] < FLOATER_HEIGHT;
+      const floats = c.kind === "prop" && low && !!w && Math.abs(p.box[1] - w.y) < FLOAT_TOL;
       floatVotes.set(sk, (floatVotes.get(sk) ?? true) && floats);
       bodies.push({ key: k, prims: p.prims, box: p.box });
     }
@@ -398,7 +403,7 @@ export function baseProps(base: TileModel): BaseProps {
           b = parts[j].box;
         const gx = Math.max(0, a[0] - b[3], b[0] - a[3]),
           gz = Math.max(0, a[2] - b[5], b[2] - a[5]);
-        if (Math.hypot(gx, gz) < GROUP_GAP) id[find(i)] = find(j);
+        if (Math.hypot(gx, gz) < GROUP_GAP && !isPlanted(c.part.name)) id[find(i)] = find(j);
       }
     parts.forEach((p, i) => {
       const g = `${c.part.name}#${find(i)}`;
@@ -434,6 +439,33 @@ function primsOf(tris: { prim: Prim; start: number }[]): Prim[] {
     pos: new Float32Array(l),
     nrm: new Float32Array(l.length),
   }));
+}
+
+const wallKey = (x: number, z: number) => `${Math.round(x / 0.03)},${Math.round(z / 0.03)}`;
+
+/** How high the upright faces of a cut stand, by plan cell: a height field cannot see one. */
+function wallTops(prims: Prim[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const { pos } of prims)
+    for (let i = 0; i < pos.length; i += 9) {
+      const area =
+        (pos[i + 3] - pos[i]) * (pos[i + 8] - pos[i + 2]) -
+        (pos[i + 6] - pos[i]) * (pos[i + 5] - pos[i + 2]);
+      if (Math.abs(area) > 1e-6) continue;
+      for (let k = 0; k < 3; k++) {
+        const a = i + k * 3,
+          b = i + ((k + 1) % 3) * 3;
+        for (let f = 0; f <= 1; f += 0.05) {
+          const at = (o: number) => pos[a + o] + (pos[b + o] - pos[a + o]) * f;
+          for (const dx of [-0.02, 0, 0.02])
+            for (const dz of [-0.02, 0, 0.02]) {
+              const key = wallKey(at(0) + dx, at(2) + dz);
+              out.set(key, Math.max(out.get(key) ?? -Infinity, at(1)));
+            }
+        }
+      }
+    }
+  return out;
 }
 
 /** The water surfaces alone (not a pond's reeds or a pool's bowl). */
@@ -522,6 +554,7 @@ export function auditTile(model: TileModel, base: TileModel, info: BaseProps): T
   const basin = new HeightField(
     cls.filter((c) => c.kind === "ground" || c.kind === "basin").flatMap((c) => c.part.prims),
   );
+  const walls = wallTops(cls.filter((c) => c.kind === "basin").flatMap((c) => c.part.prims));
   const support = supportField(cls);
   const waterF = waterSurface(cls);
 
@@ -564,6 +597,8 @@ export function auditTile(model: TileModel, base: TileModel, info: BaseProps): T
         if (!g) continue;
         const gap = u[k] - g.y;
         if (gap <= EPS_WATER) continue;
+        // Or stopped by an upright face of the cut, beside a fall.
+        if ((walls.get(wallKey(x, z)) ?? -Infinity) >= u[k] - EPS_WATER) continue;
         // Over a basin floor with the bank rising just outside, the edge is
         // contained, as on a source pond: water a few centimetres over the
         // mud, the bank climbing past it within a hand's breadth.

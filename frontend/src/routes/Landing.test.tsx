@@ -169,7 +169,7 @@ describe("Landing layout", () => {
     for (const media of [[HOME_COLUMNS_QUERY], []]) {
       stubMedia(media);
       await render();
-      expect(host!.textContent).toContain("Trade and settle the land of Costanio");
+      expect(host!.textContent).toContain("Trade and settle Costanio");
       expect(host!.querySelector("input[name=table-invite]")).not.toBeNull();
     }
   });
@@ -180,6 +180,6 @@ describe("Landing layout", () => {
     // is mocked to throw, so a query added back here fails loudly.
     stubMedia([HOME_COLUMNS_QUERY]);
     await render();
-    expect(host!.textContent).toContain("Trade and settle the land of Costanio");
+    expect(host!.textContent).toContain("Trade and settle Costanio");
   });
 });

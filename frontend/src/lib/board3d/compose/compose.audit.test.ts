@@ -36,9 +36,9 @@ function baseOf(file: string) {
 }
 
 describe("every composed tile, as it ships", () => {
-  test("ships 48 trade towns and 20 rivers", () => {
+  test("ships 48 trade towns and 66 rivers", () => {
     expect(keys.filter((k) => k.startsWith("trade_"))).toHaveLength(48);
-    expect(keys.filter((k) => k.startsWith("river_"))).toHaveLength(20);
+    expect(keys.filter((k) => k.startsWith("river_"))).toHaveLength(66);
   });
 
   test.each(keys)("%s", async (key) => {

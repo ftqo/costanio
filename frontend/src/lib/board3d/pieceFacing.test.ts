@@ -213,6 +213,15 @@ test.each([
   // The two that were staged off-square, at the facing the renderer draws.
   ["settlement", "pieces.glb", PIECE_PREFIX.settlement, PIECE_FACING.settlement],
   ["city", "pieces.glb", PIECE_PREFIX.city, PIECE_FACING.city],
+  ["pagoda settlement", "pieces/pagoda.glb", PIECE_PREFIX.settlement, PIECE_FACING.settlement],
+  ["pagoda city", "pieces/pagoda.glb", PIECE_PREFIX.city, PIECE_FACING.city],
+  [
+    "toadstool settlement",
+    "pieces/toadstool.glb",
+    PIECE_PREFIX.settlement,
+    PIECE_FACING.settlement,
+  ],
+  ["toadstool city", "pieces/toadstool.glb", PIECE_PREFIX.city, PIECE_FACING.city],
   // The control: always square.
   ["metropolis", "metros.glb", "Metro_trade", 0],
 ] as const)("the %s doorway faces the board's front", (_kind, file, prefix, facing) => {

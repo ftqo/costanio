@@ -37,7 +37,7 @@ export function Screen({
       <div
         className={cn(
           "flex-1 w-full",
-          center ? "flex items-center justify-center" : "max-w-310 mx-auto",
+          center ? "flex items-center justify-center" : "max-w-275 mx-auto",
         )}
       >
         {children}

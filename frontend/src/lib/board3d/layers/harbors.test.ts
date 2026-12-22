@@ -1,7 +1,6 @@
 import { test, expect } from "vitest";
 import {
   planPorts,
-  portWaterPlacements,
   wedgePrefix,
   dockPrefix,
   signPlacement,
@@ -12,7 +11,6 @@ import {
   SIGN_UPRIGHT_Y,
 } from "./harbors";
 import { LATTICE_SCALE } from "../coords";
-import { TILE_ROTATION_Y } from "./tiles";
 import { hexEdges } from "@/lib/hexgeo";
 import type { BoardTile, Harbor } from "@/lib/types";
 
@@ -207,28 +205,6 @@ test("every harbour gets a dock, one per water hex", () => {
   expect(docks).toHaveLength(2);
   const keys = docks.map((d) => `${d.hex.q},${d.hex.r}`);
   expect(new Set(keys).size).toBe(2);
-});
-
-test("a dock's water is laid down on the ocean's lattice, not the dock's", () => {
-  // The wave relief is carved into the tile, so a sheet turned with the pier
-  // put every harbour in a hexagon of sea running across the rest. Five of
-  // the six dock rotations are wrong for water; the half turn is right for
-  // all six.
-  const docks = planPorts(ringHarbors, ringTiles);
-  const water = portWaterPlacements(docks);
-  expect(water).toHaveLength(docks.length);
-  expect(docks.filter((d) => d.rotationY !== TILE_ROTATION_Y)).toHaveLength(5);
-  for (const w of water) expect(w.rotationY).toBe(TILE_ROTATION_Y);
-});
-
-test("only the facing is taken off a dock's water", () => {
-  // It must stand where the dock stands and fill the cell the same way, or the
-  // sheet separates from the pier.
-  for (const [i, w] of portWaterPlacements(planPorts(ringHarbors, ringTiles)).entries()) {
-    const dock = planPorts(ringHarbors, ringTiles)[i];
-    expect(w.position).toEqual(dock.position);
-    expect(w.scale).toBe(dock.scale);
-  }
 });
 
 // --- Dressing vs. sign ------------------------------------------------

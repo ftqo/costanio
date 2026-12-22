@@ -18,7 +18,7 @@ import { fetchMatch, fetchUserMatches, type MatchSummary } from "@/lib/matches";
 import { rulesetTags } from "@/lib/format";
 import { formatDate } from "@/lib/intl";
 import type { ReplaySource } from "@/lib/replay/types";
-import { FilmStrip, UploadSimple } from "@/lib/icons";
+import { UploadSimple } from "@/lib/icons";
 
 /**
  * The replay page. `/replay?g=<id>` is a game the server still holds, linked
@@ -238,11 +238,7 @@ function Chooser({
     <Screen>
       <SiteHeader active="replay" compact />
       <PageBody>
-        <PageTitle
-          icon={<FilmStrip size={26} weight="bold" />}
-          title={<Trans>Replays</Trans>}
-          subtitle={<Trans>Watch a finished game back, move by move.</Trans>}
-        />
+        <PageTitle title={<Trans>Replays</Trans>} />
 
         <Card className="p-5 flex flex-col gap-3">
           <h2 className="font-display text-[17px] font-semibold">

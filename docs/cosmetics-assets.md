@@ -128,14 +128,14 @@ Sets: `board.parchment` (600 Pips, hand-drawn map aesthetic), `board.aurora`
 
 ## 8a. Robber models (3D, `robber.*`)
 
-The first art-backed slot to ship. Seven designs and two chromas,
-**350–2400 Pips**: Brigand 350 and Sentinel 400 are the entry pair, the other
-five run three to five times that, and the crystal's two extra colourways sit
+The first art-backed slot to ship. Eight designs and two chromas,
+**350–2400 Pips**: Brigand 350 and Sentinel 400 are the entry pair, Cutpurse
+is 800, the other five run 1200 to 2400 (the Keg is a supporter perk), and the crystal's two extra colourways sit
 at the crystal's own 2400. The stock robber is free and is not a catalog row at
 all (`robber_skin: ""`).
 
-A chroma ships no art: it names its design's glb and carries three linear RGB
-colours in `frontend/src/lib/robbers.ts`, applied at load. A colourway that
+A chroma ships no art: it names its design's glb and carries six linear RGB
+colours, one per material slot, in `frontend/src/lib/robbers.ts`, applied at load. A colourway that
 needs its own mesh is a design, not a chroma.
 
 Unlike everything else in this document these are **glb models, not SVGs**, and
@@ -146,30 +146,45 @@ whoever most recently moved the robber (see `docs/cosmetics.md` §4.5).
 
 | Thing | Where |
 |---|---|
-| Model | `frontend/public/models/robbers/<name>.glb`, nodes prefixed `Robber_`, material `Mat_Robber` |
+| Model | `frontend/public/models/robbers/<name>.glb`, one mesh named `Robber_<name>`, materials `Mat_RobberSkin_{Body,Shade,Detail,Light,Trim,Accent}` |
 | Store tile | `frontend/public/cosmetics/robbers/<name>.webp`, 256×340 |
 | Client registry | an entry in `frontend/src/lib/robbers.ts` |
 | Catalog row | `{ID: "robber.<name>", Slot: SlotRobber, …}` in `cosmetics/catalog.go` |
 
 `frontend/src/lib/robbers.assets.test.ts` fails if any of the four is missing, and
 also measures the shipped glb: a skin must sit inside the stock robber's envelope
-(**1.5 tall × 0.9 across**, ±10%), because `flip.ts`'s lift and `markerMotion`'s
+(the stock piece is **1.5 tall × 0.9 across**; a skin may be 1.15 to 1.6 tall and
+at most 1.04 across), because `flip.ts`'s lift and `markerMotion`'s
 travel bounds are computed from those numbers: a taller robber clips through the
 tile it turns over and a wider one overhangs the number chip.
 
-Edit the seven skins in `art/robbers.blend`. Run `make robber-skins` to
-export and compress the store models. Keep the Body, Shade and Detail
-material slots in order. The preview grid positions are ignored.
+Edit the eight skins in `art/robbers.blend`. Run `make robber-skins` to
+export and compress the store models. Keep the six material slots in the order
+of `robber_designs.SLOTS`. The preview grid positions are ignored.
+
+| Slot | What it is |
+|---|---|
+| Body | the main mass, and the slot two chromas must differ on |
+| Light | the lit neighbour of Body, mixed into it plane by plane |
+| Shade | the darkest or deepest colour (the brazier's outer flame) |
+| Trim | the neighbour of Shade: a second timber, stone or leather |
+| Detail | the design's second colour (a red plume, iron hoops, a gold beak) |
+| Accent | the small bright one: eyes, glow, brass, a glint |
+
+The front of a robber faces -Y in Blender, which is the opening camera on the
+board and the store card's still. The camera looks down at 56 degrees, so a
+design has to read from its top and front, and it stands on the number chip, so
+keep the foot narrow and put the width up high.
 
 Authoring notes: centred on its own origin with no authored yaw (`anchors.py`
 already exempts the robber, and `planRobber` places it at the tile centre);
-budget ~150 KB per file (the seven shipping run 10–23 KB).
+budget ~150 KB per file (the eight shipping run 17–35 KB).
 
 **No baked tiles.** The store draws these live: one WebGL context for the page,
 a still rendered per card on the client, and the model turning in whichever card
 is hovered (`components/CosmeticGallery.tsx`). A robber is bought for its
 silhouette, which a single fixed photograph shows poorly. A client with no WebGL
-sees a chroma's three slot colours instead.
+sees a chroma's slot colours instead.
 
 ## 9. Colors (no art needed)
 

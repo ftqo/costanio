@@ -148,7 +148,7 @@ test("the crew figure has its budget, seat slots, base and front", async () => {
   // Base exactly on 0: a slot's y is the ground there, so a figure is placed
   // at it without being seated.
   expect(lo(p, "y")).toBeCloseTo(0, 4);
-  // Between a settlement (0.40) and a city (0.78) to the raised blade.
+  // Taller than a settlement (0.52) to the raised blade, and not much over a city (0.66).
   expect(hi(p, "y") * MODULE_SCALE.boarder).toBeGreaterThan(0.6);
   expect(hi(p, "y") * MODULE_SCALE.boarder).toBeLessThan(0.78);
   // The front is +x (the cutlass), which is what the plan aims at the token.

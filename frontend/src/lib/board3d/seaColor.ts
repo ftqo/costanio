@@ -1,18 +1,13 @@
-// The page behind the board, and the sky the water reflects.
+// The page behind the board, and the colour conversion the board's tints use.
 //
-// Both are per-look and live in `boardTheme.ts`; this file keeps the
-// conversions and the day values other code still names directly.
+// The page is per look and lives in `boardTheme.ts` (`pageHex`): it shows behind
+// the transparent canvas and is what the fog fades to, one value or the sea
+// grows a rim (see oceanRadius). This file keeps the day value other code names.
 //
-//   pageHex  behind the transparent canvas, and what the fog fades to. The two
-//            must be one value or the sea grows a rim (see oceanRadius).
-//   skyHex   what the water reflects. Never drawn: there is no sky geometry,
-//            so above the horizon you see pageHex.
-//
-// The sea itself is neither; making it equal to the sky flattens the reflection.
+// The sea's own colours are not here: see `SEA_TONES` in `seaSheet.ts`.
 export const PAGE_BLUE_HEX = "#1159c1";
-export const SKY_HEX = "#c2d4e6";
 
-/** Linear-light RGB, which is the space radiance has to be computed in. */
+/** Linear-light RGB, which is the space palette.json and vertex colours are in. */
 export type RGB = [number, number, number];
 
 /**
@@ -27,12 +22,4 @@ export function hexToLinear(hex: string): RGB {
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   };
   return [to((n >> 16) & 255), to((n >> 8) & 255), to(n & 255)];
-}
-
-/** The sky's colour, in the space the gradient is built in. */
-export const SKY_LINEAR: RGB = hexToLinear(SKY_HEX);
-
-/** Scale a radiance, keeping its hue. */
-export function scaleRGB(c: RGB, k: number): RGB {
-  return [c[0] * k, c[1] * k, c[2] * k];
 }

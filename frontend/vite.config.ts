@@ -192,6 +192,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    // Vitest's 5s is sized for an idle machine. The slowest healthy tests take
+    // 2 to 4s alone and crossed it whenever something else was running.
+    testTimeout: 30_000,
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     // Activates the English catalogue before any test runs; otherwise messages
     // render through the macro's fallback and bypass the catalogue.

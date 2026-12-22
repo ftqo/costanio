@@ -226,6 +226,8 @@ export interface CosmeticItem {
    * absent value as false.
    */
   reserved?: boolean;
+  /** No longer sold: only players who already own it see it. */
+  retired?: boolean;
   owned: boolean;
   equipped: boolean;
   locked: boolean;

@@ -27,6 +27,8 @@ export const STOCK_PIECES_FILE = "pieces.glb";
 export const PIECE_SETS: Record<string, PieceSet> = {
   [STOCK_PIECES_ID]: { file: STOCK_PIECES_FILE, label: "Default" },
   "pieces.cyclades": { file: "pieces/cyclades.glb", label: "Cyclades Set" },
+  "pieces.toadstool": { file: "pieces/toadstool.glb", label: "Toadstool Set" },
+  "pieces.pagoda": { file: "pieces/pagoda.glb", label: "Pagoda Set" },
   "pieces.classic": { file: "pieces/classic.glb", label: "Classic Set" },
 };
 

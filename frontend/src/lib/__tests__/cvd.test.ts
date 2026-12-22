@@ -5,6 +5,8 @@
 // Self-contained: it simulates the deficiency and measures distance with its
 // own maths, independent of the app's.
 import { test, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { CB_PALETTES, CB_MODES, type CbActiveMode } from "../colorblind";
 
 // --- sRGB <-> linear --------------------------------------------------------
@@ -212,7 +214,7 @@ test("simulation is idempotent", () => {
  * Seats each palette is claimed safe for, matching lib/colorblind. Raise only
  * when a palette improves.
  */
-const SAFE_THROUGH: Record<CbActiveMode, number> = { deutan: 7, protan: 8, tritan: 5 };
+const SAFE_THROUGH: Record<CbActiveMode, number> = { deutan: 7, protan: 10, tritan: 6 };
 /** Below this two seats read as one colour; no palette may reach it at 10 seats. */
 const USABLE = 8;
 const SAFE = 12;
@@ -258,7 +260,7 @@ test("each palette beats the Okabe-Ito baseline", () => {
 
 test("no seat colour matches a terrain colour", () => {
   // A piece must not match the hex it sits on. These are the 3D board's
-  // terrain materials plus the ocean (public/models/palette.json).
+  // terrain materials (public/models/palette.json). The sea is the next test.
   const TERRAIN = [
     "#53885b", // forest
     "#97bb76", // pasture
@@ -267,14 +269,36 @@ test("no seat colour matches a terrain colour", () => {
     "#8b919c", // mountains
     "#edce96", // desert
     "#aa9965", // gold
-    "#27619b", // ocean
-    "#1d458b", // ocean water
     "#efe4c5", // shore sand
   ];
   const FLOOR = 8;
   for (const kind of CB_MODES) {
     for (const seat of CB_PALETTES[kind]) {
       for (const t of TERRAIN) {
+        expect(separation(seat, t, kind), `${kind} ${seat} on ${t}`).toBeGreaterThanOrEqual(FLOOR);
+      }
+    }
+  }
+});
+
+test("no seat colour matches the sea", () => {
+  // Ships sit on water, in any of its blues. Held to the same floor as land.
+  const SEA = ["#a3d3dc", "#79bdd3", "#57a3cf", "#2464b5"];
+  const palette = JSON.parse(
+    readFileSync(resolve(process.cwd(), "public/models/palette.json"), "utf8"),
+  ) as Record<string, { color: number[] }>;
+  const shipped = Object.entries(palette).filter(([name]) => name.startsWith("Mat_Sea_"));
+  expect(shipped).toHaveLength(SEA.length);
+  for (const [name, { color }] of shipped) {
+    const near = SEA.some((h) =>
+      hexToRgb(h).every((c, i) => Math.abs(toLinear(c) - color[i]) < 0.002),
+    );
+    expect(near, `${name} moved: re-measure`).toBe(true);
+  }
+  const FLOOR = 8;
+  for (const kind of CB_MODES) {
+    for (const seat of CB_PALETTES[kind]) {
+      for (const t of SEA) {
         expect(separation(seat, t, kind), `${kind} ${seat} on ${t}`).toBeGreaterThanOrEqual(FLOOR);
       }
     }

@@ -3,7 +3,6 @@ import * as THREE from "three";
 import type { BoardTile } from "@/lib/types";
 import { hexToWorld, cornerToWorld, LATTICE_SIZE } from "./coords";
 import { BEACH_ENVELOPE } from "./beachGeometry";
-import type { OceanFadeBand } from "./ocean";
 import { BOARD_LOOKS, type BoardLook } from "./boardTheme";
 
 /**
@@ -85,7 +84,7 @@ export function openingPose(aspect: number, flat = false): { tiltDeg: number; az
 }
 
 const OCEAN_MIN_RINGS = 6;
-/** Slack past the solve, so the last row of hexes is never the edge. */
+/** Slack past the solve, so the last facets are never the edge. */
 const OCEAN_REACH = 1.15;
 
 /**
@@ -216,7 +215,7 @@ export function oceanRadius(extent: BoardExtent, aspect = 1): number {
 
 /**
  * Keyed on the extent's values, not its identity: callers each build their own
- * `BoardExtent` (`oceanHexes` per call, `Board3D` memoised, `cameraPlanes`
+ * `BoardExtent` (`Board3D` memoised, `cameraPlanes`
  * passed through), and an identity key made them evict each other and rerun
  * the ~500k-iteration sweep constantly.
  */
@@ -244,15 +243,12 @@ const OCEAN_ASPECT_MIN = 0.3;
 const OCEAN_ASPECT_MAX = 4;
 
 /**
- * How far the flat sea must reach to fill any frame this board could be shown
- * in, not just the current one.
+ * How far the sea must reach to fill any frame this board could be shown in,
+ * not just the current one.
  *
- * The annulus is the only viewport-dependent size (`nearOceanRadius` always
- * clamps to the collar, since `solveOceanRadius` never returns less than
- * `extent.radius + OCEAN_NEAR_BAND + LATTICE_SIZE`). Sizing it for the worst
- * case lets the static half of the build ignore aspect, avoiding rebuilds on
- * resize. It costs nothing: a `RingGeometry`'s vertex count depends only on
- * its segments, and the extra span is past the fog.
+ * Sizing it for the worst case lets the static half of the build ignore aspect,
+ * avoiding rebuilds on resize. It costs little: facets grow with distance (see
+ * `SEA_LEVELS`), and the extra span is past the fog.
  *
  * Two samples, because the requirement is quasi-convex in aspect (lowest near
  * square), so the maximum over a range is at an end. Checked across boards of
@@ -349,65 +345,10 @@ function solveOceanRadius(extent: BoardExtent, aspect = 1): number {
   }
   return Math.max(
     LATTICE_SIZE * OCEAN_MIN_RINGS,
-    // Never inside the collar, or the hex field would be the sea's edge.
-    extent.radius + OCEAN_NEAR_BAND + LATTICE_SIZE,
+    // However little a frame asks for, the island sits in open water.
+    extent.radius + LATTICE_SIZE * OCEAN_MIN_RINGS,
     need * OCEAN_REACH,
   );
-}
-
-/**
- * How much tessellated water a board gets past its own coastline.
- *
- * A collar on the coast: real sea hexes with a swell inside it, one flat ring
- * past it (see `oceanAnnulusGeometry`), then nothing once the fog is done. The
- * hexes are the only part of the ocean that costs anything; the flat ring is
- * 192 triangles at any radius.
- *
- * Five rings, chosen by eye: wide enough that the island sits in water rather
- * than in a ripple trim, at ten players and the shallowest tilt.
- */
-export const OCEAN_NEAR_BAND = LATTICE_SIZE * 5;
-
-/**
- * How wide the swell's fade-out is.
- *
- * The fade is all that hides the switch from hexes to a plane, so it wants to
- * be wide, but it must finish inside the collar. Three rings out of five
- * leaves two rings of full swell past the beach, where people look.
- */
-const OCEAN_FADE_WIDTH = LATTICE_SIZE * 3;
-
-/**
- * How far the tessellated sea reaches before the flat annulus takes over.
- * Clamped to `oceanRadius`, so on a board with no annulus the hex field is
- * never larger than the flat ring it hands over to.
- */
-export function nearOceanRadius(extent: BoardExtent, aspect = 1): number {
-  return Math.min(oceanRadius(extent, aspect), extent.radius + OCEAN_NEAR_BAND);
-}
-
-/**
- * How far out the backdrop's sea hexes are laid, which is not where the flat
- * annulus starts.
- *
- * The hex field's boundary is a lattice and the annulus's a circle, so they
- * have to overlap. A hex centred within this radius covers every point out to
- * `nearOceanRadius` (a cell's centre is at most one circumradius from any
- * point in it) and reaches at most one more circumradius past it, so the
- * double-covered band is two hexes wide at any board size. `annulusMaterial`
- * decides who wins in it.
- */
-export function oceanBackdropRadius(extent: BoardExtent, aspect = 1): number {
-  return nearOceanRadius(extent, aspect) + LATTICE_SIZE;
-}
-
-/**
- * The band the swell is faded out over, ending where the hexes do. Clamped to
- * start outside the board, so the swell along the coast is never stilled.
- */
-export function oceanFadeFor(extent: BoardExtent, aspect = 1): OceanFadeBand {
-  const outer = nearOceanRadius(extent, aspect);
-  return { inner: Math.max(extent.radius, outer - OCEAN_FADE_WIDTH), outer };
 }
 
 /**
@@ -461,8 +402,8 @@ export const CAMERA_FOV_DEG = 32;
  *  - The ocean is sized here: the lower the camera, the further the frustum
  *    reaches over the water (see `solveOceanRadius`).
  *
- * 30 allows a raking look along the board. The extra reach lands in the flat
- * annulus, whose cost doesn't depend on radius, so the hex field doesn't grow.
+ * 30 allows a raking look along the board. The extra reach lands in the
+ * sea's largest facets, so it costs a few hundred triangles (`SEA_LEVELS`).
  */
 export const MIN_CAMERA_ELEVATION_DEG = 30;
 
@@ -1027,8 +968,8 @@ export function cameraElevationDeg(cam: THREE.PerspectiveCamera, target: THREE.V
  * Near and far, derived from the scene.
  *
  * Depth resolution goes as z²·(f−n)/(f·n), so a tiny near plane wastes the
- * depth buffer, and at the sea's far edge the ocean's wave sheet and the hull
- * 0.05 beneath it would no longer separate.
+ * depth buffer, and across the island the water and the sand a few
+ * hundredths beneath it would no longer separate.
  *
  * `near` is pushed as far out as the board's size allows, then capped by the
  * clearance the zoom-in limit keeps above the board (see `minCameraDistance`):
@@ -1416,7 +1357,7 @@ export const TINTED_LIGHT_LAYER = 5;
 
 /**
  * Direction the key light comes from. Shared so the rigs agree on shading, and
- * exported so the water's reflected sun matches it (see `oceanEnv.ts`).
+ * exported for the tests.
  */
 export const KEY_DIR = new THREE.Vector3(-1, 2.2, 1.4).normalize();
 

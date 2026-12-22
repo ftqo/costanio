@@ -9,6 +9,7 @@ import {
   tileFileFor,
   subsetByPrefix,
   boardModelFiles,
+  OPEN_SEA_TILE,
   boardTileFiles,
   newGLTFLoader,
 } from "./loader";
@@ -697,7 +698,11 @@ test("the preload set covers every tile and exists on disk", () => {
     ...RIVER_BOARD_TILES.map((t) => `tiles/${t}.glb`),
     ...TRADE_TILES.map((t) => `tiles/${t}.glb`),
   ];
-  for (const entry of Object.values(TILES)) expect(files).toContain(entry.file);
+  // Except the plain sea tile, which no board draws (see `seaSheet.ts`).
+  for (const entry of Object.values(TILES)) {
+    if (entry.file === OPEN_SEA_TILE) expect(files).not.toContain(entry.file);
+    else expect(files).toContain(entry.file);
+  }
   for (const f of boardModelFiles("base"))
     expect(existsSync(join(MODELS, f)), `missing ${f}`).toBe(true);
   for (const f of files) expect(existsSync(join(MODELS, f)), `missing ${f}`).toBe(true);

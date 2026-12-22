@@ -38,7 +38,6 @@ import {
   applyHudInset,
   halfSpans,
   clampPanTarget,
-  oceanBackdropRadius,
   PAN_MARGIN,
   minCameraDistance,
   maxPolarAngle,
@@ -55,10 +54,7 @@ import {
   OVERLAY_LAYER,
   BOARD_LIGHT_LAYER,
   TINTED_LIGHT_LAYER,
-  OCEAN_NEAR_BAND,
   OCEAN_FOG_REACH,
-  nearOceanRadius,
-  oceanFadeFor,
   oceanRadiusAnyAspect,
   oceanFog,
   configureShadows,
@@ -80,7 +76,7 @@ import {
 import type { BoardTile } from "@/lib/types";
 import { LATTICE_SIZE, hexToWorld } from "./coords";
 import { BEACH_ENVELOPE } from "./beachGeometry";
-import { HULL_CLEARANCE } from "./ocean";
+import { SHORE_FOOT_CLEARANCE } from "./ocean";
 
 /** How far the camera stands from the point it is aiming at. */
 function standoff(aspect: number, e: BoardExtent): number {
@@ -189,8 +185,7 @@ test("the ocean scales with the board rather than being a fixed size", () => {
 
 test("the ocean radius is memoised by argument value", () => {
   // `oceanRadius` is a ~500k-iteration sweep and must be memoised by value:
-  // `oceanHexes` builds a fresh `boardExtent` per call while `Board3D` passes a
-  // memoised one, and an identity-keyed slot made them evict each other.
+  // two callers may build equal extents separately, and an identity-keyed slot made them evict each other.
   const a = boardExtent(tiles);
   const b = boardExtent(tiles);
   expect(a).not.toBe(b); // distinct objects, equal values, as in real use
@@ -208,30 +203,9 @@ test("the ocean radius is memoised by argument value", () => {
   expect(__oceanRadiusSolves()).toBe(2);
 });
 
-test("nothing the static build draws depends on the aspect", () => {
-  // A resize doesn't rerun the static half of the build (it is rebuilt only
-  // when the board changes), so anything static sized against the viewport
-  // would keep a stale aspect and show a gap at the horizon.
-  //
-  // These are the values the static passes take an `aspect` for; each is
-  // clamped to the board, not the frame. If one becomes aspect-dependent it
-  // must move onto the resize path.
-  for (const name of ["small", "large"] as const) {
-    const e = name === "small" ? boardExtent(tiles) : boards.large;
-    const at = (a: number) => ({
-      near: nearOceanRadius(e, a),
-      backdrop: oceanBackdropRadius(e, a),
-      fade: oceanFadeFor(e, a),
-    });
-    const base = at(1.78);
-    for (const a of [0.3, 0.9, 4]) {
-      expect(at(a), `${name} @ ${a}`).toEqual(base);
-    }
-  }
-});
-
-test("the annulus is sized for the worst aspect, found at an edge", () => {
-  // `oceanRadiusAnyAspect` samples only the two ends of the range, which is
+test("the sea is sized for the worst aspect, found at an edge", () => {
+  // The sheet is built with the board and a resize does not rebuild it, so it
+  // cannot take the window's aspect. `oceanRadiusAnyAspect` samples only the two ends of the range, which is
   // sound only if the requirement is quasi-convex in aspect (lowest near
   // square). Otherwise an interior peak would end the sea inside the frame.
   const ASPECTS = [0.3, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.78, 2.2, 2.8, 3.4, 4];
@@ -240,7 +214,7 @@ test("the annulus is sized for the worst aspect, found at an edge", () => {
     const interiorMax = Math.max(...vals.slice(1, -1));
     const endpointMax = Math.max(vals[0], vals[vals.length - 1]);
     expect(interiorMax).toBeLessThanOrEqual(endpointMax);
-    // And the ring actually covers every one of them.
+    // And the sheet actually covers every one of them.
     expect(oceanRadiusAnyAspect(e)).toBeGreaterThanOrEqual(Math.max(...vals));
   }
 });
@@ -485,8 +459,8 @@ test("the ocean reaches as far as the camera may stand back", () => {
 });
 
 // --- camera planes -------------------------------------------------------
-// The depth buffer has to separate the ocean's wave sheet from the hull sunk
-// beneath it at the distance the sea is drawn from. Pins the ratio rather than
+// The depth buffer has to separate the water from the sand just under it at the
+// distance the island is drawn from. Pins the ratio rather than
 // the plane values, so it survives a retune of either.
 
 /** A synthetic extent of the given radius, centred on the origin. */
@@ -499,15 +473,18 @@ function depthStep(z: number, near: number, far: number): number {
   return (z * z * (far - near)) / (far * near * (2 ** 24 - 1));
 }
 
-test("the depth buffer separates water from hull at the sea's far edge", () => {
-  for (const radius of [2, 3, 4]) {
+test("the depth buffer separates the water from the sand under it", () => {
+  // At the foot of the beach the deepest trough is `SHORE_FOOT_CLEARANCE` above
+  // the sand. If the buffer cannot tell them apart the waterline flickers.
+  // Worst is the biggest map in a tall window, 3.6 steps apart.
+  for (const extent of [ext(2), ext(4), boards.large, boards.huge]) {
     for (const aspect of [0.5, 1, 1.6, 2.2]) {
-      const extent = ext(radius);
       const { near, far } = cameraPlanes(extent, aspect);
-      // The worst case on screen: the far edge of the sea.
-      const z = oceanRadius(extent, aspect);
-      const ratio = HULL_CLEARANCE / depthStep(z, near, far);
-      expect(ratio, `r=${radius} aspect=${aspect} -> ${ratio.toFixed(1)}x`).toBeGreaterThan(8);
+      // The furthest beach from the furthest the camera may stand.
+      const z = framingDistance(aspect, extent) + extent.radius;
+      const ratio = SHORE_FOOT_CLEARANCE / depthStep(z, near, far);
+      const where = `r=${extent.radius.toFixed(1)} aspect=${aspect} -> ${ratio.toFixed(1)}x`;
+      expect(ratio, where).toBeGreaterThan(3);
     }
   }
 });
@@ -647,17 +624,10 @@ test("the zoom-in limit sits well inside the zoom-out limit on a real board", ()
 
 // --- the near field, and where the flat sea takes over -------------------
 
-/** Roughly how many hexes a sea of this radius costs. See oceanHexes. */
-function hexCount(radius: number): number {
-  const rings = Math.ceil(radius / (LATTICE_SIZE * 1.5)) + 1;
-  return 3 * rings * (rings + 1) + 1;
-}
-
 /**
  * Extents across the whole range, including the themed presets.
  *
- * `small` and `large` keep the ocean join off frame; `huge` (the biggest gallery
- * map, radius 14, tiles spanning ~120 units) brings it into the picture.
+ * `huge` is the biggest gallery map: radius 14, tiles spanning ~120 units.
  * `wide` is a coastline, much broader than deep, whose bounding circle is
  * mostly sea.
  */
@@ -687,46 +657,6 @@ const boards = {
     { hex: { q: 0, r: 4 }, res: "sea", num: 0 },
   ]),
 };
-
-test("the tessellated sea stops where the water fades out, not where it ends", () => {
-  // The swell is a collar on the coastline; past it is one flat ring, and past
-  // the fog the page. Neither depends on how far back the camera may stand.
-  for (const [name, e] of Object.entries(boards)) {
-    expect(nearOceanRadius(e, 16 / 9), name).toBeLessThan(oceanRadius(e, 16 / 9));
-  }
-  // Measured against the field the camera would have asked for; the big board
-  // is where it matters most.
-  expect(hexCount(nearOceanRadius(boards.large, 16 / 9))).toBeLessThan(
-    hexCount(oceanRadius(boards.large, 16 / 9)) / 4,
-  );
-});
-
-test("the collar is measured from the coastline, not from the viewport", () => {
-  // The collar depends only on the coast, so every window gets the same one;
-  // sizing hexes off the frustum would add thousands for tall windows or big
-  // boards.
-  for (const [name, e] of Object.entries(boards)) {
-    const wide = nearOceanRadius(e, 21 / 9);
-    const tall = nearOceanRadius(e, 9 / 16);
-    expect(tall, name).toBeCloseTo(wide, 9);
-    expect(wide - e.radius, `${name} band`).toBeCloseTo(OCEAN_NEAR_BAND, 9);
-  }
-});
-
-test("every board has water past its coast, and the swell fades inside it", () => {
-  // The collar must exist (or the swell is a ripple trim) and the fade must
-  // complete inside it. `oceanFadeFor` clamps its inner edge to the coastline,
-  // so an over-wide fade would silently shrink; this pins that the swell is
-  // done before the flat ring starts.
-  for (const [name, e] of Object.entries(boards)) {
-    const near = nearOceanRadius(e, 16 / 9);
-    expect(near - e.radius, `${name} band`).toBeGreaterThan(LATTICE_SIZE);
-    const fade = oceanFadeFor(e, 16 / 9);
-    expect(fade.outer, `${name} fade ends at the join`).toBeCloseTo(near, 9);
-    expect(fade.inner, `${name} fade starts at sea`).toBeGreaterThanOrEqual(e.radius);
-    expect(fade.inner, `${name} fade is a band`).toBeLessThan(fade.outer);
-  }
-});
 
 /**
  * Every ground point the frustum can show, and how far each is from the camera.
@@ -846,42 +776,6 @@ test("the fog fades the sea and never the island", () => {
       expect(fog.near, `${name} clears the island`).toBeGreaterThan(standoff + e.radius);
       expect(fog.far - fog.near, `${name} reach`).toBeCloseTo(OCEAN_FOG_REACH, 9);
     }
-  }
-});
-
-// --- the join between the hexes and the flat ring ------------------------
-//
-// The hex field and the flat ring are the same water at the same height, so
-// wherever they overlap the depth buffer can't choose between them. A hexagon
-// of rings over a circle overlapped by 15% of the radius, growing with the
-// board; a disc of hexes keeps the overlap to about one cell.
-
-test("the backdrop covers every point the flat ring starts from", () => {
-  // The gap case. A hex centred inside `oceanBackdropRadius` exists for every
-  // point out to `nearOceanRadius`, since a cell's centre is never more than
-  // one circumradius from a point inside it. Otherwise the sea has holes at the
-  // join.
-  //
-  // Compared with a tenth of a millimetre of tolerance: the backdrop is the
-  // near radius plus one circumradius, and the subtraction can land an ULP
-  // short.
-  for (const [name, e] of Object.entries(boards)) {
-    const backdrop = oceanBackdropRadius(e, 16 / 9);
-    expect(backdrop - nearOceanRadius(e, 16 / 9), name).toBeGreaterThanOrEqual(LATTICE_SIZE - 1e-9);
-  }
-});
-
-test("the double-covered band is two hexes wide at every size", () => {
-  // A hexagon of rings overlapped by `0.155 * radius` (4 units on a 3-player
-  // board, 24 on a themed one). A disc of hexes overlaps by at most one cell at
-  // any radius.
-  for (const [name, e] of Object.entries(boards)) {
-    const near = nearOceanRadius(e, 16 / 9);
-    const overlap = oceanBackdropRadius(e, 16 / 9) + LATTICE_SIZE - near;
-    expect(overlap, name).toBeLessThanOrEqual(2 * LATTICE_SIZE + 1e-9);
-    // And the band stays the same absolute width from the smallest map to the
-    // largest.
-    expect(overlap, `${name} scale-free`).toBeCloseTo(2 * LATTICE_SIZE, 9);
   }
 });
 
@@ -1012,25 +906,6 @@ test("the pan stop is measured off the board, not off the origin", () => {
   const at = clampPanTarget(centre.x, centre.z, off);
   expect(at.x).toBeCloseTo(centre.x, 9);
   expect(at.z).toBeCloseTo(centre.z, 9);
-});
-
-test("a sea entirely inside the near field asks for no annulus at all", () => {
-  // `oceanRadius` has floors of its own, so this is reachable; the caller draws
-  // the ring only when there is something past the hexes.
-  const tiny: BoardExtent = { radius: 0.1, minX: 0, maxX: 0, minZ: 0, maxZ: 0 };
-  expect(nearOceanRadius(tiny)).toBeLessThanOrEqual(oceanRadius(tiny));
-});
-
-test("the fade ends exactly where the hexes do, and starts outside the board", () => {
-  for (const [name, e] of Object.entries(boards)) {
-    const band = oceanFadeFor(e, 16 / 9);
-    // Ending anywhere but the hexes' edge is a step in the water: short and the
-    // annulus meets live swell, long and the swell is cut off mid-fade.
-    expect(band.outer, name).toBeCloseTo(nearOceanRadius(e, 16 / 9), 9);
-    // The fade must never reach in far enough to still the swell at the beach.
-    expect(band.inner, `${name} inner`).toBeGreaterThanOrEqual(e.radius);
-    expect(band.inner, `${name} width`).toBeLessThan(band.outer);
-  }
 });
 
 // --- shadows -------------------------------------------------------------

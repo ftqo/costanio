@@ -278,15 +278,6 @@
   "metalness": 0.0,
   "roughness": 0.88
  },
- "Mat_Desert_tumble": {
-  "color": [
-   0.72,
-   0.53,
-   0.24
-  ],
-  "metalness": 0.0,
-  "roughness": 0.9
- },
  "Mat_Desert_wood": {
   "color": [
    0.43,
@@ -304,15 +295,6 @@
   ],
   "metalness": 0.0,
   "roughness": 0.88
- },
- "Mat_Fields_bale": {
-  "color": [
-   0.776,
-   0.678,
-   0.333
-  ],
-  "metalness": 0.0,
-  "roughness": 0.93
  },
  "Mat_Fields_bale_end": {
   "color": [
@@ -341,33 +323,6 @@
   "metalness": 0.0,
   "roughness": 0.9
  },
- "Mat_Fields_crop_dk": {
-  "color": [
-   0.643,
-   0.529,
-   0.196
-  ],
-  "metalness": 0.0,
-  "roughness": 0.92
- },
- "Mat_Fields_crop_lit": {
-  "color": [
-   0.871,
-   0.769,
-   0.325
-  ],
-  "metalness": 0.0,
-  "roughness": 0.92
- },
- "Mat_Fields_crop_mid": {
-  "color": [
-   0.769,
-   0.647,
-   0.251
-  ],
-  "metalness": 0.0,
-  "roughness": 0.92
- },
  "Mat_Fields_dark": {
   "color": [
    0.09,
@@ -382,15 +337,6 @@
    0.396,
    0.502,
    0.235
-  ],
-  "metalness": 0.0,
-  "roughness": 0.9
- },
- "Mat_Fields_fallow_dk": {
-  "color": [
-   0.31,
-   0.416,
-   0.192
   ],
   "metalness": 0.0,
   "roughness": 0.9
@@ -548,15 +494,6 @@
   "metalness": 0.0,
   "roughness": 0.9
  },
- "Mat_Fields_twine": {
-  "color": [
-   0.482,
-   0.376,
-   0.18
-  ],
-  "metalness": 0.0,
-  "roughness": 0.9
- },
  "Mat_Fields_wheat_dk": {
   "color": [
    0.596,
@@ -646,15 +583,6 @@
   ],
   "metalness": 0.0,
   "roughness": 0.92
- },
- "Mat_Forest_berry": {
-  "color": [
-   0.129,
-   0.318,
-   0.208
-  ],
-  "metalness": 0.0,
-  "roughness": 0.88
  },
  "Mat_Forest_fern": {
   "color": [
@@ -1477,12 +1405,12 @@
  },
  "Mat_Lake_shoal": {
   "color": [
-   0.098,
-   0.404,
-   0.42
+   0.1912,
+   0.5089,
+   0.6514
   ],
   "metalness": 0.0,
-  "roughness": 0.14
+  "roughness": 0.6
  },
  "Mat_Lake_stone": {
   "color": [
@@ -1513,12 +1441,12 @@
  },
  "Mat_Lake_water": {
   "color": [
-   0.047,
-   0.286,
-   0.325
+   0.0953,
+   0.3663,
+   0.624
   ],
   "metalness": 0.0,
-  "roughness": 0.14
+  "roughness": 0.6
  },
  "Mat_Metro_politics_banner": {
   "color": [
@@ -1918,12 +1846,12 @@
  },
  "Mat_Oasis_water": {
   "color": [
-   0.047,
-   0.286,
-   0.325
+   0.1912,
+   0.5089,
+   0.6514
   ],
   "metalness": 0.0,
-  "roughness": 0.14
+  "roughness": 0.6
  },
  "Mat_Ocean": {
   "color": [
@@ -2098,21 +2026,21 @@
  },
  "Mat_Pasture_water": {
   "color": [
-   0.271,
-   0.451,
-   0.518
+   0.3663,
+   0.6514,
+   0.7157
   ],
   "metalness": 0.0,
-  "roughness": 0.35
+  "roughness": 0.6
  },
  "Mat_Pasture_water_dk": {
   "color": [
-   0.196,
-   0.353,
-   0.427
+   0.1912,
+   0.5089,
+   0.6514
   ],
   "metalness": 0.0,
-  "roughness": 0.35
+  "roughness": 0.6
  },
  "Mat_Pasture_wood": {
   "color": [
@@ -2197,21 +2125,21 @@
  },
  "Mat_River_water": {
   "color": [
-   0.145,
-   0.376,
-   0.42
+   0.1912,
+   0.5089,
+   0.6514
   ],
   "metalness": 0.0,
-  "roughness": 0.22
+  "roughness": 0.6
  },
  "Mat_River_water_dk": {
   "color": [
-   0.086,
-   0.267,
-   0.322
+   0.0953,
+   0.3663,
+   0.624
   ],
   "metalness": 0.0,
-  "roughness": 0.22
+  "roughness": 0.6
  },
  "Mat_Robber": {
   "color": [
@@ -2239,6 +2167,42 @@
   ],
   "metalness": 0.0,
   "roughness": 0.8
+ },
+ "Mat_Sea_deep": {
+  "color": [
+   0.0176,
+   0.1274,
+   0.4621
+  ],
+  "metalness": 0.0,
+  "roughness": 0.6
+ },
+ "Mat_Sea_shallow": {
+  "color": [
+   0.0953,
+   0.3663,
+   0.624
+  ],
+  "metalness": 0.0,
+  "roughness": 0.6
+ },
+ "Mat_Sea_shore": {
+  "color": [
+   0.1912,
+   0.5089,
+   0.6514
+  ],
+  "metalness": 0.0,
+  "roughness": 0.6
+ },
+ "Mat_Sea_wash": {
+  "color": [
+   0.3663,
+   0.6514,
+   0.7157
+  ],
+  "metalness": 0.0,
+  "roughness": 0.6
  },
  "Mat_Ship_barbarian_eye": {
   "color": [
@@ -2366,11 +2330,38 @@
   "metalness": 0.0,
   "roughness": 0.9
  },
+ "Mat_Shore_sand_dk": {
+  "color": [
+   0.76,
+   0.655,
+   0.445
+  ],
+  "metalness": 0.0,
+  "roughness": 0.9
+ },
+ "Mat_Shore_sand_lt": {
+  "color": [
+   0.93,
+   0.86,
+   0.66
+  ],
+  "metalness": 0.0,
+  "roughness": 0.9
+ },
  "Mat_Shore_wetsand": {
   "color": [
    0.4551,
    0.3799,
    0.2714
+  ],
+  "metalness": 0.0,
+  "roughness": 0.72
+ },
+ "Mat_Shore_wetsand_lt": {
+  "color": [
+   0.56,
+   0.47,
+   0.335
   ],
   "metalness": 0.0,
   "roughness": 0.72

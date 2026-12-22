@@ -130,16 +130,10 @@ export interface Parts {
     lake: string;
   };
   river?: {
-    /** The source channel the kit is lifted from, `{shape}` replaced. */
-    template: string;
-    /** The ground the template is authored on (a key of `grounds`): its plain tile maps the rim. */
-    templateGround: string;
-    /** Hero spots for river grounds: spots.json's `river_spots`, keyed by shape. */
-    spots?: string;
-    /** Per ground: template material -> this ground's material. */
-    swap: Record<string, Record<string, string>>;
-    /** Per ground: template material -> this ground's, for the wet margin beside the cut. */
-    margin?: Record<string, Record<string, string>>;
+    /** The grounds that have rivers, each with an entry in riverTerrains.ts. */
+    generate?: string[];
+    /** The generated rivers' stones, reeds and timber, and the river's own materials. */
+    kit?: string;
   };
 }
 
@@ -158,6 +152,8 @@ export interface Recipe {
   nudge?: Record<Selector, [number, number]>;
   /** Raise the town's bed by this much where it meets the base ground (trade only). */
   offset?: number;
+  /** Which of the generator's rivers this is (a river only); its name decides when left out. */
+  seed?: number;
 }
 
 /** The composed tile's terrain name: `trade_hills_nw` -> `Trade_Hills_NW`. */
@@ -168,7 +164,7 @@ export function terrainForKey(key: string): string {
     .join("_");
 }
 
-/** The shapes a river key may name: the nine channels, `e_w` as its two meanders. */
+/** The shapes a river key may name: the nine channels, `e_w` as its two meanders, and a headwater's one mouth. */
 export const RIVER_SHAPES = [
   "e_w_a",
   "e_w_b",
@@ -180,6 +176,12 @@ export const RIVER_SHAPES = [
   "w_se",
   "ne_se",
   "nw_sw",
+  "src_e",
+  "src_ne",
+  "src_nw",
+  "src_w",
+  "src_sw",
+  "src_se",
 ] as const;
 
 /** Parse and check one recipe. Throws on anything malformed, naming the file. */
@@ -187,7 +189,7 @@ export function parseRecipe(key: string, raw: unknown, parts: Parts): Recipe {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new Error(`${key}: not an object`);
   const r = raw as Record<string, unknown>;
-  const known = new Set(["keep", "drop", "nudge", "offset", "note"]);
+  const known = new Set(["keep", "drop", "nudge", "offset", "seed", "note"]);
   for (const k of Object.keys(r))
     if (!known.has(k)) throw new Error(`${key}: unknown field "${k}"`);
   const m = /^(trade|river)_([a-z]+)_([a-z_]+)$/.exec(key);
@@ -201,6 +203,17 @@ export function parseRecipe(key: string, raw: unknown, parts: Parts): Recipe {
   if (kind === "river" && !(RIVER_SHAPES as readonly string[]).includes(variant)) {
     throw new Error(`${key}: "${variant}" is not a channel shape`);
   }
+  if (kind === "river") {
+    if (!parts.river?.generate?.includes(ground))
+      throw new Error(`${key}: parts.json generates no ${ground} rivers`);
+    for (const k of ["keep", "drop", "nudge", "offset"])
+      if (r[k] !== undefined)
+        throw new Error(
+          `${key}: a river takes only a seed; change the rule in riverTerrains.ts instead of "${k}"`,
+        );
+  } else if (r.seed !== undefined) throw new Error(`${key}: only a river takes a seed`);
+  if (r.seed !== undefined && !Number.isInteger(r.seed))
+    throw new Error(`${key}: seed must be a whole number`);
   const list = (v: unknown, what: string): string[] | undefined => {
     if (v === undefined) return undefined;
     if (!Array.isArray(v) || v.some((s) => typeof s !== "string"))
@@ -229,5 +242,6 @@ export function parseRecipe(key: string, raw: unknown, parts: Parts): Recipe {
     drop: list(r.drop, "drop"),
     nudge,
     offset: r.offset,
+    ...(r.seed === undefined ? {} : { seed: r.seed as number }),
   };
 }

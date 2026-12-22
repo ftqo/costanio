@@ -17,12 +17,16 @@ against `palette.json`.
 ## Why it is off by default
 
 Cost. GPU time from `EXT_disjoint_timer_query_webgl2` on an M3 Max, a 4-player
-base board at the default camera:
+Knights board at the default camera, best of nine runs:
 
 | drawing buffer | full frame off | full frame on | water frame off | water frame on |
 | -------------- | -------------- | ------------- | --------------- | -------------- |
-| 1280x720       | 2.07 ms        | 3.20 ms       | 0.38 ms         | 1.76 ms        |
-| 2560x1440      | 5.42 ms        | 8.19 ms       | 0.83 ms         | 4.14 ms        |
+| 1280x720       | 1.07 ms        | 1.43 ms       | 0.11 ms         | 0.36 ms        |
+| 2560x1440      | 3.07 ms        | 5.62 ms       | 0.38 ms         | 2.31 ms        |
+
+The water is one mesh of about 7,000 flat triangles (`seaSheet.ts`) with no
+environment map, so the plain water frame is little more than copying the cached
+board.
 
 The water frame is the one that matters. A full frame happens when something on
 the board changes; a water frame is what the ocean clock issues about thirty
@@ -31,17 +35,19 @@ So an idle board costs the water frame times 30:
 
 | | 1280x720 | 2560x1440 |
 | --- | --- | --- |
-| off | 11 ms/s (~1%) | 25 ms/s (~2.5%) |
-| on | 53 ms/s (~5%) | 124 ms/s (~12%) |
+| off | 3 ms/s (~0.3%) | 11 ms/s (~1%) |
+| on | 11 ms/s (~1%) | 69 ms/s (~7%) |
 
-About 12% of an M3 Max, continuously, on an idle board. The work is fill-rate
+About 7% of an M3 Max, continuously, on an idle board. The work is fill-rate
 bound and scales with pixels, so integrated GPUs fare several times worse. As
 with the 30Hz full redraw (see the ocean-clock comment in `Board3D.tsx`), the
 cost belongs behind a setting the player chooses.
 
 ## Where the cost actually is
 
-Measured by removing one thing at a time, at 2560x1440, water frame:
+Measured by removing one thing at a time, at 2560x1440, water frame. These four
+are from the earlier, glossier sea, so read them against each other and not
+against the table above:
 
 | variant | ms |
 | --- | --- |

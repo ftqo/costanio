@@ -3,8 +3,8 @@
 // The ribbon is one smooth closed curve per island (see shoreCurve.ts), built
 // once in world space per board, so there is nothing to place.
 //
-// Geometry comes from beachGeometry.ts; beach.glb is loaded only for its two
-// sand materials. The blend also carries the old canonical strip and wedge,
+// Geometry and colour choice come from beachGeometry.ts, colours from
+// palette.json. art/beach.blend also carries the old canonical strip and wedge,
 // generated from the same constants so terrain art can be modelled against
 // the coast; assetAnchors.test.ts checks that copy still matches.
 //
@@ -19,6 +19,7 @@ import * as THREE from "three";
 import { solveCoastLoops } from "../coastline";
 import { hexKey, worldToHex } from "../coords";
 import { beachRibbonGeometry, shoreSegmentLand, type SandKind } from "../beachGeometry";
+import type { RGB } from "../seaColor";
 import type { ShoreStation } from "../shoreCurve";
 
 /**
@@ -34,18 +35,21 @@ export type PlannedBeaches = Record<SandKind, THREE.BufferGeometry> & {
  * `land` is forwarded to `solveCoastLoops`; see there for what it is for.
  * `fog` names (by `hexKey`) the hexes whose shore is drawn as `mist`: a
  * stretch belongs to the land hex `shoreSegmentLand` lands in.
+ * `tones` are the sands the facets are mixed from (`sandTones`); the fog's
+ * stretches take none, since cloud is one colour.
  */
 export function planBeaches(
   tiles: BoardTile[],
   land?: ReadonlySet<string>,
   fog?: ReadonlySet<string>,
+  tones?: Readonly<Record<SandKind, readonly RGB[]>>,
 ): PlannedBeaches | null {
   const loops = solveCoastLoops(tiles, land);
   if (!loops.length) return null;
   if (!fog?.size) {
     return {
-      dry: beachRibbonGeometry(loops, "dry"),
-      wet: beachRibbonGeometry(loops, "wet"),
+      dry: beachRibbonGeometry(loops, "dry", undefined, tones?.dry),
+      wet: beachRibbonGeometry(loops, "wet", undefined, tones?.wet),
       mist: null,
     };
   }
@@ -64,8 +68,8 @@ export function planBeaches(
     mist.wet.dispose();
   }
   return {
-    dry: beachRibbonGeometry(loops, "dry", known),
-    wet: beachRibbonGeometry(loops, "wet", known),
+    dry: beachRibbonGeometry(loops, "dry", known, tones?.dry),
+    wet: beachRibbonGeometry(loops, "wet", known, tones?.wet),
     mist: none ? null : mist,
   };
 }

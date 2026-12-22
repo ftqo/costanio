@@ -76,7 +76,13 @@ func itemLocked(it Item, ent map[string]bool, sup store.Supporter) bool {
 	if it.Reserved {
 		return true
 	}
-	if ent[it.ID] || it.Price > 0 {
+	if ent[it.ID] {
+		return false
+	}
+	if it.Retired {
+		return true
+	}
+	if it.Price > 0 {
 		return false
 	}
 	gated := it.Supporter || it.Booster || it.Kofi || it.Staff || it.Gift
@@ -122,6 +128,18 @@ func (s *Service) Purchase(userID int64, itemID string) error {
 	}
 	// A reserved id has a price but no art; the price gate below would allow it.
 	if it.Reserved {
+		return ErrNotPurchasable
+	}
+	// A retired item stays with its owners. Buying it again is a no-op for them,
+	// as for any owned item, and is refused for everyone else.
+	if it.Retired {
+		has, err := s.st.HasEntitlement(userID, itemID)
+		if err != nil {
+			return err
+		}
+		if has {
+			return nil
+		}
 		return ErrNotPurchasable
 	}
 	// Price decides purchasability, not the role flags: an item can be free for

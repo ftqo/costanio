@@ -1,7 +1,6 @@
 import { test, expect } from "vitest";
-import { planTiles, planOcean, tileScale, TILE_ROTATION_Y } from "./tiles";
-import { hexToWorld, hexKey, LATTICE_SIZE } from "../coords";
-import { boardExtent, nearOceanRadius, oceanBackdropRadius } from "../scene";
+import { planTiles, tileScale, TILE_ROTATION_Y } from "./tiles";
+import { hexToWorld, hexKey } from "../coords";
 import { LATTICE_APOTHEM, TILE_APOTHEM } from "../gapGeometry";
 import type { BoardTile } from "@/lib/types";
 
@@ -11,9 +10,11 @@ const board: BoardTile[] = [
   { hex: { q: 0, r: 1 }, res: "lake", num: 0 },
 ];
 
-test("each tile is placed at its own hex center", () => {
+test("each tile is placed at its own hex center, and open sea places nothing", () => {
+  // The water is one sheet over the whole board (`seaSheet.ts`); a tile under it
+  // would be a second sea at the same height.
   const out = planTiles(board);
-  expect(out).toHaveLength(3);
+  expect(out.map((p) => p.file)).toEqual(["tiles/wood.glb", "tiles/lake.glb"]);
   const [x, , z] = hexToWorld({ q: 0, r: 0 });
   expect(out[0].position[0]).toBeCloseTo(x, 5);
   expect(out[0].position[2]).toBeCloseTo(z, 5);
@@ -52,93 +53,9 @@ test("tiles with no art and no fallback are skipped rather than crashing", () =>
   expect(planTiles([unknown])).toEqual([]);
 });
 
-test("the ocean backdrop never double-draws a real tile position", () => {
-  for (const pos of planOcean(board)) {
-    const match = board.find(
-      (t) =>
-        Math.abs(hexToWorld(t.hex)[0] - pos[0]) < 1e-6 &&
-        Math.abs(hexToWorld(t.hex)[2] - pos[2]) < 1e-6,
-    );
-    expect(match, `ocean overlaps real tile ${match ? hexKey(match.hex) : ""}`).toBeUndefined();
-  }
-});
-
-test("the ocean extends beyond the board", () => {
-  expect(planOcean(board).length).toBeGreaterThan(board.length);
-});
-
-// --- where the backdrop stops --------------------------------------------
-//
-// The backdrop is a disc. A hexagon of rings would overlap the flat water ring
-// by a band that grows with the board (a hexagon's corners stand 15% further
-// out than its edges), and the two coplanar waters would z-fight.
-
-/** A board the size of the largest themed presets. */
-const huge: BoardTile[] = [];
-for (let q = -13; q <= 13; q++) {
-  for (let r = -13; r <= 13; r++) {
-    if (Math.abs(q + r) > 13) continue;
-    huge.push({ hex: { q, r }, res: "wood", num: 0 });
-  }
-}
-
-test("the backdrop's own outer edge is round, at every board size", () => {
-  for (const [name, tiles] of [
-    ["small", board],
-    ["huge", huge],
-  ] as const) {
-    const radii = planOcean(tiles).map((p) => Math.hypot(p[0], p[2]));
-    const reach = Math.max(...radii);
-    const backdrop = oceanBackdropRadius(boardExtent(tiles));
-    // Nothing past the disc; a hexagon's corners reach 2/sqrt(3) past its
-    // edges.
-    expect(reach, `${name} reach`).toBeLessThanOrEqual(backdrop + 1e-9);
-    // ...and round: the field reaches nearly the same distance in every
-    // direction. One cell of slack, the most a lattice cut to a circle can fall
-    // short by (a cell, plus the half-row the direction may fall between). A
-    // hexagon of rings would be short by 15% of its radius along its flats,
-    // nearly five cells on this board.
-    const placed = planOcean(tiles);
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
-      const along = Math.max(...placed.map((p) => p[0] * Math.cos(a) + p[2] * Math.sin(a)));
-      expect(along, `${name} @ ${i}`).toBeGreaterThan(backdrop - 2 * LATTICE_SIZE);
-    }
-  }
-});
-
-test("the backdrop covers everywhere the flat ring begins", () => {
-  // Every point out to `nearOceanRadius` must sit inside some sea hex, or the
-  // join with the flat ring is a scalloped hole in the water.
-  const tiles = huge;
-  const near = nearOceanRadius(boardExtent(tiles));
-  const centres = planOcean(tiles).map((p) => [p[0], p[2]] as const);
-  for (let i = 0; i < 60; i++) {
-    const a = (i * Math.PI) / 30;
-    const x = near * Math.cos(a);
-    const z = near * Math.sin(a);
-    const nearest = Math.min(...centres.map(([cx, cz]) => Math.hypot(cx - x, cz - z)));
-    // Inside a cell means within its inradius of the centre, worst case.
-    expect(nearest, `join @ ${i}`).toBeLessThan(LATTICE_SIZE);
-  }
-});
-
-test("the round backdrop skips the hexagon's hidden corners", () => {
-  // A hexagon's corners would sit under the flat ring, out of sight. A
-  // hexagon is 2/sqrt(3) ~ 1.21 times the area of its inscribed circle, so
-  // that is most of a fifth of the backdrop.
-  const disc = planOcean(huge).length;
-  const rings = Math.ceil(oceanBackdropRadius(boardExtent(huge)) / (LATTICE_SIZE * 1.5));
-  const hexagon = 3 * rings * (rings + 1) + 1;
-  expect(disc).toBeLessThan(hexagon * 0.86);
-});
-
-test("every tile, water included, is laid down at the same half turn", () => {
-  // The sea's relief is carved into the tile, so sea tiles read as one ocean
-  // only while they all face the same way. The dock is the only water the
-  // board turns, and its water is turned back to this.
+test("every tile is laid down at the same half turn", () => {
   const placed = planTiles(board);
-  expect(placed).toHaveLength(3);
+  expect(placed).toHaveLength(2);
   for (const p of placed) expect(p.rotationY).toBe(TILE_ROTATION_Y);
 });
 

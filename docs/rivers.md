@@ -119,6 +119,15 @@ facing like every other tile. A mouth on either edge beside the chip sits 1.500
 from the chip mount against a keep-clear of 1.05 plus half the 0.42 water, so
 channels need no restriction near the chip.
 
+Every channelled tile is **generated** at build time from its terrain's base
+tile, the shape id and a seed
+(`frontend/src/lib/board3d/compose/riverGenerate.ts`; `art/README.md`,
+"Generated rivers"). None of that reaches the engine: it names a shape, the file
+name is `river_<terrain>_<shape>`, and every mouth has the same cross-section, so
+any two tiles meet. A tile the river crosses is level from mouth to mouth,
+because the engine may run it either way; only a headwater, whose direction is
+known, comes down over falls.
+
 The set is 67 files: nine shapes for each of six terrains (mountains, hills,
 pasture, forest, fields, swamp), a second east-west meander per terrain, six
 mountains-only headwaters, and the plain marsh. There is no fallback for a

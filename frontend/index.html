@@ -75,7 +75,7 @@
       name="description"
       content="Free online settlement and trading game. Play 2 to 10 players in your browser with the Knights and Islands expansions, or practice against bots. No download."
     />
-    <meta name="theme-color" content="#dcefff" />
+    <meta name="theme-color" content="#a3c6cd" />
     <!-- Favicons. Browsers prefer the SVG; the .ico (16/32/48) is for engines
          that request /favicon.ico blind, and the touch icon is square because
          iOS masks the corners. The Harvest mark is also used beside the wordmark. -->
@@ -114,9 +114,11 @@
     <meta name="twitter:image:alt" content="A yellow bird in a hard hat offers a brick. Handwritten text reads “pls play costan with me”." />
     <!-- Fonts are self-hosted (see @font-face in src/index.css) because the
          Discord Activity's CSP blocks external origins. Preload the latin
-         subsets of the text face (DM Sans), and the Fraunces wordmark. -->
-    <link rel="preload" href="/fonts/dmsans-v2-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin />
+         subsets of the text face (Alegreya Sans, body and bold) and the
+         display face (Bungee). -->
+    <link rel="preload" href="/fonts/alegreyasans-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/alegreyasans-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bungee-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

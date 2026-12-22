@@ -112,7 +112,7 @@ const routes = [
     getParentRoute: () => rootRoute,
     path: "/",
     component: Landing,
-    staticData: { title: msg`Costanio | Trade and settle the land of Costanio` },
+    staticData: { title: msg`Trade and settle Costanio` },
   }),
   createRoute({
     getParentRoute: () => rootRoute,

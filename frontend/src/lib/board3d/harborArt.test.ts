@@ -155,6 +155,9 @@ function parts(file: string): Map<string, Part> {
     if (node.mesh === undefined) continue;
     const mesh = g.meshes[node.mesh];
     const name = node.name ?? mesh.name ?? "";
+    // pieces.glb also holds the robber, which wears several neutral materials
+    // and never stands beside a quay.
+    if (name.startsWith("Robber_")) continue;
     const t = node.translation ?? [0, 0, 0];
     const s = node.scale ?? [1, 1, 1];
     const verts: [number, number, number][] = [];

@@ -40,11 +40,9 @@ import {
   OVERLAY_LAYER,
   configureShadows,
   invalidateShadows,
-  nearOceanRadius,
   oceanRadiusAnyAspect,
   oceanFog,
   farPlaneFor,
-  oceanFadeFor,
   CAMERA_DAMPING,
   CAMERA_ROTATE_SPEED,
   ZOOM_DAMPING,
@@ -152,7 +150,7 @@ import { createOceanPass, type OceanPass } from "@/lib/board3d/oceanPass";
 import { warmPrograms } from "@/lib/board3d/warmPrograms";
 import { seatTint } from "@/lib/board3d/tint";
 import { buildSeatNumerals, disposeSeatNumerals } from "@/lib/board3d/seatNumerals";
-import { planTiles, planOcean, tileScale, TILE_ROTATION_Y } from "@/lib/board3d/layers/tiles";
+import { planTiles } from "@/lib/board3d/layers/tiles";
 import {
   tileArtOverrides,
   planCamels,
@@ -199,7 +197,6 @@ import {
   planHexCrews,
   LAIR_PREFIX,
   BOARDER_PREFIX,
-  COUNCIL_TILE,
   explorersFrame,
   planShoalHauls,
   SHOAL_DRAWN_PREFIXES,
@@ -246,13 +243,7 @@ import {
   FOG_FLOOR_SQUASH,
   FOG_RESOURCE,
 } from "@/lib/board3d/layers/fog";
-import {
-  planPorts,
-  portWaterPlacements,
-  groupDockArt,
-  groupSignArt,
-  PORT_TILE,
-} from "@/lib/board3d/layers/harbors";
+import { planPorts, groupDockArt, groupSignArt, PORT_TILE } from "@/lib/board3d/layers/harbors";
 import {
   planRobber,
   robberGhostSeat,
@@ -320,18 +311,16 @@ import { haptic, LONG_PRESS_MS, LONG_PRESS_SLOP_PX } from "@/lib/touch";
 import { resolveCssColorToHex } from "@/lib/colorResolve";
 import { MODULE_SCALE, PIECE_PREFIX, PIECE_SCALE, ROBBER_SCALE } from "@/lib/board3d/pieceArt";
 import {
-  annulusMaterial,
   applyOceanLook,
-  oceanAnnulusGeometry,
-  seaCastsShadow,
-  setOceanFade,
+  isSea,
+  seaMaterial,
   setOceanTime,
-  splitOceanSurface,
-  OCEAN_FLAT_Y,
-  OCEAN_MAX_Y,
-  OCEAN_WATER_MATERIAL,
   OCEAN_CLOCK_HZ,
+  OCEAN_MAX_Y,
+  OCEAN_MEAN_Y,
 } from "@/lib/board3d/ocean";
+import { coastDistance, seaSheetGeometry, seaTones } from "@/lib/board3d/seaSheet";
+import { sandMaterial, sandTones } from "@/lib/board3d/beachGeometry";
 import {
   planKnights,
   planWalls,
@@ -414,11 +403,8 @@ function ghostPoint(ghost: Ghost): Vec3 {
   return [p.x, p.y, p.z];
 }
 
-/** Material in beach.glb for each sand band. */
-const SAND_MATERIAL = {
-  dry: "Mat_Shore_sand",
-  wet: "Mat_Shore_wetsand",
-} as const;
+/** The plain sand in beach.glb, for the strip a known hex shows a fogged one. */
+const SAND_MATERIAL = "Mat_Shore_sand";
 
 /**
  * Shortest gap between two frames of the ocean, in milliseconds.
@@ -776,7 +762,7 @@ export const Board3D = React.memo(function Board3D({
    * The instanced meshes on screen, owned by the content effect, in two halves
    * rebuilt on different clocks.
    *
-   * Static is the board itself (tiles, ocean, annulus, sand, beaches, chips,
+   * Static is the board itself (tiles, sea, sand, beaches, chips,
    * docks, signs), which does not change during play. Dynamic is everything
    * that moves: pieces, robber, ships, knights, walls, metropolises, the
    * merchant, the barbarians. The split lets the static half be skipped (see
@@ -1894,7 +1880,7 @@ export const Board3D = React.memo(function Board3D({
       scene.remove(lights.board, lights.tinted);
       lights = makeLights(extent, look, renderer.capabilities.maxTextureSize);
       scene.add(lights.board, lights.tinted);
-      applyOceanLook(scene, look);
+      applyOceanLook(look);
       oceanPass.setLook(look);
       setEmissiveBoost(look.emissive);
       atmosphere.setLook(look);
@@ -3665,8 +3651,8 @@ export const Board3D = React.memo(function Board3D({
     let sink = builtStatic;
     const add = (meshes: THREE.InstancedMesh[], opts?: { tinted?: boolean }) => {
       for (const m of meshes) {
-        // Everything casts shadows except the water (see seaCastsShadow).
-        const shadows = seaCastsShadow(m);
+        // Everything casts shadows except the water (see isSea).
+        const shadows = !isSea(m);
         m.castShadow = shadows;
         m.receiveShadow = shadows;
         // Tinted pieces take only the flat rig, so they stay near their seat
@@ -3687,13 +3673,9 @@ export const Board3D = React.memo(function Board3D({
     /** Seat numerals this build made, committed and freed with the pieces. */
     const builtNumerals: THREE.Sprite[] = [];
 
-    const host = hostRef.current;
-    const rect = host?.getBoundingClientRect();
-    const aspect = rect && rect.height > 0 ? rect.width / rect.height : 1;
-
     /**
      * Whether the static half must be built. Keyed on the board alone: nothing
-     * in this half depends on the viewport (the annulus is sized for every
+     * in this half depends on the viewport (the sea is sized for every
      * aspect; `scene.test.ts` holds that), and a resize does not re-run this
      * effect.
      */
@@ -4394,14 +4376,14 @@ export const Board3D = React.memo(function Board3D({
 
       // The static half: the board itself. Skipped when this rig already drew
       // the same board, i.e. whenever only pieces moved, which saves ~110ms of
-      // ocean, annulus, beach and hex instancing.
+      // sea, beach and hex instancing.
       if (needStatic) {
         // Docks first: each stands on a water hex, which must not also get a
         // plain sea tile.
         const ports = planPorts(view.board.harbors ?? [], view.board.tiles);
         const portKeys = new Set(ports.map((p) => hexKey(p.hex)));
 
-        // Terrain and ocean, grouped by file so each asset loads once.
+        // Terrain, grouped by file so each asset loads once.
         const byFile = new Map<string, Placement[]>();
         // Some hexes are repainted before instancing, which no resource-keyed
         // lookup can express: the Caravans oasis, Explorers' revealed gold
@@ -4461,21 +4443,6 @@ export const Board3D = React.memo(function Board3D({
             { position: t.position, rotationY: t.rotationY, scale: t.scale },
           ]);
         }
-        // Set the swell's fade before building anything that reads it; the sea
-        // hexes reach exactly `nearOceanRadius`.
-        setOceanFade(oceanFadeFor(extent, aspect));
-
-        const oceanFile = tileFileFor("sea");
-        if (oceanFile) {
-          byFile.set(oceanFile, [
-            ...(byFile.get(oceanFile) ?? []),
-            ...planOcean(view.board.tiles, aspect, portKeys).map((position) => ({
-              position,
-              rotationY: TILE_ROTATION_Y,
-              scale: tileScale("sea"),
-            })),
-          ]);
-        }
         for (const [file, placements] of byFile) {
           const loaded = await loadAsset(file, palette);
           if (cancelled) return;
@@ -4485,47 +4452,25 @@ export const Board3D = React.memo(function Board3D({
             file === TILES.sea_shoal?.file
               ? subsetByPrefixes(loaded, SHOAL_DRAWN_PREFIXES)
               : loaded;
-          // The Council's town turns to put its quays on its anchors, but its
-          // wave sheet keeps the board's facing, as for harbours, so the relief
-          // matches the ocean's crests. See `splitOceanSurface`.
-          if (file === TILES[COUNCIL_TILE]?.file) {
-            const { surface, rest } = splitOceanSurface(asset);
-            add(instanceAsset(rest, placements));
-            add(
-              instanceAsset(
-                surface,
-                placements.map((p) => ({ ...p, rotationY: TILE_ROTATION_Y })),
-              ),
-            );
-            continue;
-          }
           add(instanceAsset(asset, placements));
         }
 
-        // The rest of the way to the horizon, as one flat ring of the same
-        // water, borrowing the sea tile's own material. The wave shader is a
-        // no-op out here, past `nearOceanRadius`.
-        const nearRadius = nearOceanRadius(extent, aspect);
-        // Sized for any aspect, since a resize does not re-run this effect.
-        // See `oceanRadiusAnyAspect`.
-        const seaRadius = oceanRadiusAnyAspect(extent);
-        if (oceanFile && seaRadius > nearRadius) {
-          const seaAsset = await loadAsset(oceanFile, palette); // cached; already loaded above
-          if (cancelled) return;
-          const water = materialNamed(seaAsset, OCEAN_WATER_MATERIAL);
-          if (water) {
-            add(
-              instanceGeometry(
-                oceanAnnulusGeometry(nearRadius, seaRadius),
-                // The same water, losing to the hexes drawn over it. See
-                // `annulusMaterial`.
-                annulusMaterial(water),
-                [{ position: [0, OCEAN_FLAT_Y, 0] }],
-                "ocean_annulus",
-              ),
-            );
-          }
-        }
+        // The water, coast to horizon, as one sheet (see `seaSheet.ts`). In world
+        // space, so placed at the origin, and sized for any aspect, since a
+        // resize does not re-run this effect.
+        add(
+          instanceGeometry(
+            seaSheetGeometry(
+              coastDistance(view.board.tiles, artOverrides.land),
+              oceanRadiusAnyAspect(extent),
+              OCEAN_MEAN_Y,
+              seaTones(palette),
+            ),
+            seaMaterial(),
+            [{ position: [0, 0, 0] }],
+            "sea",
+          ),
+        );
 
         // The lattice gap between land tiles, filled with sand.
         // A fog hex's gutter and shore are cloud, not sand (see `layers/fog.ts`),
@@ -4557,28 +4502,29 @@ export const Board3D = React.memo(function Board3D({
             fogLandBeach.dispose();
             return;
           }
-          const sand = materialNamed(beachAsset, SAND_MATERIAL.dry);
+          const sand = materialNamed(beachAsset, SAND_MATERIAL);
           if (sand) {
             add(instanceGeometry(fogLandBeach, sand, [{ position: [0, 0, 0] }], "fog_land_beach"));
           } else fogLandBeach.dispose();
         }
 
-        // Beaches: one ribbon per island in world space, using the blend's sand
-        // materials so palette.json still applies. Placed at the origin, via
-        // `instanceGeometry` for its ownership flag. A fog hex's stretch is
-        // drawn in the cloud's materials instead.
-        const beaches = planBeaches(view.board.tiles, artOverrides.land, fogged);
+        // Beaches: one ribbon per island in world space, its facets mixed from
+        // palette.json's sands. Placed at the origin, via `instanceGeometry` for
+        // its ownership flag. A fog hex's stretch is drawn in the cloud's
+        // materials instead.
+        const beaches = planBeaches(view.board.tiles, artOverrides.land, fogged, {
+          dry: sandTones(palette, "dry"),
+          wet: sandTones(palette, "wet"),
+        });
         if (beaches) {
-          const beachAsset = await loadAsset("beach.glb", palette);
-          if (cancelled) return;
           for (const kind of ["dry", "wet"] as const) {
-            const material = materialNamed(beachAsset, SAND_MATERIAL[kind]);
-            if (!material) {
-              beaches[kind].dispose();
-              continue;
-            }
             add(
-              instanceGeometry(beaches[kind], material, [{ position: [0, 0, 0] }], `beach_${kind}`),
+              instanceGeometry(
+                beaches[kind],
+                sandMaterial(),
+                [{ position: [0, 0, 0] }],
+                `beach_${kind}`,
+              ),
             );
           }
           if (beaches.mist) {
@@ -4686,11 +4632,7 @@ export const Board3D = React.memo(function Board3D({
         if (ports.length && portFile) {
           const portAsset = await loadAsset(portFile, palette);
           if (cancelled) return;
-          // The dock turns but its water does not, or the harbour's waves would
-          // cross the ocean's. See splitOceanSurface and portWaterPlacements.
-          const { surface, rest } = splitOceanSurface(portAsset);
-          add(instanceAsset(rest, ports));
-          add(instanceAsset(surface, portWaterPlacements(ports)));
+          add(instanceAsset(portAsset, ports));
 
           // Each harbour's trade dressing, authored on the pier in the dock's
           // frame and instanced at the dock's placement. `dockPrefix` picks the

@@ -372,7 +372,7 @@ export function Profile() {
             <div className="grid grid-cols-4 gap-3 max-[640px]:grid-cols-2">
               {STAT_TILES.map((s) => (
                 // Counters, not pieces: flat print slabs.
-                <Card key={s.key} data-pb-flat="" className="px-4 py-3.5 flex flex-col gap-1">
+                <Card key={s.key} className="px-4 py-3.5 flex flex-col gap-1">
                   <div className="font-display text-[28px] font-heavy leading-none tabular-nums">
                     {s.n}
                   </div>

@@ -1,12 +1,13 @@
 // The knight's sword: what it says, and how it moves when that changes.
 //
 // Every knight holds one, and its two states show activation: dull steel and
-// pointed down at ease, gold and raised once the knight is ready.
+// pointed down at ease, gold and raised once the knight is ready. In neither, nor
+// on the way between them, does the blade cross a number token.
 //
 // Four things happen to a sword:
 //
-//  1. It is raised when its knight is activated: the blade sweeps from the
-//     resting lean to vertical about a horizontal axis through the grip, in
+//  1. It is raised when its knight is activated: the blade sweeps from its
+//     resting lean, out to the side and up, about a horizontal axis through the grip, in
 //     the same beat as the knight's hop (knightMotion.ts) and the
 //     `sound_knight_ready` cue.
 //  2. It grows with the knight on promotion. `planKnights` keeps level out of
@@ -41,14 +42,13 @@ import { DROP_BULK_LIMIT, DROP_SETTLE_MS } from "./drop";
  *
  * Indexed by level as `KNIGHT_PREFIX` is: basic, strong, mighty.
  *
- * Shoulder height (64-67% of the body), out past the plinth: the blade is as
- * long as the knight is tall, and the hand is where a blade that long must be
- * held to rest its point on the ground.
+ * Chest to shoulder height (58-65% of the body) and just outside it, on the
+ * side away from the shield.
  */
 export const KNIGHT_GRIP: readonly (readonly [number, number])[] = [
-  [-0.2808, 0.3675],
-  [-0.3712, 0.4442],
-  [-0.4086, 0.5125],
+  [-0.22, 0.305],
+  [-0.275, 0.35],
+  [-0.3, 0.38],
 ];
 
 /**
@@ -61,38 +61,51 @@ export const KNIGHT_GRIP: readonly (readonly [number, number])[] = [
  * Only the ratios are used (see `KNIGHT_GROW_START`); the test measures
  * heights.
  */
-export const KNIGHT_ART_HEIGHT: readonly number[] = [0.55, 0.68, 0.795];
+export const KNIGHT_ART_HEIGHT: readonly number[] = [0.505, 0.56, 0.655];
 
 /**
- * How far off vertical a resting sword leans, in radians. 124 degrees.
+ * How far off vertical a raised sword leans, outward, in radians. 45 degrees.
  *
- * The blade is as long as the knight is tall, so its reach exceeds the height
- * of any hand on the body by about 11% on all three levels and it cannot hang
- * plumb. `|cos(tilt)| = (grip - clearance) / reach` is capped near 0.6, so
- * the blade lies out and down at 34 degrees above the ground with its point on
- * the ground beside the plinth.
+ * The gold sword is built at this lean, so it is the art's zero and no pose
+ * applies it. It is here because the resting pose and the token clearance are
+ * both measured from it.
  *
- * Outboard reach is `reach * sin(tilt) + |grip|`, independent of ground
- * clearance, so resting the point on the ground gives the highest hand, the
- * steepest blade and the smallest sprawl. It still ends 1.6 to 2.3 world units
- * from the vertex; the edit script measures what is there and
- * `knightSwordArt.test.ts` holds the budget.
- *
- * The 56 degree camera foreshortens verticals to 56%, so a plumb blade would
- * read as a stripe down the piece anyway.
- *
- * This is also where the raise starts, since the gold sword is built upright
- * and must begin where the dark one stood. `knightSwordArt.test.ts` pins it
- * to the model.
+ * Out to the side rather than plumb, for two reasons. The 56 degree camera
+ * draws a plumb blade at 56% of its length and this one at 81%. And behind a
+ * knight on a tile's bottom corner is that tile's number, starting 0.64 world
+ * units back: a tall plumb blade beside the helm stands in front of it, while a
+ * leaning one passes to the left. The hand is held forward of the body for the
+ * same reason, since every unit forward is a unit further from that token.
  */
-export const SWORD_REST_TILT = (124 * Math.PI) / 180;
+export const SWORD_READY_LEAN = (45 * Math.PI) / 180;
+
+/**
+ * How far a resting sword is turned from the raised one, in radians. 75
+ * degrees, which leaves it lowered: out to the side and 30 degrees below level.
+ *
+ * Not hanging plumb with its point on the ground. From 56 degrees up a plumb
+ * blade is drawn at half its length, and what is left sinks behind the trees
+ * and ledges of the next tile, so only the hilt showed. Lowered but clear of
+ * the ground, the blade is seen side on at 91% of its length and the point
+ * passes over the terrain.
+ *
+ * The nearest token to the side starts 1.72 world units from the vertex, level
+ * with it, and the longest reach is on the way up, as the blade passes
+ * horizontal. That is what sets the blade's length: 62 to 70% of the knight's
+ * height. `knightSwordArt.test.ts` measures every pose against every token
+ * round every vertex.
+ *
+ * This is also where the raise starts, since the gold sword must begin where
+ * the dark one stood. `knightSwordArt.test.ts` pins it to the model.
+ */
+export const SWORD_REST_TILT = (75 * Math.PI) / 180;
 
 /**
  * Which horizontal axis the blade sweeps about, as a ground-plane azimuth.
  *
  * `Math.PI / 2` is world +Z (see `InstancePose.tiltAxisY`), which puts the
  * sweep in the x-y plane the sword is authored in, on the -x side opposite the
- * shield. A positive tilt moves the point outward and down, so the raise's 124
+ * shield. A positive tilt moves the point outward and down, so the raise's 75
  * degrees run through open space.
  *
  * Not camera-relative, unlike `flipAxisY`: a chip has no front, but a knight
@@ -117,7 +130,7 @@ const smooth = (t: number): number => t * t * (3 - 2 * t);
 export interface SwordPose {
   /**
    * Radians about `SWORD_FLIP_AXIS_Y`, through the grip. `SWORD_REST_TILT` is
-   * where the dark sword stood; 0 is upright, how the gold one was built.
+   * where the dark sword stood; 0 is raised, how the gold one was built.
    */
   tilt: number;
   /** True once the sword is up and the caller can stop ticking. */
@@ -157,22 +170,20 @@ export function swordRaisePose(elapsedMs: number): SwordPose {
  *
  * Two angles of different sizes:
  *
- *  - At ease the blade lies 124 degrees over with its point on the ground.
- *    A couple of degrees there is invisible, so 52 lifts the point clear and
- *    stands the sword to about 72.
- *  - Activated, the blade is vertical. It gets 22 degrees, a nod.
+ *  - At ease the blade is 30 degrees below level. It gets 25, which brings it
+ *    up toward level without reaching it.
+ *  - Activated, the blade leans 45 degrees out. It gets 12 more, a nod.
  *
- * Past about 25 degrees a raised sword starts to look like the barbarian
- * lower below, which a hover must never resemble. Neither angle reaches the
- * other state's pose: only colour and resting angle say whether a knight is
- * ready.
+ * Neither angle reaches the other state's pose: a hovered resting blade stays
+ * below level and a hovered raised one well above it. Only colour and resting
+ * angle say whether a knight is ready.
  *
  * Signs follow `SWORD_FLIP_AXIS_Y` (positive is outward and down), so the
- * at-ease lift is negative (up off the ground) and the activated dip positive
+ * at-ease lift is negative (up toward level) and the activated dip positive
  * (into the raise's open space). Neither crosses the chest.
  */
-export const SWORD_GUARD_AT_EASE = -(52 * Math.PI) / 180;
-export const SWORD_GUARD_READY = (22 * Math.PI) / 180;
+export const SWORD_GUARD_AT_EASE = -(25 * Math.PI) / 180;
+export const SWORD_GUARD_READY = (12 * Math.PI) / 180;
 
 /**
  * The guard angle at ramp position `k`, where 0 is as built and 1 is on guard.
@@ -206,7 +217,7 @@ export function swordGuardTilt(active: boolean, k: number): number {
  *
  * `SWORD_LOWER_BOUNCE` is the recoil: a half sine, leaving and returning to
  * rest with no velocity, so the seam with the fall is continuous. Small (7
- * degrees) because the point lands on a tile face.
+ * degrees), so it settles rather than waves.
  */
 export const SWORD_LOWER_FALL_MS = 300;
 export const SWORD_LOWER_SETTLE_MS = 140;
@@ -275,8 +286,9 @@ export function newlyStoodDown(
 /**
  * The grip, in world units, as an offset from the placement's own origin.
  *
- * What `InstancePose.tiltPivotX`/`tiltPivotY` want. The z component is zero on
- * every level, so it is not returned.
+ * What `InstancePose.tiltPivotX`/`tiltPivotY` want. The hand is also
+ * forward of the vertex, but that offset runs along the axis the sword turns
+ * about, so it changes nothing and is not returned.
  *
  * `scale` is the drawn size (`MODULE_SCALE.knight`), passed in so this module
  * describes only the art. Levels are clamped like `planKnights`, so the sword
@@ -293,8 +305,8 @@ export function swordPivot(level: number, scale: number): { x: number; y: number
  * The old model's height over the new one's, so the animation starts at the
  * old size and the swap is invisible.
  *
- * One constant for both steps: basic to strong is 0.809, strong to mighty
- * 0.829. A pair would mean carrying the from-level with every growth across
+ * One constant for both steps: basic to strong is 0.839, strong to mighty
+ * 0.855. A pair would mean carrying the from-level with every growth across
  * rebuilds, for two percent on one frame.
  */
 export const KNIGHT_GROW_START = KNIGHT_ART_HEIGHT[0] / KNIGHT_ART_HEIGHT[1];

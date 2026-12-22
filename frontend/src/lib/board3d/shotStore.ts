@@ -18,7 +18,8 @@ export type ShotBlobs = Record<string, Blob>;
  * of every key, so a bump abandons old entries and `sweep` collects them on the
  * next successful open.
  */
-export const SHOT_BAKE_VERSION = 4;
+export const SHOT_BAKE_VERSION = 6;
+// 5: the pieces were remodelled, the three knights and their swords included.
 // 3: shop set gained the two higher knight tiers, the raised gold sword and the
 //    robber.
 // 2: shop set gained the three city-improvement tiles. An entry holds a whole

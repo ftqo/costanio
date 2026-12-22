@@ -23,6 +23,7 @@ import {
   SWORD_LOWER_FALL_MS,
   SWORD_LOWER_MS,
   SWORD_RAISE_MS,
+  SWORD_READY_LEAN,
   SWORD_REST_TILT,
   swordGuardTilt,
   swordLowerPose,
@@ -34,7 +35,7 @@ import { DROP_BULK_LIMIT } from "./drop";
 
 describe("swordRaisePose", () => {
   test("starts where the resting sword stood", () => {
-    // The gold sword is built upright, so the raise's first frame must put it
+    // The gold sword is built raised, so the raise's first frame must put it
     // exactly where the dark one was, or it jumps on activation.
     expect(swordRaisePose(0)).toEqual({ tilt: SWORD_REST_TILT, done: false });
     expect(swordRaisePose(-1000).tilt).toBe(SWORD_REST_TILT);
@@ -46,7 +47,7 @@ describe("swordRaisePose", () => {
     expect(swordRaisePose(0).done).toBe(false);
   });
 
-  test("ends upright, exactly, and stays there", () => {
+  test("ends raised, exactly, and stays there", () => {
     // Exact zero: `poseInstanceAt` skips its rotation on a zero tilt, so the
     // sword returns to its built matrix rather than a rounded copy.
     for (const t of [SWORD_RAISE_MS, SWORD_RAISE_MS + 1, 60_000]) {
@@ -54,7 +55,7 @@ describe("swordRaisePose", () => {
     }
   });
 
-  test("sweeps monotonically up, never past vertical", () => {
+  test("sweeps monotonically up, never past raised", () => {
     let last = Infinity;
     for (let t = 0; t <= SWORD_RAISE_MS; t += 5) {
       const { tilt } = swordRaisePose(t);
@@ -80,11 +81,12 @@ describe("swordRaisePose", () => {
     expect(SWORD_RAISE_MS).toBeGreaterThan(HOP_TOTAL_MS);
   });
 
-  test("rests leaning, not dead vertical", () => {
-    // 180 degrees would drive the blade through the plinth; the hand is inside
-    // its radius on every level.
-    expect(SWORD_REST_TILT).toBeGreaterThan(Math.PI / 2);
-    expect(SWORD_REST_TILT).toBeLessThan(Math.PI);
+  test("rests below level, not dead vertical", () => {
+    // Measured from up. Level or above would read as raised; near 180 degrees
+    // the blade is foreshortened to a stub and sinks behind the terrain.
+    const fromUp = SWORD_READY_LEAN + SWORD_REST_TILT;
+    expect(fromUp).toBeGreaterThan((110 * Math.PI) / 180);
+    expect(fromUp).toBeLessThan((135 * Math.PI) / 180);
   });
 
   test("sweeps outward, which is what the axis choice buys", () => {
@@ -92,7 +94,7 @@ describe("swordRaisePose", () => {
     // the point away from the body. Every angle of the raise is positive, so
     // the sweep stays in open air.
     expect(SWORD_FLIP_AXIS_Y).toBeCloseTo(Math.PI / 2, 12);
-    const outward = (tilt: number) => -Math.sin(tilt);
+    const outward = (tilt: number) => -Math.sin(SWORD_READY_LEAN + tilt);
     for (let t = 1; t < SWORD_RAISE_MS; t += 20) {
       expect(outward(swordRaisePose(t).tilt)).toBeLessThanOrEqual(0);
     }
@@ -112,8 +114,8 @@ describe("swordGuardTilt", () => {
 
   test("lifts a resting blade and dips a raised one", () => {
     // Signs, not sizes. Positive moves the point outward and down (see
-    // SWORD_FLIP_AXIS_Y), so at ease must be negative: the point is on the
-    // ground and can only go up.
+    // SWORD_FLIP_AXIS_Y), so at ease must be negative: a lowered
+    // blade comes up and a raised one dips.
     expect(swordGuardTilt(false, 1)).toBeLessThan(0);
     expect(swordGuardTilt(true, 1)).toBeGreaterThan(0);
   });
@@ -121,9 +123,11 @@ describe("swordGuardTilt", () => {
   test("neither state reaches the other's pose", () => {
     // The angle means activation, so a hover must never stand a dark sword up
     // or lay a gold one down.
-    const atEase = SWORD_REST_TILT + swordGuardTilt(false, 1);
-    expect(atEase).toBeGreaterThan(Math.PI / 3);
-    const ready = swordGuardTilt(true, 1);
+    // Overshoot included: the ramp passes 1 on the way up.
+    const atEase = SWORD_READY_LEAN + SWORD_REST_TILT + swordGuardTilt(false, 1.1);
+    expect(atEase).toBeGreaterThan(Math.PI / 2);
+    const ready = swordGuardTilt(true, 1.1);
+    expect(SWORD_READY_LEAN + ready).toBeLessThan(Math.PI / 3);
     // And well short of the barbarian fall, which it must not resemble.
     expect(ready).toBeLessThan(SWORD_REST_TILT / 4);
   });
@@ -137,8 +141,8 @@ describe("swordGuardTilt", () => {
   });
 
   test("the resting blade moves further than the raised one", () => {
-    // Asymmetric on purpose: a blade lying 124 degrees over needs real travel
-    // to read, while a vertical one has a ceiling before it looks like it is
+    // Asymmetric on purpose: a blade hanging low needs real travel to
+    // read, while a raised one has a ceiling before it looks like it is
     // coming down.
     expect(Math.abs(SWORD_GUARD_AT_EASE)).toBeGreaterThan(Math.abs(SWORD_GUARD_READY));
   });
@@ -189,10 +193,10 @@ describe("swordLowerPose", () => {
     expect(swordLowerPose(SWORD_LOWER_FALL_MS).tilt).toBeCloseTo(0, 12);
   });
 
-  test("bounces back UP off the ground, once, and by a little", () => {
-    // Up, because the point has just met a tile face; down would go through
-    // the ground. One peak, not a wobble: away from rest for the first half of
-    // the settle and back for the second, a single half sine.
+  test("bounces back UP, once, and by a little", () => {
+    // Up, because further down is into the neighbouring tile. One peak, not a
+    // wobble: away from rest for the first half of the settle and back for the
+    // second, a single half sine.
     let peak = 0;
     let turns = 0;
     let was = 0;

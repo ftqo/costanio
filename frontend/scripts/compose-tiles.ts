@@ -9,7 +9,9 @@
 // (the shipped `.glb`s, so a base-tile change reaches every variant on the next
 // run) with the hero spots authored for each, and the town layouts.
 // `art/recipes/<key>.json` is one tile: which ground, which seaward direction,
-// which layout, and any per-tile fixes (keep, drop, nudge).
+// which layout, and any per-tile fixes (keep, drop, nudge). A river is
+// generated from the base tile alone (compose/riverGenerate.ts, one entry per
+// terrain in riverTerrains.ts), and its recipe holds at most a seed.
 //
 // Writes `frontend/public/models/tiles/<key>.glb`, shaped exactly like an
 // exported tile (a `Hex_<Terrain>` root, named parts, a `Token_<Terrain>`
@@ -18,7 +20,7 @@
 // which `manifest.generated.ts` spreads into `TILES`; neither generator writes
 // the other's file.
 //
-// Deterministic: recipes in sorted order, no clock, no randomness, so the same
+// Deterministic: recipes in sorted order, no clock, only seeded randomness, so the same
 // inputs write the same bytes. `--check` (run by `make verify-split`) relies
 // on it.
 import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from "node:fs/promises";
@@ -29,14 +31,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readModel, modelToGlb } from "../src/lib/board3d/compose/io.ts";
 import { composeTrade } from "../src/lib/board3d/compose/trade.ts";
-import { composeRiver } from "../src/lib/board3d/compose/river.ts";
+import { generateRiver, seedOf } from "../src/lib/board3d/compose/riverGenerate.ts";
+import { RIVER_TERRAINS } from "../src/lib/board3d/compose/riverTerrains.ts";
 import {
   parseRecipe,
   terrainForKey,
   type Parts,
   type Recipe,
   type SpotsFile,
-  type GroundSpots,
 } from "../src/lib/board3d/compose/recipe.ts";
 import type { TileModel } from "../src/lib/board3d/compose/model.ts";
 
@@ -87,12 +89,6 @@ export const COMPOSED_TILES: Record<string, TileEntry> = ${JSON.stringify(body, 
 `;
 }
 
-/** A ground's river heroes, with its per-shape `river_spots` where the trade code looks for spots. */
-function riverGround(g: GroundSpots | undefined): GroundSpots | undefined {
-  if (!g || !g.river_spots || Object.keys(g.river_spots).length === 0) return undefined;
-  return { ...g, spots: g.river_spots };
-}
-
 const r4 = (v: number) => {
   const x = Math.round(v * 1e4) / 1e4;
   return x === 0 ? 0 : x;
@@ -121,7 +117,6 @@ async function main() {
     recipes.some((r) => r.kind === "trade" && (!only || new RegExp(only).test(r.key)))
       ? await json<SpotsFile>(parts.trade.spots)
       : undefined;
-  const riverSpots = parts.river?.spots ? await json<SpotsFile>(parts.river.spots) : undefined;
   for (const r of recipes) {
     const ground = parts.grounds[r.ground];
     const base = await model(ground.file);
@@ -156,21 +151,20 @@ async function main() {
         const l = res.log;
         summary = `kept ${l.kept}  dropped ${l.dropped.length}  heroes ${l.heroes.map((h) => `${h.hero}:${h.spot}${h.collides ? `!${h.collides}` : ""}`).join(" ") || "-"}  culled ${l.culled.length}`;
       } else {
-        const rv = parts.river;
-        if (!rv) throw new Error(`${r.key}: parts.json names no river template`);
-        const res = composeRiver({
-          ...common,
-          template: await model(rv.template.replace("{shape}", r.variant)),
-          templateBase: await model(parts.grounds[rv.templateGround].file),
-          swap: rv.swap[r.ground] ?? {},
-          margin: rv.margin?.[r.ground],
-          // spots.json keys a river spot by the template's shape, upper case.
-          shape: r.variant.toUpperCase(),
-          ground: riverGround(riverSpots?.grounds[ground.terrain]),
+        const rules = RIVER_TERRAINS[r.ground];
+        if (!rules || !parts.river?.kit)
+          throw new Error(`${r.key}: no river rules for ${r.ground} (riverTerrains.ts), or no kit`);
+        const res = generateRiver({
+          base,
+          kit: await model(parts.river.kit),
+          terrain,
+          shape: r.variant,
+          seed: r.seed ?? seedOf(r.key),
+          rules,
         });
         result = res;
         const l = res.log;
-        summary = `kept ${l.kept}  dropped ${l.dropped.length}  heroes ${l.heroes.map((h) => `${h.hero}:${h.spot}${h.collides ? `!${h.collides}` : ""}`).join(" ") || "-"}`;
+        summary = `kept ${l.kept.length}  dropped ${l.dropped.length}  length ${l.route.length}  details ${l.details.length}`;
       }
       logs[r.key] = result.log;
       await writeFile(path.join(out, `${r.key}.glb`), await modelToGlb(result.model));

@@ -1,7 +1,7 @@
 // Asset + placements -> one InstancedMesh per material.
 //
 // Instancing collapses each source mesh to a single draw however many times it
-// appears; a 10-player board's ocean is several hundred positions of one tile.
+// appears; a big board repeats each terrain tile a dozen times and more.
 // Parts of an asset that are placed together and share a material are merged
 // further into one geometry and one call (see `loader.ts`'s `byMaterial`), so
 // the draw count does not depend on how finely the art is authored.
@@ -9,7 +9,6 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Vec3 } from "./coords";
 import type { LoadedAsset } from "./loader";
-import { OCEAN_HULL_MATERIAL, OCEAN_WATER_MATERIAL } from "./ocean";
 
 export interface Placement {
   position: Vec3;
@@ -376,23 +375,14 @@ function materialOf(mesh: THREE.Mesh): THREE.Material {
 }
 
 /**
- * Whether a material has to keep a draw, and an identity, of its own.
- *
- * A custom shader: the sea is a standard material with the swell injected via
- * `onBeforeCompile` and is otherwise configured like scenery. A signature
- * built from parameters cannot see the injected GLSL, so the water would merge
- * with land and draw with the wrong shader (see applyOceanWave's
- * `customProgramCacheKey`).
- *
- * A name that is looked up later: merging renames materials, and the sea's
- * are found by name after the build (`seaCastsShadow` keeps them out of the
- * shadow pass, `applyOceanLook` repaints them on a theme change).
+ * Whether a material has to keep a draw, and an identity, of its own: one with
+ * a shader injected through `onBeforeCompile`. A signature built from
+ * parameters cannot see the injected GLSL, so it would merge with scenery and
+ * draw with the wrong shader. (Every material inherits a no-op from the
+ * prototype, hence `hasOwn`.)
  */
 function keepsItsOwnDraw(m: THREE.Material): boolean {
-  // An own `onBeforeCompile`: every material inherits a no-op from the
-  // prototype.
-  if (Object.hasOwn(m, "onBeforeCompile")) return true;
-  return m.name === OCEAN_WATER_MATERIAL || m.name === OCEAN_HULL_MATERIAL;
+  return Object.hasOwn(m, "onBeforeCompile");
 }
 
 /**
@@ -448,8 +438,6 @@ function drawSignature(m: THREE.Material): string {
     m.premultipliedAlpha,
     m.dithering,
     m.stencilWrite,
-    // The flat sea ring overlaps the hex field and relies on these to win the
-    // depth fight; ignoring them would z-fight.
     m.polygonOffset,
     m.polygonOffsetFactor,
     m.polygonOffsetUnits,

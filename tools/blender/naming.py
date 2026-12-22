@@ -62,121 +62,17 @@ TERRAIN_TO_RESOURCE = {
     # the tile by a multiple of 60 degrees to put them on the engine's anchor
     # pair. See `layers/explorers.ts` `planCouncil`.
     "Council": "sea_council",
-    # Rivers. Module-derived tiles like the oasis: a river is a property of a
-    # hex laid down at setup, not a dealt terrain. Listed here so
-    # `export_assets.main` exports them; the renderer selects them per hex
-    # (`frontend/src/lib/board3d/layers/rivers.ts` names each as a literal for
-    # `loader.test.ts`'s reachability check).
-    #
-    # One file per shape, and no river tile is ever yawed: the number chip
-    # does not turn with a tile (`layers/chips.ts`), so a rotated bend could
-    # run its channel through the number. Every river tile is laid at
-    # TILE_ROTATION_Y.
-    #
-    # One key per blend: `hex_blend` derives the path from the key.
+    # The marsh, unnumbered: a module-derived tile like the oasis, laid down at
+    # setup rather than dealt.
     "Swamp": "swamp",
-    # The mountains family. Sixteen tiles named for the sorted compass pair of
-    # their two mouths.
-    #
-    # Nine shapes (every non-adjacent edge pair): three straights and six
-    # 120-degree bends. The east-west straight ships only as two authored
-    # meanders, `e_w_a` and its mirror `e_w_b`, on every family, so repeated
-    # east-west reaches vary. There is no bare `River_Mountains_E_W`
-    # (`riverTileKey` never asks for one).
-    # `src_*` are the six headwater tiles: one mouth, a tarn at the head and
-    # the water fanning into rivulets, which is where a river can begin.
-    #
-    # Blend edge angles, chip socket at +y (90): E=180, NE=240, NW=300, W=0,
-    # SW=60, SE=120. So `e_w` opens at 180 and 0, `ne_sw` at 240 and 60, and so
-    # on, and no tile is ever yawed: the shape names the file.
-    "River_Mountains_E_W_A": "river_mountains_e_w_a",
-    "River_Mountains_E_W_B": "river_mountains_e_w_b",
-    "River_Mountains_NE_SW": "river_mountains_ne_sw",
-    "River_Mountains_NW_SE": "river_mountains_nw_se",
-    "River_Mountains_NE_W": "river_mountains_ne_w",
-    "River_Mountains_E_NW": "river_mountains_e_nw",
-    "River_Mountains_E_SW": "river_mountains_e_sw",
-    "River_Mountains_W_SE": "river_mountains_w_se",
-    "River_Mountains_NE_SE": "river_mountains_ne_se",
-    "River_Mountains_NW_SW": "river_mountains_nw_sw",
-    "River_Mountains_Src_E": "river_mountains_src_e",
-    "River_Mountains_Src_W": "river_mountains_src_w",
-    "River_Mountains_Src_NE": "river_mountains_src_ne",
-    "River_Mountains_Src_NW": "river_mountains_src_nw",
-    "River_Mountains_Src_SE": "river_mountains_src_se",
-    "River_Mountains_Src_SW": "river_mountains_src_sw",
-    # The hills family, re-cut on the same shape table and to the same channel:
-    # water 0.60 bank to bank, cut 0.70 at the slab's top face, mouths on the
-    # edge midpoint, bank at the mouth 0.2205. What differs is the line: a
-    # sharp zigzag through the hills where the pasture gets a lazy meander,
-    # so these turn 80 to 105 degrees at
-    # corners filleted to 0.45 rather than sweeping through them.
-    #
-    # Ten tiles: the east-west straight is two meanders (`riverTileKey` in
-    # board3d/layers/rivers.ts, `EWVariants` in Go), so no plain
-    # `river_hills_e_w`. No `Src_*`: `engine/rivers.paint` writes mountains at
-    # every source hex.
-    "River_Hills_E_W_A": "river_hills_e_w_a",
-    "River_Hills_E_W_B": "river_hills_e_w_b",
-    "River_Hills_NE_SW": "river_hills_ne_sw",
-    "River_Hills_NW_SE": "river_hills_nw_se",
-    "River_Hills_NE_W": "river_hills_ne_w",
-    "River_Hills_E_NW": "river_hills_e_nw",
-    "River_Hills_E_SW": "river_hills_e_sw",
-    "River_Hills_W_SE": "river_hills_w_se",
-    "River_Hills_NE_SE": "river_hills_ne_se",
-    "River_Hills_NW_SW": "river_hills_nw_sw",
-    # The pasture family, third onto the same shape table and cut to the same
-    # channel to the millimetre: water 0.60 bank to bank, cut 0.70 at the
-    # slab's top face, mouths on the edge midpoint, bank at the mouth 0.2205.
-    # The section is the seam between families, so it never varies.
-    #
-    # What differs is the line: these sweep, two or three changes of direction
-    # inside the hex, amplitude about +-0.5, corners filleted at 1.00 against
-    # the hills' 0.45. The banks are cut in `Mat_Pasture_mud`, and the wet
-    # collar breaks three or four times down the reach.
-    #
-    # Ten tiles and no `Src_*`, for the hills' reasons.
-    "River_Pasture_E_W_A": "river_pasture_e_w_a",
-    "River_Pasture_E_W_B": "river_pasture_e_w_b",
-    "River_Pasture_NE_SW": "river_pasture_ne_sw",
-    "River_Pasture_NW_SE": "river_pasture_nw_se",
-    "River_Pasture_NE_W": "river_pasture_ne_w",
-    "River_Pasture_E_NW": "river_pasture_e_nw",
-    "River_Pasture_E_SW": "river_pasture_e_sw",
-    "River_Pasture_W_SE": "river_pasture_w_se",
-    "River_Pasture_NE_SE": "river_pasture_ne_se",
-    "River_Pasture_NW_SW": "river_pasture_nw_sw",
-    # The swamp family, fourth and last onto the same shape table and cut to
-    # the same channel: water 0.60 bank to bank, cut 0.70 at the slab's top
-    # face, mouths on the edge midpoint, bank at the mouth 0.2205, so any two
-    # river hexes meet mouth to mouth seamlessly.
-    #
-    # The swamp is the estuary (`engine/rivers.paint` writes marsh at the
-    # mouth): two long slack sweeps at the widest fillet the legs allow,
-    # mid-channel silt shoals, braided backwaters with lily pads in the crook
-    # of the bends, sedge on the banks, and its own cut in `Mat_Swamp_mud`
-    # under a `Mat_Swamp_bog_dk` lip. No ford on any of them, and no `Src_*`
-    # (a source hex is always mountains).
-    "River_Swamp_E_W_A": "river_swamp_e_w_a",
-    "River_Swamp_E_W_B": "river_swamp_e_w_b",
-    "River_Swamp_NE_SW": "river_swamp_ne_sw",
-    "River_Swamp_NW_SE": "river_swamp_nw_se",
-    "River_Swamp_NE_W": "river_swamp_ne_w",
-    "River_Swamp_E_NW": "river_swamp_e_nw",
-    "River_Swamp_E_SW": "river_swamp_e_sw",
-    "River_Swamp_W_SE": "river_swamp_w_se",
-    "River_Swamp_NE_SE": "river_swamp_ne_se",
-    "River_Swamp_NW_SW": "river_swamp_nw_sw",
-    # No forest or fields rivers here, and no trade towns: `river_forest_*`,
-    # `river_fields_*` (ten shapes each) and the forty-eight
-    # `trade_<ground>_<dir>` are recipe-built: no blend exports them,
-    # `frontend/scripts/compose-tiles.ts` composes them out of the shipped tiles
-    # and art/trade/parts/ (`make compose-tiles`), one recipe per tile under
-    # art/recipes/. This table is what makes `export_assets.main` open
-    # `art/hexes/<key>.blend`, so an entry here would be a blend that does not
-    # exist. `recipes.py` is their table: `make check-hexes` measures them from
-    # it, and `layers/rivers.ts` / `layers/wagons.ts` name them for the renderer.
+    # No rivers here, and no trade towns: every `river_<ground>_<shape>` is
+    # generated from its base tile (art/README.md, "Generated rivers") and every
+    # `trade_<ground>_<dir>` composed, by `frontend/scripts/compose-tiles.ts`
+    # (`make compose-tiles`), one recipe per tile under art/recipes/. This table
+    # is what makes `export_assets.main` open `art/hexes/<key>.blend`, so an
+    # entry here would be a blend that does not exist. `recipes.py` is their
+    # table: `make check-hexes` measures them from it, and `layers/rivers.ts` /
+    # `layers/wagons.ts` name them for the renderer.
 }
 
 SEAT_PREFIX = "Seat_"

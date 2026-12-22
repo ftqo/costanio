@@ -4,11 +4,11 @@
 // falling back to the stock robber.
 //
 // A chroma is a design in another colourway: it names its design's file and
-// carries three colours instead of geometry.
+// carries colours instead of geometry.
 import { test, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROBBERS } from "./robbers";
+import { ROBBERS, ROBBER_MATERIAL } from "./robbers";
 import { ROBBER_PREFIX, STOCK_ROBBER_FILE } from "./board3d/layers/robber";
 import { PLAIN_MODELS } from "@/testGlbFixtures";
 
@@ -34,6 +34,27 @@ test("a chroma reuses its design's model and carries its own colours", () => {
   }
 });
 
+// A slot the model wears but ROBBER_MATERIAL does not name keeps the base
+// colour under every chroma, so a rose crystal comes out with blue facets.
+test("every skin's materials are the recolourable slots", () => {
+  const slots = Object.values(ROBBER_MATERIAL).sort();
+  for (const [id, r] of Object.entries(ROBBERS)) {
+    expect(materialNames(r.file).sort(), id).toEqual(slots);
+  }
+});
+
+/** A glb's JSON chunk, read from the uncompressed copy (src/testGlbFixtures.ts). */
+function readGltf(file: string) {
+  const buf = readFileSync(join(PLAIN_MODELS, file));
+  expect(buf.readUInt32LE(0), `${file} is not a GLB`).toBe(0x46546c67);
+  const jsonLen = buf.readUInt32LE(12);
+  return JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
+}
+
+function materialNames(file: string): string[] {
+  return (readGltf(file).materials ?? []).map((m: { name?: string }) => m.name ?? "");
+}
+
 /**
  * The extents of the `Robber_*` nodes in a glb, in the model's own units.
  *
@@ -44,10 +65,7 @@ test("a chroma reuses its design's model and carries its own colours", () => {
  * only.
  */
 function robberExtents(file: string): { height: number; width: number } {
-  const buf = readFileSync(join(PLAIN_MODELS, file));
-  expect(buf.readUInt32LE(0), `${file} is not a GLB`).toBe(0x46546c67);
-  const jsonLen = buf.readUInt32LE(12);
-  const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
+  const gltf = readGltf(file);
 
   const lo = [Infinity, Infinity, Infinity];
   const hi = [-Infinity, -Infinity, -Infinity];

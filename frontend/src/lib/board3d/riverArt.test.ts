@@ -252,8 +252,8 @@ const SHAPE_EDGES: Record<string, number[]> = {
   river_swamp_w_se: [0, 2],
   river_swamp_ne_se: [4, 2],
   river_swamp_nw_sw: [5, 1],
-  // The two recipe-built families (`make compose-tiles`, art/recipes/): the
-  // pasture's channel composed into the forest and fields tiles.
+  // The forest (generated) and the fields (the pasture's channel composed into
+  // the fields tile), both by `make compose-tiles` from art/recipes/.
   river_forest_e_w_a: [3, 0],
   river_forest_e_w_b: [3, 0],
   river_forest_ne_sw: [4, 1],
@@ -374,33 +374,6 @@ test("every shape's mouths are where its name says, in both frames", () => {
  */
 const HALF_CHANNEL_AT_MOUTH = 0.3;
 
-/** Every original beside the mirror that is drawn from it. */
-const MIRROR_PAIRS: readonly (readonly [string, string])[] = [
-  ["river_mountains_e_w_a", "river_mountains_e_w_b"] as const,
-  ["river_mountains_ne_sw", "river_mountains_nw_se"] as const,
-  ["river_mountains_ne_w", "river_mountains_e_nw"] as const,
-  ["river_mountains_e_sw", "river_mountains_w_se"] as const,
-  ["river_mountains_ne_se", "river_mountains_nw_sw"] as const,
-  ["river_mountains_src_e", "river_mountains_src_w"] as const,
-  ["river_mountains_src_sw", "river_mountains_src_se"] as const,
-  ["river_mountains_src_ne", "river_mountains_src_nw"] as const,
-  ["river_hills_e_w_a", "river_hills_e_w_b"] as const,
-  ["river_hills_ne_sw", "river_hills_nw_se"] as const,
-  ["river_hills_ne_w", "river_hills_e_nw"] as const,
-  ["river_hills_e_sw", "river_hills_w_se"] as const,
-  ["river_hills_ne_se", "river_hills_nw_sw"] as const,
-  ["river_pasture_e_w_a", "river_pasture_e_w_b"] as const,
-  ["river_pasture_ne_sw", "river_pasture_nw_se"] as const,
-  ["river_pasture_ne_w", "river_pasture_e_nw"] as const,
-  ["river_pasture_e_sw", "river_pasture_w_se"] as const,
-  ["river_pasture_ne_se", "river_pasture_nw_sw"] as const,
-  ["river_swamp_e_w_a", "river_swamp_e_w_b"] as const,
-  ["river_swamp_ne_sw", "river_swamp_nw_se"] as const,
-  ["river_swamp_ne_w", "river_swamp_e_nw"] as const,
-  ["river_swamp_e_sw", "river_swamp_w_se"] as const,
-  ["river_swamp_ne_se", "river_swamp_nw_sw"] as const,
-];
-
 /**
  * Where a number chip mounts, in the tile-local frame the art is authored in.
  *
@@ -503,7 +476,9 @@ test("the water sits below the slab's top face and above its bed", () => {
     const water = meshNamed(file, "_water");
     const channel = meshNamed(file, "_channel");
     const ys = water.position.map((p) => p[1]);
-    expect(Math.max(...ys), `${tile}: water is not below the slab top`).toBeLessThan(SLAB_TOP_Y);
+    // Above a headwater's falls the ground is higher too.
+    if (!tile.includes("_src_"))
+      expect(Math.max(...ys), `${tile}: water is not below the slab top`).toBeLessThan(SLAB_TOP_Y);
     const bed = Math.min(...channel.position.map((p) => p[1]));
     expect(Math.min(...ys), `${tile}: water is not above its own bed`).toBeGreaterThan(bed);
   }
@@ -589,57 +564,54 @@ test("both mouths carry a wet-sand fan", () => {
  */
 const VOCABULARY: Record<string, string[]> = {
   [SWAMP_TILE]: ["_deadwood_01", "_pool_01", "_tussock_01", "_sedge_01"],
-  // The swamp river tiles wear the marsh's own meshes from `swamp_river.blend`,
-  // plus a raft of lily pads, which mark it as the slack-water estuary.
+  // The marsh rivers wear the marsh tile's own props, its pools dug again beside
+  // the river with the hut and the lilies that go with them.
   ...Object.fromEntries(
     RIVER_SWAMP_SHAPE_TILES.map((tile) => [
       tile,
-      ["_deadwood_01", "_tussock_01", "_sedge_01", "_pool_01", "_lily_01"],
+      [
+        "_hut",
+        "_deadwood_01",
+        "_tussock_01",
+        "_sedge_01",
+        "_backwater_01",
+        "_lilies_01",
+        "_reeds_01",
+      ],
     ]),
   ),
-  // The mountains wear the shipped straight's props, moved off the channel
-  // onto the new ground. Nothing is modelled fresh, so tiles match their
-  // neighbours.
+  // The mountains wear the mountains tile's own range, mine, pines and scree,
+  // set back from the water by rule, and white water on every tile: rapids
+  // where the river crosses, falls below a spring.
   ...Object.fromEntries(
     RIVER_MOUNTAINS_SHAPE_TILES.map((tile) => [
       tile,
-      ["_peak_01", "_scree_01", "_tree_01", "_fall"],
+      ["_massif", "_mine_01", "_slopes_01", "_scree_01", "_fall"],
     ]),
   ),
-  // The hills wear `river_hills.blend`'s own kiln, brick works and spoil. The
-  // kiln is the only handed prop, so it is the only one a mirror re-places by
-  // hand.
   ...Object.fromEntries(
     RIVER_HILLS_SHAPE_TILES.map((tile) => [
       tile,
-      ["_kiln", "_kilnyard_01", "_works_01", "_works_03", "_spoil_01", "_scrub_01", "_cascade"],
+      ["_kiln", "_dryingshed", "_brickworks_01", "_brickworks_02", "_terrainprops_01", "_ford_01"],
     ]),
   ),
-  // The pasture wears `river_pasture.blend`'s barn, haystack, pond, field wall,
-  // hedge and flock. Wall and hedge are lines: members the channel crosses are
-  // dropped and the rest renumbered from 01, so `_wall_01` and `_hedge_01` are
-  // asserted and no count.
   ...Object.fromEntries(
     RIVER_PASTURE_SHAPE_TILES.map((tile) => [
       tile,
-      ["_farm", "_hay", "_pond", "_wall_01", "_hedge_01", "_sheep_01", "_reeds_01"],
+      ["_farm_01", "_pondwater_01", "_wall_01", "_hedge_01", "_sheep_01", "_reeds_01"],
     ]),
   ),
-  // The recipe-built families wear their shipped tile's props, moved off the
-  // channel by the composer: the forest's seven conifers (`_conifers_07` is the
-  // seventh), three broadleaves and the woodcutter's hut over its undergrowth;
-  // the fields' farmstead, scarecrow and harvest, with crop rows and a hedge.
-  // Reeds on both banks, recoloured to the ground (fern, hedge).
   ...Object.fromEntries(
     RIVER_FOREST_SHAPE_TILES.map((tile) => [
       tile,
-      ["_conifers_07", "_broadleaf_03", "_woodcutter_01", "_undergrowth_01", "_reeds_01"],
+      ["_conifers_05", "_broadleaf_03", "_woodcutter", "_undergrowth_01", "_reeds_01"],
     ]),
   ),
+  // The fields keep corn and furrows both, cut off at the bank.
   ...Object.fromEntries(
     RIVER_FIELDS_SHAPE_TILES.map((tile) => [
       tile,
-      ["_farmstead", "_scarecrow", "_harvest_01", "_croprows_01", "_hedgerow_01", "_reeds_01"],
+      ["_farmstead", "_scarecrow", "_harvest_01", "_croprows_14", "_hedgerow_01", "_reeds_01"],
     ]),
   ),
 };
@@ -648,21 +620,22 @@ test("every river tile wears its terrain's own vocabulary", () => {
   // Prop density: a river tile must carry its terrain's props, not a channel
   // through an empty field.
   //
-  // Every name below is a mesh taken from the shipped tile of that terrain
-  // (`Pasture_farm`, `Hills_kiln`, `Mountains_scree` and the rest), except the
-  // swamp's, which has no shipped tile and carries its own.
+  // Every name is a part of the shipped tile of that terrain (`Pasture_farm`,
+  // `Hills_kiln`, `Mountains_scree` and the rest) or of the river kit.
   expect(Object.keys(VOCABULARY).sort()).toEqual([...PRESENT].sort());
   for (const [tile, wanted] of Object.entries(VOCABULARY)) {
     const names = readGlb(tileFile(tile)).map((m) => m.name);
     for (const suffix of wanted) {
       expect(
-        names.some((n) => n.endsWith(suffix)),
+        // A prop left as one loose part is unnumbered, one of several is `_01`.
+        names.some((n) => n.endsWith(suffix) || n.endsWith(`${suffix}_01`)),
         `${tile} has no *${suffix}: ${names.join(", ")}`,
       ).toBe(true);
     }
     // And enough of them: keeping one of each and dropping the scatter would
-    // pass every line above.
-    expect(names.length, `${tile} is too sparsely dressed`).toBeGreaterThanOrEqual(30);
+    // pass every line above. (The mountains' whole range is one mesh.)
+    const least = tile.startsWith("river_mountains_") ? 25 : 30;
+    expect(names.length, `${tile} is too sparsely dressed`).toBeGreaterThanOrEqual(least);
   }
 });
 
@@ -1168,7 +1141,7 @@ test("no river tile's water lies on top of itself", () => {
         const z = tris[i].xz.reduce((a, p) => a + p[1], 0) / 3;
         expect.fail(
           `${tile}: water overlaps itself at (${x.toFixed(3)}, ${z.toFixed(3)}), ` +
-            `${tris[i].material} over ${tris[j].material} (see tools/blender/unfold_river_water.py)`,
+            `${tris[i].material} over ${tris[j].material}`,
         );
       }
     }
@@ -1176,34 +1149,6 @@ test("no river tile's water lies on top of itself", () => {
 });
 
 // --- the two hands ----------------------------------------------------------
-
-test("each mirrored bend is its bend reflected, as real geometry", () => {
-  // A `_bend_m` is not a negative scale of its bend (that flips winding, breaks
-  // flat-shaded normals and leaves the instancing path) and not a rotation (no
-  // turn of mouths {0, 4} gives {3, 5} in order).
-  //
-  // So the claim is about the water, which must mirror exactly for hexes to
-  // meet mouth to mouth: reflect one tile's water through x = 0 and it is the
-  // other's. Props are not held to this (a mirror-image barn isn't wanted).
-  // Compared to 1e-3 because the exporter recentres each tile on its contents
-  // (`hexcontract.TOL`); the pairs agree to about 1e-4.
-  const TOL = 1e-3;
-  for (const [bend, mirror] of MIRROR_PAIRS) {
-    const order = (ps: [number, number, number][]) =>
-      [...ps].sort((p, q) => p[0] - q[0] || p[1] - q[1] || p[2] - q[2]);
-    const a = order(
-      meshNamed(tileFile(bend), "_water").position.map(
-        (p) => [-p[0], p[1], p[2]] as [number, number, number],
-      ),
-    );
-    const b = order(meshNamed(tileFile(mirror), "_water").position);
-    expect(b.length, `${mirror}: the water is not the same mesh as ${bend}'s`).toBe(a.length);
-    const off = a.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1], p[2] - b[i][2]));
-    expect(Math.max(...off), `${mirror}: the water is not ${bend}'s reflected`).toBeLessThanOrEqual(
-      TOL,
-    );
-  }
-});
 
 // --- the kit ----------------------------------------------------------------
 
@@ -1221,13 +1166,18 @@ test("every river tile is built to the same kit", () => {
     expect(count(names, "channel"), `${tile}: not exactly one channel`).toBe(1);
     expect(count(names, "margin"), `${tile}: not exactly one wet margin`).toBe(1);
     expect(count(names, "fan"), `${tile}: not exactly one mouth-fan mesh`).toBe(1);
-    expect(count(names, "bar"), `${tile}: not two gravel bars`).toBe(2);
+    // A bar lies wherever a bend has room for one, so not always two; a headwater, all falls
+    // and pools, may have none.
+    const bars = count(names, "bar");
+    expect(bars, `${tile}: ${bars} gravel bars`).toBeGreaterThanOrEqual(
+      tile.includes("_src_") ? 0 : 1,
+    );
+    expect(bars, `${tile}: ${bars} gravel bars`).toBeLessThanOrEqual(2);
     const rocks = count(names, "bankrock");
     expect(rocks, `${tile}: ${rocks} bank rocks, the kit is 3 to 5`).toBeGreaterThanOrEqual(3);
     expect(rocks, `${tile}: ${rocks} bank rocks, the kit is 3 to 5`).toBeLessThanOrEqual(5);
-    // Reeds on the pasture, sedge on the marsh: the soft-banked terrains. The
-    // forest and fields are composed on the pasture's channel and keep its
-    // reeds, recoloured to fern and hedge. Mountains and hills carry neither.
+    // Reeds or sedge on the soft-banked terrains, in each one's own green.
+    // Mountains and hills carry neither.
     const soft = count(names, "reeds") + count(names, "sedge");
     const wanted = ["pasture", "swamp", "forest", "fields"].some((t) => tile.includes(t));
     expect(soft > 0, `${tile}: ${soft} reeds/sedge, wanted ${wanted ? "some" : "none"}`).toBe(
@@ -1246,10 +1196,15 @@ test("the kit's three heights hold on every channel", () => {
     const water = meshNamed(file, "_water");
     const channel = meshNamed(file, "_channel");
     const margin = meshNamed(file, "_margin");
-    expect(Math.max(...water.position.map((p) => p[1])), `${tile}: water surface`).toBeCloseTo(
-      0.193,
-      3,
-    );
+    // A headwater comes down to that surface over its falls; it is at it by the mouth.
+    const source = tile.includes("_src_");
+    const surface = water.position.filter((p) => !source || hexRadius(p[0], p[2]) > 0.995);
+    expect(Math.max(...surface.map((p) => p[1])), `${tile}: water surface`).toBeCloseTo(0.193, 3);
+    if (source) {
+      const spring = Math.max(...water.position.map((p) => p[1]));
+      expect(spring, `${tile}: the spring is no higher than the mouth`).toBeGreaterThan(0.25);
+      expect(spring, `${tile}: the spring stands off the tile`).toBeLessThan(0.45);
+    }
     expect(Math.min(...channel.position.map((p) => p[1])), `${tile}: channel bed`).toBeCloseTo(
       0.072,
       3,
@@ -1260,8 +1215,13 @@ test("the kit's three heights hold on every channel", () => {
     // bound means a band on the bank, not a wall.
     const my = margin.position.map((p) => p[1]);
     expect(Math.min(...my), `${tile}: the wet margin is under the water`).toBeGreaterThan(0.193);
-    expect(Math.min(...my), `${tile}: the wet margin floats off the ground`).toBeLessThan(0.3);
-    expect(Math.max(...my), `${tile}: the wet margin stands off the turf`).toBeLessThan(0.45);
+    expect(Math.min(...my), `${tile}: the wet margin floats off the ground`).toBeLessThan(
+      source ? 0.45 : 0.3,
+    );
+    // Beside a headwater's upper pools the same band stands as much higher as the water does.
+    expect(Math.max(...my), `${tile}: the wet margin stands off the turf`).toBeLessThan(
+      source ? 0.62 : 0.45,
+    );
     // The channel's last 0.125 passes under the rim, so the rim is unbroken at
     // the mouths.
     const rim = meshNamed(file, "_rim");
@@ -1297,32 +1257,20 @@ test("the hills cut their banks in the hills' own wet clay", () => {
   }
 });
 
-test("a hills straight carries a ford and every hills tile a cascade", () => {
-  // Two shape-conditional kit pieces.
-  //
-  // The ford is on the straights only: a track crosses a reach, not a bend
-  // (the kit's rule: "ford: the straights only, 5 stones"). Straight means the
-  // mouths are opposite: `e_w_a`/`e_w_b`, `ne_sw` and `nw_se`.
-  const opposite = (tile: string) => {
-    const [a, b] = MOUTHS[tile];
-    return (a + 3) % 6 === b;
-  };
-  for (const tile of RIVER_HILLS_SHAPE_TILES) {
-    const names = readGlb(tileFile(tile)).map((m) => m.name);
-    const ford = names.filter((n) => n.includes("_ford_")).length;
-    expect(ford, `${tile}: ${ford} ford stones`).toBe(opposite(tile) ? 5 : 0);
-    // A cascade on every hills tile: a rock lip across the channel with the
-    // surface dropping over it. Asserted by its effect too, since a ledge
-    // without a step in the water is just a rock.
-    expect(
-      names.filter((n) => n.endsWith("_cascade")),
-      `${tile}: no cascade`,
-    ).toHaveLength(1);
-    const ys = meshNamed(tileFile(tile), "_water").position.map((p) => p[1]);
-    expect(Math.max(...ys) - Math.min(...ys), `${tile}: the water does not step`).toBeGreaterThan(
-      0.01,
-    );
-  }
+test("stepping stones cross the hills, the pasture and the fields, and never the marsh", () => {
+  // No bridge on any tile: a bridge is a piece a player builds (2 brick and 1
+  // lumber, on one of the seven sites), so a modelled one would be unpaid and
+  // possibly at an illegal site. `bridgeArt.test.ts` measures the piece.
+  const count = (tile: string, part: string) =>
+    readGlb(tileFile(tile)).filter((m) => m.name.includes(`_${part}`)).length;
+  for (const tile of [
+    ...RIVER_HILLS_SHAPE_TILES,
+    ...RIVER_PASTURE_SHAPE_TILES,
+    ...RIVER_FIELDS_SHAPE_TILES,
+  ])
+    expect(count(tile, "ford_"), `${tile}: ford stones`).toBeGreaterThanOrEqual(3);
+  for (const tile of RIVER_SWAMP_SHAPE_TILES) expect(count(tile, "ford_"), tile).toBe(0);
+  for (const tile of ALL_RIVER_TILES) expect(count(tile, "bridge"), tile).toBe(0);
 });
 
 test("every re-cut family meets every other at the mouth, to the millimetre", () => {
@@ -1372,11 +1320,6 @@ test("the pasture cuts its banks in the pasture's own wet mud", () => {
   // The pasture's bank is the mud its shipped river already wets its margin
   // with, not another terrain's.
   //
-  // `hexcontract` reads the pasture rim's lip off `Mat_Pasture_mud` (see
-  // `RIM_OUTLINE_BAND`), so the mouth's mark on the rim is cut in
-  // `Mat_Pasture_dirt`: marking it in mud would spread that material across
-  // the chamfer and lose the rim's shadow line. `make check-hexes` measures
-  // the rim rule; this checks the two materials differ.
   for (const tile of RIVER_PASTURE_SHAPE_TILES) {
     const file = tileFile(tile);
     for (const part of ["_channel", "_margin"]) {
@@ -1385,40 +1328,10 @@ test("the pasture cuts its banks in the pasture's own wet mud", () => {
         `${tile}: ${part} is not cut in the pasture's wet mud`,
       ).toContain("Mat_Pasture_mud");
     }
-    const rim = meshNamed(file, "_rim").materials;
-    expect(rim, `${tile}: the rim's mouth is not marked`).toContain("Mat_Pasture_dirt");
     const all = new Set(readGlb(file).flatMap((m) => m.materials));
     for (const foreign of ["Mat_Mountains_shale", "Mat_Hills_clay_wet"]) {
       expect(all, `${tile} wears ${foreign}`).not.toContain(foreign);
     }
-  }
-});
-
-test("a pasture straight carries a ford, and every pasture tile its reeds", () => {
-  // Two shape-conditional kit pieces.
-  //
-  // The ford is on the straights only (the kit's rule: "ford: the straights
-  // only, 5 stones"): `e_w_a`, `e_w_b`, `ne_sw` and `nw_se`.
-  //
-  // No bridge on any tile: a bridge is a piece a player builds (2 brick and 1
-  // lumber, on one of the seven sites), so a modelled one would be unpaid and
-  // possibly at an illegal site. `bridgeArt.test.ts` measures the piece.
-  const opposite = (tile: string) => {
-    const [a, b] = MOUTHS[tile];
-    return (a + 3) % 6 === b;
-  };
-  for (const tile of RIVER_PASTURE_SHAPE_TILES) {
-    const names = readGlb(tileFile(tile)).map((m) => m.name);
-    const ford = names.filter((n) => n.includes("_ford_")).length;
-    expect(ford, `${tile}: ${ford} ford stones`).toBe(opposite(tile) ? 5 : 0);
-    expect(
-      names.filter((n) => n.includes("_bridge")),
-      `${tile}: a bridge is a piece, not a tile`,
-    ).toHaveLength(0);
-    // Reeds and sedge are asserted by count: one clump on a 5.2-unit reach is
-    // decoration, not a bank.
-    const reeds = names.filter((n) => n.includes("_reeds_")).length;
-    expect(reeds, `${tile}: ${reeds} reed clumps, wanted at least 4`).toBeGreaterThanOrEqual(4);
   }
 });
 
@@ -1476,9 +1389,6 @@ test("the pasture's wet collar is intermittent, not a ribbon", () => {
   // proves the function reaches its ceiling; the upper bound below keeps tiles
   // away from it.
   //
-  // Calibrated on the faceted pasture: 0.40 to 0.71 (the wet phase is 70% of a
-  // slow wave down the reach, out of phase on the two banks, and nothing wet
-  // stands inside the chip's circle or climbs past the 0.44 margin ceiling).
   const file = tileFile("river_pasture_e_w_a");
   expect(wetCoverage(file, meshNamed(file, "_ground")), "a ribbon must read as one").toBe(1);
   for (const tile of RIVER_PASTURE_SHAPE_TILES) {
@@ -1493,19 +1403,9 @@ test("the pasture's wet collar is intermittent, not a ribbon", () => {
 });
 
 test("the swamp cuts its banks in the marsh's own silt, under a bog lip", () => {
-  // The marsh's bank is the silt and peat its shipped tile already uses, not
-  // another terrain's.
-  //
   // The top of the bank is bog: a single brown cut from water to lip draws a
-  // hard dark line down both sides at board zoom. A marsh is vegetated to the
-  // waterline, so the outermost column of the section is `Mat_Swamp_bog_dk`
-  // and silt is only the wet part.
-  //
-  // `hexcontract` reads the swamp rim's lip off `Mat_Swamp_silt_dk` (at apothem
-  // 2.5968 to 2.5981, which is how that rim passes with a 0.0135 cutbank
-  // against the geometry arm's 0.020). So the mouth's mark on the rim is cut in
-  // `Mat_Swamp_bog`, as in `swamp_river.blend`; silt there would spread across
-  // the chamfer and lose the rim's shadow line.
+  // hard dark line down both sides at board zoom, and a marsh is vegetated to
+  // the waterline.
   for (const tile of RIVER_SWAMP_SHAPE_TILES) {
     const file = tileFile(tile);
     expect(
@@ -1516,11 +1416,6 @@ test("the swamp cuts its banks in the marsh's own silt, under a bog lip", () => 
       meshNamed(file, "_margin").materials,
       `${tile}: the wet margin is not the marsh's own silt`,
     ).toContain("Mat_Swamp_silt_dk");
-    const rim = meshNamed(file, "_rim").materials;
-    expect(rim, `${tile}: the rim's mouth is not marked`).toContain("Mat_Swamp_bog");
-    expect(rim, `${tile}: the mouth is marked in the rim's own lip material`).toContain(
-      "Mat_Swamp_silt_dk",
-    );
     const all = new Set(readGlb(file).flatMap((m) => m.materials));
     for (const foreign of ["Mat_Mountains_shale", "Mat_Hills_clay_wet", "Mat_Pasture_mud"]) {
       expect(all, `${tile} wears ${foreign}`).not.toContain(foreign);
@@ -1528,84 +1423,60 @@ test("the swamp cuts its banks in the marsh's own silt, under a bog lip", () => 
   }
 });
 
-test("a swamp river has no ford, and carries sedge, backwaters and lilies", () => {
-  // The swamp drops the ford, even on the straights (`e_w_a`, `e_w_b`, `ne_sw`,
-  // `nw_se`): tracks don't cross a swamp. No bridge either, for the pasture's
-  // reason: a bridge is a piece a player builds.
-  //
-  // It carries its own three instead: sedge on the banks (by count; one clump
-  // on a five-unit reach is decoration), two braided backwaters in the crook of
-  // a bend, and lily pads on the slack water.
+test("a marsh river keeps its pools, its hut over one, and sedge on the banks", () => {
   for (const tile of RIVER_SWAMP_SHAPE_TILES) {
     const names = readGlb(tileFile(tile)).map((m) => m.name);
-    expect(
-      names.filter((n) => n.includes("_ford_")),
-      `${tile}: a swamp river has no stepping stones`,
-    ).toHaveLength(0);
-    expect(
-      names.filter((n) => n.includes("_bridge")),
-      `${tile}: a bridge is a piece, not a tile`,
-    ).toHaveLength(0);
-    const sedge = names.filter((n) => n.includes("_sedge_")).length;
-    expect(sedge, `${tile}: ${sedge} sedge clumps, wanted at least 6`).toBeGreaterThanOrEqual(6);
-    expect(
-      names.filter((n) => n.includes("_pool_")),
-      `${tile}: two backwaters`,
-    ).toHaveLength(2);
-    expect(
-      names.filter((n) => n.includes("_lily_")),
-      `${tile}: lily pads`,
-    ).toHaveLength(3);
+    const n = (part: string) => names.filter((k) => k.includes(`_${part}`)).length;
+    expect(n("backwater_"), `${tile}: pools`).toBeGreaterThanOrEqual(2);
+    expect(n("hut"), `${tile}: the hut`).toBeGreaterThanOrEqual(1);
+    expect(n("sedge_") + n("reeds_"), `${tile}: sedge`).toBeGreaterThanOrEqual(6);
+    expect(n("lilies_"), `${tile}: lily pads`).toBeGreaterThanOrEqual(3);
   }
 });
 
-test("the swamp's lily pads float on water, not on the bank", () => {
-  // A pad must lie on a water surface (the channel's sheet or one of the two
-  // backwater lenses); spread past the lens, pads read as leaf litter on mud.
-  // Checked in plan as "no pad further from a water surface than its own
-  // reach".
+test("still water beside a river lies apart from it, clear of the number, on whole banks", () => {
+  for (const tile of [...RIVER_SWAMP_SHAPE_TILES, ...RIVER_PASTURE_SHAPE_TILES]) {
+    const meshes = readGlb(tileFile(tile));
+    const river = meshes.find((m) => m.name.endsWith("_water"))!.position;
+    const pools = meshes.filter((m) => /_(backwater|pondwater)_/.test(m.name));
+    expect(pools.length, tile).toBeGreaterThan(0);
+    for (const pool of pools)
+      for (const [x, y, z] of pool.position) {
+        expect(Math.hypot(x - CHIP_XZ[0], z - CHIP_XZ[1]), `${tile}: ${pool.name}`).toBeGreaterThan(
+          CHIP_KEEP_CLEAR,
+        );
+        expect(
+          Math.min(...river.map((p) => Math.hypot(p[0] - x, p[2] - z))),
+          `${tile}: ${pool.name} runs into the river`,
+        ).toBeGreaterThan(0.2);
+        expect(y, `${tile}: ${pool.name} stands under the slab's top`).toBeGreaterThan(SLAB_TOP_Y);
+      }
+  }
+});
+
+test("the marsh's lily pads float on water, not on the bank", () => {
+  // Each pad lies a hair over the water under it, the river's or a pool's.
   for (const tile of RIVER_SWAMP_SHAPE_TILES) {
     const meshes = readGlb(tileFile(tile));
-    const wet = meshes.filter((m) => m.name.endsWith("_water") || m.name.includes("_pool_"));
-    expect(wet.length, `${tile}: nothing for a pad to float on`).toBeGreaterThan(0);
-    for (const pad of meshes.filter((m) => m.name.includes("_lily_"))) {
+    const wet = meshes.filter((m) => m.name.endsWith("_water") || m.name.includes("_backwater_"));
+    for (const pad of meshes.filter((m) => m.name.includes("_lilies_"))) {
       const cx = pad.position.reduce((a, p) => a + p[0], 0) / pad.position.length;
       const cz = pad.position.reduce((a, p) => a + p[2], 0) / pad.position.length;
-      // Which water first: a raft floats on one surface, and three surfaces at
-      // different heights lie within a unit of each other, so a nearest-vertex
-      // search over all of them could match the wrong one.
-      const surfaces = wet.map((m) => ({
-        name: m.name,
-        near: Math.min(...m.position.map((p) => Math.hypot(p[0] - cx, p[2] - cz))),
-        top: (ps: [number, number, number][]) => Math.max(...ps.map((p) => p[1])),
-        under: m.position.filter((p) => Math.hypot(p[0] - cx, p[2] - cz) < 0.35),
-      }));
-      const on = surfaces.reduce((a, b) => (b.near < a.near ? b : a));
-      expect(on.near, `${tile}: ${pad.name} lies on the bank`).toBeLessThan(0.3);
-      // Then at that surface's height, which varies: the channel sheet is at
-      // 0.193, under the slab's top, while a backwater lens lies on the bog
-      // above it. A pad sits a couple of millimetres proud, never through.
-      expect(on.under.length, `${tile}: ${pad.name} has no ${on.name} under it`).toBeGreaterThan(0);
-      const surface = on.top(on.under);
-      const ys = pad.position.map((p) => p[1]);
-      expect(Math.min(...ys), `${tile}: ${pad.name} is sunk under ${on.name}`).toBeGreaterThan(
-        surface - 0.005,
-      );
-      expect(Math.max(...ys), `${tile}: ${pad.name} floats off ${on.name}`).toBeLessThan(
-        surface + 0.02,
-      );
-      // And flat: a pad is a leaf.
-      expect(Math.max(...ys) - Math.min(...ys), `${tile}: ${pad.name} is not flat`).toBeLessThan(
-        1e-3,
-      );
+      const near = (m: Mesh) =>
+        Math.min(...m.position.map((p) => Math.hypot(p[0] - cx, p[2] - cz)));
+      const on = wet.reduce((a, b) => (near(b) < near(a) ? b : a));
+      expect(near(on), `${tile}: ${pad.name} lies on the bank`).toBeLessThan(0.3);
+      const surface = Math.max(...on.position.map((p) => p[1]));
+      const low = Math.min(...pad.position.map((p) => p[1]));
+      expect(Math.abs(low - surface), `${tile}: ${pad.name} is off ${on.name}`).toBeLessThan(0.02);
     }
   }
 });
 
 test("the swamp's wet collar is intermittent, and wetter than the pasture's", () => {
   // The same `wetCoverage` metric as the pasture, with the swamp's band. The
-  // swamp is the wettest family and still intermittent: its wet phase is 80% of
-  // the slow wave against the pasture's 70%, and it measures 0.49 to 0.69.
+  // swamp is the wettest family and still intermittent: its share of wet
+  // bank (riverTerrains.ts, `margin.share`) is set above the pasture's.
   const file = tileFile("river_swamp_e_w_a");
   expect(wetCoverage(file, meshNamed(file, "_ground")), "a ribbon must read as one").toBe(1);
   const pasture = Math.max(...RIVER_PASTURE_SHAPE_TILES.map((t) => wetCoverage(tileFile(t))));

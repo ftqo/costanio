@@ -41,7 +41,7 @@
    },
    "fields": {
     "Mat_Pasture_mud": "Mat_Fields_plough_dk",
-    "Mat_Pasture_grass_dk": "Mat_Fields_fallow_dk"
+    "Mat_Pasture_grass_dk": "Mat_Fields_stubble"
    }
   },
   "spots": "art/trade/parts/spots.json",
@@ -63,32 +63,7 @@
     }
   },
   "river": {
-    "template": "frontend/public/models/tiles/river_pasture_{shape}.glb",
-    "templateGround": "pasture",
-    "swap": {
-      "forest": {
-        "Mat_Pasture_mud": "Mat_Forest_trail_dk",
-        "Mat_Pasture_dirt": "Mat_Forest_trail",
-        "Mat_Pasture_reed": "Mat_Forest_fern",
-        "Mat_Pasture_hedge_dk": "Mat_Forest_shrub"
-      },
-      "fields": {
-        "Mat_Pasture_mud": "Mat_Fields_plough_dk",
-        "Mat_Pasture_dirt": "Mat_Fields_plough_lt",
-        "Mat_Pasture_reed": "Mat_Fields_hedge",
-        "Mat_Pasture_hedge_dk": "Mat_Fields_hedge_dk"
-      }
-    },
-    "margin": {
-      "forest": {
-        "Mat_Pasture_mud": "Mat_Forest_trail_dk",
-        "Mat_Pasture_grass_dk": "Mat_Forest_floor_shade"
-      },
-      "fields": {
-        "Mat_Pasture_mud": "Mat_Fields_plough_dk",
-        "Mat_Pasture_grass_dk": "Mat_Fields_fallow_dk"
-      }
-    },
-    "spots": "art/trade/parts/spots.json"
+    "generate": ["forest", "mountains", "hills", "pasture", "fields", "swamp"],
+    "kit": "art/rivers/kit.glb"
   }
 }

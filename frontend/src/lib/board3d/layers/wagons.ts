@@ -295,8 +295,8 @@ const RING_RADIUS = [0, 0.22, 0.38, 0.47];
  * `wagonArt.test.ts`.
  */
 export const BUILDING_HALF_EXTENT = {
-  settlement: [0.47, 0.44],
-  city: [0.76, 0.68],
+  settlement: [0.521, 0.474],
+  city: [0.759, 0.675],
 } as const;
 /** The wagon's drawn length behind its origin (it faces +x). */
 export const WAGON_TAIL = 0.415;

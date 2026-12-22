@@ -1,6 +1,7 @@
 """Check robber colourways and stable store IDs."""
 
 import os
+import re
 import sys
 import unittest
 
@@ -80,6 +81,21 @@ class ChromaTest(unittest.TestCase):
             for cid in rd.chromas(name):
                 with self.subTest(design=name, chroma=cid):
                     self.assertRegex(rd.item_id(name, cid), r"^robber\.[a-z]+(\.[a-z]+)?$")
+
+    def test_client_table_agrees(self):
+        """`robbers.ts` carries its own copy of every chroma that is not a base."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../frontend/src/lib/robbers.ts")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        for name in rd.CHROMAS:
+            for cid in rd.chromas(name)[1:]:
+                with self.subTest(design=name, chroma=cid):
+                    entry = text.split(f'"{rd.item_id(name, cid)}": {{', 1)[1].split("\n  },", 1)[0]
+                    got = {
+                        slot: tuple(float(v) for v in rgb.split(","))
+                        for slot, rgb in re.findall(r"(\w+): \[([^\]]+)\]", entry)
+                    }
+                    self.assertEqual(got, rd.colors(name, cid))
 
     def test_no_palette_is_monochrome(self):
         """Designs with no palette build in the shipped near-black."""
