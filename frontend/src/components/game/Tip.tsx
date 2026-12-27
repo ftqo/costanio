@@ -291,7 +291,9 @@ export function Tip({
   React.useEffect(() => {
     if (!sticky && !showingCard) return;
     const onScroll = (e: Event) => {
-      if (e.target instanceof Node && tipRef.current?.contains(e.target)) return;
+      // The event log auto-scrolls on game updates. Only a scroll that can
+      // move the trigger should dismiss or reposition its tip.
+      if (e.target instanceof Element && !e.target.contains(ref.current)) return;
       if (!sticky && ref.current?.contains(document.activeElement)) {
         const box = triggerBox(ref.current);
         if (box && box.bottom > 0 && box.top < layoutViewport(zoomFactor()).height) {

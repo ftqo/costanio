@@ -440,3 +440,22 @@ test("a preview shares the explanation portal and dismisses on Escape", () => {
   });
   expect(document.querySelector('[role="tooltip"]')).toBeNull();
 });
+
+test("a hovered card survives event log scrolling but closes when its shelf scrolls", () => {
+  const tip = open(
+    <>
+      <Tip title="Knight" preview={<img alt="" src="/knight.webp" />}>
+        <span>card</span>
+      </Tip>
+      <div role="log" />
+    </>,
+  );
+  act(() => {
+    host!.querySelector('[role="log"]')!.dispatchEvent(new Event("scroll"));
+  });
+  expect(tooltip()).toBe(tip);
+  act(() => {
+    host!.dispatchEvent(new Event("scroll"));
+  });
+  expect(tooltip()).toBeNull();
+});

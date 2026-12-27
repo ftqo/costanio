@@ -1648,7 +1648,6 @@
   --color-muted2: var(--hud-muted);
   --color-border: var(--hud-edge);
   --color-line: var(--hud-hairline);
-  --color-line-strong: var(--hud-edge);
   --color-elev: var(--hud-raised);
   --color-elev2: var(--hud-well);
   --color-panel: var(--hud-well);
@@ -4496,8 +4495,11 @@ button.border-line:not([aria-pressed="true"]) {
   --art-zoom: 1.5;
   -webkit-touch-callout: none;
 }
-[data-res-card] {
-  --art-zoom: 1.3;
+/* The hand touches the scroll edges. Keep the existing hover lift within
+   its vertical padding and the player counters inside their clipped tiles. */
+[data-res-card],
+:is([data-seat-tile], [data-seat-row]) [data-art-icon] {
+  --art-zoom: 1;
 }
 [data-shop-tile] {
   --art-zoom: 1.1;
