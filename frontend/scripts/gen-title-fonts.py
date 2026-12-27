@@ -279,6 +279,10 @@ def subset(face, text, lock, write_lock, out_dir):
 
     out = os.path.join(out_dir, src["out"])
     os.makedirs(out_dir, exist_ok=True)
+    # Match the shipped fonts' 1980-01-01 UTC timestamp regardless of the
+    # build clock or SOURCE_DATE_EPOCH. OpenType counts seconds from 1904.
+    font.recalcTimestamp = False
+    font["head"].modified = 2398377600
     font.save(out)
     return out, font
 
